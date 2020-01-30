@@ -1,0 +1,522 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using Core.Utilities;
+using Core.Data;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
+using ARFPS;
+using System;
+using Core;
+
+namespace ARZombieShooter
+{
+    [System.Serializable]
+    public class Level
+    {
+		public string   SceneName;
+		public string   LevelName;
+        private string  LevelText;
+        public int      UnLocked;
+        public int      score;
+        public float    time;
+        public int      killed;
+    }
+
+    public class IGameManager
+    {
+		public delegate void d_SetNextLevel();
+		public delegate void d_LoadLevel(int level);
+		public delegate void d_SaveLevelData(int level, int score, float time, int killed);
+
+        public delegate void d_LoadHome();
+        public delegate void d_RestartLevel();
+        public delegate void d_LoadNextLevel();
+
+        public d_SetNextLevel SetNextLevel;
+		public d_LoadLevel LoadLevel;
+		public d_SaveLevelData SaveLevelData;
+
+        public d_LoadHome LoadHome;
+        public d_RestartLevel RestartLevel;
+        public d_LoadNextLevel LoadNextLevel;
+
+        public List<Level> LevelList; 
+        public int currentLevel; // completedLevel과 혼동하지 않도록한다.
+		public int completedLevel;
+
+        //
+        public GameConfig GameConfig;
+	}
+
+    public class GameManager : ARGameManager<GameManager>
+    {
+        [SerializeField] private bool m_IsAR;
+        [SerializeField] private bool m_UseMobileInput = false;
+
+        public GameConfig gameConfig;
+
+        public List<Level> LevelList;
+
+        /// <summary>
+        /// File name of saved game
+        /// </summary>
+        const string k_SavedGameFile = "save";
+
+        /// <summary>
+        /// Reference to audio mixer for volume changing
+        /// </summary>
+        public AudioMixer gameMixer;
+
+        /// <summary>
+        /// Master volume parameter on the mixer
+        /// </summary>
+        public string masterVolumeParameter;
+
+        /// <summary>
+        /// SFX volume parameter on the mixer
+        /// </summary>
+        public string sfxVolumeParameter;
+
+        /// <summary>
+        /// Music volume parameter on the mixer
+        /// </summary>
+        public string musicVolumeParameter;
+
+
+        protected JsonSaver<GameDataStore> m_DataSaver;
+
+        /// <summary>
+        /// The object used for persistence
+        /// </summary>
+        protected GameDataStore m_DataStore;
+
+        // 
+        // Private
+        //
+        private IGameManager _binder;
+
+        private GameObject player;
+        private Camera fpsCamera;
+        private bool isPaused;
+        private GameUIManager gameUIManager;
+
+
+        #region Getter/Setter
+
+        /// <summary>
+        /// Return Player Gameobject
+        /// </summary>
+        /// <returns>GameObject</returns>
+        public GameObject Player
+        {
+            get
+            {
+                return player;
+            }
+        }
+
+        /// <summary>
+        /// Retrun FPS Camera
+        /// </summary>
+        /// <returns>Camera</returns>
+        public Camera FPSCamera
+        {
+            get
+            {
+                return fpsCamera;
+            }
+        }
+
+        public GameUIManager GameUIManager
+        {
+            get
+            {
+                return gameUIManager;
+            }
+        }
+
+        /// <summary>
+        /// Player is paused
+        /// </summary>
+        public bool IsPaused
+        {
+            get
+            {
+                return isPaused;
+            }
+        }
+
+        #endregion
+
+        #region Monobehaviour
+
+        protected override void Awake()
+        {
+            Debug.Log("GameManager [Awake] " + +this.GetHashCode());
+            Store.Set<bool>("IsAR", m_IsAR);
+            Store.Set<bool>("UseMobileInput", m_UseMobileInput);
+
+            base.Awake();
+
+            if (instance == this)
+            {
+                if (!player && GameObject.FindGameObjectWithTag("Player"))
+                {
+                    player = GameObject.FindGameObjectWithTag("Player");
+                }
+                
+                _binder = Binder<IGameManager>.Bind();
+                _binder.GameConfig = gameConfig;
+                _binder.SetNextLevel += SetNextLevel;
+                _binder.LoadLevel += LoadLevel;
+                _binder.SaveLevelData += SaveLevelData;
+                _binder.LoadHome += LoadHome;
+                _binder.RestartLevel += RestartLevel;
+                _binder.LoadNextLevel += LoadNextLevel;
+            }
+            if ( m_IsAR )
+            {
+            } else
+            {
+                if(ARSession && ARSessionOrigin )
+                {
+                    ARSession.SetActive(false);
+                    ARSessionOrigin.SetActive(false);
+                }
+            }
+		}
+
+        protected override void OnDestroy()
+        {
+            Debug.Log("GameManager [OnDestroy] " + this.GetHashCode());
+            if (instance == this)
+            {
+                Binder<IGameManager>.Unbind();
+                _binder.SetNextLevel -= SetNextLevel;
+                _binder.LoadLevel -= LoadLevel;
+                _binder.SaveLevelData -= SaveLevelData;
+                _binder.LoadHome -= LoadHome;
+                _binder.RestartLevel -= RestartLevel;
+                _binder.LoadNextLevel -= LoadNextLevel;
+                base.OnDestroy();
+            }
+		}
+
+        private void OnEnable()
+        {
+            Debug.Log("GameManager [OnEnable] " + this.GetHashCode());
+        }
+
+        private void OnDisable()
+        {
+            Debug.Log("GameManager [OnDisable] " + +this.GetHashCode());
+        }
+
+        private void Start()
+        {
+            Debug.Log("GameManager [Start]");
+            LoadData();
+			SetData();
+			SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+
+        private void Update()
+        {
+            // todo: optimization
+            if (!player && GameObject.FindGameObjectWithTag("Player"))
+            {
+                player = GameObject.FindGameObjectWithTag("Player");
+            }
+
+            // todo: optimization
+            if (!fpsCamera && GameObject.FindGameObjectWithTag("WeaponCamera"))
+            {
+                fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
+            }
+        }
+
+        #endregion
+
+        #region Binder Methods
+
+        public void SetNextLevel()
+		{
+			_binder.currentLevel++;
+			Debug.Log("SetNextLevel level: " + _binder.currentLevel);
+		}
+
+		public void LoadLevel(int level)
+        {
+            //LoadingScreenPro.LoadScene("LevelAR");
+   //         Debug.Log("[LoadLevel] level: " + level);
+   //         Binder.currentLevel = level;
+   //         Level levelItem = LevelList[Binder.currentLevel - 1];
+   //         Debug.Log("[LoadLevel] LevelList[Binder.currentLevel].SceneName: " + levelItem.SceneName);
+   //         LoadingSceneLoader.instance?.LoadLevel(levelItem.SceneName, levelItem.LevelName);
+			//Debug.Log("[LoadLevel] Binder.currentLevel: " + Binder.currentLevel);
+		}
+
+		public void SaveLevelData(int level, int score, float time, int killed)
+		{
+			Debug.Log("[SaveLevelData] level: " + level);
+			LevelList[level - 1].score = score;
+			LevelList[level - 1].time = time;
+			LevelList[level - 1].killed = killed;
+			Debug.Log("m_DataStore.completedLevels: " + m_DataStore.completedLevels);
+			if (m_DataStore.completedLevels.Count > level)
+			{
+				m_DataStore.completedLevels[level - 1].index = level;
+				m_DataStore.completedLevels[level - 1].score = LevelList[level - 1].score;
+				m_DataStore.completedLevels[level - 1].time = LevelList[level - 1].time;
+				m_DataStore.completedLevels[level - 1].killed = LevelList[level - 1].killed;
+			} else
+			{
+				m_DataStore.completedLevels.Add(new LevelSaveData(level, LevelList[level - 1].score, LevelList[level - 1].time, LevelList[level - 1].killed));
+                _binder.completedLevel = level;
+			}
+			m_DataStore.level = _binder.completedLevel;
+			SaveData();
+		}
+		#endregion
+
+		#region Public Methods
+
+		//public void GoToNextLevel() {
+
+		//    LevelItem item = GetLevelForCurrentScene();
+		//    LevelList list = levelList;
+		//    int levelCount = list.Count;
+		//    int index = -1;
+		//    for (int i = 0; i < levelCount; i++)
+		//    {
+		//        if (item == list[i])
+		//        {
+		//            index = i + 1;
+		//            break;
+		//        }
+		//    }
+		//    if (index < 0 || index >= levelCount)
+		//    {
+		//        return;
+		//    }
+		//    LevelItem nextLevel = levelList[index];
+		//    SceneManager.LoadScene(nextLevel.sceneName);          
+		//}
+
+
+		/// <summary>
+		/// Paused player
+		/// </summary>
+		public void PlayerControllPause(bool pause)
+        {
+            Debug.Log("PlayerControllPause: " + pause);
+            isPaused = pause;
+        }
+
+        internal void LoadHome()
+        {
+            SceneLoader.Load("MainMenu");
+        }
+
+        internal void RestartLevel()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        internal void LoadNextLevel()
+        {
+            LoadLevel(_binder.currentLevel + 1);
+        }
+
+        //**************************************************
+        // Level Management
+        //
+
+        /// <summary>
+        /// Gets the id for the current level for UI display
+        /// </summary>
+        //public LevelItem GetLevelForCurrentScene()
+        //{
+        //    string sceneName = SceneManager.GetActiveScene().name;
+
+        //    return levelList.GetLevelByScene(sceneName);
+        //}
+
+        /// <summary>
+        /// Method used for completing the level
+        /// </summary>
+        /// <param name="">The levelId to mark as complete</param>
+        /// <param name=""></param>
+        //public void CompleteLevel(string levelId, int starsEarned)
+        //{
+        //    if (!levelList.ContainsKey(levelId))
+        //    {
+        //        Debug.LogWarningFormat("[GAME] Cannot complete level with id = {0}. Not in level list", levelId);
+        //        return;
+        //    }
+
+        //    m_DataStore.CompleteLevel(levelId, starsEarned);
+        //    SaveData();
+        //}
+
+        //**************************************************
+        // Music & FX
+        //
+        /// <summary>
+        /// Retrieve volumes from data store
+        /// </summary>
+        public virtual void GetVolumes(out float master, out float sfx, out float music)
+        {
+            master = m_DataStore.masterVolume;
+            sfx = m_DataStore.sfxVolume;
+            music = m_DataStore.musicVolume;
+        }
+
+        /// <summary>
+        /// Set and persist game volumes
+        /// </summary>
+        public virtual void SetVolumes(float master, float sfx, float music, bool save)
+        {
+            Debug.Log("SetVolumes: " + master + ", " + sfx + ", " + save);
+            // Early out if no mixer set
+            if (gameMixer == null)
+            {
+                return;
+            }
+
+            // Transform 0-1 into logarithmic -80-0
+            if (masterVolumeParameter != null)
+            {
+                gameMixer.SetFloat(masterVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(master)));
+            }
+            if (sfxVolumeParameter != null)
+            {
+                gameMixer.SetFloat(sfxVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(sfx)));
+            }
+            if (musicVolumeParameter != null)
+            {
+                gameMixer.SetFloat(musicVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(music)));
+            }
+
+            if (save)
+            {
+                // Apply to save data too
+                m_DataStore.masterVolume = master;
+                m_DataStore.sfxVolume = sfx;
+                m_DataStore.musicVolume = music;
+                SaveData();
+            }
+        }
+
+
+        #endregion
+
+
+        #region Private Methods
+
+        private void SetGlobalVariables()
+        {
+            if (GameObject.FindGameObjectWithTag("Player") != null)
+                player = GameObject.FindGameObjectWithTag("Player");
+            if (GameObject.FindGameObjectWithTag("WeaponCamera") != null)
+                fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
+            if (GameObject.FindGameObjectWithTag("GameUIManager") != null)
+                gameUIManager = GameObject.FindGameObjectWithTag("GameUIManager").GetComponent<GameUIManager>();
+        }
+
+        //**************************************************
+        // called second
+        void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            Debug.Log("OnSceneLoaded: " + scene.name + ", " + mode);
+            //if (scene.name != "MainMenu" ) {
+            //    PlayerControllPause(false);
+            //    SetGlobalVariables();
+            //    Debug.Log("GameUIManager.instanceExists: " + GameUIManager.instanceExists);
+                //if (GameUIManager.instanceExists)
+                //{
+                //    GameUIManager.instance.Unpause();
+                //}           
+            //} 
+        }
+
+
+        //**************************************************
+        // Load & Save
+        //
+
+        /// <summary>
+        /// Set up persistence
+        /// </summary>
+        protected void LoadData()
+        {
+            // If it is in Unity Editor use the standard JSON (human readable for debugging) otherwise encrypt it for deployed version
+#if UNITY_EDITOR
+            m_DataSaver = new JsonSaver<GameDataStore>(k_SavedGameFile);
+#else
+            m_DataSaver = new EncryptedJsonSaver<GameDataStore>(k_SavedGameFile);
+#endif
+
+            try
+            {
+                if (!m_DataSaver.Load(out m_DataStore))
+                {
+                    m_DataStore = new GameDataStore();
+                    SaveData();
+                }
+            }
+            catch (Exception)
+            {
+                Debug.Log("Failed to load data, resetting");
+                m_DataStore = new GameDataStore();
+                SaveData();
+            }
+        }
+
+        /// <summary>
+        /// Saves the gamme
+        /// </summary>
+        protected virtual void SaveData()
+        {
+			m_DataSaver.Save(m_DataStore);
+        }
+
+        void SetData()
+        {
+			Debug.Log("[SetData] m_DataStore.completedLevels.Count: " + m_DataStore.completedLevels.Count);
+            _binder.completedLevel = m_DataStore.level;
+            _binder.currentLevel = m_DataStore.level + 1;
+			Debug.Log("[SetData] Binder.completedLevel: " + m_DataStore.level);
+			for (int i = 0; i < m_DataStore.completedLevels.Count; i++)
+            {
+				Debug.Log("m_DataStore.completedLevels[i] score:" + m_DataStore.completedLevels[i].score);
+                LevelList[i].score = m_DataStore.completedLevels[i].score;
+                LevelList[i].time = m_DataStore.completedLevels[i].time;
+                LevelList[i].killed = m_DataStore.completedLevels[i].killed;
+				LevelList[i].UnLocked = 1;
+			}
+			LevelList[_binder.currentLevel-1].UnLocked = 1;
+            _binder.LevelList = LevelList;
+			Debug.Log("[SetData] Binder.currentLevel: " + _binder.currentLevel);
+		}
+        #endregion
+
+
+        #region Utilities
+
+        /// <summary>
+        /// Transform volume from linear to logarithmic
+        /// </summary>
+        protected static float LogarithmicDbTransform(float volume)
+        {
+            volume = (Mathf.Log(89 * volume + 1) / Mathf.Log(90)) * 80;
+            return volume - 80;
+        }
+
+        #endregion
+
+    }    
+
+}

@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 643352c96e7eabb44ac4fda2534658dc
+labels:
+- Debug
+- Remote
+- Device
+- Mobile
+- Tablet
+- Inspector
+- GameObject
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: -1001
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

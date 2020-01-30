@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
+  m_Name: weapon_shotgun2
+  m_EditorClassIdentifier: 
+  id: 5c80bb1e-0f43-498f-94e1-d6df1106043f
+  displayName: shotgun2
+  description: shotgun2
+  space: 2
+  image: {fileID: 21300052, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
+  drop: {fileID: 0}

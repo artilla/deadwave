@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d8a59cd7ba041b6801f91e53f40450, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  itemHP: {fileID: 100000, guid: 0426a134c28232b408502ae5d48b46db, type: 3}
+  itemPower: {fileID: 100000, guid: 96a8a1c75cac4b947bff2e8dd263bdf8, type: 3}
+  itemGold: {fileID: 100000, guid: cfa33ae142308434aa8bb89ce1607430, type: 3}
+  itemPistol: {fileID: 0}
+  itemAssaultGun: {fileID: 0}
+  itemShotGun: {fileID: 0}
+  itemRocketLauncher: {fileID: 0}
+  itemGatlin: {fileID: 0}
+  itemLaser: {fileID: 0}
+  itemMissle: {fileID: 0}
+  spawnAreas:
+  - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
+  - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}
+  - {fileID: 5264574647244265647, guid: 9d58bad5a5d81439589f2bcc1cc7f3ec, type: 3}
+  enemies:
+  - {fileID: 5646701647034507661, guid: b15c45e21db424e888a0b73a69a5b33d, type: 3}
+  agentConfigurations:
+  - {fileID: 11400000, guid: 3bd4405619deb456b97886af9dd1c822, type: 2}
