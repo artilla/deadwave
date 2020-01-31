@@ -2,6 +2,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using SIS;
+using ARZombieShooter;
 
 namespace ARFPS
 {
@@ -14,6 +16,7 @@ namespace ARFPS
         public Action OnWeaponStateChanged;
 
         private int selWeaponIndex = -1;
+        IGameManager gameManager;
 
         public bool IsSelect { get; internal set; }
         public List<WeaponID> Compartments
@@ -21,7 +24,28 @@ namespace ARFPS
             get { return compartments; }
         }
 
-        // Use this for initialization
+        private void Awake()
+        {
+            gameManager = Binder<IGameManager>.Bind();
+            List<string> allPurchased = DBManager.GetAllPurchased(true);
+            Debug.Log("[IAP][Start] allPurchased: " + allPurchased);
+            foreach (string item in allPurchased)
+            {
+                Debug.Log("[IAP] item: " + item);
+            }
+            List<IAPObject> items = IAPManager.GetIAPObjectsInGroup("Armory");
+            foreach (IAPObject item in items)
+            {
+                Debug.Log("[IAP] item: " + item);
+                WeaponID weaponID = gameManager.GameConfig.weapons.Find(weapon => weapon.Id.Equals(item.id));
+                if(weaponID)
+                {
+                    compartments.Add(weaponID);
+                }
+            }
+
+        }
+
         void Start()
         {
 

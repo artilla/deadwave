@@ -21,4 +21,6 @@ public class GameConfig : ScriptableObject {
     public GameObject[] enemies;
 
     public AgentConfiguration[] agentConfigurations;
+
+    public List<WeaponID> weapons;
 }

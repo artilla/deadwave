@@ -30,3 +30,7 @@ MonoBehaviour:
   - {fileID: 5646701647034507661, guid: b15c45e21db424e888a0b73a69a5b33d, type: 3}
   agentConfigurations:
   - {fileID: 11400000, guid: 3bd4405619deb456b97886af9dd1c822, type: 2}
+  weapons:
+  - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
+  - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
+  - {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}

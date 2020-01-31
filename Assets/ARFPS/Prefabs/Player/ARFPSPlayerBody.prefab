@@ -1,24 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &99696224584238095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 306846274836312754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 585fc4e6c737f4ad1a2cf8e6495912e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  killCamera: {fileID: 303532832423909900}
-  radius: 1
-  minDistance: 3
-  bodyModel: {fileID: 6993738424103550727}
-  fpsModel: {fileID: 306846275538744646}
-  lookAt: {fileID: 6993738424103904103}
-  attackForce: 2.75
 --- !u!1 &4388993867777055704
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,6 +106,25 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &99696224584238095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306846274836312754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 585fc4e6c737f4ad1a2cf8e6495912e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  killCamera: {fileID: 303532832423909900}
+  radius: 1
+  minDistance: 3
+  bodyModel: {fileID: 6993738424103550727}
+  fpsModel: {fileID: 306846275538744646}
+  lookAt: {fileID: 6993738424103904103}
+  attackForce: 2.75
 --- !u!1001 &6993738424103516233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -273,26 +273,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ARFPSPlayerBody
       objectReference: {fileID: 0}
-    - target: {fileID: 7299458707292990559, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: m_HitSound
-      value: 
-      objectReference: {fileID: 8300000, guid: e6b12773beb7c4157b79e133d2c9881c, type: 3}
-    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: m_DeadSound
-      value: 
-      objectReference: {fileID: 8300000, guid: a3b3c95262d9d44fab02cc99b86ac536, type: 3}
-    - target: {fileID: 7299458708253425188, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: Weapons.Array.data[0]
-      value: 
-      objectReference: {fileID: 1482102435397745129}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
 --- !u!1 &306846274836312754 stripped
@@ -310,12 +290,6 @@ Transform:
 --- !u!1 &306846275538744646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7299458707286784478, guid: 997d0112f15d84662b52858e6d7ccc0f,
-    type: 3}
-  m_PrefabInstance: {fileID: 6993738424600923288}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1482102435397745129 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8475700028487841137, guid: 997d0112f15d84662b52858e6d7ccc0f,
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}

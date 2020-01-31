@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using ARFPS;
+using com.ootii.Messages;
 
 public enum WeaponType
 {
@@ -18,8 +19,15 @@ public enum WeaponType
     NurseSaliva = 10
 }
 
+/*
+ * connect player inventory with ui, handle weapon change with animation
+ */
 public class WeaponManager: MonoBehaviour {
     public Transform[] Weapons;
+    private PlayerInventory m_Inventory;
+    private PlayerHandler m_PlayerHandler;
+
+    private WeaponHandler m_WeaponHandler;
 
     private void Awake()
     {
@@ -29,13 +37,65 @@ public class WeaponManager: MonoBehaviour {
             Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
             Weapons[i].gameObject.SetActive(false);
         }
+        if (m_PlayerHandler == null)
+        {
+            m_PlayerHandler = GetComponent<PlayerHandler>();
+        }
+        if (m_Inventory == null)
+        {
+            m_Inventory = GetComponent<PlayerInventory>();
+        }
     }
     // Use this for initialization
     void Start () {
-	}
+
+    }
 	
 	// Update is called once per frame
 	void Update () {
 		
 	}
+
+    public void SelectWeapon(int index)
+    {
+        if (m_Inventory.GetActiveIndex() != index)
+        {
+            WeaponID weapon = m_Inventory.SelectWeapon(index);
+            print("index: " + index + ", weapon: " + weapon);
+            if (weapon)
+            {
+                if (m_WeaponHandler)
+                {
+                    m_WeaponHandler.Deactivate();
+                }
+
+                WeaponHandler handler = GetWeaponHandler(weapon);
+                Debug.Log("handler: " + handler.gameObject);
+                if (handler)
+                {
+                    m_WeaponHandler = handler;
+                    m_WeaponHandler.ActivateTakeOut();
+                    m_WeaponHandler.Owner = m_PlayerHandler;
+                }
+                MessageDispatcher.SendMessage(null, "Weapon", m_Inventory.Compartments, 0);
+            }
+        }
+        else
+        {
+            //m_WeaponHandler.ActivateTakeOut();
+        }
+    }
+
+    private WeaponHandler GetWeaponHandler(WeaponID weapon)
+    {
+        for (int i = 0; i < Weapons.Length; i++)
+        {
+            WeaponHandler handler = Weapons[i].GetComponent<WeaponHandler>();
+            if (handler && handler.m_WeaponID.Id == weapon.Id)
+            {
+                return handler;
+            }
+        }
+        return null;
+    }
 }

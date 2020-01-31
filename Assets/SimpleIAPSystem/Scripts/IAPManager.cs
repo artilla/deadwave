@@ -792,6 +792,16 @@ namespace SIS
             //if the corresponding group has not been found
             return null;
         }
+
+        public static List<IAPObject> GetIAPObjectsInGroup(string groupName)
+        {
+            if( instance )
+            {
+                IAPGroup group = instance.IAPs.Find(item => item.name == groupName);
+                return group.items;
+            }
+            return new List<IAPObject>();
+        }
     }
 
 

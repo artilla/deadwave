@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5452504}
   - component: {fileID: 11470854}
   - component: {fileID: 8200520}
-  m_Layer: 8
+  m_Layer: 20
   m_Name: pistol2shell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58,6 +58,7 @@ MeshRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -69,6 +70,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -132,7 +134,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 1060e0412e248444c97903aca952f2b9, type: 3}
   desiredmask:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 1048576
 --- !u!82 &8200520
 AudioSource:
   m_ObjectHideFlags: 0

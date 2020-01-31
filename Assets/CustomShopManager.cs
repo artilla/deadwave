@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 using SIS;
 
@@ -15,7 +16,8 @@ public class CustomShopManager : MonoBehaviour
 
     public GameObject scrollView;
     public CustomIAPItemDetail detailView;
-    
+    public Text fundsView;
+
     public GameObject IAPItem;
     
     private static CustomShopManager instance;
@@ -123,6 +125,12 @@ public class CustomShopManager : MonoBehaviour
             Refresh(key);
 
         ShowDetail(IAPItems.First().Value);
+        if( fundsView )
+        {
+            int funds = DBManager.GetFunds("coins");
+            //display value in the UILabel
+            fundsView.text = funds.ToString();
+        }
     }
     
     /// <summary>

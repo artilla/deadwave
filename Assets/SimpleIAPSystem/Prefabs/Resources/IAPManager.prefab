@@ -124,6 +124,10 @@ MonoBehaviour:
       editorType: 2
       platformFoldout: 0
     foldout: 1
+  - id: 1580482486.29436793
+    name: Item
+    items: []
+    foldout: 1
   currencies:
   - name: coins
     amount: 10000

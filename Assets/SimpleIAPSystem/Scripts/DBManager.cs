@@ -471,24 +471,27 @@ namespace SIS
         {
             //create temporary string list
             List<string> temp = new List<string>();
-            //find the correct content JSON node
-            JSONNode node = instance.gameData[contentKey];
-            //merge paid and free products (which are not saved on disk)
-            List<string> mergedIDs = new List<string>(node.AsObject.Keys);
-            mergedIDs = mergedIDs.Union(IAPManager.GetIAPKeys()).ToList();
-
-            //loop through keys and add product ids
-            for(int i = 0; i < mergedIDs.Count; i++)
+            if( instance )
             {
-                //check for purchase
-                if (GetPurchase(mergedIDs[i]) == 0)
-                    continue;
+                //find the correct content JSON node
+                JSONNode node = instance.gameData[contentKey];
+                //merge paid and free products (which are not saved on disk)
+                List<string> mergedIDs = new List<string>(node.AsObject.Keys);
+                mergedIDs = mergedIDs.Union(IAPManager.GetIAPKeys()).ToList();
 
-                //checking base product or upgrade but it is not the current one
-                if (!withUpgrades && mergedIDs[i] != IAPManager.GetCurrentUpgrade(mergedIDs[i]))
-                    continue;
+                //loop through keys and add product ids
+                for (int i = 0; i < mergedIDs.Count; i++)
+                {
+                    //check for purchase
+                    if (GetPurchase(mergedIDs[i]) == 0)
+                        continue;
 
-                temp.Add(mergedIDs[i]);
+                    //checking base product or upgrade but it is not the current one
+                    if (!withUpgrades && mergedIDs[i] != IAPManager.GetCurrentUpgrade(mergedIDs[i]))
+                        continue;
+
+                    temp.Add(mergedIDs[i]);
+                }
             }
 
             //convert and return array

@@ -8,13 +8,12 @@ namespace ARFPS
 {
     public class PlayerHandler : Dispatcher
     {
-
         public PlayerInventory m_Inventory;         
         // Weapons under FPSCamera
-        public GameObject[] FPSWeapons;
+        //public GameObject[] FPSWeapons;
 
         private ARFPSController m_FpsController;
-        private WeaponHandler m_WeaponHandler;
+        private WeaponManager m_WeaponManager;
 
         [SerializeField] private AudioClip m_HitSound;
         [SerializeField] private AudioClip m_DeadSound;
@@ -52,8 +51,8 @@ namespace ARFPS
             m_Health = GetComponent<Health>();
             m_AudioSource = GetComponent<AudioSource>();
             m_FpsController = GetComponent<ARFPSController>();
-            
-            SelectWeapon(0);
+            m_WeaponManager = GetComponent<WeaponManager>();
+            m_WeaponManager.SelectWeapon(0);
         }
 
         // Update is called once per frame
@@ -77,24 +76,24 @@ namespace ARFPS
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 print("Alpah1 was pressed");
-                SelectWeapon(0);
+                m_WeaponManager.SelectWeapon(0);
             }
             else if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 print("Alpah2 was pressed");
-                SelectWeapon(1);
+                m_WeaponManager.SelectWeapon(1);
             }
             else if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 print("Alpah3 was pressed");
-                SelectWeapon(2);
+                m_WeaponManager.SelectWeapon(2);
             }
         }
 
         void OnSelectWeapon(IMessage rMessage)
         {
             Debug.Log("[OnSelectWeapon] " + rMessage);
-            SelectWeapon((int)rMessage.Data);
+            m_WeaponManager.SelectWeapon((int)rMessage.Data);
         }
 
         protected void OnGameStateChanged(IMessage rMessage)
@@ -114,48 +113,6 @@ namespace ARFPS
                     //ClosePauseMenu();
                     break;
             }
-        }
-
-        void SelectWeapon(int index)
-        {
-            if (m_Inventory.GetActiveIndex() != index)
-            {
-                WeaponID weapon = m_Inventory.SelectWeapon(index);
-                print("index: " + index + ", weapon: " + weapon);
-                if (weapon)
-                {
-                    if (m_WeaponHandler)
-                    {
-                        m_WeaponHandler.Deactivate();
-                    }
-
-                    WeaponHandler handler = GetWeaponHandler(weapon);
-                    Debug.Log("handler: " + handler.gameObject);
-                    if (handler)
-                    {
-                        m_WeaponHandler = handler;
-                        m_WeaponHandler.ActivateTakeOut();
-                        m_WeaponHandler.Owner = this;
-                    }
-                    MessageDispatcher.SendMessage(null, "Weapon", m_Inventory.Compartments, 0);
-                }
-            } else
-            {
-                //m_WeaponHandler.ActivateTakeOut();
-            }
-        }
-
-        private WeaponHandler GetWeaponHandler(WeaponID weapon)
-        {
-            for (int i = 0; i < FPSWeapons.Length; i++)
-            {
-                WeaponHandler handler = FPSWeapons[i].GetComponent<WeaponHandler>();
-                if (handler && handler.m_WeaponID.Id == weapon.Id)
-                {
-                    return handler;
-                }
-            }
-            return null;
         }
 
         private void HandleDead()
