@@ -23,7 +23,7 @@ public enum WeaponType
  * connect player inventory with ui, handle weapon change with animation
  */
 public class WeaponManager: MonoBehaviour {
-    public Transform[] Weapons;
+    public Transform[] Weapons; // inventory와 list가 일치해야 한다
     private PlayerInventory m_Inventory;
     private PlayerHandler m_PlayerHandler;
 
@@ -60,16 +60,15 @@ public class WeaponManager: MonoBehaviour {
     {
         if (m_Inventory.GetActiveIndex() != index)
         {
-            WeaponID weapon = m_Inventory.SelectWeapon(index);
-            print("index: " + index + ", weapon: " + weapon);
-            if (weapon)
+            ItemID weapon = m_Inventory.SelectWeapon(index);
+            WeaponHandler handler = GetWeaponHandler(weapon);
+            print("index: " + index + ", weapon: " + weapon + ", handler:" + handler);
+            if (weapon && handler)
             {
                 if (m_WeaponHandler)
                 {
                     m_WeaponHandler.Deactivate();
                 }
-
-                WeaponHandler handler = GetWeaponHandler(weapon);
                 Debug.Log("handler: " + handler.gameObject);
                 if (handler)
                 {
@@ -86,7 +85,7 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
-    private WeaponHandler GetWeaponHandler(WeaponID weapon)
+    private WeaponHandler GetWeaponHandler(ItemID weapon)
     {
         for (int i = 0; i < Weapons.Length; i++)
         {

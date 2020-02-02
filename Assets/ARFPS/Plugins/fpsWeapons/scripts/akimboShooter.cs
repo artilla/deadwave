@@ -1,10 +1,12 @@
 ﻿using UnityEngine;
 using System.Collections;
+using Input = ARFPS.Input;
+using LHGame.Core;
 
 namespace ARFPS
 {
 
-	public class akimboShooter : MonoBehaviour
+	public class akimboShooter : WeaponHandler
 	{
 
 		public Vector3 normalposition;
@@ -53,8 +55,10 @@ namespace ARFPS
 		public Transform shellPos1;
 		public Transform shellPos2;
 		public float shellejectdelay = 0;
-		public int ammo = 200;
-		public int currentammo = 20;
+		//public int ammo = 200;
+		//public int currentammo = 20;
+		public EventValue m_Ammo = new EventValue("Ammo", 200);
+		public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
 		public int clipSize = 20;
 
 		public Transform muzzle1;
@@ -84,22 +88,22 @@ namespace ARFPS
 		private bool fireleft = false;
 
 		raycastfire weaponfirer;
-		playercontroller playercontrol;
-		weaponselector inventory;
+		//playercontroller playercontrol;
+		//weaponselector inventory;
 		camerarotate cameracontroller;
 		Animation myanimation;
 
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
-			playercontrol = player.GetComponent<playercontroller>();
+			//playercontrol = player.GetComponent<playercontroller>();
 			myanimation = GetComponent<Animation>();
 			cameracontroller = recoilCamera.GetComponent<camerarotate>();
 		}
 
 		void Start()
 		{
-			clipSize = currentammo;
+			clipSize = (int)m_CurrentAmmo.m_Value;
 
 			nextField = normalFOV;
 			weaponnextfield = weaponnormalFOV;
@@ -113,30 +117,29 @@ namespace ARFPS
 			if (Input.GetButton("Reload"))
 			{
 				//Debug.Log("RELOAD");
-				if (currentammo != clipSize && ammo > 0)
+				if (m_CurrentAmmo.m_Value != clipSize && m_Ammo.m_Value > 0)
 				{
-
 					reload();
 				}
 			}
 
 			float step = speed * Time.deltaTime;
 			weaponfirer.inaccuracy = inaccuracy;
-			float newField = Mathf.Lerp(Camera.main.fieldOfView, nextField, Time.deltaTime * 2);
+			//float newField = Mathf.Lerp(Camera.main.fieldOfView, nextField, Time.deltaTime * 2);
+			//Camera.main.fieldOfView = newField;
 			float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnextfield, Time.deltaTime * 2);
-			Camera.main.fieldOfView = newField;
 			weaponcamera.fieldOfView = newfieldweapon;
 
-			inventory.currentammo = currentammo;
+			//inventory.currentammo = currentammo;
 			//inventory.totalammo = ammo;
-			if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
-			{
-				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-				{
-					inventory.lastGrenade = Time.timeSinceLevelLoad;
-					StartCoroutine(setThrowGrenade());
-				}
-			}
+			//if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
+			//{
+			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+			//	{
+			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
+			//		StartCoroutine(setThrowGrenade());
+			//	}
+			//}
 
 			if (Input.GetButton("Melee") && !myanimation.isPlaying && canfire)
 			{
@@ -151,22 +154,20 @@ namespace ARFPS
 				weaponnextfield = weaponnormalFOV;
 				nextField = normalFOV;
 			}
+			//else if (playercontrol.running && !retract)
+			//{
+			//	canfire = false;
+			//	transform.localPosition = Vector3.MoveTowards(transform.localPosition, runposition, step);
+			//	wantedrotation = new Vector3(runXrotation, runYrotation, 0f);
+			//	weaponnextfield = weaponnormalFOV;
+			//	nextField = normalFOV;
 
-
-			else if (playercontrol.running && !retract)
-			{
-				canfire = false;
-				transform.localPosition = Vector3.MoveTowards(transform.localPosition, runposition, step);
-				wantedrotation = new Vector3(runXrotation, runYrotation, 0f);
-				weaponnextfield = weaponnormalFOV;
-				nextField = normalFOV;
-
-			}
+			//}
 			else
 			{
 				canfire = true;
 				wantedrotation = Vector3.zero;
-				if (((Input.GetButton("Aim") || Input.GetAxis("Aim") > 0.1)) && canaim && !playercontrol.running)
+				if (((Input.GetButton("Aim") || Input.GetAxis("Aim") > 0.1)) && canaim) // && !playercontrol.running)
 				{
 					inaccuracy = spreadAim;
 					transform.localPosition = Vector3.MoveTowards(transform.localPosition, aimposition, step);
@@ -186,9 +187,9 @@ namespace ARFPS
 			transform.localRotation =
 				Quaternion.Lerp(transform.localRotation, Quaternion.Euler(wantedrotation), step * 3f);
 
-			if (currentammo == 0 || currentammo <= 0)
+			if (((int)m_CurrentAmmo.m_Value) == 0.0 || m_CurrentAmmo.m_Value <= 0)
 			{
-				if (ammo <= 0)
+				if (m_Ammo.m_Value <= 0)
 				{
 					canfire = false;
 					canreload = false;
@@ -210,18 +211,28 @@ namespace ARFPS
 
 			if (!isreloading && canfire)
 			{
-				inventory.showAIM(true);
-				if ((Input.GetButton("Fire1") || Input.GetAxis("Fire1") > 0.1))
+				//inventory.showAIM(true);
+				if ((Input.GetButton("Fire1"))) // || Input.GetAxis("Fire1") > 0.1))
 				{
 					fire();
 				}
 			}
 			else
 			{
-				inventory.showAIM(false);
+				//inventory.showAIM(false);
 			}
 
 
+		}
+
+		protected override void TakeOut()
+		{
+			onstart();
+		}
+
+		protected override void TakeIn()
+		{
+			doRetract();
 		}
 
 		void doRetract()
@@ -244,14 +255,14 @@ namespace ARFPS
 			weaponfirer.force = force;
 			weaponfirer.projectilecount = projectilecount;
 
-			if (inventory == null)
-			{
-				inventory = player.GetComponent<weaponselector>();
-				//Init the Current Weapon with ammo value
-				inventory.InitCurrentWeaponAmmo(ammo);
-			}
+			//if (inventory == null)
+			//{
+			//	inventory = player.GetComponent<weaponselector>();
+			//	//Init the Current Weapon with ammo value
+			//	inventory.InitCurrentWeaponAmmo(ammo);
+			//}
 
-			inventory.showAIM(false);
+			//inventory.showAIM(false);
 
 			myanimation.Stop();
 			if (isreloading)
@@ -275,7 +286,6 @@ namespace ARFPS
 		void fire()
 		{
 
-
 			if (!myanimation.isPlaying)
 			{
 				if (!fireleft)
@@ -290,14 +300,14 @@ namespace ARFPS
 
 					StartCoroutine(flashthemuzzle1());
 					// weaponfirer.currentmuzzle = muzzle1;
-					weaponfirer.fire();
+					weaponfirer.fire(this.Owner);
 
 					fireAudioSource1.clip = fireSound;
 					fireAudioSource1.pitch = 0.9f + 0.1f * Random.value;
 					fireAudioSource1.Play();
 					myanimation[fireAnim1.name].speed = fireAnimSpeed;
 					myanimation.Play(fireAnim1.name);
-					currentammo -= 1;
+					m_CurrentAmmo -= 1;
 					StartCoroutine(ejectshell1(shellejectdelay));
 					fireleft = true;
 				}
@@ -312,35 +322,30 @@ namespace ARFPS
 
 					StartCoroutine(flashthemuzzle2());
 					// weaponfirer.currentmuzzle = muzzle2;
-					weaponfirer.fire();
+					weaponfirer.fire(this.Owner);
 
 					fireAudioSource2.clip = fireSound;
 					fireAudioSource2.pitch = 0.9f + 0.1f * Random.value;
 					fireAudioSource2.Play();
 					myanimation[fireAnim2.name].speed = fireAnimSpeed;
 					myanimation.Play(fireAnim2.name);
-					currentammo -= 1;
+					m_CurrentAmmo -= 1;
 					StartCoroutine(ejectshell2(shellejectdelay));
 					fireleft = false;
 				}
 
-
-
-				if (currentammo <= 0)
+				if (m_CurrentAmmo.m_Value <= 0)
 				{
 					reload();
 				}
 
 			}
-
-
 		}
 
 		void reload()
 		{
 			if (!myanimation.isPlaying && canreload && !isreloading)
 			{
-
 				StartCoroutine(setreload(myanimation[reloadAnim.name].length));
 				myAudioSource.clip = reloadSound;
 				myAudioSource.loop = false;
@@ -348,12 +353,8 @@ namespace ARFPS
 				myAudioSource.Play();
 
 				myanimation.Play(reloadAnim.name);
-
-
 			}
 		}
-
-
 
 		void doNormal()
 		{
@@ -392,22 +393,22 @@ namespace ARFPS
 
 		IEnumerator setreload(float waitTime)
 		{
-			playercontrol.canclimb = false;
-			inventory.canswitch = false;
-			int oldammo = currentammo;
+			//playercontrol.canclimb = false;
+			//inventory.canswitch = false;
+			int oldammo = (int)m_CurrentAmmo.m_Value;
 			isreloading = true;
 
 			canaim = false;
 			yield return new WaitForSeconds(waitTime * .5f);
-			currentammo = 0 + (Mathf.Clamp(clipSize, clipSize - oldammo, ammo));
-			ammo -= Mathf.Clamp(clipSize, clipSize, ammo);
+			m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize - oldammo, m_Ammo.m_Value)));
+			m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
 
-			inventory.UpdateCurrentWeaponAmmo(ammo);
+			//inventory.UpdateCurrentWeaponAmmo(ammo);
 			yield return new WaitForSeconds(waitTime * .5f);
 			isreloading = false;
 			canaim = true;
-			inventory.canswitch = true;
-			playercontrol.canclimb = true;
+			//inventory.canswitch = true;
+			//playercontrol.canclimb = true;
 
 		}
 
@@ -448,7 +449,7 @@ namespace ARFPS
 
 		void pickAmmo(int inventoryAmmo)
 		{
-			ammo = inventoryAmmo;
+			m_Ammo.m_Value = inventoryAmmo;
 		}
 
 		IEnumerator setMelee()

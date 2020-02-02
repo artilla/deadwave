@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using UnityEngine;
 
 public class ILevelManager
@@ -10,24 +11,9 @@ public class ILevelManager
     public delegate void d_OnPlayerDied();
     public delegate void d_HanldePlayerScore(int score);
 
-    public GameObject Player
-    {
-        get
-        {
-            return m_Player;
-        }
-
-        set
-        {
-            m_Player = value;
-        }
-    }
-
     public float LevelTime;
     public int LevelScore;
     public int LevelKilled;
-
-    private GameObject m_Player;
 
     // subscribe (inbound)
     public d_OnPlayerDied OnPlayerDied;
@@ -37,4 +23,18 @@ public class ILevelManager
     public d_OnScoreChanged OnScoreChanged;
     public d_OnLevelFailed OnLevelFailed;
     public d_OnLevelCompleted OnLevelCompleted;
+
+    IGameManager gameManager;
+    public IGameManager GameManager
+    {
+        get
+        {
+            return gameManager;
+        }
+
+        set
+        {
+            gameManager = value;
+        }
+    }
 }

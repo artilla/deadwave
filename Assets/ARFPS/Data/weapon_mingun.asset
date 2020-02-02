@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
   m_Name: weapon_mingun
   m_EditorClassIdentifier: 
-  id: 60810cb4-3213-45f3-896e-98cce0ea15f7
+  id: minigun
+  type: 4
   displayName: Minigun
   description: Minigun
   space: 4

@@ -61,9 +61,8 @@ namespace ARFPS
         private float startTime;
         private float endTime;
 
-        ILevelManager levelBinder;
+        ILevelManager _binder;
         IAgentManager agentManager;
-        IGameManager gameManager;
         
         private SpawnManager spawnManager;
         private SpawnData spawnData;
@@ -105,14 +104,14 @@ namespace ARFPS
                     spawner.spawnFields = new List<SpawnField>();
                     foreach (var idx in spawnData.spawnFields)
                     {
-                        GameObject go = Instantiate(gameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
+                        GameObject go = Instantiate(_binder.GameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
                         spawner.spawnFields.Add(go.GetComponent<SpawnField>());
                     }
                     spawner.swarmInstructions = new List<SwarmInstruction>();
                     foreach (var temp in spawnData.instructions)
                     {
                         SwarmInstruction instruction = new SwarmInstruction();
-                        instruction.prefab = gameManager.GameConfig.enemies[temp[0]];
+                        instruction.prefab = _binder.GameManager.GameConfig.enemies[temp[0]];
                         instruction.count = temp[1];
                         spawner.swarmInstructions.Add(instruction);   
                     }
@@ -125,7 +124,7 @@ namespace ARFPS
                     spawner.spawnFields = new List<SpawnField>();
                     foreach (var idx in spawnData.spawnFields)
                     {
-                        GameObject go = Instantiate(gameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
+                        GameObject go = Instantiate(_binder.GameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
                         spawner.spawnFields.Add(go.GetComponent<SpawnField>());
                     }
                     spawner.waves = new List<Wave>();
@@ -134,7 +133,7 @@ namespace ARFPS
                         Wave wave = spawnSystem.AddComponent<Wave>();
                         wave.spawnInstructions = new List<SpawnInstruction>();
                         SpawnInstruction instruction = new SpawnInstruction();
-                        instruction.agentConfiguration = gameManager.GameConfig.agentConfigurations[temp[0]];
+                        instruction.agentConfiguration = _binder.GameManager.GameConfig.agentConfigurations[temp[0]];
                         instruction.delayToSpawn = temp[1];
                         instruction.count = temp[2];
                         wave.spawnInstructions.Add(instruction); 
@@ -158,13 +157,12 @@ namespace ARFPS
             }
 
             // provider
-            levelBinder = Binder<ILevelManager>.Bind();
-            levelBinder.Player = this.Player;
-            levelBinder.OnPlayerDied = this.OnPlayerDied;
-            levelBinder.HanldePlayerScore = this.HandlePlayerScore;
+            _binder = Binder<ILevelManager>.Bind();
+            _binder.OnPlayerDied = this.OnPlayerDied;
+            _binder.HanldePlayerScore = this.HandlePlayerScore;
+            _binder.GameManager = Binder<IGameManager>.Bind();
 
             // consumer
-            gameManager = Binder<IGameManager>.Bind();
             agentManager = Binder<IAgentManager>.Bind();
             Debug.Log("m_AgentManager Bind:" + agentManager);
             agentManager.OnCreated += IncrementNumberOfEnemies;
@@ -173,7 +171,7 @@ namespace ARFPS
             spawnManager = GetComponent<SpawnManager>();
             
             // Level Data
-            GenerateSpawnData(gameManager.currentLevel);
+            GenerateSpawnData(_binder.GameManager.currentLevel);
             
         }
 
@@ -208,14 +206,14 @@ namespace ARFPS
 
         protected override void OnDestroy()
         {
-            levelBinder.OnPlayerDied = null;
-            levelBinder.HanldePlayerScore = null;
+            _binder.OnPlayerDied = null;
+            _binder.HanldePlayerScore = null;
 
             agentManager.OnCreated -= IncrementNumberOfEnemies;
             agentManager.OnDestroyed -= DecrementNumberOfEnemies;
             Binder<IAgentManager>.Unbind();
-            Binder<ILevelManager>.Unbind();
             Binder<IGameManager>.Unbind();
+            Binder<ILevelManager>.Unbind();
 
             base.OnDestroy();
         }
@@ -247,41 +245,41 @@ namespace ARFPS
         {
             MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
             this.startTime = Time.time;
-            levelBinder.LevelScore = 0;
-            levelBinder.LevelKilled = 0;
-            levelBinder.LevelTime = 0;
+            _binder.LevelScore = 0;
+            _binder.LevelKilled = 0;
+            _binder.LevelTime = 0;
 
         }
 
         void HandlePlayerScore(int score)
         {
-            levelBinder.LevelScore += score;
-            levelBinder.LevelKilled++;
-            levelBinder.OnScoreChanged?.Invoke(levelBinder.LevelScore, levelBinder.LevelKilled); // if need to update ui
+            _binder.LevelScore += score;
+            _binder.LevelKilled++;
+            _binder.OnScoreChanged?.Invoke(_binder.LevelScore, _binder.LevelKilled); // if need to update ui
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
         }
 
         void HandleGameOver()
         {
-            Debug.Log("[HandleGameOver] gameManager.currentLevel: " + gameManager.currentLevel);
+            Debug.Log("[HandleGameOver] gameManager.currentLevel: " + _binder.GameManager.currentLevel);
             this.endTime = Time.time;
-            levelBinder.LevelTime = this.endTime - this.startTime;
+            _binder.LevelTime = this.endTime - this.startTime;
             StartCoroutine(_RoutineGameOver());
         }
 
         IEnumerator _RoutineGameOver()
         {
             yield return new WaitForSeconds(3);
-            Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + levelBinder.LevelTime);
+            Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + _binder.LevelTime);
             if (LevelState == LevelState.Win)
             {
-                gameManager.SaveLevelData(gameManager.currentLevel, levelBinder.LevelScore, levelBinder.LevelTime, levelBinder.LevelKilled);
-                levelBinder.OnLevelCompleted?.Invoke();
+                _binder.GameManager.SaveLevelData(_binder.GameManager.currentLevel, _binder.LevelScore, _binder.LevelTime, _binder.LevelKilled);
+                _binder.OnLevelCompleted?.Invoke();
                 //gameManager.SetNextLevel?.Invoke();
             }
             else
             {
-                levelBinder.OnLevelFailed?.Invoke();
+                _binder.OnLevelFailed?.Invoke();
             }
 
         }

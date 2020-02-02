@@ -7,7 +7,7 @@ using ARFPS;
 [Serializable]
 public class WeaponModel
 {
-    public GameObject model;
+    public GameObject model; // panel for list
     public string identifier;
 }
 

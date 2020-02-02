@@ -7,7 +7,7 @@ namespace ARFPS
 {
     public abstract class WeaponHandler : MonoBehaviour
     {
-        public WeaponID m_WeaponID;
+        public ItemID m_WeaponID;
 
         private Dispatcher owner;
         public Dispatcher Owner

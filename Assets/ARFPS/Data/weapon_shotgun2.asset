@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
   m_Name: weapon_shotgun2
   m_EditorClassIdentifier: 
-  id: 5c80bb1e-0f43-498f-94e1-d6df1106043f
+  id: shotgun2
+  type: 4
   displayName: shotgun2
   description: shotgun2
   space: 2

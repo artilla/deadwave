@@ -4,9 +4,12 @@ using UnityEngine;
 
 public enum ItemType
 {
+    None = 0,
     Hp,
     Power,
     Gold,
+    Weapon,
+    Ammo,
     AssaultGun,
     ShotGun,
     RocketLauncer,
@@ -16,7 +19,6 @@ public enum ItemType
     Saw,
     Random,
     RandomBullets
-
 }
 
 public class Constant

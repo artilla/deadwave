@@ -12,16 +12,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1d8a59cd7ba041b6801f91e53f40450, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  itemHP: {fileID: 100000, guid: 0426a134c28232b408502ae5d48b46db, type: 3}
-  itemPower: {fileID: 100000, guid: 96a8a1c75cac4b947bff2e8dd263bdf8, type: 3}
-  itemGold: {fileID: 100000, guid: cfa33ae142308434aa8bb89ce1607430, type: 3}
-  itemPistol: {fileID: 0}
-  itemAssaultGun: {fileID: 0}
-  itemShotGun: {fileID: 0}
-  itemRocketLauncher: {fileID: 0}
-  itemGatlin: {fileID: 0}
-  itemLaser: {fileID: 0}
-  itemMissle: {fileID: 0}
+  items:
+    reorderableList:
+      canAdd: 1
+      canRemove: 1
+      draggable: 1
+      expandable: 1
+      multipleSelection: 1
+      isExpanded: 1
+      label:
+        m_Text: Keys
+        m_Image: {fileID: 0}
+        m_Tooltip: 
+      headerHeight: 18
+      footerHeight: 13
+      slideEasing: 0.15
+      verticalSpacing: 2
+      showDefaultBackground: 1
+      elementDisplayType: 0
+      elementNameProperty: 
+      elementNameOverride: 
+      elementIcon: {fileID: 0}
+    reqReferences: {fileID: 0}
+    isExpanded: 1
+    _keyValues:
+    - _item_hp
+    - _item_power
+    - _item_gold
+    - pistol
+    - pistol3
+    - shotgun2
+    - mingun
+    _keys:
+    - _item_hp
+    - _item_power
+    - _item_gold
+    - pistol
+    - pistol3
+    - shotgun2
+    - mingun
+    _values:
+    - {fileID: 11400000, guid: e5842606dbad94428a353ff022a84fb8, type: 2}
+    - {fileID: 11400000, guid: b79006dbf72754a95a515dc3e04ae9b6, type: 2}
+    - {fileID: 11400000, guid: 90a0520b29d4640089f0e93d95470e26, type: 2}
+    - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
+    - {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}
+    - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
+    - {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}
   spawnAreas:
   - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}

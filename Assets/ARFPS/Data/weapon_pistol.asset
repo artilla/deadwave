@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: weapon_pistol
   m_EditorClassIdentifier: 
   id: pistol
+  type: 4
   displayName: Pistol
   description: Pistol
   space: 2

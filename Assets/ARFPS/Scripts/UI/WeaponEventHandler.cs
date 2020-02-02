@@ -68,7 +68,7 @@ public class WeaponEventHandler : MonoBehaviour
 
     private void OnWeaponChanged(IMessage rMessage)
     {
-        List<WeaponID> compartments = (List<WeaponID>) rMessage.Data;
+        List<ItemID> compartments = (List<ItemID>) rMessage.Data;
         for (int i = 0; i < weaponScrollItems.Count; i++)
         {
             weaponScrollItems[i].SetActive(false);

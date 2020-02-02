@@ -10,7 +10,7 @@ namespace ARFPS
     public class PlayerInventory : MonoBehaviour
     {
 
-        [SerializeField] List<WeaponID> compartments = new List<WeaponID>();
+        [SerializeField] List<ItemID> compartments = new List<ItemID>();
         [SerializeField] private int space;
 
         public Action OnWeaponStateChanged;
@@ -19,10 +19,12 @@ namespace ARFPS
         IGameManager gameManager;
 
         public bool IsSelect { get; internal set; }
-        public List<WeaponID> Compartments
+        public List<ItemID> Compartments
         {
             get { return compartments; }
         }
+
+        public List<ItemID> Bullets;
 
         private void Awake()
         {
@@ -34,16 +36,17 @@ namespace ARFPS
                 Debug.Log("[IAP] item: " + item);
             }
             List<IAPObject> items = IAPManager.GetIAPObjectsInGroup("Armory");
+            List<ItemID> weapons = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
             foreach (IAPObject item in items)
             {
                 Debug.Log("[IAP] item: " + item);
-                WeaponID weaponID = gameManager.GameConfig.weapons.Find(weapon => weapon.Id.Equals(item.id));
-                if(weaponID)
+                ItemID weaponID = weapons.Find(weapon => weapon.Id.Equals(item.id));
+                Debug.Log("[IAP] item weaponID: " + weaponID);
+                if (weaponID)
                 {
                     compartments.Add(weaponID);
                 }
             }
-
         }
 
         void Start()
@@ -57,7 +60,7 @@ namespace ARFPS
 
         }
 
-        public WeaponID SelectWeapon(int index = 0)
+        public ItemID SelectWeapon(int index = 0)
         {
             if( index < compartments.Count )
             {
@@ -75,6 +78,11 @@ namespace ARFPS
         public int GetActiveIndex()
         {
             return selWeaponIndex;
+        }
+
+        internal void SetBullet(string productId, float value)
+        {
+            throw new NotImplementedException();
         }
     }
 }

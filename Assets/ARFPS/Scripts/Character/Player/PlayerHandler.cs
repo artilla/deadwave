@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using com.ootii.Messages;
 using Core;
+using System;
+using Random = UnityEngine.Random;
 
 namespace ARFPS
 {
@@ -14,6 +16,7 @@ namespace ARFPS
 
         private ARFPSController m_FpsController;
         private WeaponManager m_WeaponManager;
+       
 
         [SerializeField] private AudioClip m_HitSound;
         [SerializeField] private AudioClip m_DeadSound;
@@ -174,11 +177,15 @@ namespace ARFPS
 
         #region Dispatch Methods
 
-        public void OnPickUp((ItemType itemType, float value) o)
+        public void OnPickUp((ItemType itemType, float value, string productId) o)
         {
-            if( o.itemType == ItemType.Hp )
+            Debug.Log("[OnPickUp] " + o);
+            if ( o.itemType == ItemType.Hp )
             {
                 GetHealed(o.value);
+            } else if( o.itemType == ItemType.RandomBullets )
+            {
+                m_Inventory.SetBullet(o.productId, o.value);
             }
         }
 
@@ -193,6 +200,13 @@ namespace ARFPS
         private void GetHealed(float value)
         {
             m_Health.ApplyHeal(value);
+        }
+
+        public string GetRandomBulletId()
+        {
+            int rnd = Random.Range(0, m_Inventory.Compartments.Count);
+            ItemID weapon = m_Inventory.Compartments[rnd];
+            return weapon.Id;
         }
     }
 

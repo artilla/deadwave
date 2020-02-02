@@ -47,7 +47,21 @@ namespace ARZombieShooter
 
         //
         public GameConfig GameConfig;
-	}
+
+        private GameObject m_Player;
+        public GameObject Player
+        {
+            get
+            {
+                return m_Player;
+            }
+
+            set
+            {
+                m_Player = value;
+            }
+        }
+    }
 
     public class GameManager : ARGameManager<GameManager>
     {
@@ -96,25 +110,12 @@ namespace ARZombieShooter
         //
         private IGameManager _binder;
 
-        private GameObject player;
         private Camera fpsCamera;
         private bool isPaused;
         private GameUIManager gameUIManager;
 
 
         #region Getter/Setter
-
-        /// <summary>
-        /// Return Player Gameobject
-        /// </summary>
-        /// <returns>GameObject</returns>
-        public GameObject Player
-        {
-            get
-            {
-                return player;
-            }
-        }
 
         /// <summary>
         /// Retrun FPS Camera
@@ -161,11 +162,6 @@ namespace ARZombieShooter
 
             if (instance == this)
             {
-                if (!player && GameObject.FindGameObjectWithTag("Player"))
-                {
-                    player = GameObject.FindGameObjectWithTag("Player");
-                }
-                
                 _binder = Binder<IGameManager>.Bind();
                 _binder.GameConfig = gameConfig;
                 _binder.SetNextLevel += SetNextLevel;
@@ -174,6 +170,7 @@ namespace ARZombieShooter
                 _binder.LoadHome += LoadHome;
                 _binder.RestartLevel += RestartLevel;
                 _binder.LoadNextLevel += LoadNextLevel;
+                _binder.Player = GameObject.FindGameObjectWithTag("Player");
             }
             if ( m_IsAR )
             {
@@ -225,16 +222,16 @@ namespace ARZombieShooter
         private void Update()
         {
             // todo: optimization
-            if (!player && GameObject.FindGameObjectWithTag("Player"))
-            {
-                player = GameObject.FindGameObjectWithTag("Player");
-            }
+            //if (!player && GameObject.FindGameObjectWithTag("Player"))
+            //{
+            //    player = GameObject.FindGameObjectWithTag("Player");
+            //}
 
             // todo: optimization
-            if (!fpsCamera && GameObject.FindGameObjectWithTag("WeaponCamera"))
-            {
-                fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
-            }
+            //if (!fpsCamera && GameObject.FindGameObjectWithTag("WeaponCamera"))
+            //{
+            //    fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
+            //}
         }
 
         #endregion
@@ -249,14 +246,14 @@ namespace ARZombieShooter
 
 		public void LoadLevel(int level)
         {
-            //LoadingScreenPro.LoadScene("LevelAR");
-   //         Debug.Log("[LoadLevel] level: " + level);
-   //         Binder.currentLevel = level;
-   //         Level levelItem = LevelList[Binder.currentLevel - 1];
-   //         Debug.Log("[LoadLevel] LevelList[Binder.currentLevel].SceneName: " + levelItem.SceneName);
-   //         LoadingSceneLoader.instance?.LoadLevel(levelItem.SceneName, levelItem.LevelName);
-			//Debug.Log("[LoadLevel] Binder.currentLevel: " + Binder.currentLevel);
-		}
+            LoadingScreenPro.LoadScene("LevelAR");
+            //         Debug.Log("[LoadLevel] level: " + level);
+            //         Binder.currentLevel = level;
+            //         Level levelItem = LevelList[Binder.currentLevel - 1];
+            //         Debug.Log("[LoadLevel] LevelList[Binder.currentLevel].SceneName: " + levelItem.SceneName);
+            //         LoadingSceneLoader.instance?.LoadLevel(levelItem.SceneName, levelItem.LevelName);
+            //Debug.Log("[LoadLevel] Binder.currentLevel: " + Binder.currentLevel);
+        }
 
 		public void SaveLevelData(int level, int score, float time, int killed)
 		{
@@ -418,8 +415,8 @@ namespace ARZombieShooter
 
         private void SetGlobalVariables()
         {
-            if (GameObject.FindGameObjectWithTag("Player") != null)
-                player = GameObject.FindGameObjectWithTag("Player");
+            //if (GameObject.FindGameObjectWithTag("Player") != null)
+            //    player = GameObject.FindGameObjectWithTag("Player");
             if (GameObject.FindGameObjectWithTag("WeaponCamera") != null)
                 fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
             if (GameObject.FindGameObjectWithTag("GameUIManager") != null)

@@ -127,7 +127,6 @@ namespace ARFPS
                 //Debug.Log("RELOAD");
                 if (m_CurrentAmmo.m_Value != clipSize && m_Ammo.m_Value > 0)
                 {
-
                     reload();
                 }
             }
@@ -203,7 +202,6 @@ namespace ARFPS
             transform.localRotation = Quaternion.Lerp(transform.localRotation, Quaternion.Euler(wantedrotation), step * 3f);
             if (wantedspeed >= 0.35f)
             {
-
                 if (!servoAudioSource.isPlaying)
                 {
 
@@ -228,7 +226,6 @@ namespace ARFPS
             canfire = true;
             if ( ((int)m_CurrentAmmo.m_Value) == 0.0 || m_CurrentAmmo.m_Value <= 0)
             {
-
                 if (m_Ammo.m_Value <= 0)
                 {
                     canfire = false;
@@ -313,7 +310,6 @@ namespace ARFPS
 
                 myanimation.Play(readyAnim.name);
                 canaim = true;
-
             }
             m_Ammo.Update();
             m_CurrentAmmo.Update();

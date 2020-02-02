@@ -7,6 +7,7 @@ public class LootItem : Dispatcher
 {
     public ItemType itemType;
     public float itemValue;
+    public string productId;
 
     bool moveUp = false;
     public Vector3 rotationSpeed = new Vector3(0f, 45f, 0f);
@@ -97,7 +98,7 @@ public class LootItem : Dispatcher
         Debug.Log("[OnHit] dispatcher: " + o);
         if (o.hit.transform.gameObject.layer == PhysicsLayer.PLAYER)
         {
-            o.dispatcher.Dispatch("OnPickUp", (object)(itemType, itemValue));
+            o.dispatcher.Dispatch("OnPickUp", (object)(itemType, itemValue, productId));
             //shooter.OnDamage();
             //Player player = GameApp.GetInstance().GetGameScene().GetPlayer();
             //player.OnPickUp(itemType);

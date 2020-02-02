@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARFPS;
 using ARZombieShooter;
 using UnityEngine;
 
@@ -105,78 +106,92 @@ public class LootManager : MonoBehaviour
         switch (itemType)
         {
             case ItemType.Hp:
-                item = Object.Instantiate(rConf.itemHP, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                item.GetComponent<LootItem>().itemType = itemType;
-                break;
             case ItemType.Power:
-                item = Object.Instantiate(rConf.itemPower, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                item.GetComponent<LootItem>().itemType = itemType;
-                break;
             case ItemType.Gold:
-                item = Object.Instantiate(rConf.itemGold, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                item = Object.Instantiate(rConf.FindItemByType(itemType).Drop, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
                 item.GetComponent<LootItem>().itemType = itemType;
                 break;
+            //case ItemType.Power:
+            //    item = Object.Instantiate(rConf.itemPower, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+            //    item.GetComponent<LootItem>().itemType = itemType;
+            //    break;
+            //case ItemType.Gold:
+            //    item = Object.Instantiate(rConf.itemGold, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+            //    item.GetComponent<LootItem>().itemType = itemType;
+            //    break;
             case ItemType.RandomBullets:
-                WeaponType weaponType = WeaponType.Pistol; // todo: GameApp.GetInstance().GetGameState().RandomBattleWeapons();
-
-                switch (weaponType)
+                PlayerHandler playerHandler = gameManager.Player.GetComponent<PlayerHandler>();
+                if(playerHandler)
                 {
-                    case WeaponType.Pistol:
-                        item = Object.Instantiate(rConf.itemAssaultGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.AssaultGun;
-                        break;
-                    case WeaponType.AssaultRifle:
-                        item = Object.Instantiate(rConf.itemAssaultGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.AssaultGun;
-                        break;
-                    case WeaponType.ShotGun:
-                        item = Object.Instantiate(rConf.itemShotGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<LootItem>();
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.ShotGun;
-                        break;
-                    case WeaponType.RocketLauncher:
-                        item = Object.Instantiate(rConf.itemRocketLauncher, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<LootItem>();
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.RocketLauncer;
-                        break;
-                    case WeaponType.LaserGun:
-                        item = Object.Instantiate(rConf.itemLaser, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<LootItem>();
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.LaserGun;
-                        break;
-                    //case WeaponType.Saw:
-                    //    item = Object.Instantiate(rConf.saw, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                    //    item.AddComponent<LootItem>();
-                    //    item.AddComponent<SphereCollider>().isTrigger = true;
-                    //    item.layer = PhysicsLayer.ITEMS;
-                    //    item.GetComponent<LootItem>().itemType = ItemType.Saw;
-                    //    break;
-                    case WeaponType.Sniper:
-                        item = Object.Instantiate(rConf.itemMissle, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<LootItem>();
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.Sniper;
-                        break;
-                    case WeaponType.MachineGun:
-                        item = Object.Instantiate(rConf.itemGatlin, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-                        item.AddComponent<LootItem>();
-                        item.AddComponent<SphereCollider>().isTrigger = true;
-                        item.layer = PhysicsLayer.ITEMS;
-                        item.GetComponent<LootItem>().itemType = ItemType.MachineGun;
-                        break;
+                    string id = playerHandler.GetRandomBulletId();
+                    if( id != null )
+                    {
+                        item = Object.Instantiate(rConf.FindItemById(id).Drop, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                        item.GetComponent<LootItem>().itemType = itemType;
+                    }
                 }
+                break;
+            case ItemType.Random:
+                //WeaponType weaponType = WeaponType.Pistol; // todo: GameApp.GetInstance().GetGameState().RandomBattleWeapons();
+
+                //switch (weaponType)
+                //{
+                //    case WeaponType.Pistol:
+                //        item = Object.Instantiate(rConf.itemAssaultGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.AssaultGun;
+                //        break;
+                //    case WeaponType.AssaultRifle:
+                //        item = Object.Instantiate(rConf.itemAssaultGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.AssaultGun;
+                //        break;
+                //    case WeaponType.ShotGun:
+                //        item = Object.Instantiate(rConf.itemShotGun, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<LootItem>();
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.ShotGun;
+                //        break;
+                //    case WeaponType.RocketLauncher:
+                //        item = Object.Instantiate(rConf.itemRocketLauncher, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<LootItem>();
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.RocketLauncer;
+                //        break;
+                //    case WeaponType.LaserGun:
+                //        item = Object.Instantiate(rConf.itemLaser, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<LootItem>();
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.LaserGun;
+                //        break;
+                //    //case WeaponType.Saw:
+                //    //    item = Object.Instantiate(rConf.saw, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //    //    item.AddComponent<LootItem>();
+                //    //    item.AddComponent<SphereCollider>().isTrigger = true;
+                //    //    item.layer = PhysicsLayer.ITEMS;
+                //    //    item.GetComponent<LootItem>().itemType = ItemType.Saw;
+                //    //    break;
+                //    case WeaponType.Sniper:
+                //        item = Object.Instantiate(rConf.itemMissle, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<LootItem>();
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.Sniper;
+                //        break;
+                //    case WeaponType.MachineGun:
+                //        item = Object.Instantiate(rConf.itemGatlin, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                //        item.AddComponent<LootItem>();
+                //        item.AddComponent<SphereCollider>().isTrigger = true;
+                //        item.layer = PhysicsLayer.ITEMS;
+                //        item.GetComponent<LootItem>().itemType = ItemType.MachineGun;
+                //        break;
+                //}
                 break;
         }
         /*

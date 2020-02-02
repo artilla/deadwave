@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
+  m_Name: ItemPower
+  m_EditorClassIdentifier: 
+  id: _item_power
+  type: 2
+  displayName: Power
+  description: Power
+  space: 1
+  image: {fileID: 0}
+  drop: {fileID: 100000, guid: 96a8a1c75cac4b947bff2e8dd263bdf8, type: 3}

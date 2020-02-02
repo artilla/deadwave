@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using ARFPS;
+using ARZombieShooter;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -36,7 +37,7 @@ namespace ARFPS
 
         protected PlayerHandler m_TargetHandler;
 
-        protected ILevelManager levelManager;
+        protected IGameManager gameManager;
 
         #region Properties
 
@@ -62,8 +63,8 @@ namespace ARFPS
         protected override void Start()
         {
             base.Start();
-            levelManager = Binder<ILevelManager>.Bind();
-            m_Target = levelManager.Player;
+            gameManager = Binder<IGameManager>.Bind();
+            m_Target = gameManager.Player;
             if (m_Target == null)
             {
                 m_Target = GameObject.FindWithTag("Player");
@@ -90,7 +91,7 @@ namespace ARFPS
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            Binder<ILevelManager>.Unbind();
+            Binder<IGameManager>.Unbind();
         }
 
         #endregion
