@@ -88,22 +88,28 @@ namespace ARFPS
 		private bool fireleft = false;
 
 		raycastfire weaponfirer;
-		//playercontroller playercontrol;
-		//weaponselector inventory;
+		PlayerInventory inventory;
 		camerarotate cameracontroller;
 		Animation myanimation;
 
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
-			//playercontrol = player.GetComponent<playercontroller>();
+			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
 			cameracontroller = recoilCamera.GetComponent<camerarotate>();
 		}
 
 		void Start()
 		{
-			clipSize = (int)m_CurrentAmmo.m_Value;
+			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+			if (m_CurrentAmmo.m_Value == 0)
+			{
+				m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value)));
+				m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
+
+				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			}
 
 			nextField = normalFOV;
 			weaponnextfield = weaponnormalFOV;
@@ -281,6 +287,8 @@ namespace ARFPS
 				canfire = true;
 			}
 
+			m_Ammo.Update();
+			m_CurrentAmmo.Update();
 		}
 
 		void fire()

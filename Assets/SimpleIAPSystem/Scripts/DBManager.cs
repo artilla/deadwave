@@ -84,6 +84,7 @@ namespace SIS
         /// </summary>
         public void Init()
         {
+            Debug.Log("gameData: Init");
             instance = this;
             InitDB();
         }
@@ -103,7 +104,7 @@ namespace SIS
                 if(!string.IsNullOrEmpty(data))
                     gameData = JSON.Parse(data);
             }
-
+            Debug.Log("gameData: " + gameData);
             //delete legacy entries which were
             //removed in the IAP Settings editor
             if (!keepLegacy)
@@ -798,6 +799,37 @@ namespace SIS
             #else
                 return SystemInfo.deviceUniqueIdentifier;
             #endif
+        }
+
+        // LHSG
+        public static int GetPurchase(IAPObject obj)
+        {
+            Debug.Log("[GetPurchase] obj: " + obj);
+            //if the product exists, return purchase amount
+            if (instance.gameData[contentKey][obj.id] != null)
+                return instance.gameData[contentKey][obj.id].AsInt;
+            else
+            {
+                if (obj.editorType == IAPType.Virtual && !obj.virtualPrice.Any(x => x.amount > 0))
+                    return 1;
+            }
+
+            //otherwise return zero as default
+            return 0;
+        }
+
+        public static List<(string, int)> GetAllPlayerData()
+        {
+            Debug.Log("[GetAllPlayerData]");
+            List<(string, int)> list = new List<(string, int)>();
+            JSONNode node = instance.gameData[playerKey];
+            var keys = instance.gameData[playerKey].AsObject.Keys.ToList<string>();
+            for (int i = 0; i < node.Count; i++)
+            {               
+                Debug.Log("[GetAllPlayerData] node[i].Value: " + keys[i] + ", " + node[i].Value);
+                list.Add((keys[i], Int32.Parse(node[i].Value)));
+            }
+            return list;
         }
     }
 }

@@ -6,6 +6,6 @@ using UnityEngine.UI;
 public class ShopItemHandler : MonoBehaviour
 {
 	public GameObject item;
-	public Text name;
+	public Text title;
 	public Text price;
 }

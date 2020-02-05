@@ -97,6 +97,7 @@ namespace SIS
         //as well as shop components in this order
         void Awake()
         {
+            Debug.Log("gameData: Awake");
             //make sure we keep one instance of this script in the game
             if (instance)
             {
@@ -154,15 +155,16 @@ namespace SIS
         /// </summary>
         public void Initialize()
         {
-            #if UNITY_PURCHASING
+            Debug.Log("gameData: Initialize");
+#if UNITY_PURCHASING
             //initialized already
             if(controller != null)
                 return;
 
             //create Unity IAP builder
-            #if PLAYFAB_STEAM || STEAM_IAP
+#if PLAYFAB_STEAM || STEAM_IAP
                 builder = ConfigurationBuilder.Instance(new SISPurchasingModule());
-            #else
+#else
                 builder = ConfigurationBuilder.Instance(new SISPurchasingModule(), StandardPurchasingModule.Instance());
  
                 builder.Configure<IGooglePlayConfiguration>().SetPublicKey(storeKeys.googleKey);
@@ -179,18 +181,18 @@ namespace SIS
                     builder.Configure<ISamsungAppsConfiguration>().SetMode(SamsungAppsMode.AlwaysSucceed);
                     //builder.Configure<IMoolahConfiguration>().SetMode(CloudMoolahMode.AlwaysSucceed);
                 }
-            #endif
+#endif
             
             RequestProductData(builder);
             //now we're ready to initialize Unity IAP
             UnityPurchasing.Initialize(this, builder);
-            #endif
+#endif
 
             //we use PlayFab (full) on a platform that does not utilize the PlayfabStore class,
             //yet we still want to request PlayFab's catalog items for remote overwrites
-            #if PLAYFAB && !PLAYFAB_PAYPAL && !PLAYFAB_VALIDATION
+#if PLAYFAB && !PLAYFAB_PAYPAL && !PLAYFAB_VALIDATION
             new PlayfabStore().RetrieveProducts(null);
-            #endif
+#endif
         }
 
 
@@ -229,6 +231,7 @@ namespace SIS
         //populate IAP dictionary and arrays with product ids
         private void InitIds()
         {
+            Debug.Log("gameData: InitIds");
             //create a list only for real money purchases
             List<string> ids = new List<string>();
 
@@ -793,6 +796,7 @@ namespace SIS
             return null;
         }
 
+        // LHSG
         public static List<IAPObject> GetIAPObjectsInGroup(string groupName)
         {
             if( instance )
@@ -802,6 +806,18 @@ namespace SIS
             }
             return new List<IAPObject>();
         }
+
+        // LHSG
+        public static List<IAPObject> GetPurchasedIAPObjectsInGroup(string groupName)
+        {
+            if (instance)
+            {
+                IAPGroup group = instance.IAPs.Find(item => item.name == groupName);
+                return group.items.FindAll(item => DBManager.GetPurchase(item.id) != 0);
+            }
+            return new List<IAPObject>();
+        }
+
     }
 
 
@@ -877,6 +893,7 @@ namespace SIS
         public string id;
         public List<StoreID> storeIDs = new List<StoreID>();
         public ProductType type = ProductType.Consumable;
+        public string refId;
         public string title;
         public string description;
         public string realPrice;

@@ -15,12 +15,14 @@ public class AmmoEventHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        Debug.Log("[OnEnable]");
         MessageDispatcher.AddListener("Ammo", OnAmmoUpdated, true);
         MessageDispatcher.AddListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
     }
 
     private void OnDisable()
     {
+        Debug.Log("[OnDisable]");
         MessageDispatcher.RemoveListener("Ammo", OnAmmoUpdated, true);
         MessageDispatcher.RemoveListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
     }

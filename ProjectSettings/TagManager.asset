@@ -3,19 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - WeaponCamera
-  - PainFader
-  - GameUIManager
-  - GameManager
-  - Weapon
-  - WeaponLayer
-  - PainFade
-  - HUDCanvas
-  - Head
-  - Leg
-  - Arm
-  - Body
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -25,11 +13,6 @@ TagManager:
   - UI
   - 
   - 
-  - ARFoundation
-  - FogVolumeShadowCaster
-  - FogVolume
-  - FogVolumeSurrogate
-  - FogVolumeUniform
   - 
   - 
   - 
@@ -37,9 +20,14 @@ TagManager:
   - 
   - 
   - 
-  - Weapon
-  - Enemy
-  - Item
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
   - 
   - 
   - 

@@ -86,8 +86,7 @@ namespace ARFPS
 		public Transform player;
 
 		raycastfire weaponfirer;
-		playercontroller playercontrol;
-		weaponselector inventory;
+		PlayerInventory inventory;
 		camerarotate cameracontroller;
 		Animation myanimation;
 		public Transform meleeweapon;
@@ -95,13 +94,20 @@ namespace ARFPS
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
-			//playercontrol = player.GetComponent<playercontroller>();
+			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
 			cameracontroller = recoilCamera.GetComponent<camerarotate>();
 		}
 		void Start()
 		{
-			clipSize = (int)m_CurrentAmmo.m_Value;
+			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+			if (m_CurrentAmmo.m_Value == 0)
+			{
+				m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value)));
+				m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
+
+				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			}
 
 			nextField = normalFOV;
 			weaponnextfield = weaponnormalFOV;
@@ -127,14 +133,14 @@ namespace ARFPS
             weaponcamera.fieldOfView = newfieldweapon;
 
 			weaponfirer.inaccuracy = inaccuracy;
-			if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
-			{
-				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-				{
-					inventory.lastGrenade = Time.timeSinceLevelLoad;
-					StartCoroutine(setThrowGrenade());
-				}
-			}
+			//if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
+			//{
+			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+			//	{
+			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
+			//		StartCoroutine(setThrowGrenade());
+			//	}
+			//}
 			if (Input.GetButton("Melee") && !myanimation.isPlaying && canfire)
 			{
 				StartCoroutine(setMelee());
@@ -282,6 +288,9 @@ namespace ARFPS
 				canaim = true;
 				canfire = true;
 			}
+
+			m_Ammo.Update();
+			m_CurrentAmmo.Update();
 		}
 
 		void fire()

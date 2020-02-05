@@ -24,13 +24,18 @@ namespace Core
 			/// <summary>
 			/// The game is over and the level was failed/completed
 			/// </summary>
-			GameOver
+			GameOver,
+
+
+            PopuUp
 		}
 
         public enum SubState
         {
             Complete,
-            Fail
+            Fail,
+            Pause,
+            Popup
         }
 
 		public State Old { get { return old; } }

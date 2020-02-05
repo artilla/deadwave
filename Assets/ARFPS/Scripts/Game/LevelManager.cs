@@ -158,7 +158,7 @@ namespace ARFPS
 
             // provider
             _binder = Binder<ILevelManager>.Bind();
-            _binder.OnPlayerDied = this.OnPlayerDied;
+            _binder.HandlePlayerDeath = this.HandlePlayerDeath;
             _binder.HanldePlayerScore = this.HandlePlayerScore;
             _binder.GameManager = Binder<IGameManager>.Bind();
 
@@ -206,7 +206,7 @@ namespace ARFPS
 
         protected override void OnDestroy()
         {
-            _binder.OnPlayerDied = null;
+            _binder.HandlePlayerDeath = null;
             _binder.HanldePlayerScore = null;
 
             agentManager.OnCreated -= IncrementNumberOfEnemies;
@@ -241,6 +241,7 @@ namespace ARFPS
 
         #endregion
 
+
         void HandleLevelStart()
         {
             MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
@@ -249,6 +250,12 @@ namespace ARFPS
             _binder.LevelKilled = 0;
             _binder.LevelTime = 0;
 
+        }
+
+        public void HandlePlayerDeath()
+        {
+            Debug.Log("[HandlePlayerDeath]");
+            ChangeLevelState(LevelState.Lose);
         }
 
         void HandlePlayerScore(int score)
@@ -352,12 +359,6 @@ namespace ARFPS
                     break;
             }
             Debug.Log("levelState: " + LevelState);
-        }
-
-        public void OnPlayerDied()
-        {
-            Debug.Log("[OnPlayerDied]");
-            ChangeLevelState(LevelState.Lose);
         }
 
         //#region IAgentManager Implementation

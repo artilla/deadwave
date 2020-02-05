@@ -23,7 +23,8 @@ public enum WeaponType
  * connect player inventory with ui, handle weapon change with animation
  */
 public class WeaponManager: MonoBehaviour {
-    public Transform[] Weapons; // inventory와 list가 일치해야 한다
+    //public Transform[] Weapons; // inventory와 list가 일치해야 한다
+    public List<WeaponHandler> Weapons;
     private PlayerInventory m_Inventory;
     private PlayerHandler m_PlayerHandler;
 
@@ -32,7 +33,7 @@ public class WeaponManager: MonoBehaviour {
     private void Awake()
     {
         Debug.Log("Awake");
-        for (int i = 0; i < Weapons.Length; i++)
+        for (int i = 0; i < Weapons.Count; i++)
         {
             Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
             Weapons[i].gameObject.SetActive(false);
@@ -46,21 +47,13 @@ public class WeaponManager: MonoBehaviour {
             m_Inventory = GetComponent<PlayerInventory>();
         }
     }
-    // Use this for initialization
-    void Start () {
-
-    }
-	
-	// Update is called once per frame
-	void Update () {
-		
-	}
 
     public void SelectWeapon(int index)
     {
         if (m_Inventory.GetActiveIndex() != index)
         {
             ItemID weapon = m_Inventory.SelectWeapon(index);
+            //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
             WeaponHandler handler = GetWeaponHandler(weapon);
             print("index: " + index + ", weapon: " + weapon + ", handler:" + handler);
             if (weapon && handler)
@@ -73,10 +66,11 @@ public class WeaponManager: MonoBehaviour {
                 if (handler)
                 {
                     m_WeaponHandler = handler;
+                    // set ammo, weapon 각자가 
                     m_WeaponHandler.ActivateTakeOut();
                     m_WeaponHandler.Owner = m_PlayerHandler;
                 }
-                MessageDispatcher.SendMessage(null, "Weapon", m_Inventory.Compartments, 0);
+                MessageDispatcher.SendMessage(null, "Weapon", m_Inventory.Weapons, 0);
             }
         }
         else
@@ -87,14 +81,6 @@ public class WeaponManager: MonoBehaviour {
 
     private WeaponHandler GetWeaponHandler(ItemID weapon)
     {
-        for (int i = 0; i < Weapons.Length; i++)
-        {
-            WeaponHandler handler = Weapons[i].GetComponent<WeaponHandler>();
-            if (handler && handler.m_WeaponID.Id == weapon.Id)
-            {
-                return handler;
-            }
-        }
-        return null;
+        return Weapons.Find(item => item.m_WeaponID.Id == weapon.Id);
     }
 }

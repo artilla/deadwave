@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using SIS;
+using ARZombieShooter;
 
 public class CustomShopManager : MonoBehaviour
 {
@@ -14,12 +15,16 @@ public class CustomShopManager : MonoBehaviour
     /// </summary>
     public Dictionary<string, CustomIAPItem> IAPItems = new Dictionary<string, CustomIAPItem>();
 
-    public GameObject scrollView;
+    public GameObject weaponScrollView;
     public CustomIAPItemDetail detailView;
+
+    public GameObject itemScrollView;
+
     public Text fundsView;
 
+    public GameObject IAPArmory;
     public GameObject IAPItem;
-    
+
     private static CustomShopManager instance;
 
     public static CustomShopManager GetInstance()
@@ -44,7 +49,6 @@ public class CustomShopManager : MonoBehaviour
         DBManager.updatedDataEvent -= Refresh;
     }
 
-
     public void Init()
     {
         instance = this;
@@ -60,7 +64,7 @@ public class CustomShopManager : MonoBehaviour
         {
             //cache current group
             IAPGroup group = list[i];
-     		Debug.Log("group: " + group);
+     		Debug.Log("group: " + group.name);
             // ShopContainer container = GetContainer(group.id);
             //
             // //skip group if prefab or parent wasn't set
@@ -83,8 +87,18 @@ public class CustomShopManager : MonoBehaviour
                 }
 
                 //instantiate shop item in the scene and attach it to the defined parent transform
-                GameObject cell = Instantiate(IAPItem);
-                cell.transform.SetParent(scrollView.transform, false);
+                GameObject cell = null;
+                if ( group.name.Equals("Armory") )
+                {
+                    cell = Instantiate(IAPArmory);
+                    cell.transform.SetParent(weaponScrollView.transform, false);
+                    cell.GetComponent<Button>().onClick.AddListener(delegate() { OnArmoryClicked(obj.id); });
+                } else if (group.name.Equals("Items"))
+                {
+                    cell = Instantiate(IAPItem);
+                    cell.transform.SetParent(itemScrollView.transform, false);
+                    cell.transform.Find("Buy").GetComponent<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                }
                 cell.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 //rename item to force ordering as set in the IAP Settings editor
                 cell.name = "IAPItem " + string.Format("{0:000}", index + j);
@@ -110,6 +124,7 @@ public class CustomShopManager : MonoBehaviour
                 //initialize and set up item properties based on the associated IAPObject
                 //they could get overwritten by online data later
                 item.Init(obj);
+                item._group = group.name;
             }
 
             index += group.items.Count;
@@ -125,12 +140,6 @@ public class CustomShopManager : MonoBehaviour
             Refresh(key);
 
         ShowDetail(IAPItems.First().Value);
-        if( fundsView )
-        {
-            int funds = DBManager.GetFunds("coins");
-            //display value in the UILabel
-            fundsView.text = funds.ToString();
-        }
     }
     
     /// <summary>
@@ -144,6 +153,8 @@ public class CustomShopManager : MonoBehaviour
         //this method is based on data from the database,
         //so if we don't have a DBManager instance don't continue
         if (!DBManager.GetInstance()) return;
+
+        RefreshFunds();
 
         IAPObject obj = IAPManager.GetIAPObject(id);
         CustomIAPItem item = IAPItems.ContainsKey(id) ? IAPItems[id] : null;
@@ -194,5 +205,25 @@ public class CustomShopManager : MonoBehaviour
             WeaponModel weapon = weaponModelData.Find(item.productId);
             detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.model);
         }
+    }
+
+    private void RefreshFunds()
+    {
+        if (fundsView)
+        {
+            int funds = DBManager.GetFunds("coins");
+            //display value in the UILabel
+            fundsView.text = funds.ToString();
+        }
+    }
+
+    private void OnArmoryClicked(string id)
+    {
+        ShowDetail(IAPItems[id]);
+    }
+
+    private void OnItemClicked(string id)
+    {
+        IAPManager.PurchaseProduct(id);
     }
 }

@@ -58,7 +58,7 @@ namespace ARZombieShooter
         {
             base.Awake();
             Time.timeScale = 1;
-            // singleton의 경우 나머지 것들은 binding되었다가 unbinding됨
+            // singleton의 경우 다른 instance들은 생성되었다가 destory되기 때문ㅇ binding되었다가 unbinding됨
             if(instance == this )
             {
                 gameManager = Binder<IGameManager>.Bind();
@@ -70,16 +70,12 @@ namespace ARZombieShooter
         private void OnEnable()
         {
             Debug.Log("GameUIManager [OnEnable]");
-            //MessageDispatcher.AddListener("LevelManager", "LevelFailed", OnLevelFailed, true);
-            //MessageDispatcher.AddListener("LevelManager", "LevelCompleted", OnLevelCompleted, true);
             levelManager.OnLevelCompleted += OnLevelCompleted;
             levelManager.OnLevelFailed += OnLevelFailed;
         }
 
         private void OnDisable()
         {
-            //MessageDispatcher.RemoveListener("LevelManager", "LevelFailed", OnLevelFailed, true);
-            //MessageDispatcher.RemoveListener("LevelManager", "LevelCompleted", OnLevelCompleted, true);
             levelManager.OnLevelCompleted -= OnLevelCompleted;
             levelManager.OnLevelFailed -= OnLevelFailed;
         }
@@ -87,10 +83,6 @@ namespace ARZombieShooter
         void Start()
         {
             Debug.Log("GameUIManager [Start]");
-            //gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
-            //playerController = GameManager.instance.Player.GetComponent<ARFPSController>();
-            //playerHealth = GameManager.instance.Player.GetComponent<Health>();
-            //CompleteView.SetActive(false);
             SetState(State.Normal);
         }
 
@@ -203,7 +195,8 @@ namespace ARZombieShooter
         public void Pause()
         {
             Debug.Log("Pause");
-            SetState(State.Paused);
+            SetState(State.Paused, SubState.Pause);
+            // Open PaseMenu
         }
 
         /// <summary>
@@ -280,7 +273,7 @@ namespace ARZombieShooter
                     Debug.Log("set timeScale: " + Time.timeScale);
                     break;
                 case State.GameOver:
-                    StartCoroutine(WaitKillCam(2.0f));
+                    //StartCoroutine(WaitKillCam(2.0f));
                     Debug.Log("set timeScale: " + Time.timeScale);
                     break;
                 default:
@@ -288,11 +281,6 @@ namespace ARZombieShooter
             }
             state = newState;
             MessageDispatcher.SendMessage(null, "GameState", new GameState(oldState, newState, sub), 0);
-            //if (stateChanged != null)
-            //{
-            //    Debug.Log("call stateChanged");
-            //    stateChanged(oldState, state);
-            //}
         }
 
         #endregion
@@ -306,14 +294,6 @@ namespace ARZombieShooter
             Debug.Log("WaitKillCam: " + Time.time);
         }
         #endregion
-
-
-
-
-
-
-
-
 
     }
 }

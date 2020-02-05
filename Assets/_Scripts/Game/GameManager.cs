@@ -23,11 +23,19 @@ namespace ARZombieShooter
         public int      killed;
     }
 
+    [System.Serializable]
+    public class PlayerData
+    {
+        public int Score;
+        public string primaryWeapon;
+    }
+
     public class IGameManager
     {
 		public delegate void d_SetNextLevel();
 		public delegate void d_LoadLevel(int level);
 		public delegate void d_SaveLevelData(int level, int score, float time, int killed);
+        public delegate void d_SavePlayerData();
 
         public delegate void d_LoadHome();
         public delegate void d_RestartLevel();
@@ -36,6 +44,8 @@ namespace ARZombieShooter
         public d_SetNextLevel SetNextLevel;
 		public d_LoadLevel LoadLevel;
 		public d_SaveLevelData SaveLevelData;
+
+        public d_SavePlayerData SavePlayerData;
 
         public d_LoadHome LoadHome;
         public d_RestartLevel RestartLevel;
@@ -61,6 +71,8 @@ namespace ARZombieShooter
                 m_Player = value;
             }
         }
+
+        public PlayerData playerData;
     }
 
     public class GameManager : ARGameManager<GameManager>
@@ -171,6 +183,8 @@ namespace ARZombieShooter
                 _binder.RestartLevel += RestartLevel;
                 _binder.LoadNextLevel += LoadNextLevel;
                 _binder.Player = GameObject.FindGameObjectWithTag("Player");
+                _binder.SavePlayerData += SavePlayerData;
+                _binder.playerData = new PlayerData();
             }
             if ( m_IsAR )
             {
@@ -238,6 +252,12 @@ namespace ARZombieShooter
 
         #region Binder Methods
 
+        public void SetPrimaryWeapon(string id)
+        {
+            _binder.playerData.primaryWeapon = id;
+        }
+
+
         public void SetNextLevel()
 		{
 			_binder.currentLevel++;
@@ -274,8 +294,19 @@ namespace ARZombieShooter
                 _binder.completedLevel = level;
 			}
 			m_DataStore.level = _binder.completedLevel;
-			SaveData();
+
+            _binder.playerData.Score += score;
+            m_DataStore.playerData.Score = _binder.playerData.Score;
+
+            SaveData();
 		}
+
+        public void SavePlayerData()
+        {
+            m_DataStore.playerData.Score = _binder.playerData.Score;
+            SaveData();
+        }
+
 		#endregion
 
 		#region Public Methods
@@ -496,8 +527,19 @@ namespace ARZombieShooter
 			}
 			LevelList[_binder.currentLevel-1].UnLocked = 1;
             _binder.LevelList = LevelList;
-			Debug.Log("[SetData] Binder.currentLevel: " + _binder.currentLevel);
-		}
+
+            _binder.playerData.Score = m_DataStore.playerData.Score;
+            if(m_DataStore.playerData.primaryWeapon != null && !m_DataStore.playerData.primaryWeapon.Equals("") )
+            {
+                _binder.playerData.primaryWeapon = m_DataStore.playerData.primaryWeapon;
+            } else
+            {
+                _binder.playerData.primaryWeapon = "pistol";
+            }
+
+            Debug.Log("[SetData] Binder.currentLevel: " + _binder.currentLevel);
+            Debug.Log("[SetData] Binder.playerData: " + _binder.playerData.Score + ", " +_binder.playerData.primaryWeapon);
+        }
         #endregion
 
 

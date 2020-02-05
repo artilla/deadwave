@@ -82,15 +82,14 @@ namespace ARFPS
         public Transform player;
 
         raycastfire weaponfirer;
-        playercontroller playercontrol;
-        weaponselector inventory;
+        PlayerInventory inventory;
         camerarotate cameracontroller;
         Animation myanimation;
 
         void Awake()
         {
             weaponfirer = rayfirer.GetComponent<raycastfire>();
-            playercontrol = player.GetComponent<playercontroller>();
+            inventory = player.GetComponent<PlayerInventory>();
             myanimation = GetComponent<Animation>();
             cameracontroller = recoilCamera.GetComponent<camerarotate>();
             Debug.Log("[Awake] rayfirer: " + rayfirer);
@@ -100,8 +99,15 @@ namespace ARFPS
         void Start()
         {
             Debug.Log("[Start]");
-            clipSize = (int)m_CurrentAmmo.m_Value;
+            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+            if( m_CurrentAmmo.m_Value == 0 )
+            {
+                m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value)));
+                m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
 
+                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+            }
+            //clipSize = (int)m_CurrentAmmo.m_Value;
 
             nextField = normalFOV;
             weaponnextfield = weaponnormalFOV;
@@ -369,7 +375,7 @@ namespace ARFPS
             m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize - oldammo, m_Ammo.m_Value)));
             m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
 
-            //inventory.UpdateCurrentWeaponAmmo(ammo);
+            inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
             yield return new WaitForSeconds(waitTime * .5f);
             isreloading = false;
             canaim = true;
@@ -407,6 +413,7 @@ namespace ARFPS
         {
             m_Ammo.m_Value = inventoryAmmo;
         }
+
         IEnumerator setMelee()
         {
             if (!meleeweapon.gameObject.activeInHierarchy)

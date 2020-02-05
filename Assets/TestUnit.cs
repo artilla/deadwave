@@ -19,7 +19,9 @@ public class TestUnit : MonoBehaviour
         {
             print("space key was pressed");
             //TakeDamage(10);
-            MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
+            //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
+
+            Binder<ILevelManager>.Bind().OnLevelCompleted.Invoke();
         }
     }
 }

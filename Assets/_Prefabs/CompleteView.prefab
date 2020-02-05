@@ -90,7 +90,6 @@ GameObject:
   - component: {fileID: 5276713067381886155}
   - component: {fileID: 5276902204263269233}
   - component: {fileID: 5275206589443957203}
-  - component: {fileID: 5235584848050828864}
   m_Layer: 5
   m_Name: Btn_Close (1)
   m_TagString: Untagged
@@ -208,20 +207,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6560f1be8f106e844ace5765005d51cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5235584848050828864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5235584848050828865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f9073289c7daa4449c6f754f7771742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewModelMethodName: ARZombieShooter.GameUIManager.OnExitButton
-  viewEventName: UnityEngine.UI.Button.onClick
 --- !u!1 &5235632455278253943
 GameObject:
   m_ObjectHideFlags: 0
@@ -254,10 +239,10 @@ RectTransform:
   m_Father: {fileID: 5236913648288232598}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 660, y: 52.609734}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -84.82684}
+  m_SizeDelta: {x: 0, y: 52.609734}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456343611731051405
 CanvasRenderer:
@@ -408,10 +393,10 @@ RectTransform:
   m_Father: {fileID: 5236913648288232598}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 660, y: 58.521976}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: -29.260988}
+  m_SizeDelta: {x: 0, y: 58.521976}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456987409150037745
 CanvasRenderer:
@@ -446,7 +431,7 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 4
     m_MaxSize: 60
-    m_Alignment: 1
+    m_Alignment: 7
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
@@ -488,7 +473,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -16, y: -80}
+  m_AnchoredPosition: {x: -16, y: -40}
   m_SizeDelta: {x: 39, y: 42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456893269914792473
@@ -618,9 +603,9 @@ GameObject:
   - component: {fileID: 5454021128500977981}
   - component: {fileID: 5455907176656137307}
   - component: {fileID: 5276062667506972379}
-  - component: {fileID: 5236428538234176950}
   - component: {fileID: 1910076126578537}
   - component: {fileID: 6866523848318776643}
+  - component: {fileID: 5236428538234176950}
   m_Layer: 5
   m_Name: CompleteView
   m_TagString: Untagged
@@ -686,23 +671,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &5236428538234176950
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236428538234176951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16e8612558be349f78c52cdd5b3aa9f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  score: {fileID: 5275175749572541177}
-  time: {fileID: 5276745436228917185}
-  killed: {fileID: 5276009243764806969}
-  Title: {fileID: 5236913646424664321}
-  ButtonNext: {fileID: 5236913647690351176}
 --- !u!225 &1910076126578537
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -728,9 +696,26 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 682ca852dfa0a48059f4ba5c6e77659e, type: 2}
   m_WrapMode: 0
-  m_PlayAutomatically: 1
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
+--- !u!114 &5236428538234176950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5236428538234176951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16e8612558be349f78c52cdd5b3aa9f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  score: {fileID: 5275175749572541177}
+  time: {fileID: 5276745436228917185}
+  killed: {fileID: 5276009243764806969}
+  Title: {fileID: 5236913646424664321}
+  ButtonNext: {fileID: 5236913647690351176}
 --- !u!1 &5236435096526760085
 GameObject:
   m_ObjectHideFlags: 0
@@ -766,7 +751,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -216.7, y: -80}
+  m_AnchoredPosition: {x: -216.7, y: -40}
   m_SizeDelta: {x: 46, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456139020758303357
@@ -805,20 +790,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5236913646976300790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236913646229396494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f9073289c7daa4449c6f754f7771742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewModelMethodName: ARZombieShooter.GameUIManager.OnHomeButton
-  viewEventName: UnityEngine.UI.Button.onClick
 --- !u!1 &5236913646424664323
 GameObject:
   m_ObjectHideFlags: 0
@@ -933,8 +904,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -218}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -160}
+  m_SizeDelta: {x: -820, y: -527.6201}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5236913647169112789
 MonoBehaviour:
@@ -975,34 +946,6 @@ MonoBehaviour:
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 1
   m_ChildScaleHeight: 1
---- !u!114 &5236913647494921005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236913647690351176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f9073289c7daa4449c6f754f7771742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewModelMethodName: ARZombieShooter.GameUIManager.OnNextButton
-  viewEventName: UnityEngine.UI.Button.onClick
---- !u!114 &5236913646220454358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236913647871919696}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f9073289c7daa4449c6f754f7771742, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  viewModelMethodName: ARZombieShooter.GameUIManager.OnRestartButton
-  viewEventName: UnityEngine.UI.Button.onClick
 --- !u!1 &5236913648288232599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,8 +982,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 46}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 81}
+  m_SizeDelta: {x: -1180, y: -496.4884}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5236913648288232596
 MonoBehaviour:
@@ -1193,8 +1136,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 200}
-  m_SizeDelta: {x: 660, y: 120}
+  m_AnchoredPosition: {x: 0, y: 190}
+  m_SizeDelta: {x: 560, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456688088595237863
 CanvasRenderer:
@@ -1249,7 +1192,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5454411403242246629
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1341,7 +1284,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 176.4, y: -80}
+  m_AnchoredPosition: {x: 156, y: -40}
   m_SizeDelta: {x: 42, y: 42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5456339129112979343
@@ -1370,7 +1313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c6fb7306441f5934aaf5763a35f75a51, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8dfc1222829b0234fafc291436d54630, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1390,6 +1333,26 @@ PrefabInstance:
     - target: {fileID: 185244, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_Name
       value: ButtonHome
+      objectReference: {fileID: 0}
+    - target: {fileID: 11492386, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11492386, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnHomeButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 11492386, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11492386, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 11492386, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1437,19 +1400,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 214
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 214
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1457,7 +1420,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1465,7 +1428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
       propertyPath: m_Pivot.x
@@ -1489,12 +1452,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0cc3a7699a7d34d268575cea84985194, type: 3}
---- !u!1 &5236913646229396494 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 185244, guid: 0cc3a7699a7d34d268575cea84985194,
-    type: 3}
-  m_PrefabInstance: {fileID: 5236913646229311378}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &5236913646242802984 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 22438586, guid: 0cc3a7699a7d34d268575cea84985194,
@@ -1511,6 +1468,26 @@ PrefabInstance:
     - target: {fileID: 178526, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_Name
       value: ButtonNext
+      objectReference: {fileID: 0}
+    - target: {fileID: 11402988, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11402988, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnNextButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 11402988, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11402988, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 11402988, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1558,19 +1535,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 320
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 202
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 203
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1578,7 +1555,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1586,7 +1563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22422576, guid: 8c72440fe38d64bac86f4cae3a9b511f, type: 3}
       propertyPath: m_Pivot.x
@@ -1632,6 +1609,26 @@ PrefabInstance:
     - target: {fileID: 143248, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_Name
       value: ButtonRestart
+      objectReference: {fileID: 0}
+    - target: {fileID: 11445974, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11445974, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRestartButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 11445974, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11445974, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 11445974, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1679,19 +1676,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 215
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 220
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1699,7 +1696,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1707,7 +1704,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
       propertyPath: m_Pivot.x
@@ -1731,12 +1728,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 524e2e0e8d3644fccb3425d9424f7ef3, type: 3}
---- !u!1 &5236913647871919696 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 143248, guid: 524e2e0e8d3644fccb3425d9424f7ef3,
-    type: 3}
-  m_PrefabInstance: {fileID: 5236913647872059840}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &5236913647885293944 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 22425784, guid: 524e2e0e8d3644fccb3425d9424f7ef3,

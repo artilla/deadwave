@@ -20,6 +20,8 @@ namespace ARZombieShooter
 
         public List<LevelSaveData> completedLevels = new List<LevelSaveData>();
 
+		public PlayerData playerData = new PlayerData();
+
         /// <summary>
         /// Outputs to debug
         /// </summary>

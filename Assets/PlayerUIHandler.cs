@@ -1,18 +1,31 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using com.ootii.Messages;
 using UnityEngine;
+using Core;
 
-public class PlayerUIHandler : MonoBehaviour
+public class PlayerUIHandler : ViewModel
 {
-    // Start is called before the first frame update
-    void Start()
+    public GameObject[] hideOnMenu;
+    
+    protected override void Awake()
     {
-        
+        base.Awake();
     }
-
-    // Update is called once per frame
-    void Update()
+    
+    protected override void OnGameStateChanged(IMessage rMessage)
     {
-        
+        GameState state = (GameState)rMessage.Data;
+        Debug.Log("[PlayerUIHandler] OnGameStateChanged: " + state.Current);
+        switch (state.Current)
+        {
+            case GameState.State.Paused:
+            case GameState.State.GameOver:
+                FadeOut();
+                break;
+            case GameState.State.Normal:
+                FadeIn();
+                break;
+        }
     }
 }

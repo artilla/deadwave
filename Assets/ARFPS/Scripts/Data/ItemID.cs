@@ -10,11 +10,14 @@ namespace ARFPS
 
         [SerializeField] private string id = "";
         [SerializeField] private ItemType type;
+        [SerializeField] private int usage;
+        [SerializeField] private string refId;
         [SerializeField] private string displayName;
         [SerializeField] private string description;
         [SerializeField] private int space;
         [SerializeField] private Sprite image;
         [SerializeField] private GameObject drop;
+
 
         /// <summary>
         /// Weapon id
@@ -42,6 +45,32 @@ namespace ARFPS
             set
             {
                 type = value;
+            }
+        }
+
+        public int Usage
+        {
+            get
+            {
+                return usage;
+            }
+
+            set
+            {
+                usage = value;
+            }
+        }
+
+        public string RefId
+        {
+            get
+            {
+                return refId;
+            }
+
+            set
+            {
+                refId = value;
             }
         }
 

@@ -43,6 +43,7 @@ MonoBehaviour:
     - pistol3
     - shotgun2
     - mingun
+    - ammo_pistol
     _keys:
     - _item_hp
     - _item_power
@@ -51,6 +52,7 @@ MonoBehaviour:
     - pistol3
     - shotgun2
     - mingun
+    - ammo_pistol
     _values:
     - {fileID: 11400000, guid: e5842606dbad94428a353ff022a84fb8, type: 2}
     - {fileID: 11400000, guid: b79006dbf72754a95a515dc3e04ae9b6, type: 2}
@@ -59,6 +61,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}
     - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
     - {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}
+    - {fileID: 11400000, guid: eae18d5702f6a42c7ac55d938cd2ff1f, type: 2}
   spawnAreas:
   - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}

@@ -10,18 +10,18 @@ public class PauseViewModel : ViewModel
     public GameObject pauseButton;
     public GameObject pauseMenu;
 
-    private ILevelManager levelManager;
+    //private ILevelManager levelManager;
 
     protected override void Awake()
     {
         base.Awake();
-        levelManager = Binder<ILevelManager>.Bind();
+        //levelManager = Binder<ILevelManager>.Bind();
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        Binder<ILevelManager>.Unbind();
+        //Binder<ILevelManager>.Unbind();
     }
 
 
@@ -36,41 +36,27 @@ public class PauseViewModel : ViewModel
         
     }
 
-    public void OnPauseButton()
-    {
-     
-    }
-
     protected override void OnGameStateChanged(IMessage rMessage)
     {
         GameState state = (GameState)rMessage.Data;
-        Debug.Log("OnGameStateChanged: " + state.Current);
+        Debug.Log("[PauseViewModel] OnGameStateChanged: " + state.Current + ", sub: " + state.Sub);
         switch (state.Current)
         {
             case GameState.State.Paused:
                 pauseButton.SetActive(false);
-                OpenPauseMenu();
+                if (state.Sub == GameState.SubState.Pause)
+                {
+                    FadeIn();
+                }
                 break;
             case GameState.State.GameOver:
                 pauseButton.SetActive(false);
-                ClosePauseMenu();
+                //FadeOut();
                 break;
             case GameState.State.Normal:
                 pauseButton.SetActive(true);
-                ClosePauseMenu();
+                //FadeOut();
                 break;
         }
-    }
-
-    public void ClosePauseMenu()
-    {
-        Debug.Log("ClosePauseMenu");
-        pauseMenu.SetActive(false);
-    }
-
-    public void OpenPauseMenu()
-    {
-        Debug.Log("OpenPauseMenu");
-        pauseMenu.SetActive(true);
     }
 }

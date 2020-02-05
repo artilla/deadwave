@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using SIS;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,20 +12,22 @@ public class CustomIAPItemDetail : MonoBehaviour
     public Text price;
     public GameObject[] showInCanBuy;
     public GameObject[] hideInCanBuy;
+    public GameObject primaryButton;
+    public Text primaryText;
 
     [HideInInspector]
     public string productId;
-    
-    // Start is called before the first frame update
-    void Start()
+
+    private IGameManager gameManager;
+
+    private void Awake()
     {
-        
+        gameManager = Binder<IGameManager>.Bind();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        
+        Binder<IGameManager>.Unbind();
     }
 
     public void SetDetail(string productId, string title, string description, string lockText, string cost,  bool isPurchased, GameObject model)
@@ -44,7 +47,9 @@ public class CustomIAPItemDetail : MonoBehaviour
                 price.text = cost;
             }
         }
+        bool isPrimary = (productId == gameManager.playerData.primaryWeapon) ? true : false;
         this.SetPurchased(isPurchased);
+        this.SetPrimary(isPrimary);
         this.SetModel(model);
     }
     
@@ -56,7 +61,35 @@ public class CustomIAPItemDetail : MonoBehaviour
             showInCanBuy[i].SetActive(canBuy);
 
         for (int i = 0; i < hideInCanBuy.Length; i++)
-            hideInCanBuy[i].SetActive(!canBuy);        
+            hideInCanBuy[i].SetActive(!canBuy);
+    }
+
+    public void SetPrimary(bool isPrimary)
+    {
+        if (isPrimary)
+        {
+            if (primaryButton)
+            {
+                primaryButton.GetComponent<Button>().enabled = false;
+                primaryButton.GetComponent<Image>().enabled = false;
+                if (primaryText)
+                {
+                    primaryText.text = "Primary Weapon";
+                }
+            }
+        }
+        else
+        {
+            if (primaryButton)
+            {
+                primaryButton.GetComponent<Button>().enabled = true;
+                primaryButton.GetComponent<Image>().enabled = true;
+                if (primaryText)
+                {
+                    primaryText.text = "Set Primary";
+                }
+            }
+        }
     }
 
     public void SetModel(GameObject model)
@@ -79,5 +112,13 @@ public class CustomIAPItemDetail : MonoBehaviour
     public void OnBuyClicked()
     {
         IAPManager.PurchaseProduct(this.productId);
+    }
+
+    public void OnSetPrimaryClicked()
+    {
+        Debug.Log("[OnSetPrimaryClicked]");
+        gameManager.playerData.primaryWeapon = this.productId;
+        gameManager.SavePlayerData();
+        this.SetPrimary(true);
     }
 }

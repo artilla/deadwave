@@ -15,15 +15,11 @@ public class CompleteViewModel : ViewModel
     public GameObject ButtonNext;
 
     private ILevelManager levelManager;
-    private CanvasGroup canvasGroup;
-    private Animation anim;
 
     protected override void Awake()
     {
         base.Awake();
         levelManager = Binder<ILevelManager>.Bind();
-        canvasGroup = GetComponent<CanvasGroup>();
-        anim = GetComponent<Animation>();
     }
 
     protected override void OnDestroy()
@@ -35,6 +31,7 @@ public class CompleteViewModel : ViewModel
     // Start is called before the first frame update
     void Start()
     {
+        // levelManager.OnLevelFailed += 
     }
 
     // Update is called once per frame
@@ -48,10 +45,11 @@ public class CompleteViewModel : ViewModel
         Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current);
         switch (state.Current)
         {
-            case GameState.State.Paused:
+            case GameState.State.Normal:
+                FadeOut();
                 break;
             case GameState.State.GameOver:
-                this.anim.Play();
+                FadeIn();
                 UpdateModel();
                 if ( state.Sub == GameState.SubState.Complete )
                 {
@@ -63,10 +61,6 @@ public class CompleteViewModel : ViewModel
                     this.ButtonNext.SetActive(false);
                 }
                 break;
-            case GameState.State.Normal:
-                this.canvasGroup.alpha = 0;
-                //this.gameObject.SetActive(false);
-                break;
         }
     }
 
@@ -77,5 +71,10 @@ public class CompleteViewModel : ViewModel
         string seconds = (levelManager.LevelTime % 60).ToString("00");
         time.text = string.Format("{0}:{1}", minutes, seconds);
         killed.text = levelManager.LevelKilled.ToString();
+    }
+
+    private void OnLevelFailed()
+    {
+        
     }
 }

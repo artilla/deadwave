@@ -26,6 +26,8 @@ public class CustomIAPItem : MonoBehaviour
     public string _locText;
     [HideInInspector]
     public string _price;
+    [HideInInspector]
+    public string _group;
 
     // Start is called before the first frame update
     void Start()

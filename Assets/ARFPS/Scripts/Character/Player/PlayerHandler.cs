@@ -15,9 +15,9 @@ namespace ARFPS
         //public GameObject[] FPSWeapons;
 
         private ARFPSController m_FpsController;
+        private PlayerInventory m_PlayerInventory;
         private WeaponManager m_WeaponManager;
        
-
         [SerializeField] private AudioClip m_HitSound;
         [SerializeField] private AudioClip m_DeadSound;
 
@@ -54,7 +54,11 @@ namespace ARFPS
             m_Health = GetComponent<Health>();
             m_AudioSource = GetComponent<AudioSource>();
             m_FpsController = GetComponent<ARFPSController>();
+            m_PlayerInventory = GetComponent<PlayerInventory>();
             m_WeaponManager = GetComponent<WeaponManager>();
+
+            // inventory update sync?
+            // 0가 아니라 primary weapon index로 설정
             m_WeaponManager.SelectWeapon(0);
         }
 
@@ -134,7 +138,7 @@ namespace ARFPS
 
         private void OnKillCamComplete()
         {
-            levelManager?.OnPlayerDied?.Invoke();
+            levelManager?.HandlePlayerDeath?.Invoke();
         }
 
         public void TakeDamage(float damage)
@@ -185,7 +189,7 @@ namespace ARFPS
                 GetHealed(o.value);
             } else if( o.itemType == ItemType.RandomBullets )
             {
-                m_Inventory.SetBullet(o.productId, o.value);
+                m_Inventory.SetAmmo(o.productId, o.value);
             }
         }
 
