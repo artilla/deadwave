@@ -48,6 +48,27 @@ MonoBehaviour:
   storeKeys:
     googleKey: 
   IAPs:
+  - id: 1580928792.4631859
+    name: IAP
+    items:
+    - id: com.lhsg.DeadWave.coins
+      type: 0
+      refId: 
+      title: coins
+      description: 1000 coins to unlock items.
+      realPrice: $1.99
+      fetch: 1
+      icon: {fileID: 21300000, guid: be156e93a0da3cd4689f5fcd8c6badea, type: 3}
+      usageCount: 1
+      virtualPrice: []
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 1
+      platformFoldout: 0
+    foldout: 1
   - id: 1449149780.29395162
     name: Armory
     items:

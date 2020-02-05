@@ -10,11 +10,14 @@ public class PauseViewModel : ViewModel
     public GameObject pauseButton;
     public GameObject pauseMenu;
 
+    private Animator animator;
+
     //private ILevelManager levelManager;
 
     protected override void Awake()
     {
         base.Awake();
+        animator = GetComponent<Animator>();
         //levelManager = Binder<ILevelManager>.Bind();
     }
 
@@ -46,15 +49,26 @@ public class PauseViewModel : ViewModel
                 pauseButton.SetActive(false);
                 if (state.Sub == GameState.SubState.Pause)
                 {
-                    FadeIn("PauseFadeIn");
+                    if (this.canvasGroup && this.canvasGroup.alpha == 0) { 
+                        animator.Play("CanvasFadeIn");
+                    }
+                    //FadeIn("PauseFadeIn");
                 }
                 break;
             case GameState.State.GameOver:
                 pauseButton.SetActive(false);
+                if (this.canvasGroup && this.canvasGroup.alpha == 1)
+                {
+                    animator.Play("CanvasFadeOut");
+                }
                 //FadeOut();
                 break;
             case GameState.State.Normal:
                 pauseButton.SetActive(true);
+                if (this.canvasGroup && this.canvasGroup.alpha == 1)
+                {
+                    animator.Play("CanvasFadeOut");
+                }
                 //FadeOut();
                 break;
         }

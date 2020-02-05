@@ -99,6 +99,11 @@ public class CustomShopManager : MonoBehaviour
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(itemScrollView.transform, false);
                     cell.transform.Find("Buy").GetComponent<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                } else
+                {
+                    cell = Instantiate(IAPItem);
+                    cell.transform.SetParent(itemScrollView.transform, false);
+                    cell.transform.Find("Buy").GetComponent<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 }
                 cell.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 //rename item to force ordering as set in the IAP Settings editor

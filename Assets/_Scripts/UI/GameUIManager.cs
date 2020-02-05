@@ -151,18 +151,21 @@ namespace ARZombieShooter
         public void OnHomeButton()
         {
             Debug.Log("OnHomeButton");
+            SetState(State.Normal);
             gameManager.LoadHome();
         }
 
         public void OnRestartButton()
         {
             Debug.Log("OnRestartButton");
+            SetState(State.Normal);
             gameManager.RestartLevel();
         }
 
         public void OnNextButton()
         {
             Debug.Log("OnNextButton");
+            SetState(State.Normal);
             gameManager.LoadNextLevel();
         }
 

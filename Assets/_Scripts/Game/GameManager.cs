@@ -345,7 +345,7 @@ namespace ARZombieShooter
 
         internal void LoadHome()
         {
-            SceneLoader.Load("MainMenu");
+            SceneLoader.Load("Main Menu");
         }
 
         internal void RestartLevel()
