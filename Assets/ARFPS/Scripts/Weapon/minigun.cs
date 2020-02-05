@@ -64,9 +64,9 @@ namespace ARFPS
         public float shellejectdelay = 0;
         //public int ammo = 200;
         //public int currentammo = 20;
-        public EventValue m_Ammo = new EventValue("Ammo", 200);
-        public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
-        public int clipSize = 20;
+        //public EventValue m_Ammo = new EventValue("Ammo", 200);
+        //public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
+        //public int clipSize = 20;
 
         public Transform muzzle;
         public Transform muzzlesmoke;
@@ -96,22 +96,28 @@ namespace ARFPS
         public Transform player;
 
         raycastfire weaponfirer;
-        playercontroller playercontrol ;
-        //weaponselector inventory;
+        PlayerInventory inventory;
         camerarotate cameracontroller;
         Animation myanimation;
 
         void Awake()
         {
             weaponfirer = rayfirer.GetComponent<raycastfire>();
-            //playercontrol = player.GetComponent<playercontroller>();
+            inventory = player.GetComponent<PlayerInventory>();
             myanimation = GetComponent<Animation>();
             cameracontroller = recoilCamera.GetComponent<camerarotate>();
         }
         
         void Start()
         {
-            clipSize = (int)m_CurrentAmmo.m_Value;
+            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+            if (m_CurrentAmmo.m_Value == 0)
+            {
+                m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
+                m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
+
+                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+            }
 
             nextField = normalFOV;
             weaponnextfield = weaponnormalFOV;
@@ -125,7 +131,7 @@ namespace ARFPS
             if (Input.GetButton("Reload"))
             {
                 //Debug.Log("RELOAD");
-                if (m_CurrentAmmo.m_Value != clipSize && m_Ammo.m_Value > 0)
+                if (m_CurrentAmmo.m_Value != ClipSize && m_Ammo.m_Value > 0)
                 {
                     reload();
                 }
@@ -311,9 +317,9 @@ namespace ARFPS
                 myanimation.Play(readyAnim.name);
                 canaim = true;
             }
+
             m_Ammo.Update();
             m_CurrentAmmo.Update();
-
         }
 
         void fire()
@@ -386,8 +392,8 @@ namespace ARFPS
 
             canaim = false;
             yield return new WaitForSeconds(waitTime * .5f);
-            m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize - oldammo, m_Ammo.m_Value)));
-            m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
+            m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize - oldammo, m_Ammo.m_Value)));
+            m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
 
             //inventory.UpdateCurrentWeaponAmmo(ammo);
             yield return new WaitForSeconds(waitTime * .5f);

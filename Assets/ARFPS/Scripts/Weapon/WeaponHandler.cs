@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using LHGame.Core;
 using UnityEngine;
 
 namespace ARFPS
@@ -8,6 +9,10 @@ namespace ARFPS
     public abstract class WeaponHandler : MonoBehaviour
     {
         public ItemID m_WeaponID;
+
+        public EventValue m_Ammo = new EventValue("Ammo", 200);
+        public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
+        public int ClipSize = 20;
 
         private Dispatcher owner;
         public Dispatcher Owner

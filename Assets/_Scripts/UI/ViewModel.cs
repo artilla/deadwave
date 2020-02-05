@@ -44,12 +44,13 @@ public abstract class ViewModel : MonoBehaviour
 
     protected void FadeIn()
     {
+        Debug.Log(this.name + "[PauseViewModel] [FadeIn]");
         if (this.canvasGroup && this.canvasGroup.alpha == 0)
         {
             if (anim)
             {
                 anim.Play("CanvasGroupFadeIn");
-                Debug.Log(this.name + " [FadeIn] " + "CanvasGroupFadeIn");
+                Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + "CanvasGroupFadeIn");
             }
             else
             {
@@ -69,6 +70,7 @@ public abstract class ViewModel : MonoBehaviour
             if (anim)
             {
                 this.anim.Play(animName);
+                Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + animName);
             }
             else
             {

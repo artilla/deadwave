@@ -77,7 +77,7 @@ namespace ARFPS
                         Ammos.Add(ammoID);
                     } else 
                     {
-                        temp.Usage = item.Item2;
+                        temp.Usage += item.Item2;
                     }
                     DBManager.RemovePlayerData(item.Item1);
                 }
@@ -106,13 +106,13 @@ namespace ARFPS
                         ItemID ammoID = ammos.Find(t => t.Id.Equals(item.Id));
                         if (ammoID)
                         {
-                            Ammos.Add(ammoID);
+                            Ammos.Add(item);
                         }
                     }
                 }
             } catch(Exception e)
             {
-
+                Debug.Log(e);
             }
         }
 
@@ -173,15 +173,18 @@ namespace ARFPS
             ammo.Usage += (int)value;
             // Notify WeaponManager to Update
             //MessageDispatcher.SendMessage(null, "Weapon", , 0);
+            // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
+            //SaveInventory();
         }
 
         public void UpdateCurrentWeaponAmmo(float value)
         {
-            ItemID ammo = Ammos.Find(t => t.Id.Equals(GetActiveWeapon().Id));
+            ItemID ammo = Ammos.Find(t => t.RefId.Equals(GetActiveWeapon().Id));
             if(ammo)
             {
                 ammo.Usage = (int)value;
             }
+            //SaveInventory();
         }
     }
 }

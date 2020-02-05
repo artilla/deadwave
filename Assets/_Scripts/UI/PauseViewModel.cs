@@ -46,7 +46,7 @@ public class PauseViewModel : ViewModel
                 pauseButton.SetActive(false);
                 if (state.Sub == GameState.SubState.Pause)
                 {
-                    FadeIn();
+                    FadeIn("PauseFadeIn");
                 }
                 break;
             case GameState.State.GameOver:

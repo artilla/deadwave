@@ -16,6 +16,9 @@ public class CustomIAPItem : MonoBehaviour
 
     public bool uppercase = false;
 
+    public GameObject[] hideOnUnlock;
+    public GameObject[] showOnUnlock;
+
     [HideInInspector]
     public string productId;
     [HideInInspector]
@@ -29,10 +32,12 @@ public class CustomIAPItem : MonoBehaviour
     [HideInInspector]
     public string _group;
 
+    private VerticalLayoutGroup vlg;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        vlg = GetComponent<VerticalLayoutGroup>();
     }
 
     // Update is called once per frame
@@ -48,6 +53,8 @@ public class CustomIAPItem : MonoBehaviour
         _name = obj.title;
         _desc = obj.description.Replace("\\n", "\n");
         _locText = obj.req.labelText;
+
+        Debug.Log("locText: " + _locText);
 
         //store the item id for later purposes
         productId = obj.id;
@@ -71,19 +78,26 @@ public class CustomIAPItem : MonoBehaviour
         {
             //purchases for real money have only one price value,
             //so we just use the first entry of the price label array
+            price.text = obj.realPrice;
             _price = obj.realPrice;
         }
         else if (obj.virtualPrice.Count > 0)
         {
             //purchases for virtual currency could have more than one price value,
             //so we loop over all entries and set the corresponding price label
+            price.text = obj.virtualPrice[0].amount.ToString();
             _price = obj.virtualPrice[0].amount.ToString();
         }
 
         //set locked label text in case a requirement has been set
         if (locText && !string.IsNullOrEmpty(obj.req.entry)
             && !string.IsNullOrEmpty(obj.req.labelText))
+        {
+            locText.gameObject.SetActive(true);
             locText.text = _locText;
+
+        }
+        SetUnlock(false);
     }
 
     /// <summary>
@@ -93,7 +107,7 @@ public class CustomIAPItem : MonoBehaviour
     {
         //in case we restored an old purchase on a
         //locked item, we have to unlock it first
-        Unlock();
+        SetUnlock(true);
 
         //back to unpurchased state, deselect
         if (!state) Deselect();
@@ -125,14 +139,26 @@ public class CustomIAPItem : MonoBehaviour
         if ((int)obj.type > 1) return;
     }
 
-    public void Unlock()
+    public void SetUnlock(bool flag)
     {
-        Debug.Log("[UnlockL]");
-        //for (int i = 0; i < hideOnUnlock.Length; i++)
-        //    hideOnUnlock[i].SetActive(false);
+        Debug.Log("[SetUnlock]");
+        for (int i = 0; i < hideOnUnlock.Length; i++)
+            hideOnUnlock[i].SetActive(!flag);
 
-        //for (int i = 0; i < showOnUnlock.Length; i++)
-        //    showOnUnlock[i].SetActive(true);
+        for (int i = 0; i < showOnUnlock.Length; i++)
+            showOnUnlock[i].SetActive(flag);
+
+        StartCoroutine(ExecuteAfterTime(0.01f));
+    }
+
+
+    IEnumerator ExecuteAfterTime(float time)
+    {
+        yield return new WaitForSeconds(time);
+        vlg.SetLayoutVertical();
+        //vlg.enabled = false;
+        //vlg.enabled = true;
+        StopCoroutine(ExecuteAfterTime(0.01f));
     }
 
     public void Deselect()

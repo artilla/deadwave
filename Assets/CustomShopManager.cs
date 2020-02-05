@@ -14,6 +14,7 @@ public class CustomShopManager : MonoBehaviour
     /// Instantiated shop items, ordered by their ID.
     /// </summary>
     public Dictionary<string, CustomIAPItem> IAPItems = new Dictionary<string, CustomIAPItem>();
+    public List<CustomIAPItem> ItemList = new List<CustomIAPItem>();
 
     public GameObject weaponScrollView;
     public CustomIAPItemDetail detailView;
@@ -31,7 +32,7 @@ public class CustomShopManager : MonoBehaviour
     {
         return instance;
     }
-    
+
     // Start is called before the first frame update
     void Start()
     {
@@ -41,7 +42,7 @@ public class CustomShopManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     void OnDisable()
@@ -64,7 +65,7 @@ public class CustomShopManager : MonoBehaviour
         {
             //cache current group
             IAPGroup group = list[i];
-     		Debug.Log("group: " + group.name);
+            Debug.Log("group: " + group.name);
             // ShopContainer container = GetContainer(group.id);
             //
             // //skip group if prefab or parent wasn't set
@@ -78,21 +79,21 @@ public class CustomShopManager : MonoBehaviour
             {
                 //cache item
                 IAPObject obj = group.items[j];
-				Debug.Log("obj: " + obj.id + " , " + obj.title + " , " +obj.icon + " , " + obj.description + " , " + obj.req.labelText);
+                Debug.Log("obj: " + obj.id + " , " + obj.title + " , " + obj.icon + " , " + obj.description + " , " + obj.req.labelText);
                 //the item has already been placed in the scene manually
                 //dont instantiate it in a container then
                 if (IAPItems.ContainsKey(obj.id))
                 {
-                    continue;   
+                    continue;
                 }
 
                 //instantiate shop item in the scene and attach it to the defined parent transform
                 GameObject cell = null;
-                if ( group.name.Equals("Armory") )
+                if (group.name.Equals("Armory"))
                 {
                     cell = Instantiate(IAPArmory);
                     cell.transform.SetParent(weaponScrollView.transform, false);
-                    cell.GetComponent<Button>().onClick.AddListener(delegate() { OnArmoryClicked(obj.id); });
+                    cell.GetComponent<Button>().onClick.AddListener(delegate () { OnArmoryClicked(obj.id); });
                 } else if (group.name.Equals("Items"))
                 {
                     cell = Instantiate(IAPItem);
@@ -108,6 +109,10 @@ public class CustomShopManager : MonoBehaviour
                 //add IAPItem to dictionary for later lookup
                 IAPItems.Add(obj.id, item);
 
+                if (group.name.Equals("Items"))
+                {
+                    ItemList.Add(item);
+                }
                 //upgrades overwrite, an IAP Item gets replaced with its current level
                 // List<string> upgrades = IAPManager.GetIAPUpgrades(obj.id);
                 // if (upgrades != null && upgrades.Count > 0)
@@ -131,17 +136,27 @@ public class CustomShopManager : MonoBehaviour
         }
 
         //refresh all products initially
-        RefreshAll();       
+        RefreshAll();
     }
-    
+
     public void RefreshAll()
     {
+        RefreshFunds();
+
         foreach (string key in IAPItems.Keys)
-            Refresh(key);
+            RefreshItem(key);
 
         ShowDetail(IAPItems.First().Value);
     }
-    
+
+    public void RefreshItemList()
+    {
+        foreach (CustomIAPItem item in ItemList)
+        {
+            RefreshItem(item.productId);
+        }
+    }
+
     /// <summary>
     /// Refreshes the visual representation of a specific shop item.
     /// This is called automatically because of subscribing to the DBManager update event.
@@ -156,6 +171,13 @@ public class CustomShopManager : MonoBehaviour
 
         RefreshFunds();
 
+        RefreshItem(id);
+
+        RefreshItemList();
+    }
+
+    private void RefreshItem(string id)
+    {
         IAPObject obj = IAPManager.GetIAPObject(id);
         CustomIAPItem item = IAPItems.ContainsKey(id) ? IAPItems[id] : null;
         if (obj == null || item == null || item.productId != id) return;
@@ -165,17 +187,17 @@ public class CustomShopManager : MonoBehaviour
 
         //double check that selected items are actually owned
         //if not, correct the entry by setting it to deselected
-        if(isSelected && !isPurchased)
+        if (isSelected && !isPurchased)
         {
             DBManager.SetDeselected(id);
             isSelected = false;
         }
 
-        if(isPurchased)
+        if (isPurchased)
         {
             item.Purchased(true);
 
-            if( item.productId.Equals(detailView.productId) )
+            if (item.productId.Equals(detailView.productId))
             {
                 detailView.SetPurchased(true);
             }
@@ -187,12 +209,13 @@ public class CustomShopManager : MonoBehaviour
             //    item.IsSelected(true);
             //}
         }
-        else if (!string.IsNullOrEmpty(obj.req.entry) && DBManager.isRequirementMet(obj.req))
+        else if (string.IsNullOrEmpty(obj.req.entry) ||
+                (!string.IsNullOrEmpty(obj.req.entry) && DBManager.isRequirementMet(obj.req)))
         {
             //check if a requirement is set up for this item,
             //then unlock if the requirement has been met
             if (IAPManager.isDebug) Debug.Log("requirement met for: " + obj.id);
-            item.Unlock();
+            item.SetUnlock(true);
         }
     }
     
@@ -212,6 +235,7 @@ public class CustomShopManager : MonoBehaviour
         if (fundsView)
         {
             int funds = DBManager.GetFunds("coins");
+            Debug.Log("[RefreshFunds] " + funds);
             //display value in the UILabel
             fundsView.text = funds.ToString();
         }

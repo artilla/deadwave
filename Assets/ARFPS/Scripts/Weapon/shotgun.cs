@@ -59,9 +59,9 @@ namespace ARFPS
 		public float shellejectdelay = 0;
 		//public int ammo = 200;
 		//public int currentammo = 20;
-		public EventValue m_Ammo = new EventValue("Ammo", 200);
-		public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
-		public int clipSize = 20;
+		//public EventValue m_Ammo = new EventValue("Ammo", 200);
+		//public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
+		//public int clipSize = 20;
 
 		public Transform muzzle;
 		public Transform muzzlesmoke;
@@ -103,8 +103,8 @@ namespace ARFPS
 			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
 			if (m_CurrentAmmo.m_Value == 0)
 			{
-				m_CurrentAmmo.Set(0 + (Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value)));
-				m_Ammo -= Mathf.Clamp(clipSize, clipSize, m_Ammo.m_Value);
+				m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
+				m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
 
 				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
 			}
@@ -120,7 +120,7 @@ namespace ARFPS
 			if (Input.GetButton("Reload"))
 			{
 				//Debug.Log("RELOAD");
-				if (m_CurrentAmmo.m_Value != clipSize && m_Ammo.m_Value > 0)
+				if (m_CurrentAmmo.m_Value != ClipSize && m_Ammo.m_Value > 0)
 				{
 					reload();
 				}
@@ -349,7 +349,7 @@ namespace ARFPS
             myanimation.Play(toreloadAnim.name);
 			yield return new WaitForSeconds(myanimation[toreloadAnim.name].length);
 
-			while (m_CurrentAmmo.m_Value != clipSize && m_Ammo.m_Value >= 1) // (currentammo != clipSize && ammo >= 1)
+			while (m_CurrentAmmo.m_Value < ClipSize && m_Ammo.m_Value >= 1) // (currentammo != clipSize && ammo >= 1)
 			{
 				myanimation.Play(reloadonceAnim.name);
 				myAudioSource.clip = reloadonceSound;
@@ -363,9 +363,14 @@ namespace ARFPS
 				m_CurrentAmmo += 1;
 				handshell.gameObject.SetActive(false);
 
-				//inventory.UpdateCurrentWeaponAmmo(ammo);
-				yield return new WaitForSeconds(myanimation[reloadonceAnim.name].length * 0.6f);
+                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+                yield return new WaitForSeconds(myanimation[reloadonceAnim.name].length * 0.6f);
 
+                // todo: check
+                // want to fire even if while reloading 
+                if(Input.GetButton("Fire1")) {
+					break;
+                }
 			}
 
 			//reloadlast

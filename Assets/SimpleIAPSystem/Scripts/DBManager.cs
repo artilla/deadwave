@@ -290,6 +290,9 @@ namespace SIS
             if (instance.gameData[playerKey][req.entry] != null
                 && instance.gameData[playerKey][req.entry].AsInt >= req.target)
                 return true;
+            if (instance.gameData[contentKey][req.entry] != null
+                && instance.gameData[contentKey][req.entry].AsInt >= req.target)
+                return true;
             else
                 return false;
         }
