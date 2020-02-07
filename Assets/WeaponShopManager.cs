@@ -26,7 +26,7 @@ public class WeaponShopManager : MonoBehaviour
     public void OnShow(IMessage rMessage)
     {
         bool flag = (bool)rMessage.Data;
-        Debug.Log("[Dispatch] [OnShow] " + flag);
+        Debug.Log("[WeaponShopManager] [OnShow] " + flag);
         if (detailPanel)
         {
             detailPanel.SetActive(flag);

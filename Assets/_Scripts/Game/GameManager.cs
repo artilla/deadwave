@@ -41,6 +41,9 @@ namespace ARZombieShooter
         public delegate void d_RestartLevel();
         public delegate void d_LoadNextLevel();
 
+        public delegate void d_GetVolumes(out float master, out float sfx, out float music);
+        public delegate void d_SetVolumes(float master, float sfx, float music, bool save);
+
         public d_SetNextLevel SetNextLevel;
 		public d_LoadLevel LoadLevel;
 		public d_SaveLevelData SaveLevelData;
@@ -51,6 +54,9 @@ namespace ARZombieShooter
         public d_RestartLevel RestartLevel;
         public d_LoadNextLevel LoadNextLevel;
 
+        public d_GetVolumes GetVolumes;
+        public d_SetVolumes SetVolumes;
+
         public List<Level> LevelList; 
         public int currentLevel; // completedLevel과 혼동하지 않도록한다.
 		public int completedLevel;
@@ -58,21 +64,11 @@ namespace ARZombieShooter
         //
         public GameConfig GameConfig;
 
-        private GameObject m_Player;
-        public GameObject Player
-        {
-            get
-            {
-                return m_Player;
-            }
-
-            set
-            {
-                m_Player = value;
-            }
-        }
+        public GameObject Player { get; set; }
 
         public PlayerData playerData;
+
+        public AudioMixer gameMixer;
     }
 
     public class GameManager : ARGameManager<GameManager>
@@ -185,6 +181,10 @@ namespace ARZombieShooter
                 _binder.Player = GameObject.FindGameObjectWithTag("Player");
                 _binder.SavePlayerData += SavePlayerData;
                 _binder.playerData = new PlayerData();
+
+                _binder.GetVolumes = GetVolumes;
+                _binder.SetVolumes = SetVolumes;
+                _binder.gameMixer = gameMixer;
             }
             if ( m_IsAR )
             {
@@ -210,6 +210,9 @@ namespace ARZombieShooter
                 _binder.LoadHome -= LoadHome;
                 _binder.RestartLevel -= RestartLevel;
                 _binder.LoadNextLevel -= LoadNextLevel;
+
+                _binder.GetVolumes -= GetVolumes;
+                _binder.SetVolumes -= SetVolumes;
                 base.OnDestroy();
             }
 		}

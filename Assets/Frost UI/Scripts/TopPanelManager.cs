@@ -39,7 +39,7 @@ namespace Michsky.UI.Frost
 
         void Start()
         {
-            Debug.Log("[Start]", this);
+            Debug.Log("[Start]" + this.gameObject.name);
             currentButton = buttons[currentPanelIndex];
             currentButtonAnimator = currentButton.GetComponent<Animator>();
             currentButtonAnimator.Play(buttonFadeIn);
@@ -49,10 +49,10 @@ namespace Michsky.UI.Frost
             currentPanelAnimator.Play(panelFadeIn);
 
             Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name);
-            if(IsInWeapons(currentPanel))
-            {
-                MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 1.5f);
-            }
+            //if(IsInWeapons(currentPanel))
+            //{
+            //    MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 1.5f);
+            //}
         }
 
         public void PanelAnim(int newPanel)

@@ -48,7 +48,7 @@ public class CustomIAPItem : MonoBehaviour
 
     public void Init(IAPObject obj)
     {
-        Debug.Log("[Init]");
+        Debug.Log("[Init] obj.title: " + obj.title + ", gameObject.name: " + gameObject.name);
         //cache
         _name = obj.title;
         _desc = obj.description.Replace("\\n", "\n");
@@ -141,14 +141,17 @@ public class CustomIAPItem : MonoBehaviour
 
     public void SetUnlock(bool flag)
     {
-        Debug.Log("[SetUnlock]");
+        Debug.Log("[SetUnlock] gameObject.activeSelf: " + gameObject.activeSelf + ", " + gameObject.activeInHierarchy);
         for (int i = 0; i < hideOnUnlock.Length; i++)
             hideOnUnlock[i].SetActive(!flag);
 
         for (int i = 0; i < showOnUnlock.Length; i++)
             showOnUnlock[i].SetActive(flag);
 
-        StartCoroutine(ExecuteAfterTime(0.01f));
+        if( gameObject.activeInHierarchy)
+        {
+            StartCoroutine(ExecuteAfterTime(0.01f));
+        }
     }
 
 

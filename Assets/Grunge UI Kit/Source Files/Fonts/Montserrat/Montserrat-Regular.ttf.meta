@@ -1,14 +1,14 @@
 fileFormatVersion: 2
-guid: 5b32b7a74ce9642348e0591a630f38a4
-timeCreated: 1491450609
-licenseType: Store
+guid: 69754520b0d264b3685489aba05636ef
 TrueTypeFontImporter:
+  externalObjects: {}
   serializedVersion: 4
   fontSize: 16
   forceTextureCase: -2
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
+  fontName: Montserrat
   fontNames:
   - Montserrat
   fallbackFontReferences:
@@ -16,6 +16,8 @@ TrueTypeFontImporter:
   customCharacters: 
   fontRenderingMode: 1
   ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
   userData: 
   assetBundleName: 
   assetBundleVariant: 

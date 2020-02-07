@@ -1,12 +1,14 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using ARZombieShooter;
 
 namespace Michsky.UI.Frost
 {
     public class UIElementSound : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler
     {
         [Header("RESOURCES")]
+        public UISfxConfig config;
         public AudioClip hoverSound;
         public AudioClip clickSound;
         public AudioClip notificationSound;
@@ -20,9 +22,31 @@ namespace Michsky.UI.Frost
         private AudioSource ClickSource { get { return GetComponent<AudioSource>(); } }
         private AudioSource NotificationSource { get { return GetComponent<AudioSource>(); } }
 
+        private IGameManager gameManager;
+
+        void Awake()
+        {
+            gameManager = Binder<IGameManager>.Bind();
+            if ( config )
+            {
+                hoverSound = config.hoverSound;
+                clickSound = config.clickSound;
+                notificationSound = config.notificationSound;
+            }
+        }
+
+
+        private void OnDestroy()
+        {
+            Binder<IGameManager>.Unbind();
+        }
+
+
         void Start()
         {
-            gameObject.AddComponent<AudioSource>();
+            AudioSource source = gameObject.AddComponent<AudioSource>();
+            
+            source.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];
             HoverSource.clip = hoverSound;
             ClickSource.clip = clickSound;
 

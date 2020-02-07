@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 
 namespace Michsky.UI.Frost
 {
-    public class TopPanelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public class TopPanelButton : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IPointerExitHandler
     {
         private Animator buttonAnimator;
 
@@ -36,6 +36,11 @@ namespace Michsky.UI.Frost
             {
                 buttonAnimator.Play("Normal");
             }
+        }
+
+        void IPointerDownHandler.OnPointerDown(PointerEventData eventData)
+        {
+            buttonAnimator.Play("Hover");
         }
     }
 }

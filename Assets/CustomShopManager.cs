@@ -98,12 +98,12 @@ public class CustomShopManager : MonoBehaviour
                 {
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(itemScrollView.transform, false);
-                    cell.transform.Find("Buy").GetComponent<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                    cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 } else
                 {
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(itemScrollView.transform, false);
-                    cell.transform.Find("Buy").GetComponent<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                    cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 }
                 cell.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 //rename item to force ordering as set in the IAP Settings editor
@@ -150,8 +150,11 @@ public class CustomShopManager : MonoBehaviour
 
         foreach (string key in IAPItems.Keys)
             RefreshItem(key);
-
-        ShowDetail(IAPItems.First().Value);
+        CustomIAPItem item = IAPItems.Values.ToList<CustomIAPItem>().Find(t => t._group.Equals("Armory"));
+        if( item )
+        {
+            ShowDetail(item);
+        }
     }
 
     public void RefreshItemList()

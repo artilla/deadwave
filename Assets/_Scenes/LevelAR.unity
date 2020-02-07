@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.30692244, a: 1}
+  m_IndirectSpecularColor: {r: 0.1802837, g: 0.22571404, b: 0.30692273, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -116746,7 +116746,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8208552090870455413}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70000df172bd447fbb8bc059c6640316, type: 3}
   m_Name: 
@@ -120818,6 +120818,7 @@ MonoBehaviour:
   startWavesOnStart: 0
   waves:
   - {fileID: 8208552089875628095}
+  - {fileID: 8208552091350830947}
   StartSignal: {fileID: 0}
 --- !u!4 &8208552090567374276
 Transform:

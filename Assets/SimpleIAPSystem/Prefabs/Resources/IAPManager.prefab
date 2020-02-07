@@ -54,9 +54,9 @@ MonoBehaviour:
     - id: com.lhsg.DeadWave.coins
       type: 0
       refId: 
-      title: coins
+      title: Coins
       description: 1000 coins to unlock items.
-      realPrice: $1.99
+      realPrice: 1.99
       fetch: 1
       icon: {fileID: 21300000, guid: be156e93a0da3cd4689f5fcd8c6badea, type: 3}
       usageCount: 1
@@ -75,7 +75,7 @@ MonoBehaviour:
     - id: pistol
       type: 1
       refId: 
-      title: pistol
+      title: Pistol
       description: battle tested standard.
       realPrice: 
       fetch: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
     - id: pistol3
       type: 1
       refId: 
-      title: dual pistols
+      title: Dual pistols
       description: handy, rapid fire.
       realPrice: 
       fetch: 0
@@ -113,7 +113,7 @@ MonoBehaviour:
     - id: shotgun2
       type: 1
       refId: 
-      title: shotgun
+      title: Shotgun
       description: robust, gas- operated rifle.
       realPrice: 
       fetch: 0
@@ -206,6 +206,25 @@ MonoBehaviour:
         entry: shotgun2
         target: 1
         labelText: Buy Shotgun
+        nextId: 
+      editorType: 2
+      platformFoldout: 0
+    - id: ammo_mingun
+      type: 0
+      refId: mingun
+      title: Mingun Bullet
+      description: bullet for Minigun
+      realPrice: 
+      fetch: 0
+      icon: {fileID: 21300000, guid: 6481ae68eade16e4cad66a4f45762d27, type: 3}
+      usageCount: 10
+      virtualPrice:
+      - name: coins
+        amount: 200
+      req:
+        entry: 
+        target: 0
+        labelText: 
         nextId: 
       editorType: 2
       platformFoldout: 0
