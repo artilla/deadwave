@@ -36,12 +36,29 @@ namespace ARFPS
                 return hit;
             }
         }
+
         public AudioClip[] Dead
         {
             get
             {
                 return dead;
             }
+        }
+
+        public AudioClip GetRandomAudio(string name)
+        {
+            switch(name)
+            {
+                case "Idle":
+                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                case "Attack":
+                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                case "Hit":
+                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                case "Dead":
+                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+            }
+            return null;
         }
     }
 

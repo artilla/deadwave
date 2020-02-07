@@ -271,6 +271,7 @@ MonoBehaviour:
   m_Target: {fileID: 0}
   state: 0
   idleTime: 1
+  animControllers: {fileID: 11400000, guid: 681f30ec114c34133b1c607760d3fa2d, type: 2}
   hitEffect:
   - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
   - {fileID: 1176165167328636, guid: 6f5c1fefc5a1904479713463a42c8402, type: 3}

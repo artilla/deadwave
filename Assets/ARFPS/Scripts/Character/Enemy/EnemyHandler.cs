@@ -25,6 +25,7 @@ namespace ARFPS
         public States state = States.idle;
         public float idleTime = 1.0f;
 
+        public AnimatorControllers animControllers;
         public GameObject[] hitEffect;
         public EnemySFX sfx;
 
@@ -57,6 +58,7 @@ namespace ARFPS
             _animator = GetComponent<Animator>();
             _audioSource = GetComponent<AudioSource>();
             _health = GetComponent<Health>();
+            _animator.runtimeAnimatorController = animControllers.GetRandomController();
         }
 
         // Use this for initialization
@@ -128,7 +130,7 @@ namespace ARFPS
 
         public void ChangeToAttack(bool repeat=false)
         {
-            _animator.SetFloat("AttackBlend", Random.Range(0f, 1f));
+            _animator.SetFloat("AttackBlend", Random.Range(0, 2));
             if( repeat )
             {
                 _animator.Play("attack", -1, 0f);
@@ -145,7 +147,7 @@ namespace ARFPS
             {
                 case States.arise:
                     //_animator.SetTrigger("Arise");
-                    _animator.SetFloat("AriseBlend", Random.Range(0f, 1f));
+                    _animator.SetFloat("AriseBlend", Random.Range(0, 2));
                     break;
                 case States.idle:
                     _animator.SetTrigger("Idle");
@@ -268,7 +270,7 @@ namespace ARFPS
                 {
                     case States.idle:
                     case States.walk:
-                        clips = sfx.Idle;
+                        clip = sfx.GetRandomAudio("Idle");
                         break;
                     case States.attack:
                         float attack = _animator.GetFloat("AttackBlend");
@@ -283,23 +285,16 @@ namespace ARFPS
                         }
                         break;
                     case States.hit:
-                        clips = sfx.Hit;
+                        clip = sfx.GetRandomAudio("Hit");
                         break;
                     case States.dead:
-                        clips = sfx.Dead;
+                        clip = sfx.GetRandomAudio("Dead");
                         break;
                 }
                 if( clip != null )
                 {
                     _audioSource.Stop();
                     _audioSource.clip = clip;
-                    _audioSource.Play();
-                } else if (clips != null)
-                {
-                    _audioSource.Stop();
-                    int index = Random.Range(0, clips.Length);
-                    //Debug.Log("index: " + index);
-                    _audioSource.clip = clips[index];
                     _audioSource.Play();
                 }
             }

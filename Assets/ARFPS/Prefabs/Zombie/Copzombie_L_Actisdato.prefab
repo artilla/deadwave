@@ -3524,31 +3524,6 @@ Transform:
   m_Father: {fileID: 181864490848537501}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8076255255009972758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5646701647034507661}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d1ea623625584afa825a5858990412b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _convertOnStart: 1
-  _massReduction: 0.31
-  _ragdollRigid: {fileID: 15172386756984267}
-  _AttachedLimbs:
-  - {fileID: 4384359094045417495}
-  - {fileID: 5304085241823532237}
-  _controllerMoveType: 0
-  _rigidbodyTurnoffType: 0
-  _jointSpringRoot: 1000
-  _jointSpringAttach: 1000
-  _jointSpring: 50
-  _deleteJoints: 0
-  _deleteColliders: 0
 --- !u!1 &5043690635965499570
 GameObject:
   m_ObjectHideFlags: 0
@@ -3593,6 +3568,31 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.32, y: 0.31, z: 0.3}
   m_Center: {x: -6.477954e-10, y: 0.06, z: 0.01}
+--- !u!114 &8076255255009972758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5646701647034507661}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d1ea623625584afa825a5858990412b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _convertOnStart: 1
+  _massReduction: 0.31
+  _ragdollRigid: {fileID: 15172386756984267}
+  _AttachedLimbs:
+  - {fileID: 4384359094045417495}
+  - {fileID: 5304085241823532237}
+  _controllerMoveType: 0
+  _rigidbodyTurnoffType: 0
+  _jointSpringRoot: 1000
+  _jointSpringAttach: 1000
+  _jointSpring: 50
+  _deleteJoints: 0
+  _deleteColliders: 0
 --- !u!1001 &2922448162227966533
 PrefabInstance:
   m_ObjectHideFlags: 0

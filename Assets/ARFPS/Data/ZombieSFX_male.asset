@@ -9,6 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 53c50a3ef4c704841b531251447c1649, type: 3}
   m_Name: ZombieSFX_male
   m_EditorClassIdentifier: 
+  idle:
+  - {fileID: 8300000, guid: 758819f2821dc47f6bda6bf8543419c2, type: 3}
+  - {fileID: 8300000, guid: 1984945dfb36446d290e6a6ab94d36b0, type: 3}
+  - {fileID: 8300000, guid: 45062b3d040484e2f9d42eb32a9cf9f2, type: 3}
+  attack:
+  - {fileID: 8300000, guid: 7cf44bc056c2e4416a7e4b78c78f60ed, type: 3}
+  - {fileID: 8300000, guid: 0a8d7ad233e274477b4ccb98f35f7c5d, type: 3}
+  - {fileID: 8300000, guid: 8ed1a058383bc45a9accc4b0c17d58b5, type: 3}
+  hit:
+  - {fileID: 8300000, guid: a7f930734089b4d67b0ca8ed011f4b3b, type: 3}
+  - {fileID: 8300000, guid: 4be41171706ce4e309bc35c2ef3e9741, type: 3}
+  - {fileID: 8300000, guid: ca857ae52264d478fb85f22f9d12cbf7, type: 3}
+  dead:
+  - {fileID: 8300000, guid: 3a11ed6d9e044430c90dbd79ba20b434, type: 3}
+  - {fileID: 8300000, guid: b26308c2f98d5484cbbe04e57c59c322, type: 3}
+  - {fileID: 8300000, guid: 489ce477663ba43dca141599d18561f7, type: 3}
