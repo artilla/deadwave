@@ -92,7 +92,7 @@ namespace ARFPS {
                 if (!_health.IsAlive && state != States.dead)
                 {
                     Debug.Log("SetTrigger/Dead");
-                    o.dispatcher.Dispatch("OnEnemyKilled", (object)(this.type, this.score + this.headshotScore));
+                    o.dispatcher?.Dispatch("OnEnemyKilled", (object)(this.type, this.score + this.headshotScore));
                     this.HandleDead();
                     //state = States.dead;
                     //_animator.SetTrigger("Dead");

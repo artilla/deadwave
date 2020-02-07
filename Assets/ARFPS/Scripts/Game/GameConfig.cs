@@ -24,9 +24,12 @@ public class GameConfig : ScriptableObject {
     //public GameObject itemGatlin;
     //public GameObject itemLaser;
     //public GameObject itemMissle;
-
+    [Space(6)]
+    [Header("Items")]
     public ItemDic items;
 
+    [Space(6)]
+    [Header("Spawning")]
     public GameObject[] spawnAreas;
 
     public GameObject[] enemies;

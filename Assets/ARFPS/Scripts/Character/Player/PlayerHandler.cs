@@ -46,9 +46,8 @@ namespace ARFPS
             MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
         }
 
-        private void Start()
+        private void Awake()
         {
-            levelManager = Binder<ILevelManager>.Bind();
             m_KillCam = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
             m_Health = GetComponent<Health>();
@@ -56,6 +55,12 @@ namespace ARFPS
             m_FpsController = GetComponent<ARFPSController>();
             m_PlayerInventory = GetComponent<PlayerInventory>();
             m_WeaponManager = GetComponent<WeaponManager>();
+        }
+
+        private void Start()
+        {
+            // consumer는 start 에서 
+            levelManager = Binder<ILevelManager>.Bind();
 
             // inventory update sync?
             // 0가 아니라 primary weapon index로 설정
@@ -113,9 +118,10 @@ namespace ARFPS
                 case GameState.State.GameOver:
                     //pauseButton.SetActive(false);
                     //OpenPauseMenu();
-                    m_FpsController.setPause(true);
+                    m_FpsController.SetPause(true);
                     break;
                 case GameState.State.Normal:
+                    m_FpsController.SetPause(false);
                     //pauseButton.SetActive(true);
                     //ClosePauseMenu();
                     break;

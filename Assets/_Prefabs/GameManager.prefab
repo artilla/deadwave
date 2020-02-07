@@ -43,6 +43,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af3363ad113d44076b7a5680a679f201, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ARSession: {fileID: 0}
+  ARSessionOrigin: {fileID: 0}
+  m_IsAR: 1
+  m_UseMobileInput: 1
+  gameConfig: {fileID: 11400000, guid: e0a27a8f358ef49a9bc696313e0e8717, type: 2}
   LevelList:
   - SceneName: TestLevel1
     LevelName: Level1

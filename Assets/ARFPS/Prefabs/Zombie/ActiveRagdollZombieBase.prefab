@@ -51,7 +51,8 @@ AudioSource:
   m_GameObject: {fileID: 7409408910199469000}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 243247032315055076, guid: 385467c29c58044688defc0522688c10,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
@@ -187,6 +188,7 @@ MonoBehaviour:
   m_Capsule: {fileID: 0}
   handler: {fileID: 0}
   attackTimeOffset: 0.5
+  AudioClips: []
 --- !u!114 &4493077922632383580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,6 +265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 097fb3bf466d645909290f22b8c1bc44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  type: 0
   score: 0
   demage: 0
   m_Target: {fileID: 0}
@@ -275,6 +278,7 @@ MonoBehaviour:
   deadEffect: {fileID: 100024, guid: a402a5bf2f94b4c7bac16867370dbe2d, type: 3}
   headshotEffect: {fileID: 0}
   headshotClip: {fileID: 0}
+  headshotScore: 5
   Decal: {fileID: 0}
   skinnedDecal:
   - {fileID: 11400000, guid: 9d0dd57a0f27b1c4c94f083f5a603396, type: 2}
@@ -340,7 +344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dropRate: 1
-  itemTables: 000000000100000002000000
+  itemTables: 050000000100000002000000
   rateTables:
   - 0.65
   - 0.3

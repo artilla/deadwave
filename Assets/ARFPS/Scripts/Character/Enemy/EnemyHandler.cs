@@ -64,10 +64,13 @@ namespace ARFPS
         {
             base.Start();
             gameManager = Binder<IGameManager>.Bind();
-            m_Target = gameManager.Player;
             if (m_Target == null)
             {
-                m_Target = GameObject.FindWithTag("Player");
+                if(gameManager.Player) {
+                    m_Target = gameManager.Player;
+                } else {
+                    m_Target = GameObject.FindWithTag("Player");
+                }
             }
             transform.LookAt(m_Target.transform.position);
             m_TargetHandler = m_Target.GetComponent<PlayerHandler>();

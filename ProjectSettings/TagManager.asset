@@ -3,7 +3,20 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - GameManager
+  - Leg
+  - Body
+  - Arm
+  - Head
+  - PainFader
+  - Upper Body
+  - Lower Body
+  - AI Sound Emitter
+  - AI Visual
+  - AI Food
+  - Flash Light
+  - Melee Zone
   layers:
   - Default
   - TransparentFX
@@ -13,6 +26,7 @@ TagManager:
   - UI
   - 
   - 
+  - ARFoundation
   - 
   - 
   - 
@@ -24,9 +38,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
-  - 
+  - Weapon
+  - Enemy
   - 
   - 
   - 

@@ -162,12 +162,6 @@ namespace ARFPS
             _binder.HanldePlayerScore = this.HandlePlayerScore;
             _binder.GameManager = Binder<IGameManager>.Bind();
 
-            // consumer
-            agentManager = Binder<IAgentManager>.Bind();
-            Debug.Log("m_AgentManager Bind:" + agentManager);
-            agentManager.OnCreated += IncrementNumberOfEnemies;
-            agentManager.OnDestroyed += DecrementNumberOfEnemies;
-
             spawnManager = GetComponent<SpawnManager>();
             
             // Level Data
@@ -189,6 +183,12 @@ namespace ARFPS
 
         void Start()
         {
+            // consumer
+            agentManager = Binder<IAgentManager>.Bind();
+            Debug.Log("m_AgentManager Bind:" + agentManager);
+            agentManager.OnCreated += IncrementNumberOfEnemies;
+            agentManager.OnDestroyed += DecrementNumberOfEnemies;
+
             //if (spawnManager != null)
             //{
             //    spawnManager.StartSpawn();

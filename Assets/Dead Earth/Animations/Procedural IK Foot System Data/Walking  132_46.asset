@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a53e787febac18a41bea90dd32165e90, type: 3}
+  m_Name: Walking  132_46
+  m_EditorClassIdentifier: 
+  _footBoneFloorOffset: 0.175
+  _raycastOriginHeight: 0.75
+  _raycastLength: 2
+  _IKCooldownSpeed: 4
+  _stepDownType: 2
+  _stepDownPelvisHeight: 1
+  _stepDownPelvisAdjustmentSpeed: 16
+  _stepDownIKWeight: 1
+  _stepDownStrideSize: 0.18
+  _stepDownStrideWidth: 0.1
+  _stepDownPelvisOffset: 0
+  _stepDownRayOffset: -0.1
+  _stepDownSpeedScale: 0.67
+  _stepDownFeetSmoothing: 24
+  _stepDownArcScale: 0.15
+  _stepUpType: 2
+  _stepUpPelvisHeight: 1
+  _stepUpPelvisAdjustmentSpeed: 16
+  _stepUpIKWeight: 1
+  _stepUpStrideSize: 0.21
+  _stepUpStrideWidth: 0.1
+  _stepUpPelvisOffset: 0
+  _stepUpRayOffset: 0.1
+  _stepUpSpeedScale: 0.67
+  _stepUpFeetSmoothing: 8
+  _stepUpArcScale: 0.15
