@@ -60,6 +60,10 @@ public class AIZombieState_Patrol1 : AIZombieState
 	// ------------------------------------------------------------
 	public override AIStateType OnUpdate ()
 	{
+		// Stay in Patrol State
+		_zombieStateMachine.speed = _speed;
+		return AIStateType.Patrol;
+
 		// Do we have a visual threat that is the player
 		if (_zombieStateMachine.VisualThreat.type==AITargetType.Visual_Player)
 		{

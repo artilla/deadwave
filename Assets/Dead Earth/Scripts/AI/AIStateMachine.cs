@@ -86,7 +86,7 @@ public abstract class AIStateMachine : MonoBehaviour
 
 	// Component Cache
 	protected Animator		_animator		=	null;
-	protected NavMeshAgent	_navAgent		=	null;
+	protected CustomNavAgent _navAgent		=	null;
 	protected Collider		_collider		=	null;
 	protected Transform		_transform		=	null;
 
@@ -94,7 +94,7 @@ public abstract class AIStateMachine : MonoBehaviour
 	public bool				isTargetReached	{ get{ return _isTargetReached;}}
 	public bool				inMeleeRange	{ get; set; }
 	public Animator 		animator 		{ get{ return _animator; }}
-	public NavMeshAgent 	navAgent 		{ get{ return _navAgent; }}
+	public CustomNavAgent   navAgent 		{ get{ return _navAgent; }}
 	public Vector3			sensorPosition
 	{
 		get
@@ -179,7 +179,7 @@ public abstract class AIStateMachine : MonoBehaviour
 		// Cache all frequently accessed components
 		_transform	=	transform;
 		_animator	=	GetComponent<Animator>();
-		_navAgent	=	GetComponent<NavMeshAgent>();
+		_navAgent	=	GetComponent<CustomNavAgent>();
 		_collider	=	GetComponent<Collider>();
 
 		// Cache Audio Source Reference for Layered AI Audio
@@ -188,15 +188,15 @@ public abstract class AIStateMachine : MonoBehaviour
 		// Get BodyPart Layer
 		_aiBodyPartLayer  = LayerMask.NameToLayer("AI Body Part");
 
-		// Do we have a valid Game Scene Manager
-		//if (GameSceneManager.instance!=null)
-		//{
-		//	// Register State Machines with Scene Database
-		//	if (_collider) 			GameSceneManager.instance.RegisterAIStateMachine( _collider.GetInstanceID(), this );
-		//	if (_sensorTrigger)		GameSceneManager.instance.RegisterAIStateMachine( _sensorTrigger.GetInstanceID(), this );
-		//}
+        // Do we have a valid Game Scene Manager
+        if (GameSceneManager.instance != null)
+        {
+            // Register State Machines with Scene Database
+            if (_collider) GameSceneManager.instance.RegisterAIStateMachine(_collider.GetInstanceID(), this);
+            if (_sensorTrigger) GameSceneManager.instance.RegisterAIStateMachine(_sensorTrigger.GetInstanceID(), this);
+        }
 
-		if (_rootBone!=null)
+        if (_rootBone!=null)
 		{
 			Rigidbody[] bodies = _rootBone.GetComponentsInChildren<Rigidbody>();
 
@@ -307,21 +307,21 @@ public abstract class AIStateMachine : MonoBehaviour
 		} else if (increment)
 			NextWaypoint ();
 
-		// Fetch the new waypoint from the waypoint list
-		//if( _waypointNetwork.Waypoints[_currentWaypoint]!=null)
-		//{
-		//	Transform newWaypoint = _waypointNetwork.Waypoints [_currentWaypoint];
+        // Fetch the new waypoint from the waypoint list
+        if (_waypointNetwork.Waypoints[_currentWaypoint] != null)
+        {
+            Transform newWaypoint = _waypointNetwork.Waypoints[_currentWaypoint];
 
-		//	// This is our new target position
-		//	SetTarget (	AITargetType.Waypoint, 
-		//				null, 
-		//				newWaypoint.position, 
-		//				Vector3.Distance(newWaypoint.position , transform.position));
-		
-		//	return newWaypoint.position;
-		//}
+            // This is our new target position
+            SetTarget(AITargetType.Waypoint,
+                        null,
+                        newWaypoint.position,
+                        Vector3.Distance(newWaypoint.position, transform.position));
 
-		return Vector3.zero;
+            return newWaypoint.position;
+        }
+
+        return Vector3.zero;
 	}
 
 	// -------------------------------------------------------------------------
@@ -526,26 +526,26 @@ public abstract class AIStateMachine : MonoBehaviour
 			_currentState.OnTriggerEvent( type, other );
 	}
 
-	// -----------------------------------------------------------
-	// Name	:	OnAnimatorMove
-	// Desc	:	Called by Unity after root motion has been
-	//			evaluated but not applied to the object.
-	//			This allows us to determine via code what to do
-	//			with the root motion information
-	// -----------------------------------------------------------
-	protected virtual void OnAnimatorMove()
-	{
-		if (_currentState!=null)
-			_currentState.OnAnimatorUpdated();
-	}
+    // -----------------------------------------------------------
+    // Name	:	OnAnimatorMove
+    // Desc	:	Called by Unity after root motion has been
+    //			evaluated but not applied to the object.
+    //			This allows us to determine via code what to do
+    //			with the root motion information
+    // -----------------------------------------------------------
+    protected virtual void OnAnimatorMove()
+    {
+        if (_currentState != null)
+            _currentState.OnAnimatorUpdated();
+    }
 
-	// ----------------------------------------------------------
-	// Name	: OnAnimatorIK
-	// Desc	: Called by Unity just prior to the IK system being
-	//		  updated giving us a chance to setup up IK Targets
-	//		  and weights.
-	// ----------------------------------------------------------
-	protected virtual void OnAnimatorIK ( int layerIndex )
+    // ----------------------------------------------------------
+    // Name	: OnAnimatorIK
+    // Desc	: Called by Unity just prior to the IK system being
+    //		  updated giving us a chance to setup up IK Targets
+    //		  and weights.
+    // ----------------------------------------------------------
+    protected virtual void OnAnimatorIK ( int layerIndex )
 	{
 		if (_currentState!=null)
 			_currentState.OnAnimatorIKUpdated();

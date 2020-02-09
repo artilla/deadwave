@@ -63,9 +63,9 @@ public class AIZombieState_Alerted1 : AIZombieState
 		// Transition into a patrol state if available
 		if (_timer <= 0.0f) 
 		{
-			//_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition (false));
-			//_zombieStateMachine.navAgent.isStopped = false;
-			_timer = _maxDuration;
+            _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+            _zombieStateMachine.navAgent.isStopped = false;
+            _timer = _maxDuration;
 		}
 
 		// Do we have a visual threat that is the player. These take priority over audio threats
