@@ -60,6 +60,10 @@ public class AIZombieState_Patrol1 : AIZombieState
 	// ------------------------------------------------------------
 	public override AIStateType OnUpdate ()
 	{
+        if( Time.timeSinceLevelLoad > 5 )
+        {
+			return AIStateType.Feeding;
+		}
 		// Stay in Patrol State
 		_zombieStateMachine.speed = _speed;
 		return AIStateType.Patrol;
