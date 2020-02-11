@@ -35,6 +35,11 @@ namespace ARFPS {
             Debug.Log("[ZombieHandler] Awake");
             base.Awake();
             _sds = GetComponent<SkinnedDecalSystem>();
+            //_animator.SetTrigger("Reanimate From Front");
+            //_animator.SetBool("Crawling", true);
+            int rnd = Random.Range(0, 4);
+            Debug.Log("[ZombieHandler] Awake rnd: " + Random.Range(0, 4));
+            _animator.SetFloat("Birth", rnd);
         }
 
         // Use this for initialization

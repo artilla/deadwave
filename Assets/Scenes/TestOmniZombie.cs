@@ -1,5 +1,7 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using BzKovSoft.ActiveRagdoll;
 using UnityEngine;
 
 public class TestOmniZombie : MonoBehaviour
@@ -16,6 +18,11 @@ public class TestOmniZombie : MonoBehaviour
     [SerializeField] [Range(0.0f, 1.0f)] float _satisfaction = 1.0f;
 
 	[SerializeField] float _depletionRate = 0.1f;
+
+	[SerializeField]
+	Rigidbody _ragdollRigid;
+	[SerializeField]
+	RigidbodyTurnoffType _rigidbodyTurnoffType;
 
 	// Hashes
 	private int		_speedHash		=	Animator.StringToHash("Speed");
@@ -41,10 +48,107 @@ public class TestOmniZombie : MonoBehaviour
     void Start()
     {
 		_animator = GetComponent<Animator>();
+		//CharacterMovement();
+		EnableRigids(false);
+		ResolveMainColliders(true);
     }
 
-    // Update is called once per frame
-    void Update()
+	private void CharacterMovement()
+	{
+		// Cache an initialize components
+		var _rigidbody = GetComponent<Rigidbody>();
+		if (_rigidbody == null)
+		{
+			Debug.LogError(
+				string.Format(
+					"CharacterMovement: No 'Rigidbody' found for '{0}' game object.\n" +
+					"Please add a 'Rigidbody' component to '{0}' game object",
+					name));
+
+			return;
+		}
+
+		_rigidbody.useGravity = false;
+		_rigidbody.isKinematic = false;
+		_rigidbody.freezeRotation = true;
+
+		// Attempt to validate frictionless material
+
+		var aCollider = GetComponent<Collider>();
+		if (aCollider == null)
+			return;
+
+		var physicMaterial = aCollider.sharedMaterial;
+		if (physicMaterial != null)
+			return;
+
+		physicMaterial = new PhysicMaterial("Frictionless")
+		{
+			dynamicFriction = 0.0f,
+			staticFriction = 0.0f,
+			bounciness = 0.0f,
+			frictionCombine = PhysicMaterialCombine.Multiply,
+			bounceCombine = PhysicMaterialCombine.Average
+		};
+
+		aCollider.material = physicMaterial;
+
+		Debug.LogWarning(
+			string.Format(
+				"CharacterMovement: No 'PhysicMaterial' found for '{0}'s Collider, a frictionless one has been created and assigned.\n" +
+				"Please add a Frictionless 'PhysicMaterial' to '{0}' game object.",
+				name));
+	}
+
+	private void ResolveMainColliders(bool offCollision)
+	{
+		var mainCollider = GetComponent<Collider>();
+		if (mainCollider == null)
+			return;
+
+		var colliders = GetComponentsInChildren<Collider>();
+		for (int i = 0; i < colliders.Length; i++)
+		{
+			var collider = colliders[i];
+			if (collider == mainCollider)
+				continue;
+
+			Physics.IgnoreCollision(mainCollider, collider, offCollision);
+			collider.isTrigger = !offCollision;
+		}
+
+	}
+
+	private void EnableRigids(bool enable)
+	{
+		var rigids = _ragdollRigid.GetComponentsInChildren<Rigidbody>();
+
+		for (int i = 0; i < rigids.Length; i++)
+		{
+			var rigid = rigids[i];
+			if (rigid.transform == transform)
+				continue;
+
+			switch (_rigidbodyTurnoffType)
+			{
+				case RigidbodyTurnoffType.IsKinimatic:
+					rigid.isKinematic = !enable;
+					break;
+				case RigidbodyTurnoffType.DetectCollisions:
+					rigid.detectCollisions = enable;
+					break;
+				case RigidbodyTurnoffType.Full:
+					rigid.isKinematic = !enable;
+					rigid.detectCollisions = enable;
+					break;
+				default: throw new InvalidOperationException();
+			}
+		}
+
+	}
+
+	// Update is called once per frame
+	void Update()
     {
 		if (_animator != null)
 		{

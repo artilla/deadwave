@@ -58,7 +58,7 @@ namespace ARFPS
             _animator = GetComponent<Animator>();
             _audioSource = GetComponent<AudioSource>();
             _health = GetComponent<Health>();
-            _animator.runtimeAnimatorController = animControllers.GetRandomController();
+            //_animator.runtimeAnimatorController = animControllers.GetRandomController();
         }
 
         // Use this for initialization
@@ -74,8 +74,11 @@ namespace ARFPS
                     m_Target = GameObject.FindWithTag("Player");
                 }
             }
-            transform.LookAt(m_Target.transform.position);
-            m_TargetHandler = m_Target.GetComponent<PlayerHandler>();
+            if(m_Target)
+            {
+                transform.LookAt(m_Target.transform.position);
+                m_TargetHandler = m_Target.GetComponent<PlayerHandler>();
+            }
             ChangeState(state);
         }
 
