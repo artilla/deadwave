@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
 using System.Collections;
 
+using DeadWave;
+
 public class AIZombieState_Alerted1 : AIZombieState 
 {
 	// Inspector Assigned

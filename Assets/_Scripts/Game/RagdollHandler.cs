@@ -44,7 +44,7 @@ public class RagdollHandler : MonoBehaviour
 				continue;
 
 			rigid.isKinematic = !enable;
-			rigid.detectCollisions = enable;
+			rigid.detectCollisions = true;
 		}
 
 	}

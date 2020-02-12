@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131678a24b48a449ad376455e36237c, type: 3}
+  m_Name: Zombie Pain
+  m_EditorClassIdentifier: 
+  _audioGroup: Zombies
+  _volume: 0.32
+  _spatialBlend: 1
+  _priority: 128
+  _audioClipBanks:
+  - Clips:
+    - {fileID: 8300000, guid: 8b1f69cd2af374e86b20b00b285bf654, type: 3}
+    - {fileID: 8300000, guid: dd042279d4d5d4c5eaa702405670b271, type: 3}
+    - {fileID: 8300000, guid: 0a34da6316fbf46d098191a4df8cf43c, type: 3}
+    - {fileID: 8300000, guid: 0dc2b5ca5cd7e4096905180e0bf11a79, type: 3}
+    - {fileID: 8300000, guid: b32d03809f92043a08b7f694465853ca, type: 3}

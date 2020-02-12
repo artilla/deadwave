@@ -50,7 +50,7 @@ public class AmmoEventHandler : MonoBehaviour
 
     void OnCurrentAmmoUpdated(IMessage rMessage)
     {
-        Debug.Log("OnCurrentAmmoUpdated" + rMessage.Data);
+        Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
         bulletCount.text = rMessage.Data.ToString();
         //clipCount.text = (string)rMessage.Data.clipCount;
     }

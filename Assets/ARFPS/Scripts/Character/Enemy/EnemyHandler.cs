@@ -105,7 +105,7 @@ namespace ARFPS
         #endregion
 
         #region Dispatcher Methods
-        public virtual void OnHit((Dispatcher dispatcher, float damage, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
+        public virtual void OnHit((Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
         {
             Debug.Log("[OnHit] damage:" + o.damage);
             if( _health.IsAlive )
@@ -227,8 +227,8 @@ namespace ARFPS
         }
         protected void HandleDead()
         {
+            Debug.Log("[hit] HandleDead");
             state = States.dead;
-            _animator.SetTrigger("Dead");
             Destroy(gameObject, 3f);
             SendMessage("OnLoot");
         }
@@ -267,7 +267,6 @@ namespace ARFPS
             Debug.Log("[PlaySFX] soundState " + soundState);
             if (sfx)
             {
-                AudioClip[] clips = null;
                 AudioClip clip = null;
                 switch (soundState)
                 {

@@ -46,8 +46,9 @@ namespace ARFPS
             MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
         }
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             m_KillCam = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
             m_Health = GetComponent<Health>();
@@ -217,6 +218,11 @@ namespace ARFPS
             int rnd = Random.Range(0, m_Inventory.Compartments.Count);
             ItemID weapon = m_Inventory.Compartments[rnd];
             return weapon.Id;
+        }
+
+        public void IncreaseCurrentAmmo()
+        {
+            m_WeaponManager.UpdateCurrentWeaponAmmo(100);
         }
     }
 

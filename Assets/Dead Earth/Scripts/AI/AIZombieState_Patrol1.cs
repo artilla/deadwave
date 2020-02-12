@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
+using DeadWave;
 // ----------------------------------------------------------------
 // CLASS	:	AIZombieState_Patrol1
 // DESC		:	Generic Patrolling Behaviour for a Zombie

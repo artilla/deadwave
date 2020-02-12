@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+using DeadWave;
+
 public class AudioOnEnter : StateMachineBehaviour 
 {
 	[SerializeField] AudioCollection 	_audioCollection 	= null;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using ARFPS;
 using com.ootii.Messages;
+using System;
 
 public enum WeaponType
 {
@@ -24,11 +25,11 @@ public enum WeaponType
  */
 public class WeaponManager: MonoBehaviour {
     //public Transform[] Weapons; // inventory와 list가 일치해야 한다
-    public List<WeaponHandler> Weapons;
-    private PlayerInventory m_Inventory;
-    private PlayerHandler m_PlayerHandler;
+    public List<WeaponHandler>  Weapons;
 
-    private WeaponHandler m_WeaponHandler;
+    private PlayerInventory     m_Inventory;
+    private PlayerHandler       m_PlayerHandler;
+    private WeaponHandler       m_WeaponHandler;
 
     private void Awake()
     {
@@ -82,5 +83,10 @@ public class WeaponManager: MonoBehaviour {
     private WeaponHandler GetWeaponHandler(ItemID weapon)
     {
         return Weapons.Find(item => item.m_WeaponID.Id == weapon.Id);
+    }
+
+    internal void UpdateCurrentWeaponAmmo(int v)
+    {
+        m_WeaponHandler.m_Ammo += v;
     }
 }

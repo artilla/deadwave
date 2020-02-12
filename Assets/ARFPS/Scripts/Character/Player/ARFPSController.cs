@@ -181,7 +181,7 @@ namespace ARFPS
         public void SetPause(bool flag)
         {
             this.isPaused = flag;
-            m_MouseLook.SetCursorLock(flag);
+            m_MouseLook.SetCursorLock(!flag);
         }
 
         //private void OnControllerColliderHit(ControllerColliderHit hit)

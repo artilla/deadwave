@@ -191,7 +191,6 @@ namespace ARFPS
 
             if ((int)m_CurrentAmmo.m_Value == 0 || m_CurrentAmmo.m_Value <= 0)
             {
-
                 if (m_Ammo.m_Value <= 0)
                 {
                     canfire = false;
@@ -207,6 +206,7 @@ namespace ARFPS
                 }
                 else
                 {
+                    canreload = true;
                     reload();
                 }
             }

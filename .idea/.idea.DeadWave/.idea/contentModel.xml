@@ -1,0 +1,1610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ContentModelStore">
+    <e p="$PROJECT_DIR$" t="IncludeRecursive">
+      <e p="Assembly-CSharp-Editor-firstpass.csproj" t="IncludeRecursive" />
+      <e p="Assembly-CSharp-Editor.csproj" t="IncludeRecursive" />
+      <e p="Assembly-CSharp-firstpass.csproj" t="IncludeRecursive" />
+      <e p="Assembly-CSharp.csproj" t="IncludeRecursive" />
+      <e p="Assets" t="Include">
+        <e p="_Effects" t="Include">
+          <e p="Masked UI Blur.shader" t="Include" />
+          <e p="StandardSpecular.shader" t="Include" />
+          <e p="StandardSpecular_SM4.shader" t="Include" />
+        </e>
+        <e p="_Model" t="Include">
+          <e p="StudioNewPunch" t="Include">
+            <e p="Zombies" t="Include">
+              <e p="Common" t="Include">
+                <e p="jiggleBones.cs" t="Include" />
+                <e p="maxCamera.cs" t="Include" />
+              </e>
+            </e>
+          </e>
+        </e>
+        <e p="_Scripts" t="Include">
+          <e p="AI" t="Include">
+            <e p="AIDamageTrigger.cs" t="Include" />
+            <e p="AILayeredAudioSourcePlayer.cs" t="Include" />
+            <e p="AISensor.cs" t="Include" />
+            <e p="AISoundEmitter.cs" t="Include" />
+            <e p="AIState.cs" t="Include" />
+            <e p="AIStateMachine.cs" t="Include" />
+            <e p="AIStateMachineLink.cs" t="Include" />
+            <e p="AIZombieState.cs" t="Include" />
+            <e p="AIZombieState_Alerted.cs" t="Include" />
+            <e p="AIZombieState_Attack.cs" t="Include" />
+            <e p="AIZombieState_Idle.cs" t="Include" />
+            <e p="AIZombieStateMachine.cs" t="Include" />
+            <e p="AudioCollectionPlayer.cs" t="Include" />
+            <e p="AudioManager.cs" t="Include" />
+            <e p="CustomNavAgent.cs" t="Include" />
+            <e p="LayeredAudioSource.cs" t="Include" />
+            <e p="LayerEnabler.cs" t="Include" />
+            <e p="MeleeZoneTrigger.cs" t="Include" />
+            <e p="RootMotionConfigurator.cs" t="Include" />
+          </e>
+          <e p="ARCameraHandler.cs" t="Include" />
+          <e p="Extensions" t="Include">
+            <e p="MessageDispatcherExtensions.cs" t="Include" />
+          </e>
+          <e p="Game" t="Include">
+            <e p="Config.cs" t="Include" />
+            <e p="GameDataStore.cs" t="Include" />
+            <e p="GameManager.cs" t="Include" />
+            <e p="GameSceneManager.cs" t="Include" />
+            <e p="LevelItem.cs" t="Include" />
+            <e p="LevelList.cs" t="Include" />
+            <e p="RagdollHandler.cs" t="Include" />
+            <e p="SoundList.cs" t="Include" />
+            <e p="UISfxConfig.cs" t="Include" />
+            <e p="ZombieConfig.cs" t="Include" />
+          </e>
+          <e p="PanelAnimationHandler.cs" t="Include" />
+          <e p="RotateAxisObj.cs" t="Include" />
+          <e p="UI" t="Include">
+            <e p="CompleteViewModel.cs" t="Include" />
+            <e p="GameUIManager.cs" t="Include" />
+            <e p="PauseViewModel.cs" t="Include" />
+            <e p="PlayerUIHandler.cs" t="Include" />
+            <e p="ViewModel.cs" t="Include" />
+          </e>
+          <e p="WeaponModelData.cs" t="Include" />
+        </e>
+        <e p="AmplifyShaderEditor" t="Include">
+          <e p="Examples" t="Include">
+            <e p="Official" t="Include">
+              <e p="StencilExample" t="Include">
+                <e p="Portals" t="Include">
+                  <e p="Portal01" t="Include">
+                    <e p="StencilMask01.shader" t="Include" />
+                  </e>
+                </e>
+              </e>
+            </e>
+          </e>
+        </e>
+        <e p="ARFPS" t="Include">
+          <e p="Plugins" t="Include">
+            <e p="BzKovSoft" t="Include">
+              <e p="ActiveRagdoll" t="Include">
+                <e p="BzBalancerDefault.cs" t="Include" />
+                <e p="BzRagdoll.cs" t="Include" />
+                <e p="ControllerMoveType.cs" t="Include" />
+                <e p="FixedLimb.cs" t="Include" />
+                <e p="FollowingLimb.cs" t="Include" />
+                <e p="IBzBalancer.cs" t="Include" />
+                <e p="IBzRagdoll.cs" t="Include" />
+                <e p="RagdollBehaviours" t="Include">
+                  <e p="GetUpAnimationBehaviour.cs" t="Include" />
+                  <e p="IRagdollBehaviour.cs" t="Include" />
+                  <e p="JointBounceStabilizerBehaviour.cs" t="Include" />
+                </e>
+                <e p="RigidbodyTurnoffType.cs" t="Include" />
+                <e p="SkeletonDrawer.cs" t="Include" />
+              </e>
+              <e p="ActiveRagdollSamples" t="Include">
+                <e p="BzControllerSwitcher.cs" t="Include" />
+                <e p="BzShotgun.cs" t="Include" />
+                <e p="BzThirdPersonActiveRagdoll.cs" t="Include" />
+                <e p="BzThirdPersonActiveRagdollAndIK.cs" t="Include" />
+                <e p="BzThirdPersonPhysXController.cs" t="Include" />
+                <e p="MoveCamera.cs" t="Include" />
+                <e p="StickPositioning.cs" t="Include" />
+              </e>
+              <e p="RagdollHelper" t="Include">
+                <e p="Editor" t="Include">
+                  <e p="BoneHelper.cs" t="Include" />
+                  <e p="ColliderController.cs" t="Include" />
+                  <e p="ColliderHelper.cs" t="Include" />
+                  <e p="JointController.cs" t="Include" />
+                  <e p="RagdollController.cs" t="Include" />
+                  <e p="Ragdoller.cs" t="Include" />
+                  <e p="RagdollPart.cs" t="Include" />
+                  <e p="RagdollProperties.cs" t="Include" />
+                  <e p="RigidController.cs" t="Include" />
+                  <e p="WeightCalculator.cs" t="Include" />
+                </e>
+              </e>
+            </e>
+            <e p="fpsWeapons" t="Include">
+              <e p="Scripts" t="Include">
+                <e p="akimboShooter.cs" t="Include" />
+                <e p="arrow.cs" t="Include" />
+                <e p="baseballbat.cs" t="Include" />
+                <e p="blaster.cs" t="Include" />
+                <e p="bow.cs" t="Include" />
+                <e p="camerarotate.cs" t="Include" />
+                <e p="chainsaw.cs" t="Include" />
+                <e p="crossbow.cs" t="Include" />
+                <e p="explosionForce.cs" t="Include" />
+                <e p="flamedamage.cs" t="Include" />
+                <e p="flamethrower.cs" t="Include" />
+                <e p="flashlight.cs" t="Include" />
+                <e p="grenade.cs" t="Include" />
+                <e p="gunsway.cs" t="Include" />
+                <e p="knife.cs" t="Include" />
+                <e p="Lightflicker.cs" t="Include" />
+                <e p="machinegun.cs" t="Include" />
+                <e p="meleeWeapon.cs" t="Include" />
+                <e p="molotov.cs" t="Include" />
+                <e p="molotovcocktail.cs" t="Include" />
+                <e p="pulser.cs" t="Include" />
+                <e p="remotebomb.cs" t="Include" />
+                <e p="remoter.cs" t="Include" />
+                <e p="revolver.cs" t="Include" />
+                <e p="rocket.cs" t="Include" />
+                <e p="RPG.cs" t="Include" />
+                <e p="shell.cs" t="Include" />
+                <e p="shield.cs" t="Include" />
+                <e p="slugger.cs" t="Include" />
+                <e p="sniper.cs" t="Include" />
+                <e p="throwgrenade.cs" t="Include" />
+                <e p="Thumper.cs" t="Include" />
+                <e p="triggerdamage.cs" t="Include" />
+                <e p="waitAndDestroy.cs" t="Include" />
+              </e>
+              <e p="Shaders" t="Include">
+                <e p="uvscroll.shader" t="Include" />
+              </e>
+            </e>
+            <e p="FXVille_BloodPack" t="Include">
+              <e p="Editor" t="Include">
+                <e p="CustomMaterialEditor.cs" t="Include" />
+                <e p="SpecularToggleEditor.cs" t="Include" />
+              </e>
+              <e p="Shaders" t="Include">
+                <e p="FXVille Blood 2018.shader" t="Include" />
+              </e>
+            </e>
+            <e p="MFPSC" t="Include">
+              <e p="Scripts" t="Include">
+                <e p="Editor" t="Include">
+                  <e p="FP_Player_Inspector.cs" t="Include" />
+                </e>
+                <e p="Player" t="Include">
+                  <e p="FP_CameraLook.cs" t="Include" />
+                  <e p="FP_Classes.cs" t="Include" />
+                  <e p="FP_Controller.cs" t="Include" />
+                  <e p="FP_FastTurn.cs" t="Include" />
+                  <e p="FP_FootSteps.cs" t="Include" />
+                  <e p="FP_Input.cs" t="Include" />
+                </e>
+                <e p="UI" t="Include">
+                  <e p="FP_Button.cs" t="Include" />
+                  <e p="FP_Joystick.cs" t="Include" />
+                  <e p="FP_Lookpad.cs" t="Include" />
+                </e>
+              </e>
+              <e p="Temp" t="Include">
+                <e p="WeaponExample.cs" t="Include" />
+              </e>
+            </e>
+            <e p="ootii" t="Include">
+              <e p="_Demos" t="Include">
+                <e p="MessageDispatcher" t="Include">
+                  <e p="Scenes" t="Include">
+                    <e p="MyCustomMessage.cs" t="Include" />
+                    <e p="ObjectEx.cs" t="Include" />
+                    <e p="Sample.cs" t="Include" />
+                    <e p="UI.cs" t="Include" />
+                  </e>
+                </e>
+              </e>
+              <e p="Assets" t="Include">
+                <e p="Framework_v1" t="Include">
+                  <e p="Code" t="Include">
+                    <e p="Collections" t="Include">
+                      <e p="ObjectPool.cs" t="Include" />
+                    </e>
+                    <e p="Geometry" t="Include">
+                      <e p="GameObjectExt.cs" t="Include" />
+                      <e p="TransformExt.cs" t="Include" />
+                    </e>
+                    <e p="Helpers" t="Include">
+                      <e p="EditorHelper.cs" t="Include" />
+                      <e p="InterfaceHelper.cs" t="Include" />
+                      <e p="ReflectionHelper.cs" t="Include" />
+                    </e>
+                    <e p="Messages" t="Include">
+                      <e p="IMessage.cs" t="Include" />
+                      <e p="Message.cs" t="Include" />
+                      <e p="MessageEvent.cs" t="Include" />
+                    </e>
+                    <e p="Utilities" t="Include">
+                      <e p="Debug" t="Include">
+                        <e p="DebugDraw.cs" t="Include" />
+                        <e p="Log.cs" t="Include" />
+                        <e p="LogText.cs" t="Include" />
+                      </e>
+                      <e p="Profiler.cs" t="Include" />
+                      <e p="SimpleJSON.cs" t="Include" />
+                    </e>
+                  </e>
+                  <e p="Content" t="Include">
+                    <e p="Resources" t="Include">
+                      <e p="Shaders" t="Include">
+                        <e p="ClearBlit.shader" t="Include" />
+                        <e p="GraphicsManagerUI.shader" t="Include" />
+                        <e p="RadialBlit.shader" t="Include" />
+                        <e p="TransparencyBlit.shader" t="Include" />
+                      </e>
+                    </e>
+                  </e>
+                </e>
+                <e p="MessageDispatcher" t="Include">
+                  <e p="Code" t="Include">
+                    <e p="Messages" t="Include">
+                      <e p="DelegateMessageHandler.cs" t="Include" />
+                      <e p="EnumMessageDelay.cs" t="Include" />
+                      <e p="EnumMessageRecipientType.cs" t="Include" />
+                      <e p="IMessage.cs" t="Include" />
+                      <e p="Message.cs" t="Include" />
+                      <e p="MessageDispatcher.cs" t="Include" />
+                      <e p="MessageListenerDefinition.cs" t="Include" />
+                    </e>
+                  </e>
+                  <e p="Version.txt" t="Include" />
+                </e>
+              </e>
+              <e p="Editor" t="Include">
+                <e p="Framework_v1" t="Include">
+                  <e p="Utilities" t="Include">
+                    <e p="Coroutines" t="Include">
+                      <e p="EditorCoroutineExtensions.cs" t="Include" />
+                      <e p="EditorCoroutines.cs" t="Include" />
+                    </e>
+                    <e p="Debug" t="Include">
+                      <e p="LogEditor.cs" t="Include" />
+                    </e>
+                  </e>
+                </e>
+                <e p="MessageDispatcher" t="Include">
+                  <e p="Messages" t="Include">
+                    <e p="MessageDispatcherEditorSymbol.cs" t="Include" />
+                  </e>
+                </e>
+              </e>
+            </e>
+            <e p="SkinnedDecal" t="Include">
+              <e p="Scripts" t="Include">
+                <e p="Core" t="Include">
+                  <e p="SkinnedDecal.cs" t="Include" />
+                  <e p="SkinnedDecalBuilder.cs" t="Include" />
+                  <e p="SkinnedDecalMesh.cs" t="Include" />
+                  <e p="SkinnedDecalSystem.cs" t="Include" />
+                </e>
+                <e p="Editor" t="Include">
+                  <e p="SkinnedDecalEditor.cs" t="Include" />
+                  <e p="SkinnedDecalMeshEditor.cs" t="Include" />
+                  <e p="SkinnedDecalSystemEditor.cs" t="Include" />
+                </e>
+                <e p="Utility" t="Include">
+                  <e p="OrbitCamera.cs" t="Include" />
+                  <e p="ProjectFromCamera.cs" t="Include" />
+                  <e p="ThreadPooler.cs" t="Include" />
+                </e>
+              </e>
+              <e p="Shaders" t="Include">
+                <e p="Atlas.shader" t="Include" />
+                <e p="AtlasAnimated.shader" t="Include" />
+                <e p="ForwardRendering" t="Include">
+                  <e p="Atlas Forward.shader" t="Include" />
+                  <e p="AtlasAnimated Forward.shader" t="Include" />
+                  <e p="PackedAtlas Forward.shader" t="Include" />
+                  <e p="PackedParallax Forward.shader" t="Include" />
+                  <e p="Parallax Forward.shader" t="Include" />
+                  <e p="Specular Forward.shader" t="Include" />
+                  <e p="TessellatedParallax Forward.shader" t="Include" />
+                  <e p="Texture Forward.shader" t="Include" />
+                </e>
+                <e p="PackedAtlas.shader" t="Include" />
+                <e p="PackedParallax.shader" t="Include" />
+                <e p="Parallax.shader" t="Include" />
+                <e p="SkinnedDecalShader.shader" t="Include" />
+                <e p="Specular.shader" t="Include" />
+                <e p="TessellatedParallax.shader" t="Include" />
+              </e>
+            </e>
+            <e p="unity-ui-extensions" t="Include">
+              <e p="Editor" t="Include">
+                <e p="AccordionElementEditor.cs" t="Include" />
+                <e p="BezierLineRendererEditor.cs" t="Include" />
+                <e p="BoxSliderEditor.cs" t="Include" />
+                <e p="CanvasGroupActivator.cs" t="Include" />
+                <e p="ColorPickerPresetsEditor.cs" t="Include" />
+                <e p="CUIBezierCurveEditor.cs" t="Include" />
+                <e p="CUIGraphicEditor.cs" t="Include" />
+                <e p="CUIImageEditor.cs" t="Include" />
+                <e p="CUITextEditor.cs" t="Include" />
+                <e p="NonDrawingGraphicEditor.cs" t="Include" />
+                <e p="ReadOnlyDrawer.cs" t="Include" />
+                <e p="ScrollPositionControllerEditor.cs" t="Include" />
+                <e p="TextPicEditor.cs" t="Include" />
+                <e p="TextPicIconEditor.cs" t="Include" />
+                <e p="TextPicIconListCopier.cs" t="Include" />
+                <e p="TextPicRenameEditor.cs" t="Include" />
+                <e p="uGUITools.cs" t="Include" />
+                <e p="UIExtensionsMenuOptions.cs" t="Include" />
+              </e>
+              <e p="Resources" t="Include">
+                <e p="Shaders" t="Include">
+                  <e p="SoftMaskShader.shader" t="Include" />
+                  <e p="UI Particle Add.shader" t="Include" />
+                  <e p="UI Particle AddMultiply.shader" t="Include" />
+                  <e p="UI Particle AddSmooth.shader" t="Include" />
+                  <e p="UI Particle Alpha Blend.shader" t="Include" />
+                  <e p="UI Particle Blend.shader" t="Include" />
+                  <e p="UI Particle Multiply.shader" t="Include" />
+                  <e p="UI Particle MultiplyDouble.shader" t="Include" />
+                  <e p="UI Particle Premultiply Blend.shader" t="Include" />
+                  <e p="UI Particle VertexLit Blended.shader" t="Include" />
+                  <e p="UIAdditive.shader" t="Include" />
+                  <e p="UIImageCrop.shader" t="Include" />
+                  <e p="UILinearDodge.shader" t="Include" />
+                  <e p="UIMultiply.shader" t="Include" />
+                  <e p="UIParticleHidden.shader" t="Include" />
+                  <e p="UIScreen.shader" t="Include" />
+                  <e p="UISoftAdditive.shader" t="Include" />
+                </e>
+              </e>
+              <e p="Scripts" t="Include">
+                <e p="Controls" t="Include">
+                  <e p="Accordion" t="Include">
+                    <e p="Accordion.cs" t="Include" />
+                    <e p="AccordionElement.cs" t="Include" />
+                    <e p="Tweening" t="Include">
+                      <e p="FloatTween.cs" t="Include" />
+                      <e p="ITweenValue.cs" t="Include" />
+                      <e p="TweenRunner.cs" t="Include" />
+                    </e>
+                  </e>
+                  <e p="BoxSlider.cs" t="Include" />
+                  <e p="ColorPicker" t="Include">
+                    <e p="ColorImage.cs" t="Include" />
+                    <e p="ColorLabel.cs" t="Include" />
+                    <e p="ColorPickerControl.cs" t="Include" />
+                    <e p="ColorPickerPresets.cs" t="Include" />
+                    <e p="ColorPickerTester.cs" t="Include" />
+                    <e p="ColorSampler.cs" t="Include" />
+                    <e p="ColorSlider.cs" t="Include" />
+                    <e p="ColorSliderImage.cs" t="Include" />
+                    <e p="ColorValues.cs" t="Include" />
+                    <e p="Events" t="Include">
+                      <e p="ColorChangedEvent.cs" t="Include" />
+                      <e p="HSVChangedEvent.cs" t="Include" />
+                    </e>
+                    <e p="HexColorField.cs" t="Include" />
+                    <e p="HSVUtil.cs" t="Include" />
+                    <e p="SVBoxSlider.cs" t="Include" />
+                    <e p="TiltWindow.cs" t="Include" />
+                  </e>
+                  <e p="ComboBox" t="Include">
+                    <e p="AutoCompleteComboBox.cs" t="Include" />
+                    <e p="ComboBox.cs" t="Include" />
+                    <e p="DropDownList.cs" t="Include" />
+                    <e p="DropDownListButton.cs" t="Include" />
+                    <e p="DropDownListItem.cs" t="Include" />
+                  </e>
+                  <e p="CooldownButton.cs" t="Include" />
+                  <e p="InputFocus.cs" t="Include" />
+                  <e p="MultiTouchScrollRect.cs" t="Include" />
+                  <e p="RadialSlider.cs" t="Include" />
+                  <e p="ReorderableList" t="Include">
+                    <e p="ReorderableList.cs" t="Include" />
+                    <e p="ReorderableListContent.cs" t="Include" />
+                    <e p="ReorderableListDebug.cs" t="Include" />
+                    <e p="ReorderableListElement.cs" t="Include" />
+                  </e>
+                  <e p="RescalingPanels" t="Include">
+                    <e p="RescaleDragPanel.cs" t="Include" />
+                    <e p="RescalePanel.cs" t="Include" />
+                    <e p="ResizePanel.cs" t="Include" />
+                  </e>
+                  <e p="Segment.cs" t="Include" />
+                  <e p="SegmentedControl.cs" t="Include" />
+                  <e p="SelectionBox" t="Include">
+                    <e p="ExampleSelectable.cs" t="Include" />
+                    <e p="IBoxSelectable.cs" t="Include" />
+                    <e p="SelectionBox.cs" t="Include" />
+                  </e>
+                  <e p="Stepper.cs" t="Include" />
+                  <e p="StepperSide.cs" t="Include" />
+                  <e p="TextPic.cs" t="Include" />
+                  <e p="UI_Knob.cs" t="Include" />
+                </e>
+                <e p="Effects" t="Include">
+                  <e p="BestFitOutline.cs" t="Include" />
+                  <e p="CurlyUI" t="Include">
+                    <e p="CUIBezierCurve.cs" t="Include" />
+                    <e p="CUIGraphic.cs" t="Include" />
+                    <e p="CUIImage.cs" t="Include" />
+                    <e p="CUIMisc.cs" t="Include" />
+                    <e p="CUIText.cs" t="Include" />
+                  </e>
+                  <e p="CurvedText.cs" t="Include" />
+                  <e p="CylinderText.cs" t="Include" />
+                  <e p="Gradient.cs" t="Include" />
+                  <e p="Gradient2.cs" t="Include" />
+                  <e p="LetterSpacing.cs" t="Include" />
+                  <e p="MonoSpacing.cs" t="Include" />
+                  <e p="NicerOutline.cs" t="Include" />
+                  <e p="RaycastMask.cs" t="Include" />
+                  <e p="ShaderEffects" t="Include">
+                    <e p="UIAdditiveEffect.cs" t="Include" />
+                    <e p="UIImageCrop.cs" t="Include" />
+                    <e p="UILinearDodgeEffect.cs" t="Include" />
+                    <e p="UIMultiplyEffect.cs" t="Include" />
+                    <e p="UIScreenEffect.cs" t="Include" />
+                    <e p="UISoftAdditiveEffect.cs" t="Include" />
+                  </e>
+                  <e p="ShineEffect.cs" t="Include" />
+                  <e p="ShineEffector.cs" t="Include" />
+                  <e p="SoftMaskScript.cs" t="Include" />
+                  <e p="UIFlippable.cs" t="Include" />
+                  <e p="UIParticleSystem.cs" t="Include" />
+                </e>
+                <e p="InputModules" t="Include">
+                  <e p="AimerInputModule.cs" t="Include" />
+                  <e p="GamePadInputModule.cs" t="Include" />
+                </e>
+                <e p="Layout" t="Include">
+                  <e p="CardUI" t="Include">
+                    <e p="2D Cards" t="Include">
+                      <e p="CardExpanding2D.cs" t="Include" />
+                      <e p="CardPopup2D.cs" t="Include" />
+                      <e p="CardStack2D.cs" t="Include" />
+                    </e>
+                    <e p="3D Cards" t="Include">
+                      <e p="CardExpanding3D.cs" t="Include" />
+                    </e>
+                    <e p="Superellipse Creation" t="Include">
+                      <e p="MeshCreator.cs" t="Include" />
+                      <e p="SuperellipsePoints.cs" t="Include" />
+                      <e p="Triangulator.cs" t="Include" />
+                    </e>
+                  </e>
+                  <e p="ContentScrollSnapHorizontal.cs" t="Include" />
+                  <e p="CurvedLayout.cs" t="Include" />
+                  <e p="FancyScrollView.cs" t="Include" />
+                  <e p="FancyScrollViewCell.cs" t="Include" />
+                  <e p="FlowLayoutGroup.cs" t="Include" />
+                  <e p="HorizontalScrollSnap.cs" t="Include" />
+                  <e p="IScrollSnap.cs" t="Include" />
+                  <e p="RadialLayout.cs" t="Include" />
+                  <e p="ScrollPositionController.cs" t="Include" />
+                  <e p="ScrollSnap.cs" t="Include" />
+                  <e p="ScrollSnapBase.cs" t="Include" />
+                  <e p="ScrollSnapScrollbarHelper.cs" t="Include" />
+                  <e p="TableLayoutGroup.cs" t="Include" />
+                  <e p="TileSizeFitter.cs" t="Include" />
+                  <e p="UIVerticalScroller.cs" t="Include" />
+                  <e p="VerticalScrollSnap.cs" t="Include" />
+                </e>
+                <e p="MenuSystem" t="Include">
+                  <e p="Menu.cs" t="Include" />
+                  <e p="MenuManager.cs" t="Include" />
+                  <e p="SimpleMenu.cs" t="Include" />
+                </e>
+                <e p="Primitives" t="Include">
+                  <e p="DiamondGraph.cs" t="Include" />
+                  <e p="UICircle.cs" t="Include" />
+                  <e p="UICornerCut.cs" t="Include" />
+                  <e p="UIGridRenderer.cs" t="Include" />
+                  <e p="UILineRenderer.cs" t="Include" />
+                  <e p="UILineRendererList.cs" t="Include" />
+                  <e p="UILineTextureRenderer.cs" t="Include" />
+                  <e p="UIPolygon.cs" t="Include" />
+                  <e p="UIPrimitiveBase.cs" t="Include" />
+                </e>
+                <e p="TabNavigationHelper.cs" t="Include" />
+                <e p="ToolTips" t="Include">
+                  <e p="BoundTooltip" t="Include">
+                    <e p="BoundTooltipItem.cs" t="Include" />
+                    <e p="BoundTooltipTrigger.cs" t="Include" />
+                  </e>
+                  <e p="HoverTooltip.cs" t="Include" />
+                  <e p="ToolTip.cs" t="Include" />
+                  <e p="TooltipTrigger.cs" t="Include" />
+                </e>
+                <e p="UIWindowBase.cs" t="Include" />
+                <e p="Utilities" t="Include">
+                  <e p="BezierPath.cs" t="Include" />
+                  <e p="CableCurve.cs" t="Include" />
+                  <e p="Circle.cs" t="Include" />
+                  <e p="CLZF2.cs" t="Include" />
+                  <e p="DragCorrector.cs" t="Include" />
+                  <e p="ExtensionsToggle.cs" t="Include" />
+                  <e p="ExtensionsToggleGroup.cs" t="Include" />
+                  <e p="ExtentionMethods.cs" t="Include" />
+                  <e p="InputFieldEnterSubmit.cs" t="Include" />
+                  <e p="NonDrawingGraphic.cs" t="Include" />
+                  <e p="PaginationManager.cs" t="Include" />
+                  <e p="PPIViewer.cs" t="Include" />
+                  <e p="ReadOnlyAttribute.cs" t="Include" />
+                  <e p="ReturnKeyTriggersButton.cs" t="Include" />
+                  <e p="ScrollConflictManager.cs" t="Include" />
+                  <e p="ScrollRectEx.cs" t="Include" />
+                  <e p="ScrollRectExtensions.cs" t="Include" />
+                  <e p="ScrollRectLinker.cs" t="Include" />
+                  <e p="ScrollRectTweener.cs" t="Include" />
+                  <e p="SelectableScaler.cs" t="Include" />
+                  <e p="SetPropertyUtility.cs" t="Include" />
+                  <e p="switchToRectTransform.cs" t="Include" />
+                  <e p="TestCompression.cs" t="Include" />
+                  <e p="UI_InfiniteScroll.cs" t="Include" />
+                  <e p="UI_ScrollRectOcclusion.cs" t="Include" />
+                  <e p="UI_TweenScale.cs" t="Include" />
+                  <e p="UIExtensionMethods.cs" t="Include" />
+                  <e p="UIHighlightable.cs" t="Include" />
+                  <e p="UILineConnector.cs" t="Include" />
+                  <e p="UIScrollToSelection.cs" t="Include" />
+                  <e p="UIScrollToSelectionXY.cs" t="Include" />
+                  <e p="UISelectableExtension.cs" t="Include" />
+                </e>
+                <e p="VR Extensions" t="Include">
+                  <e p="VRCursor.cs" t="Include" />
+                  <e p="VRInputModule.cs" t="Include" />
+                </e>
+              </e>
+            </e>
+          </e>
+          <e p="Scripts" t="Include">
+            <e p="Character" t="Include">
+              <e p="CharacterController.cs" t="Include" />
+              <e p="Enemy" t="Include">
+                <e p="EnemyHandler.cs" t="Include" />
+                <e p="StateMachine" t="Include">
+                  <e p="Base" t="Include">
+                    <e p="EnemyBaseState.cs" t="Include" />
+                  </e>
+                  <e p="EnemyAttackState.cs" t="Include" />
+                  <e p="EnemyDeadState.cs" t="Include" />
+                  <e p="EnemyHitState.cs" t="Include" />
+                  <e p="EnemyIdleState.cs" t="Include" />
+                  <e p="EnemyRunState.cs" t="Include" />
+                  <e p="EnemyWalkState.cs" t="Include" />
+                </e>
+                <e p="ZombieDogHandler.cs" t="Include" />
+                <e p="ZombieDogIdleState.cs" t="Include" />
+                <e p="ZombieHandler.cs" t="Include" />
+              </e>
+              <e p="Health.cs" t="Include" />
+              <e p="IDamageHandler.cs" t="Include" />
+              <e p="Player" t="Include">
+                <e p="ARFPSController.cs" t="Include" />
+                <e p="ARPersonCharacter.cs" t="Include" />
+                <e p="CurveControlledBob.cs" t="Include" />
+                <e p="FOVKick.cs" t="Include" />
+                <e p="KillCam.cs" t="Include" />
+                <e p="LerpControlledBob.cs" t="Include" />
+                <e p="MouseLook.cs" t="Include" />
+                <e p="PlayerHandler.cs" t="Include" />
+                <e p="PlayerWithBodyHandler.cs" t="Include" />
+              </e>
+              <e p="RagdollCharacterControl.cs" t="Include" />
+            </e>
+            <e p="Core" t="Include">
+              <e p="Agent" t="Include">
+                <e p="Agent.cs" t="Include" />
+                <e p="AI" t="Include">
+                  <e p="AnimatorStateMachineUtil.cs" t="Include" />
+                </e>
+                <e p="IAgentManager.cs" t="Include" />
+              </e>
+              <e p="ARGameManager.cs" t="Include" />
+              <e p="Binder.cs" t="Include" />
+              <e p="DataType" t="Include">
+                <e p="EventValue.cs" t="Include" />
+              </e>
+              <e p="Dispatcher.cs" t="Include" />
+              <e p="DispatcherBehaviour.cs" t="Include" />
+              <e p="EncryptedJsonSaver.cs" t="Include" />
+              <e p="Entity.cs" t="Include" />
+              <e p="Extensions" t="Include">
+                <e p="GameObjectExtensions.cs" t="Include" />
+                <e p="IListExtensions.cs" t="Include" />
+                <e p="MonoBehaviourExtensions.cs" t="Include" />
+              </e>
+              <e p="FileSaver.cs" t="Include" />
+              <e p="IDataSaver.cs" t="Include" />
+              <e p="IDataStore.cs" t="Include" />
+              <e p="JsonSaver.cs" t="Include" />
+              <e p="PersistentSingleton.cs" t="Include" />
+              <e p="RepeatingTimer.cs" t="Include" />
+              <e p="SceneLoader.cs" t="Include" />
+              <e p="SimpleTimedBehaviour.cs" t="Include" />
+              <e p="Singleton.cs" t="Include" />
+              <e p="State" t="Include">
+                <e p="CoreState.cs" t="Include" />
+                <e p="GameState.cs" t="Include" />
+              </e>
+              <e p="Store.cs" t="Include" />
+              <e p="TimedBehaviour.cs" t="Include" />
+              <e p="Timer.cs" t="Include" />
+            </e>
+            <e p="Data" t="Include">
+              <e p="AnimatorControllers.cs" t="Include" />
+              <e p="EnemySFX.cs" t="Include" />
+              <e p="ItemID.cs" t="Include" />
+            </e>
+            <e p="Editor" t="Include">
+              <e p="SpawnManagerEditor.cs" t="Include" />
+              <e p="WaveManagerEditor.cs" t="Include" />
+            </e>
+            <e p="Effect" t="Include">
+              <e p="FixRenDec.cs" t="Include" />
+              <e p="ShadeCont.cs" t="Include" />
+              <e p="UVPaint.cs" t="Include" />
+            </e>
+            <e p="Game" t="Include">
+              <e p="GameConfig.cs" t="Include" />
+              <e p="ILevelManager.cs" t="Include" />
+              <e p="LevelManager.cs" t="Include" />
+            </e>
+            <e p="Inventory" t="Include">
+              <e p="Constants.cs" t="Include" />
+              <e p="LootItem.cs" t="Include" />
+              <e p="LootManager.cs" t="Include" />
+              <e p="PlayerInventory.cs" t="Include" />
+            </e>
+            <e p="Spawning" t="Include">
+              <e p="FieldType" t="Include">
+                <e p="SpawnArea.cs" t="Include" />
+                <e p="SpawnField.cs" t="Include" />
+                <e p="SpawnPoint.cs" t="Include" />
+              </e>
+              <e p="Spawner" t="Include">
+                <e p="ISpawner.cs" t="Include" />
+                <e p="Spawner.cs" t="Include" />
+                <e p="SpawnManager.cs" t="Include" />
+                <e p="SwarmSpawner.cs" t="Include" />
+                <e p="WaveSpawner.cs" t="Include" />
+              </e>
+              <e p="Wave" t="Include">
+                <e p="AgentConfiguration.cs" t="Include" />
+                <e p="RandomPositionWave.cs" t="Include" />
+                <e p="SpawnInstruction.cs" t="Include" />
+                <e p="TimedWave.cs" t="Include" />
+                <e p="Wave.cs" t="Include" />
+              </e>
+            </e>
+            <e p="System" t="Include">
+              <e p="Input.cs" t="Include" />
+              <e p="MobileInput.cs" t="Include" />
+              <e p="MobileInputImpl.cs" t="Include" />
+            </e>
+            <e p="UI" t="Include">
+              <e p="AmmoEventHandler.cs" t="Include" />
+              <e p="CommonUI.cs" t="Include" />
+              <e p="Crosshair.cs" t="Include" />
+              <e p="HealthEventHandler.cs" t="Include" />
+              <e p="PainFader.cs" t="Include" />
+              <e p="ScoreEventHandler.cs" t="Include" />
+              <e p="WaveUI.cs" t="Include" />
+              <e p="WeaponEventHandler.cs" t="Include" />
+            </e>
+            <e p="Utility" t="Include">
+              <e p="CharacterBuilder.cs" t="Include" />
+              <e p="Serialization.cs" t="Include" />
+              <e p="UnityEngineUtility.cs" t="Include" />
+            </e>
+            <e p="Weapon" t="Include">
+              <e p="genericShooter.cs" t="Include" />
+              <e p="minigun.cs" t="Include" />
+              <e p="raycastfire.cs" t="Include" />
+              <e p="shotgun.cs" t="Include" />
+              <e p="WeaponHandler.cs" t="Include" />
+              <e p="WeaponManager.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="ARHandler.cs" t="Include" />
+        <e p="CrystalFramework" t="Include">
+          <e p="Utility" t="Include">
+            <e p="Demos" t="Include">
+              <e p="SafeAreaDemo.cs" t="Include" />
+              <e p="SafeAreaDemo.txt" t="Include" />
+            </e>
+            <e p="SafeArea.cs" t="Include" />
+          </e>
+        </e>
+        <e p="CustomIAPItem.cs" t="Include" />
+        <e p="CustomIAPItemDetail.cs" t="Include" />
+        <e p="CustomShopManager.cs" t="Include" />
+        <e p="Dark UI" t="Include">
+          <e p="Scripts" t="Include">
+            <e p="SliderManager.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Dead Earth" t="Include">
+          <e p="Scripts" t="Include">
+            <e p="AI" t="Include">
+              <e p="AIWaypointNetwork.cs" t="Include" />
+              <e p="AIZombieState_Alerted1.cs" t="Include" />
+              <e p="AIZombieState_Attack1.cs" t="Include" />
+              <e p="AIZombieState_Feeding1.cs" t="Include" />
+              <e p="AIZombieState_Idle1.cs" t="Include" />
+              <e p="AIZombieState_Patrol1.cs" t="Include" />
+              <e p="AIZombieState_Pursuit1.cs" t="Include" />
+            </e>
+            <e p="Audio" t="Include">
+              <e p="AudioManagerTest.cs" t="Include" />
+              <e p="StateMachine Behaviours" t="Include">
+                <e p="AudioOnEnter.cs" t="Include" />
+              </e>
+            </e>
+            <e p="CharacterManager.cs" t="Include" />
+            <e p="GameSceneManager.cs" t="Include" />
+            <e p="Scriptable Objects" t="Include">
+              <e p="AudioCollection.cs" t="Include" />
+              <e p="CustomCurve.cs" t="Include" />
+              <e p="StringList.cs" t="Include" />
+            </e>
+            <e p="Utility" t="Include">
+              <e p="TimedDestruct.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="Demo" t="Include">
+          <e p="Senes" t="Include">
+            <e p="ScanLine.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Easy Character Movement" t="Include">
+          <e p="Examples" t="Include">
+            <e p="Scripts" t="Include">
+              <e p="Common" t="Include">
+                <e p="Utils.cs" t="Include" />
+              </e>
+              <e p="Components" t="Include">
+                <e p="KinematicMove.cs" t="Include" />
+                <e p="KinematicRotate.cs" t="Include" />
+              </e>
+              <e p="Controllers" t="Include">
+                <e p="CustomAgentController.cs" t="Include" />
+                <e p="CustomCharacterController.cs" t="Include" />
+                <e p="DemoController.cs" t="Include" />
+                <e p="EthanAgentController.cs" t="Include" />
+                <e p="EthanCharacterController.cs" t="Include" />
+                <e p="EthanPlatformerController.cs" t="Include" />
+                <e p="FollowCameraController.cs" t="Include" />
+              </e>
+            </e>
+          </e>
+          <e p="readme.txt" t="Include" />
+          <e p="Scripts" t="Include">
+            <e p="@Obsolete" t="Include">
+              <e p="BoxGroundDetection.cs" t="Include" />
+              <e p="RaycastGroundDetection.cs" t="Include" />
+              <e p="SphereGroundDetection.cs" t="Include" />
+            </e>
+            <e p="Common" t="Include">
+              <e p="Extensions.cs" t="Include" />
+              <e p="MathLibrary.cs" t="Include" />
+            </e>
+            <e p="Components" t="Include">
+              <e p="CharacterMovement.cs" t="Include" />
+              <e p="GroundDetection" t="Include">
+                <e p="BaseGroundDetection.cs" t="Include" />
+                <e p="GroundDetection.cs" t="Include" />
+                <e p="GroundHit.cs" t="Include" />
+              </e>
+              <e p="MouseLook.cs" t="Include" />
+            </e>
+            <e p="Controllers" t="Include">
+              <e p="BaseAgentController.cs" t="Include" />
+              <e p="BaseCharacterController.cs" t="Include" />
+              <e p="BaseFirstPersonController.cs" t="Include" />
+            </e>
+            <e p="Editor" t="Include">
+              <e p="ECMMenu.cs" t="Include" />
+            </e>
+            <e p="Helpers" t="Include">
+              <e p="OrientModelToGround.cs" t="Include" />
+              <e p="RootMotionController.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="Easy Save 2" t="Include">
+          <e p="changelog.txt" t="Include" />
+          <e p="ES2Init.cs" t="Include" />
+          <e p="Examples" t="Include">
+            <e p="Creating an Automatic Save Structure" t="Include">
+              <e p="ES2UniqueID.cs" t="Include" />
+              <e p="UniqueGameLogic.cs" t="Include" />
+              <e p="UniqueObjectManager.cs" t="Include" />
+              <e p="UniqueSaveManager.cs" t="Include" />
+            </e>
+            <e p="Save and Load Prefabs Instantiated at Runtime" t="Include">
+              <e p="PrefabManager.cs" t="Include" />
+            </e>
+            <e p="Shared Assets" t="Include">
+              <e p="Scripts" t="Include">
+                <e p="MyExampleScript.cs" t="Include" />
+              </e>
+            </e>
+            <e p="Upload and Download a Texture" t="Include">
+              <e p="UploadDownloadTexture.cs" t="Include" />
+            </e>
+          </e>
+          <e p="readme.txt" t="Include" />
+          <e p="Types" t="Include">
+            <e p="ES2_AudioClip.cs" t="Include" />
+            <e p="ES2_GameObject.cs" t="Include" />
+            <e p="ES2_RawTexture2D.cs" t="Include" />
+            <e p="ES2_Sprite.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Flat Minimalist GUI Pack" t="Include">
+          <e p="Resources" t="Include">
+            <e p="Scripts" t="Include">
+              <e p="PressedBtn.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="FollowCamera.cs" t="Include" />
+        <e p="FPS" t="Include">
+          <e p="Scripts" t="Include">
+            <e p="DebugUtility.cs" t="Include" />
+            <e p="UI" t="Include">
+              <e p="Compass.cs" t="Include" />
+              <e p="CompassElement.cs" t="Include" />
+              <e p="CompassMarker.cs" t="Include" />
+              <e p="FillBarColorChange.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="Frost UI" t="Include">
+          <e p="Scripts" t="Include">
+            <e p="AnimatedButton.cs" t="Include" />
+            <e p="CheckButton.cs" t="Include" />
+            <e p="DropdownSubMenu.cs" t="Include" />
+            <e p="ExitToSystem.cs" t="Include" />
+            <e p="FeedbackSystem.cs" t="Include" />
+            <e p="FriendsPanelAnim.cs" t="Include" />
+            <e p="LayoutGroupPositionFix.cs" t="Include" />
+            <e p="LoadingScreen.cs" t="Include" />
+            <e p="LoadingStyle.cs" t="Include" />
+            <e p="LoadScene.cs" t="Include" />
+            <e p="TimedAction.cs" t="Include" />
+            <e p="ToggleAnim.cs" t="Include" />
+            <e p="TooltipContent.cs" t="Include" />
+            <e p="TooltipManager.cs" t="Include" />
+            <e p="TopPanelButton.cs" t="Include" />
+            <e p="TopPanelManager.cs" t="Include" />
+            <e p="UIElementSound.cs" t="Include" />
+            <e p="UIGradient.cs" t="Include" />
+          </e>
+          <e p="Shaders" t="Include">
+            <e p="Fast UI Blur.shader" t="Include" />
+          </e>
+        </e>
+        <e p="Grunge UI Kit" t="Include">
+          <e p="Source Files" t="Include">
+            <e p="Fonts" t="Include">
+              <e p="Frijole Font" t="Include">
+                <e p="FrijoleLicense_OFL.txt" t="Include" />
+                <e p="OFL-FAQ.txt" t="Include" />
+              </e>
+              <e p="Montserrat" t="Include">
+                <e p="Montserrat_OFL.txt" t="Include" />
+              </e>
+            </e>
+          </e>
+        </e>
+        <e p="InputUIHandler.cs" t="Include" />
+        <e p="ItemShopManager.cs" t="Include" />
+        <e p="ModernWeapons" t="Include">
+          <e p="README!.txt" t="Include" />
+          <e p="Scripts" t="Include">
+            <e p="audioFader.cs" t="Include" />
+            <e p="bloodimpact.cs" t="Include" />
+            <e p="BmgShooter.cs" t="Include" />
+            <e p="bodypart.cs" t="Include" />
+            <e p="flamethrower.cs" t="Include" />
+            <e p="flashlight.cs" t="Include" />
+            <e p="genericShooter.cs" t="Include" />
+            <e p="gibs.cs" t="Include" />
+            <e p="GlauncherShooter.cs" t="Include" />
+            <e p="GrenadeThrower.cs" t="Include" />
+            <e p="grenadierSlug.cs" t="Include" />
+            <e p="HeadController.cs" t="Include" />
+            <e p="knifeWeapon.cs" t="Include" />
+            <e p="LMGshooter.cs" t="Include" />
+            <e p="LookAt.cs" t="Include" />
+            <e p="musicPlayer.cs" t="Include" />
+            <e p="ParticleDamage.cs" t="Include" />
+            <e p="playercontroller.cs" t="Include" />
+            <e p="playerrotate.cs" t="Include" />
+            <e p="randompitch.cs" t="Include" />
+            <e p="RemoveSceneIDMap.cs" t="Include" />
+            <e p="RevolverShooter.cs" t="Include" />
+            <e p="rotator.cs" t="Include" />
+            <e p="rpgrocket.cs" t="Include" />
+            <e p="RpgShooter.cs" t="Include" />
+            <e p="SawnoffShooter.cs" t="Include" />
+            <e p="Scaleovertime.cs" t="Include" />
+            <e p="ShotgunShooter.cs" t="Include" />
+            <e p="SniperShooter.cs" t="Include" />
+            <e p="thrower.cs" t="Include" />
+            <e p="WeaponIconController.cs" t="Include" />
+            <e p="WeaponSelectionBarUI.cs" t="Include" />
+            <e p="weaponselector.cs" t="Include" />
+            <e p="Zombie.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Plugins" t="Include">
+          <e p="Dark UI" t="Include">
+            <e p="Scripts" t="Include">
+              <e p="BlurManager.cs" t="Include" />
+              <e p="LayoutGroupPositionFix.cs" t="Include" />
+              <e p="UIElementSound.cs" t="Include" />
+            </e>
+          </e>
+          <e p="Easy Save 2" t="Include">
+            <e p="Editor" t="Include">
+              <e p="AutoSave" t="Include">
+                <e p="ES2EditorAutoSaveHierarchy.cs" t="Include" />
+                <e p="ES2EditorAutoSaveInspector.cs" t="Include" />
+                <e p="ES2EditorAutoSavePrefabs.cs" t="Include" />
+                <e p="ES2EditorAutoSaveScene.cs" t="Include" />
+                <e p="ES2EditorAutoSaveSettings.cs" t="Include" />
+                <e p="ES2EditorAutoSaveUtility.cs" t="Include" />
+              </e>
+              <e p="ES2AutoInspector.cs" t="Include" />
+              <e p="ES2DefaultSettingsInspector.cs" t="Include" />
+              <e p="ES2EditorFileEditor.cs" t="Include" />
+              <e p="ES2EditorManageTypes.cs" t="Include" />
+              <e p="ES2EditorReflection.cs" t="Include" />
+              <e p="ES2EditorSettings.cs" t="Include" />
+              <e p="ES2EditorTools.cs" t="Include" />
+              <e p="ES2EditorUninstall.cs" t="Include" />
+              <e p="GUI" t="Include">
+                <e p="ES2EditorColumn.cs" t="Include" />
+                <e p="ES2EditorMenu.cs" t="Include" />
+                <e p="ES2EditorUtility.cs" t="Include" />
+                <e p="ES2EditorWindow.cs" t="Include" />
+              </e>
+              <e p="Settings" t="Include">
+                <e p="ES2EditorSettingsChangeLog.cs" t="Include" />
+                <e p="ES2EditorSettingsGeneral.cs" t="Include" />
+                <e p="ES2EditorSettingsInformation.cs" t="Include" />
+                <e p="ES2EditorSettingsReadme.cs" t="Include" />
+                <e p="ES2EditorSettingsTools.cs" t="Include" />
+              </e>
+              <e p="Templates" t="Include">
+                <e p="ES2EditorTemplates.cs" t="Include" />
+              </e>
+              <e p="Types" t="Include">
+                <e p="Basic Types" t="Include">
+                  <e p="ES2Editor_AudioClip.cs" t="Include" />
+                  <e p="ES2Editor_BoneWeight.cs" t="Include" />
+                  <e p="ES2Editor_Bounds.cs" t="Include" />
+                  <e p="ES2Editor_Color.cs" t="Include" />
+                  <e p="ES2Editor_Color32.cs" t="Include" />
+                  <e p="ES2Editor_Enum.cs" t="Include" />
+                  <e p="ES2Editor_Material.cs" t="Include" />
+                  <e p="ES2Editor_Matrix4x4.cs" t="Include" />
+                  <e p="ES2Editor_Mesh.cs" t="Include" />
+                  <e p="ES2Editor_Quaternion.cs" t="Include" />
+                  <e p="ES2Editor_Rect.cs" t="Include" />
+                  <e p="ES2Editor_Texture2D.cs" t="Include" />
+                  <e p="ES2Editor_Vector2.cs" t="Include" />
+                  <e p="ES2Editor_Vector3.cs" t="Include" />
+                  <e p="ES2Editor_Vector4.cs" t="Include" />
+                </e>
+                <e p="Components" t="Include">
+                  <e p="ES2Editor_BoxCollider.cs" t="Include" />
+                  <e p="ES2Editor_CapsuleCollider.cs" t="Include" />
+                  <e p="ES2Editor_MeshCollider.cs" t="Include" />
+                  <e p="ES2Editor_SkinnedMeshRenderer.cs" t="Include" />
+                  <e p="ES2Editor_SphereCollider.cs" t="Include" />
+                  <e p="ES2Editor_Transform.cs" t="Include" />
+                </e>
+                <e p="ES2EditorType.cs" t="Include" />
+                <e p="ES2EditorTypeUtility.cs" t="Include" />
+                <e p="Primitives" t="Include">
+                  <e p="ES2Editor_bool.cs" t="Include" />
+                  <e p="ES2Editor_byte.cs" t="Include" />
+                  <e p="ES2Editor_char.cs" t="Include" />
+                  <e p="ES2Editor_decimal.cs" t="Include" />
+                  <e p="ES2Editor_double.cs" t="Include" />
+                  <e p="ES2Editor_float.cs" t="Include" />
+                  <e p="ES2Editor_int.cs" t="Include" />
+                  <e p="ES2Editor_long.cs" t="Include" />
+                  <e p="ES2Editor_sbyte.cs" t="Include" />
+                  <e p="ES2Editor_short.cs" t="Include" />
+                  <e p="ES2Editor_string.cs" t="Include" />
+                  <e p="ES2Editor_uint.cs" t="Include" />
+                  <e p="ES2Editor_ulong.cs" t="Include" />
+                  <e p="ES2Editor_ushort.cs" t="Include" />
+                </e>
+              </e>
+            </e>
+            <e p="Playmaker" t="Include">
+              <e p="ES2PlayMaker.cs" t="Include" />
+            </e>
+            <e p="Scripts" t="Include">
+              <e p="AutoSave" t="Include">
+                <e p="ES2AutoSave.cs" t="Include" />
+                <e p="ES2AutoSaveGlobalManager.cs" t="Include" />
+                <e p="ES2AutoSaveManager.cs" t="Include" />
+              </e>
+              <e p="Crossplatform" t="Include">
+                <e p="ES2DirectoryUtility.cs" t="Include" />
+                <e p="ES2Dispose.cs" t="Include" />
+                <e p="ES2FileUtility.cs" t="Include" />
+                <e p="ES2TypeUtility.cs" t="Include" />
+              </e>
+              <e p="ES2.cs" t="Include" />
+              <e p="ES2Auto.cs" t="Include" />
+              <e p="ES2Cache.cs" t="Include" />
+              <e p="ES2Data.cs" t="Include" />
+              <e p="ES2EditorWindowStyle.cs" t="Include" />
+              <e p="ES2File.cs" t="Include" />
+              <e p="ES2Reflection.cs" t="Include" />
+              <e p="ES2Spreadsheet.cs" t="Include" />
+              <e p="ES2Web.cs" t="Include" />
+              <e p="MoodkieSecurity" t="Include">
+                <e p="AESBits.cs" t="Include" />
+                <e p="AESEncryptor.cs" t="Include" />
+                <e p="MD5.cs" t="Include" />
+                <e p="MD5Encryptor.cs" t="Include" />
+                <e p="Obfuscate.cs" t="Include" />
+              </e>
+              <e p="Readers" t="Include">
+                <e p="ES2Header.cs" t="Include" />
+                <e p="ES2Reader.cs" t="Include" />
+              </e>
+              <e p="Settings" t="Include">
+                <e p="ES2FilenameData.cs" t="Include" />
+                <e p="ES2GlobalSettings.cs" t="Include" />
+                <e p="ES2Keys.cs" t="Include" />
+                <e p="ES2Settings.cs" t="Include" />
+              </e>
+              <e p="Streams" t="Include">
+                <e p="ES2FileStream.cs" t="Include" />
+                <e p="ES2MemoryStream.cs" t="Include" />
+                <e p="ES2PlayerPrefsStream.cs" t="Include" />
+                <e p="ES2ResourcesStream.cs" t="Include" />
+                <e p="ES2Stream.cs" t="Include" />
+              </e>
+              <e p="Types" t="Include">
+                <e p="Basic Types" t="Include">
+                  <e p="ES2_BoneWeight.cs" t="Include" />
+                  <e p="ES2_Bounds.cs" t="Include" />
+                  <e p="ES2_Color.cs" t="Include" />
+                  <e p="ES2_Color32.cs" t="Include" />
+                  <e p="ES2_DateTime.cs" t="Include" />
+                  <e p="ES2_Enum.cs" t="Include" />
+                  <e p="ES2_ES2AutoSaveManager.cs" t="Include" />
+                  <e p="ES2_GameObject.cs" t="Include" />
+                  <e p="ES2_Gradient.cs" t="Include" />
+                  <e p="ES2_GradientAlphaKey.cs" t="Include" />
+                  <e p="ES2_GradientColorKey.cs" t="Include" />
+                  <e p="ES2_Material.cs" t="Include" />
+                  <e p="ES2_Matrix4x4.cs" t="Include" />
+                  <e p="ES2_Mesh.cs" t="Include" />
+                  <e p="ES2_Quaternion.cs" t="Include" />
+                  <e p="ES2_Rect.cs" t="Include" />
+                  <e p="ES2_Sprite.cs" t="Include" />
+                  <e p="ES2_Texture.cs" t="Include" />
+                  <e p="ES2_Texture2D.cs" t="Include" />
+                  <e p="ES2_Vector2.cs" t="Include" />
+                  <e p="ES2_Vector3.cs" t="Include" />
+                  <e p="ES2_Vector4.cs" t="Include" />
+                </e>
+                <e p="Components" t="Include">
+                  <e p="ES2_BoxCollider.cs" t="Include" />
+                  <e p="ES2_CapsuleCollider.cs" t="Include" />
+                  <e p="ES2_MeshCollider.cs" t="Include" />
+                  <e p="ES2_PolygonCollider2D.cs" t="Include" />
+                  <e p="ES2_SkinnedMeshRenderer.cs" t="Include" />
+                  <e p="ES2_SphereCollider.cs" t="Include" />
+                  <e p="ES2_Transform.cs" t="Include" />
+                </e>
+                <e p="ES2Type.cs" t="Include" />
+                <e p="ES2TypeManager.cs" t="Include" />
+                <e p="Primitives" t="Include">
+                  <e p="ES2_bool.cs" t="Include" />
+                  <e p="ES2_byte.cs" t="Include" />
+                  <e p="ES2_char.cs" t="Include" />
+                  <e p="ES2_decimal.cs" t="Include" />
+                  <e p="ES2_double.cs" t="Include" />
+                  <e p="ES2_float.cs" t="Include" />
+                  <e p="ES2_int.cs" t="Include" />
+                  <e p="ES2_long.cs" t="Include" />
+                  <e p="ES2_object.cs" t="Include" />
+                  <e p="ES2_sbyte.cs" t="Include" />
+                  <e p="ES2_short.cs" t="Include" />
+                  <e p="ES2_string.cs" t="Include" />
+                  <e p="ES2_uint.cs" t="Include" />
+                  <e p="ES2_ulong.cs" t="Include" />
+                  <e p="ES2_ushort.cs" t="Include" />
+                </e>
+              </e>
+              <e p="Writers" t="Include">
+                <e p="ES2Writer.cs" t="Include" />
+              </e>
+            </e>
+            <e p="Types" t="Include">
+              <e p="ES2_Sprite.cs" t="Include" />
+            </e>
+          </e>
+          <e p="Easy Save 3" t="Include">
+            <e p="Editor" t="Include">
+              <e p="AddES3Prefab.cs" t="Include" />
+              <e p="AutoSaveWindow.cs" t="Include" />
+              <e p="ES3AutoSaveEditor.cs" t="Include" />
+              <e p="ES3AutoSaveMgrEditor.cs" t="Include" />
+              <e p="ES3ClassTypeTemplate.txt" t="Include" />
+              <e p="ES3ComponentTypeTemplate.txt" t="Include" />
+              <e p="ES3EditorStyle.cs" t="Include" />
+              <e p="ES3EditorUtility.cs" t="Include" />
+              <e p="ES3InspectorInfoEditor.cs" t="Include" />
+              <e p="ES3PlayMakerEditor.cs" t="Include" />
+              <e p="ES3Postprocessor.cs" t="Include" />
+              <e p="ES3PrefabEditor.cs" t="Include" />
+              <e p="ES3ReferenceMgrEditor.cs" t="Include" />
+              <e p="ES3ScriptableObjectTypeTemplate.txt" t="Include" />
+              <e p="ES3SettingsEditor.cs" t="Include" />
+              <e p="ES3Type_MaterialTemplate.txt" t="Include" />
+              <e p="ES3TypeTemplate.txt" t="Include" />
+              <e p="ES3ValueTypeTemplate.txt" t="Include" />
+              <e p="ES3Window.cs" t="Include" />
+              <e p="HomeWindow.cs" t="Include" />
+              <e p="SettingsWindow.cs" t="Include" />
+              <e p="ToolsWindow.cs" t="Include" />
+              <e p="TypesWindow.cs" t="Include" />
+            </e>
+            <e p="link.xml" t="Include" />
+            <e p="Playmaker" t="Include">
+              <e p="ES3PlayMaker.cs" t="Include" />
+            </e>
+            <e p="Scripts" t="Include">
+              <e p="Auto Save" t="Include">
+                <e p="ES3AutoSave.cs" t="Include" />
+                <e p="ES3AutoSaveMgr.cs" t="Include" />
+              </e>
+              <e p="Debugging" t="Include">
+                <e p="ES3Debug.cs" t="Include" />
+              </e>
+              <e p="ES3.cs" t="Include" />
+              <e p="ES3Crypto.cs" t="Include" />
+              <e p="ES3File.cs" t="Include" />
+              <e p="ES3InspectorInfo.cs" t="Include" />
+              <e p="ES3IO.cs" t="Include" />
+              <e p="ES3Prefab.cs" t="Include" />
+              <e p="ES3ReferenceMgr.cs" t="Include" />
+              <e p="ES3ReferenceMgrBase.cs" t="Include" />
+              <e p="ES3Reflection.cs" t="Include" />
+              <e p="ES3SerializableDictionary.cs" t="Include" />
+              <e p="ES3Spreadsheet.cs" t="Include" />
+              <e p="Readers" t="Include">
+                <e p="ES3JSONReader.cs" t="Include" />
+                <e p="ES3Reader.cs" t="Include" />
+              </e>
+              <e p="Settings" t="Include">
+                <e p="ES3DefaultSettings.cs" t="Include" />
+                <e p="ES3Settings.cs" t="Include" />
+              </e>
+              <e p="Streams" t="Include">
+                <e p="ES3FileStream.cs" t="Include" />
+                <e p="ES3PlayerPrefsStream.cs" t="Include" />
+                <e p="ES3ResourcesStream.cs" t="Include" />
+                <e p="ES3Stream.cs" t="Include" />
+              </e>
+              <e p="Types" t="Include">
+                <e p="Collection Types" t="Include">
+                  <e p="ES32DArrayType.cs" t="Include" />
+                  <e p="ES33DArrayType.cs" t="Include" />
+                  <e p="ES3ArrayType.cs" t="Include" />
+                  <e p="ES3CollectionType.cs" t="Include" />
+                  <e p="ES3DictionaryType.cs" t="Include" />
+                  <e p="ES3HashSetType.cs" t="Include" />
+                  <e p="ES3ListType.cs" t="Include" />
+                  <e p="ES3QueueType.cs" t="Include" />
+                  <e p="ES3StackType.cs" t="Include" />
+                </e>
+                <e p="ES3ComponentType.cs" t="Include" />
+                <e p="ES3ObjectType.cs" t="Include" />
+                <e p="ES3Property.cs" t="Include" />
+                <e p="ES3ScriptableObjectType.cs" t="Include" />
+                <e p="ES3Type.cs" t="Include" />
+                <e p="ES3TypeMgr.cs" t="Include" />
+                <e p="ES3UnityObjectType.cs" t="Include" />
+                <e p="Primitive Types" t="Include">
+                  <e p="ES3Type_bool.cs" t="Include" />
+                  <e p="ES3Type_byte.cs" t="Include" />
+                  <e p="ES3Type_byteArray.cs" t="Include" />
+                  <e p="ES3Type_char.cs" t="Include" />
+                  <e p="ES3Type_DateTime.cs" t="Include" />
+                  <e p="ES3Type_decimal.cs" t="Include" />
+                  <e p="ES3Type_double.cs" t="Include" />
+                  <e p="ES3Type_enum.cs" t="Include" />
+                  <e p="ES3Type_float.cs" t="Include" />
+                  <e p="ES3Type_int.cs" t="Include" />
+                  <e p="ES3Type_intptr.cs" t="Include" />
+                  <e p="ES3Type_long.cs" t="Include" />
+                  <e p="ES3Type_sbyte.cs" t="Include" />
+                  <e p="ES3Type_short.cs" t="Include" />
+                  <e p="ES3Type_string.cs" t="Include" />
+                  <e p="ES3Type_uint.cs" t="Include" />
+                  <e p="ES3Type_UIntPtr.cs" t="Include" />
+                  <e p="ES3Type_ulong.cs" t="Include" />
+                  <e p="ES3Type_ushort.cs" t="Include" />
+                </e>
+                <e p="Reflected Types" t="Include">
+                  <e p="ES3ReflectedComponentType.cs" t="Include" />
+                  <e p="ES3ReflectedObjectType.cs" t="Include" />
+                  <e p="ES3ReflectedScriptableObjectType.cs" t="Include" />
+                  <e p="ES3ReflectedType.cs" t="Include" />
+                  <e p="ES3ReflectedUnityObjectType.cs" t="Include" />
+                  <e p="ES3ReflectedValueType.cs" t="Include" />
+                </e>
+                <e p="Unity Types" t="Include">
+                  <e p="Component Types" t="Include">
+                    <e p="ES3Type_BoxCollider.cs" t="Include" />
+                    <e p="ES3Type_BoxCollider2D.cs" t="Include" />
+                    <e p="ES3Type_Camera.cs" t="Include" />
+                    <e p="ES3Type_CapsuleCollider.cs" t="Include" />
+                    <e p="ES3Type_EventSystem.cs" t="Include" />
+                    <e p="ES3Type_MeshCollider.cs" t="Include" />
+                    <e p="ES3Type_MeshFilter.cs" t="Include" />
+                    <e p="ES3Type_MeshRenderer.cs" t="Include" />
+                    <e p="ES3Type_ParticleSystem.cs" t="Include" />
+                    <e p="ES3Type_PolygonCollider2D.cs" t="Include" />
+                    <e p="ES3Type_SphereCollider.cs" t="Include" />
+                    <e p="ES3Type_Text.cs" t="Include" />
+                    <e p="ES3Type_Transform.cs" t="Include" />
+                  </e>
+                  <e p="ES3Type_AnimationCurve.cs" t="Include" />
+                  <e p="ES3Type_AudioClip.cs" t="Include" />
+                  <e p="ES3Type_BoneWeight.cs" t="Include" />
+                  <e p="ES3Type_Bounds.cs" t="Include" />
+                  <e p="ES3Type_CollisionModule.cs" t="Include" />
+                  <e p="ES3Type_Color.cs" t="Include" />
+                  <e p="ES3Type_Color32.cs" t="Include" />
+                  <e p="ES3Type_ColorBySpeedModule.cs" t="Include" />
+                  <e p="ES3Type_ColorOverLifetimeModule.cs" t="Include" />
+                  <e p="ES3Type_EmissionModule.cs" t="Include" />
+                  <e p="ES3Type_ExternalForcesModule.cs" t="Include" />
+                  <e p="ES3Type_Flare.cs" t="Include" />
+                  <e p="ES3Type_Font.cs" t="Include" />
+                  <e p="ES3Type_ForceOverLifetimeModule.cs" t="Include" />
+                  <e p="ES3Type_GameObject.cs" t="Include" />
+                  <e p="ES3Type_Gradient.cs" t="Include" />
+                  <e p="ES3Type_GradientAlphaKey.cs" t="Include" />
+                  <e p="ES3Type_GradientColorKey.cs" t="Include" />
+                  <e p="ES3Type_InheritVelocityModule.cs" t="Include" />
+                  <e p="ES3Type_Keyframe.cs" t="Include" />
+                  <e p="ES3Type_LayerMask.cs" t="Include" />
+                  <e p="ES3Type_Light.cs" t="Include" />
+                  <e p="ES3Type_LightsModule.cs" t="Include" />
+                  <e p="ES3Type_LimitVelocityOverLifetimeModule.cs" t="Include" />
+                  <e p="ES3Type_MainModule.cs" t="Include" />
+                  <e p="ES3Type_Material.cs" t="Include" />
+                  <e p="ES3Type_Matrix4x4.cs" t="Include" />
+                  <e p="ES3Type_Mesh.cs" t="Include" />
+                  <e p="ES3Type_MinMaxCurve.cs" t="Include" />
+                  <e p="ES3Type_MinMaxGradient.cs" t="Include" />
+                  <e p="ES3Type_NoiseModule.cs" t="Include" />
+                  <e p="ES3Type_PhysicMaterial.cs" t="Include" />
+                  <e p="ES3Type_PhysicsMaterial2D.cs" t="Include" />
+                  <e p="ES3Type_Quaternion.cs" t="Include" />
+                  <e p="ES3Type_Rect.cs" t="Include" />
+                  <e p="ES3Type_RectTransform.cs" t="Include" />
+                  <e p="ES3Type_RotationBySpeedModule.cs" t="Include" />
+                  <e p="ES3Type_RotationOverLifetimeModule.cs" t="Include" />
+                  <e p="ES3Type_Shader.cs" t="Include" />
+                  <e p="ES3Type_ShapeModule.cs" t="Include" />
+                  <e p="ES3Type_SizeBySpeedModule.cs" t="Include" />
+                  <e p="ES3Type_SizeOverLifetimeModule.cs" t="Include" />
+                  <e p="ES3Type_SkinnedMeshRenderer.cs" t="Include" />
+                  <e p="ES3Type_Sprite.cs" t="Include" />
+                  <e p="ES3Type_SpriteRenderer.cs" t="Include" />
+                  <e p="ES3Type_SubEmittersModule.cs" t="Include" />
+                  <e p="ES3Type_Texture.cs" t="Include" />
+                  <e p="ES3Type_Texture2D.cs" t="Include" />
+                  <e p="ES3Type_TextureSheetAnimationModule.cs" t="Include" />
+                  <e p="ES3Type_TrailModule.cs" t="Include" />
+                  <e p="ES3Type_TriggerModule.cs" t="Include" />
+                  <e p="ES3Type_Vector2.cs" t="Include" />
+                  <e p="ES3Type_Vector2Int.cs" t="Include" />
+                  <e p="ES3Type_Vector3.cs" t="Include" />
+                  <e p="ES3Type_Vector3Int.cs" t="Include" />
+                  <e p="ES3Type_Vector4.cs" t="Include" />
+                  <e p="ES3Type_VelocityOverLifetimeModule.cs" t="Include" />
+                </e>
+              </e>
+              <e p="Web" t="Include">
+                <e p="ES3Cloud.cs" t="Include" />
+                <e p="ES3WebClass.cs" t="Include" />
+              </e>
+              <e p="Writers" t="Include">
+                <e p="ES3JSONWriter.cs" t="Include" />
+                <e p="ES3Writer.cs" t="Include" />
+                <e p="ES3XMLWriter.cs" t="Include" />
+              </e>
+            </e>
+          </e>
+          <e p="HdgRemoteDebug" t="Include">
+            <e p="RemoteDebugServerFactory.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Projects" t="Include">
+          <e p="Zombie3D" t="Include">
+            <e p="Shaders" t="Include">
+              <e p="builtin_shaders" t="Include">
+                <e p="DefaultResources" t="Include">
+                  <e p="Normal-Diffuse.shader" t="Include" />
+                </e>
+              </e>
+              <e p="Iphone" t="Include">
+                <e p="AlphaBlend_Color_TwoSides.shader" t="Include" />
+                <e p="SolidTexture.shader" t="Include" />
+                <e p="SolidTextureBright.shader" t="Include" />
+              </e>
+            </e>
+          </e>
+        </e>
+        <e p="PS-LoadingScreen" t="Include">
+          <e p="Examples" t="Include">
+            <e p="Scripts" t="Include">
+              <e p="LoadSceneButton.cs" t="Include" />
+            </e>
+          </e>
+          <e p="Fonts" t="Include">
+            <e p="Aero.txt" t="Include" />
+            <e p="Dosis.txt" t="Include" />
+          </e>
+          <e p="readme.txt" t="Include" />
+          <e p="Scripts" t="Include">
+            <e p="Editor" t="Include">
+              <e p="LoadingScreenProBaseDrawer.cs" t="Include" />
+              <e p="LoadingScreenProDrawer.cs" t="Include" />
+            </e>
+            <e p="LoadingScreenConfig.cs" t="Include" />
+            <e p="LoadingScreenPro.cs" t="Include" />
+            <e p="LoadingScreenProBase.cs" t="Include" />
+            <e p="LoadingScreenTrigger.cs" t="Include" />
+            <e p="Utils" t="Include">
+              <e p="CameraFade.cs" t="Include" />
+              <e p="CanvasGroupFade.cs" t="Include" />
+              <e p="UIGraphicPulse.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="PS-ProgressBar" t="Include">
+          <e p="Examples" t="Include">
+            <e p="Scripts" t="Include">
+              <e p="AssetStoreLink.cs" t="Include" />
+              <e p="TestBarControl.cs" t="Include" />
+              <e p="TestPageSwitch.cs" t="Include" />
+              <e p="TestSwitchBar.cs" t="Include" />
+            </e>
+          </e>
+          <e p="readme.txt" t="Include" />
+          <e p="Scripts" t="Include">
+            <e p="BarViewColor.cs" t="Include" />
+            <e p="BarViewColorWhileMoving.cs" t="Include" />
+            <e p="BarViewPosAnchors.cs" t="Include" />
+            <e p="BarViewPosImageFill.cs" t="Include" />
+            <e p="BarViewSizeAnchors.cs" t="Include" />
+            <e p="BarViewSizeAnchorsShadow.cs" t="Include" />
+            <e p="BarViewSizeImageFill.cs" t="Include" />
+            <e p="BarViewValueText.cs" t="Include" />
+            <e p="Editor" t="Include">
+              <e p="BarViewColorDrawer.cs" t="Include" />
+              <e p="ProgressBarProDrawer.cs" t="Include" />
+            </e>
+            <e p="Extensions" t="Include">
+              <e p="readme.txt.txt" t="Include" />
+            </e>
+            <e p="ProgressBarPro.cs" t="Include" />
+            <e p="ProgressBarProView.cs" t="Include" />
+            <e p="Utils" t="Include">
+              <e p="ImageSlicedMirror.cs" t="Include" />
+              <e p="Utils.cs" t="Include" />
+            </e>
+          </e>
+        </e>
+        <e p="Rotary Heart" t="Include">
+          <e p="SerializableDictionary" t="Include">
+            <e p="DrawKeyAsPropertyAttribute.cs" t="Include" />
+            <e p="Editor" t="Include">
+              <e p="Constants.cs" t="Include" />
+              <e p="Definer.cs" t="Include" />
+              <e p="DictionaryPropertyDrawer.cs" t="Include" />
+              <e p="PreferencesWindow.cs" t="Include" />
+              <e p="SupportWindow.cs" t="Include" />
+            </e>
+            <e p="Example" t="Include">
+              <e p="DataBaseExample.cs" t="Include" />
+              <e p="NestedDB.cs" t="Include" />
+            </e>
+            <e p="IDAttribute.cs" t="Include" />
+            <e p="References" t="Include">
+              <e p="RequiredReferences.cs" t="Include" />
+            </e>
+            <e p="ReorderableList" t="Include">
+              <e p="ReorderableList.cs" t="Include" />
+            </e>
+            <e p="SerializableDictionaryBase.cs" t="Include" />
+          </e>
+        </e>
+        <e p="Scenes" t="Include">
+          <e p="ARPlaneVisualizer.cs" t="Include" />
+          <e p="mask.shader" t="Include" />
+          <e p="TestOmniZombie.cs" t="Include" />
+        </e>
+        <e p="Scripts" t="Include">
+          <e p="Misc" t="Include">
+            <e p="ImageClamp.cs" t="Include" />
+          </e>
+          <e p="UI" t="Include">
+            <e p="LoadingSceneLoader.cs" t="Include" />
+            <e p="PauseMenu.cs" t="Include" />
+          </e>
+          <e p="Utilities" t="Include">
+            <e p="DebugInfoScreen.cs" t="Include" />
+          </e>
+        </e>
+        <e p="SettingAudioManager.cs" t="Include" />
+        <e p="ShopItemHandler.cs" t="Include" />
+        <e p="SimpleIAPSystem" t="Include">
+          <e p="changelog.txt" t="Include" />
+          <e p="Editor" t="Include">
+            <e p="AboutSISEditor.cs" t="Include" />
+            <e p="ClearDatabaseEditor.cs" t="Include" />
+            <e p="IAPEditor.cs" t="Include" />
+            <e p="IAPEditorExporter.cs" t="Include" />
+            <e p="PluginSetupEditor.cs" t="Include" />
+            <e p="RequirementEditor.cs" t="Include" />
+            <e p="ReviewWindowEditor.cs" t="Include" />
+            <e p="ShowDatabaseEditor.cs" t="Include" />
+          </e>
+          <e p="readme.txt" t="Include" />
+          <e p="Scripts" t="Include">
+            <e p="DBManager.cs" t="Include" />
+            <e p="DebugCalls.cs" t="Include" />
+            <e p="Extensions" t="Include">
+              <e p="Oculus" t="Include">
+                <e p="OculusStore.cs" t="Include" />
+              </e>
+              <e p="PlayFab" t="Include">
+                <e p="CloudScript.txt" t="Include" />
+                <e p="PlayfabFacebookStore.cs" t="Include" />
+                <e p="PlayfabPayPalStore.cs" t="Include" />
+                <e p="PlayfabPayPalStoreWindow.cs" t="Include" />
+                <e p="PlayfabSteamStore.cs" t="Include" />
+                <e p="PlayfabStore.cs" t="Include" />
+              </e>
+              <e p="SimpleJSON.cs" t="Include" />
+              <e p="Steam" t="Include">
+                <e p="SteamStore.cs" t="Include" />
+              </e>
+            </e>
+            <e p="IAPContainer.cs" t="Include" />
+            <e p="IAPItem.cs" t="Include" />
+            <e p="IAPListener.cs" t="Include" />
+            <e p="IAPManager.cs" t="Include" />
+            <e p="MiniJson.cs" t="Include" />
+            <e p="PlayfabManager.cs" t="Include" />
+            <e p="ReceiptValidator.cs" t="Include" />
+            <e p="ReceiptValidatorClient.cs" t="Include" />
+            <e p="ReceiptValidatorService.cs" t="Include" />
+            <e p="ShopManager.cs" t="Include" />
+            <e p="SISPurchasingModule.cs" t="Include" />
+            <e p="Spin.cs" t="Include" />
+            <e p="UIButtonRestore.cs" t="Include" />
+            <e p="UIButtonScene.cs" t="Include" />
+            <e p="UILogin.cs" t="Include" />
+            <e p="UpdateFunds.cs" t="Include" />
+            <e p="VREyeRaycaster.cs" t="Include" />
+            <e p="VRGraphicRaycaster.cs" t="Include" />
+            <e p="VRGUIArrows.cs" t="Include" />
+            <e p="VRInput.cs" t="Include" />
+            <e p="VRInteractiveItem.cs" t="Include" />
+            <e p="VRReticle.cs" t="Include" />
+            <e p="VRSelectionRadial.cs" t="Include" />
+            <e p="VRTransformRotation.cs" t="Include" />
+          </e>
+          <e p="Shaders" t="Include">
+            <e p="UIOverlay.shader" t="Include" />
+            <e p="UnlitTransparentParam.shader" t="Include" />
+          </e>
+        </e>
+        <e p="smartcopier" t="Include">
+          <e p="Editor" t="Include">
+            <e p="ComponentProvider.cs" t="Include" />
+            <e p="ComponentWrapper.cs" t="Include" />
+            <e p="CopyContext.cs" t="Include" />
+            <e p="CopyMode.cs" t="Include" />
+            <e p="PropertyFilter.cs" t="Include" />
+            <e p="PropertyProvider.cs" t="Include" />
+            <e p="PropertyWrapper.cs" t="Include" />
+            <e p="SmartCopier.cs" t="Include" />
+          </e>
+          <e p="NoCopyAttribute.cs" t="Include" />
+          <e p="readme.txt" t="Include" />
+        </e>
+        <e p="SPInBehaviour.cs" t="Include" />
+        <e p="SPOutBehaviour.cs" t="Include" />
+        <e p="Standard Assets" t="Include">
+          <e p="Effects" t="Include">
+            <e p="Projectors" t="Include">
+              <e p="Shaders" t="Include">
+                <e p="ProjectorMultiply.shader" t="Include" />
+              </e>
+            </e>
+          </e>
+        </e>
+        <e p="StandUpBehaviour.cs" t="Include" />
+        <e p="StandUpStateBehaviour.cs" t="Include" />
+        <e p="TestShop.cs" t="Include" />
+        <e p="TestUnit.cs" t="Include" />
+        <e p="TextMesh Pro" t="Include">
+          <e p="Fonts" t="Include">
+            <e p="LiberationSans - OFL.txt" t="Include" />
+          </e>
+          <e p="Resources" t="Include">
+            <e p="LineBreaking Following Characters.txt" t="Include" />
+            <e p="LineBreaking Leading Characters.txt" t="Include" />
+            <e p="Shaders" t="Include">
+              <e p="TMP_Bitmap-Custom-Atlas.shader" t="Include" />
+              <e p="TMP_Bitmap-Mobile.shader" t="Include" />
+              <e p="TMP_Bitmap.shader" t="Include" />
+              <e p="TMP_SDF Overlay.shader" t="Include" />
+              <e p="TMP_SDF-Mobile Masking.shader" t="Include" />
+              <e p="TMP_SDF-Mobile Overlay.shader" t="Include" />
+              <e p="TMP_SDF-Mobile.shader" t="Include" />
+              <e p="TMP_SDF-Surface-Mobile.shader" t="Include" />
+              <e p="TMP_SDF-Surface.shader" t="Include" />
+              <e p="TMP_SDF.shader" t="Include" />
+              <e p="TMP_Sprite.shader" t="Include" />
+              <e p="TMPro.cginc" t="Include" />
+              <e p="TMPro_Properties.cginc" t="Include" />
+              <e p="TMPro_Surface.cginc" t="Include" />
+            </e>
+          </e>
+          <e p="Sprites" t="Include">
+            <e p="EmojiOne Attribution.txt" t="Include" />
+          </e>
+        </e>
+        <e p="unity3d.txt" t="Include" />
+        <e p="WeaponShopManager.cs" t="Include" />
+      </e>
+      <e p="DeadWave.sln" t="IncludeFlat" />
+      <e p="obj" t="ExcludeRecursive" />
+      <e p="ootii.csproj" t="IncludeRecursive" />
+      <e p="ootii.Demos.csproj" t="IncludeRecursive" />
+      <e p="ootii.Editor.csproj" t="IncludeRecursive" />
+      <e p="Packages" t="ExcludeRecursive" />
+      <e p="Temp/bin" t="ExcludeRecursive" />
+    </e>
+    <e p="$USER_HOME$/Library/Caches/Rider2019.3/extResources" t="IncludeRecursive" />
+    <e p="$USER_HOME$/Library/Caches/Rider2019.3/resharper-host/local/Transient/ReSharperHost/v193/SolutionCaches/_DeadWave.1627581425.00" t="ExcludeRecursive" />
+  </component>
+</project>

@@ -125,6 +125,12 @@ namespace ARZombieShooter
                 }
             }
 
+            // for test
+            if (Input.GetKeyDown(KeyCode.Z))
+            {
+                OnScoreClicked();
+            }
+
             //if (InputManager.GetButtonDown("Menu"))
             //{
             //    isActive = !isActive;
@@ -225,6 +231,12 @@ namespace ARZombieShooter
         Application.Quit ();
 #endif
 
+        }
+
+        public void OnScoreClicked()
+        {
+            Debug.Log("OnScoreClicked");
+            gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }
 
         #endregion

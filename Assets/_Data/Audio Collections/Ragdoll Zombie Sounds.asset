@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131678a24b48a449ad376455e36237c, type: 3}
+  m_Name: Ragdoll Zombie Sounds
+  m_EditorClassIdentifier: 
+  _audioGroup: Zombies
+  _volume: 0.486
+  _spatialBlend: 1
+  _priority: 128
+  _audioClipBanks:
+  - Clips:
+    - {fileID: 8300000, guid: 8d459128dbb1f49ba80ae139a9864d2d, type: 3}
+    - {fileID: 8300000, guid: 5ee52007e1b8d44bcb5cf9e93cbb4d98, type: 3}
+    - {fileID: 8300000, guid: e14628bfd70d34eff8e783e49c7751b5, type: 3}
+    - {fileID: 8300000, guid: 8a4ec296de7d34800a1d5cdd16e919c7, type: 3}
+    - {fileID: 8300000, guid: 4d69ad1e7aaea47179532d39102e3276, type: 3}
+    - {fileID: 8300000, guid: 2470b3cc84d7341ae9ac65f885d6a00e, type: 3}
+    - {fileID: 8300000, guid: ae5bd926323b34444bcf482400894ace, type: 3}
+  - Clips:
+    - {fileID: 8300000, guid: bf92cffbd0b144d2fb23a7546277df19, type: 3}
+    - {fileID: 8300000, guid: 3e54ed6ad7797491e90d86af2d89b00e, type: 3}
+    - {fileID: 8300000, guid: 98cb84fb58bdd498c8dfd57f8c60f7d6, type: 3}
+    - {fileID: 8300000, guid: 2f131452d71be462f9c0675b22a0ad1d, type: 3}
+    - {fileID: 8300000, guid: 660bdf30e44744c3b9db22b0b0ca63f2, type: 3}
+    - {fileID: 8300000, guid: f04592629523a4cc0b7bd46bdd95c4ba, type: 3}
+    - {fileID: 8300000, guid: f84dcafbda95e4b31a9308be7ec5052c, type: 3}
+    - {fileID: 8300000, guid: f6ec4c550e9f5477a9153399f49b9287, type: 3}
+    - {fileID: 8300000, guid: e95fa2de44a1940118da51f915bd553f, type: 3}

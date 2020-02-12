@@ -3,7 +3,16 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Body
+  - Upper Body
+  - Arm
+  - Lower Body
+  - Leg
+  - Head
+  - PainFader
+  - GameManager
+  - AI Sound Emitter
   layers:
   - Default
   - TransparentFX
@@ -25,8 +34,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - Weapon
+  - Enemy
   - 
   - 
   - 

@@ -1,18 +1,20 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-// ----------------------------------------------------------------------
-// CLASS : AIZombieState_Idle1
-// DESC	 : An AIState that implements a zombies Idle Behaviour
-// ----------------------------------------------------------------------
-public class AIZombieState_Idle1 : AIZombieState 
+using DeadWave;
+
+	// ----------------------------------------------------------------------
+	// CLASS : AIZombieState_Idle1
+	// DESC	 : An AIState that implements a zombies Idle Behaviour
+	// ----------------------------------------------------------------------
+public class AIZombieState_Idle1 : AIZombieState
 {
 	// Inspector Assigned 
 	[SerializeField] Vector2 _idleTimeRange = new Vector2(10.0f, 60.0f);
 
 	// Private
-	float _idleTime	=	0.0f;
-	float _timer	=	0.0f;
+	float _idleTime = 0.0f;
+	float _timer = 0.0f;
 
 	// ------------------------------------------------------------------
 	// Name	:	GetStateType
@@ -29,23 +31,23 @@ public class AIZombieState_Idle1 : AIZombieState
 	//			this state. It initializes a timer and configures the
 	//			the state machine
 	// ------------------------------------------------------------------
-	public override void		OnEnterState()			
+	public override void OnEnterState()
 	{
-		base.OnEnterState ();
+		base.OnEnterState();
 		if (_zombieStateMachine == null)
 			return;
 
 		// Set Idle Time
-		_idleTime = Random.Range (_idleTimeRange.x, _idleTimeRange.y);
-		_timer 	  = 0.0f;
+		_idleTime = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
+		_timer = 0.0f;
 
 		// Configure State Machine
-		_zombieStateMachine.NavAgentControl (true, false);
-		_zombieStateMachine.speed 	= 0;
+		_zombieStateMachine.NavAgentControl(true, false);
+		_zombieStateMachine.speed = 0;
 		_zombieStateMachine.seeking = 0;
 		_zombieStateMachine.feeding = false;
 		_zombieStateMachine.attackType = 0;
-		_zombieStateMachine.ClearTarget ();
+		_zombieStateMachine.ClearTarget();
 	}
 
 	// -------------------------------------------------------------------
@@ -59,30 +61,30 @@ public class AIZombieState_Idle1 : AIZombieState
 			return AIStateType.Idle;
 
 		// Is the player visible
-		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player) 
+		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
 		{
-			_zombieStateMachine.SetTarget (_zombieStateMachine.VisualThreat);
+			_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 			return AIStateType.Pursuit;
 		}
 
 		// Is the threat a flashlight
-		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Light) 
+		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Light)
 		{
-			_zombieStateMachine.SetTarget (_zombieStateMachine.VisualThreat);
+			_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 			return AIStateType.Alerted;
 		}
 
 		// Is the threat an audio emitter
-		if (_zombieStateMachine.AudioThreat.type == AITargetType.Audio) 
+		if (_zombieStateMachine.AudioThreat.type == AITargetType.Audio)
 		{
-			_zombieStateMachine.SetTarget (_zombieStateMachine.AudioThreat);
+			_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);
 			return AIStateType.Alerted;
 		}
 
 		// Is the threat food
-		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Food) 
+		if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Food)
 		{
-			_zombieStateMachine.SetTarget (_zombieStateMachine.VisualThreat);
+			_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 			return AIStateType.Pursuit;
 		}
 
@@ -90,11 +92,11 @@ public class AIZombieState_Idle1 : AIZombieState
 		_timer += Time.deltaTime;
 
 		// Patrol if idle time has been exceeded
-		if (_timer > _idleTime) 
+		if (_timer > _idleTime)
 		{
-            _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
-            _zombieStateMachine.navAgent.isStopped = true;
-            return AIStateType.Alerted;
+			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+			_zombieStateMachine.navAgent.isStopped = true;
+			return AIStateType.Alerted;
 		}
 
 		// No state change required

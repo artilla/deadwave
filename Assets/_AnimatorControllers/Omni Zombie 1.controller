@@ -269,18 +269,6 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: Interactive
-    m_StateMachine: {fileID: 1107523321299473672}
-    m_Mask: {fileID: 0}
-    m_Motions: []
-    m_Behaviours: []
-    m_BlendingMode: 0
-    m_SyncedLayerIndex: -1
-    m_DefaultWeight: 1
-    m_IKPass: 0
-    m_SyncedLayerAffectsTiming: 0
-    m_Controller: {fileID: 9100000}
-  - serializedVersion: 5
     m_Name: Hit
     m_StateMachine: {fileID: 1107923212391947304}
     m_Mask: {fileID: 0}
@@ -2603,7 +2591,7 @@ AnimatorStateMachine:
     m_Position: {x: 192, y: 204, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102029246032548772}
-    m_Position: {x: 192, y: 288, z: 0}
+    m_Position: {x: 190, y: 290, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102989193263652836}
     m_Position: {x: 192, y: 444, z: 0}
@@ -2618,7 +2606,7 @@ AnimatorStateMachine:
     m_Position: {x: 540, y: 456, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102810109671508398}
-    m_Position: {x: -168, y: 204, z: 0}
+    m_Position: {x: -170, y: 200, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 1101485224223886258}
@@ -2657,7 +2645,7 @@ AnimatorStateMachine:
     m_Position: {x: 324, y: 288, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 110248918}
-    m_Position: {x: 588, y: 48, z: 0}
+    m_Position: {x: 590, y: 50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 110217700}
     m_Position: {x: 552, y: 108, z: 0}
@@ -3102,20 +3090,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stepSystemData: {fileID: 0}
   _layerExclusions: {fileID: 0}
---- !u!114 &114212172565115880
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _rootPosition: 10
-  _rootRotation: 15
 --- !u!114 &114212971521921686
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3264,22 +3238,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rootPosition: 1
   _rootRotation: 1
---- !u!114 &114284089158321924
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fdbd7c710d036843b62572694756e1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _collection: {fileID: 11400000, guid: 48779006e9cc80e4a8525964675acb03, type: 2}
-  _bank: 1
-  _looping: 0
-  _stopOnExit: 1
 --- !u!114 &114287207211006362
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3700,7 +3658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: dd1e112bbcb769845af475f103bedea3, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
 --- !u!114 &114534740989159284
 MonoBehaviour:
@@ -3730,7 +3688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: dd1e112bbcb769845af475f103bedea3, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
 --- !u!114 &114546084084444618
 MonoBehaviour:
@@ -3758,7 +3716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rootPosition: 1
+  _rootPosition: 0
   _rootRotation: 1
 --- !u!114 &114559213345761532
 MonoBehaviour:
@@ -3996,20 +3954,6 @@ MonoBehaviour:
   _collection: {fileID: 11400000, guid: af2f4cbad372ec9498b6cfd5d6ee3d65, type: 2}
   _customCurve: {fileID: 0}
   _layerExclusions: {fileID: 11400000, guid: c713e73b6225f2d458d6f9b13fe97d1b, type: 2}
---- !u!114 &114628736100607082
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a30d7f57f56895d478c3888fc7e6d3d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnEnter: 0
-  OnExit: 1
 --- !u!114 &114634802687345344
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -4068,7 +4012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rootPosition: 1
+  _rootPosition: 0
   _rootRotation: 1
 --- !u!114 &114650724728080140
 MonoBehaviour:
@@ -4190,7 +4134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rootPosition: 1
+  _rootPosition: 0
   _rootRotation: 1
 --- !u!114 &114709667820314960
 MonoBehaviour:
@@ -4204,8 +4148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rootPosition: 1
-  _rootRotation: 1
+  _rootPosition: 0
+  _rootRotation: 0
 --- !u!114 &114713890950950978
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4524,22 +4468,6 @@ MonoBehaviour:
   _bank: 0
   _looping: 1
   _stopOnExit: 0
---- !u!114 &114854279740915134
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fdbd7c710d036843b62572694756e1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _collection: {fileID: 11400000, guid: 48779006e9cc80e4a8525964675acb03, type: 2}
-  _bank: 2
-  _looping: 0
-  _stopOnExit: 1
 --- !u!114 &114855506201704538
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4630,20 +4558,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stepSystemData: {fileID: 11400000, guid: f0dd35ed29ea6f544a21c1ba23eb3c13, type: 2}
   _layerExclusions: {fileID: 11400000, guid: d72dfd6c7e7475d41be24f78af6f7613, type: 2}
---- !u!114 &114883388457560024
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b2e74c3f6405634591652ae17a6cc4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _rootPosition: 15
-  _rootRotation: 15
 --- !u!114 &114895086136182014
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4995,31 +4909,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1101 &1101057153654320730
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Hit
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102764929310544820}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 1
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9522293
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1101 &1101073602185647788
 AnimatorStateTransition:
   m_ObjectHideFlags: 3
@@ -5140,56 +5029,6 @@ AnimatorStateTransition:
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
   m_ExitTime: 0.7727274
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &1101083305581305508
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions: []
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102764929310544820}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0.25
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9537037
-  m_HasExitTime: 1
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &1101084789580423984
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Open Door
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Crawling
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102160201962893700}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0.25
-  m_TransitionOffset: 0
-  m_ExitTime: 0.75
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -5557,31 +5396,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1101 &1101196870723620190
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Hit
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102764929310544820}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0.5
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9537037
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1101 &1101211426862380090
 AnimatorStateTransition:
   m_ObjectHideFlags: 3
@@ -5634,28 +5448,6 @@ AnimatorStateTransition:
   m_TransitionOffset: 0
   m_ExitTime: 0.9
   m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &1101226923501423704
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions: []
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102764929310544820}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 1
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9522293
-  m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -7361,31 +7153,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
---- !u!1101 &1101827814941738484
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: Open Door
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102764929310544820}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 1
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9522293
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1101 &1101830627699577952
 AnimatorStateTransition:
   m_ObjectHideFlags: 3
@@ -7701,34 +7468,6 @@ AnimatorStateTransition:
   m_IsExit: 0
   serializedVersion: 3
   m_TransitionDuration: 0.1
-  m_TransitionOffset: 0
-  m_ExitTime: 0.9
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
---- !u!1101 &1101958529865503678
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Scream
-    m_EventTreshold: 0
-  - m_ConditionMode: 2
-    m_ConditionEvent: Crawling
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: 1102360960165963540}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0.5
   m_TransitionOffset: 0
   m_ExitTime: 0.9
   m_HasExitTime: 0
@@ -8195,37 +7934,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &1102160201962893700
-AnimatorState:
-  serializedVersion: 5
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Opening
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 1101057153654320730}
-  - {fileID: 1101226923501423704}
-  - {fileID: 1101827814941738484}
-  m_StateMachineBehaviours:
-  - {fileID: 114883388457560024}
-  - {fileID: 114854279740915134}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 1
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 6a4c7f6dab4396948bea3b5d9f31a7aa, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: Open Door Mirror
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1102 &1102162097437508546
 AnimatorState:
   serializedVersion: 5
@@ -8419,7 +8127,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: d303fa5c8e70c2c4e8f0a9ba47e13169, type: 3}
+  m_Motion: {fileID: 7400000, guid: 33486f6ca215f4b97861c9b3b159242f, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -8480,36 +8188,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &1102360960165963540
-AnimatorState:
-  serializedVersion: 5
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Screaming
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 1101196870723620190}
-  - {fileID: 1101083305581305508}
-  m_StateMachineBehaviours:
-  - {fileID: 114212172565115880}
-  - {fileID: 114284089158321924}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 1
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: a2e4495c5ef84184c80939065d8a2857, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1102 &1102380315951174618
 AnimatorState:
   serializedVersion: 5
@@ -8562,7 +8240,8 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: b3a8823dd892b8942be5769f9458a89e, type: 2}
+  m_Motion: {fileID: 1827226128182048838, guid: 86d70d38043f047a19c42bdfce761350,
+    type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -8859,35 +8538,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &1102764929310544820
-AnimatorState:
-  serializedVersion: 5
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Empty
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 1101958529865503678}
-  - {fileID: 1101084789580423984}
-  m_StateMachineBehaviours:
-  - {fileID: 114628736100607082}
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!1102 &1102774368176235854
 AnimatorState:
   serializedVersion: 5
@@ -9107,7 +8757,8 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: d303fa5c8e70c2c4e8f0a9ba47e13169, type: 3}
+  m_Motion: {fileID: 1827226128182048838, guid: b7beb74f3e4ba4fbbbf8967e0672cfee,
+    type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -9213,34 +8864,6 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 1102027810884641720}
---- !u!1107 &1107523321299473672
-AnimatorStateMachine:
-  serializedVersion: 5
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Interactive
-  m_ChildStates:
-  - serializedVersion: 1
-    m_State: {fileID: 1102764929310544820}
-    m_Position: {x: 332, y: -65, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 1102360960165963540}
-    m_Position: {x: 420, y: 48, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 1102160201962893700}
-    m_Position: {x: 240, y: -192, z: 0}
-  m_ChildStateMachines: []
-  m_AnyStateTransitions: []
-  m_EntryTransitions: []
-  m_StateMachineTransitions: {}
-  m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 50, y: 120, z: 0}
-  m_ExitPosition: {x: 800, y: 120, z: 0}
-  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: 1102764929310544820}
 --- !u!1107 &1107651869097095360
 AnimatorStateMachine:
   serializedVersion: 5
@@ -9274,22 +8897,22 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 1102212532910705770}
-    m_Position: {x: 288, y: -48, z: 0}
+    m_Position: {x: 270, y: -50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102254189042899062}
-    m_Position: {x: 12, y: -48, z: 0}
+    m_Position: {x: -170, y: -60, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102053906828156082}
-    m_Position: {x: 516, y: -48, z: 0}
+    m_Position: {x: 580, y: -50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102426230393140132}
-    m_Position: {x: 240, y: 48, z: 0}
+    m_Position: {x: 120, y: 20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102967341502139106}
-    m_Position: {x: -24, y: 48, z: 0}
+    m_Position: {x: -150, y: 40, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102344586601305948}
-    m_Position: {x: 504, y: 48, z: 0}
+    m_Position: {x: 430, y: 20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102360099198633172}
     m_Position: {x: 264, y: 180, z: 0}

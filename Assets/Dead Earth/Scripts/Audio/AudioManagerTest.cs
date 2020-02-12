@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+using DeadWave;
+
 public class AudioManagerTest : MonoBehaviour 
 {
 	public AudioClip clip;

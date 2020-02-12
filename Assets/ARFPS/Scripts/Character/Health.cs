@@ -14,7 +14,10 @@ namespace ARFPS
 
         [SerializeField] EventValue m_HealthValue = new EventValue();
 
-        public int Value { get { return (int)m_HealthValue.m_Value; } }
+        public int Value {
+            get { return (int)m_HealthValue.m_Value; }
+            set { m_HealthValue.m_Value = value; }
+        }
         //public int MaxHealth { get { return m_MaxHealth; } set { m_MaxHealth = value; } }
         //public float HealthPercent { get { return ((float)Value / m_MaxHealth) * 100; } }
         public bool IsAlive { get { return (m_HealthValue.m_Value > 0) ? true : false; } }

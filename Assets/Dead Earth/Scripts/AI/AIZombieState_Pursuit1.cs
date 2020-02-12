@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
+using DeadWave;
 // -----------------------------------------------------------------
 // Class	: AIZombieState_Pursuit1
 // Desc		: A Zombie state used for pursuing a target

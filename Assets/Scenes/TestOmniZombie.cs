@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using BzKovSoft.ActiveRagdoll;
 using UnityEngine;
 
+using DeadWave;
+
 public class TestOmniZombie : MonoBehaviour
 {
 	public int _seeking = 0;

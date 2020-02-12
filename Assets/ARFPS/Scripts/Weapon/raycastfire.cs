@@ -8,6 +8,13 @@ namespace ARFPS
         public float force = 500f;
         public float damage = 50f;
         public float range = 100f;
+        public float headShotMultiplier = 2.0f;
+
+        [Tooltip("How damage is diluted over the range of the weapon.")]
+        [SerializeField] protected AnimationCurve _damageAttenuation = new AnimationCurve();
+
+        [Tooltip("How force is diluted over the range of the weapon.")]
+        [SerializeField] protected AnimationCurve _forceAttenuation = new AnimationCurve();
 
         public LayerMask mask;
         public int projectilecount = 1;
@@ -22,8 +29,34 @@ namespace ARFPS
         public GameObject impactglass;
         public GameObject impactdust;
 
-
         public GameObject impactmeleenormal;
+
+        // --------------------------------------------------------------------------------------------
+        // Name :   GetAttenuatedDamage
+        // Desc :   Given a distance in meters and a body part string ("Head" or "Body") will return
+        //          the damage that weapon does to that body part 
+        // --------------------------------------------------------------------------------------------
+        public int GetAttentuatedDamage(string bodyPart, float distance)
+        {
+            float normalizedDistance = Mathf.Clamp(distance / range, 0.0f, 1.0f);
+            if (bodyPart.Equals("Head"))
+                return (int)(_damageAttenuation.Evaluate(normalizedDistance) * (damage * headShotMultiplier));
+            else
+                return (int)(_damageAttenuation.Evaluate(normalizedDistance) * damage);
+
+        }
+
+        // ---------------------------------------------------------------------------------------------
+        // Name :   GetAttenuatedForce
+        // Desc :   Given a distance to a target return the amount of force that will be recieved 
+        //          from this weapon at this distance
+        // ---------------------------------------------------------------------------------------------
+        public float GetAttentuatedForce(float distance)
+        {
+            if (force == 0.0f) return 0.0f;
+            else
+                return _forceAttenuation.Evaluate(Mathf.Clamp(distance / range, 0.0f, 1.0f)) * force;
+        }
 
         private void Update()
         {
@@ -34,7 +67,6 @@ namespace ARFPS
         public void fireMelee()
         {
             Vector3 fwrd = transform.forward;
-
 
             Ray ray = new Ray(transform.position, fwrd);
             RaycastHit hit = new RaycastHit();
@@ -117,7 +149,8 @@ namespace ARFPS
 
             if (Physics.Raycast(ray, out hit, range, mask))
             {
-                Debug.Log("hit !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
+                Debug.Log("[hit] !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
+
                 if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(force * fwrd, hit.point);
 
                 // GameObject line;
@@ -129,10 +162,12 @@ namespace ARFPS
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
                 if (damageHandler)
                 {
-                    //Debug.Log("damageHander: " + hit.transform.name + ", " + hit.collider.name);
+                    float damage = GetAttentuatedDamage(hit.rigidbody.tag, hit.distance);
+                    Vector3 _force  = ray.direction * GetAttentuatedForce(hit.distance);
+                    Debug.Log("[fire]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
-                        (shooter: shooter, damge: damage, hit: hit, pos: transform.position, rot: transform.rotation,
+                        (shooter, damge: damage, force: _force, hit,  pos: transform.position, rot: transform.rotation,
                             dir: ray.direction));
                 }
                 else
