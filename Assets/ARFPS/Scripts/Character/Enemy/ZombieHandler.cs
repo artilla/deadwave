@@ -4,6 +4,7 @@ using Random = UnityEngine.Random;
 using SkinnedDecals;
 using com.ootii.Messages;
 using DeadWave;
+using Ungamed.Dismember;
 
 namespace ARFPS {
     public class ZombieHandler : EnemyHandler
@@ -28,33 +29,7 @@ namespace ARFPS {
         public float forceAmount = 0f;
 
         private AIStateMachine _stateMachine;
-        
-        [Header("Animator")]
-        public int _seeking = 0;
-        public bool _feeding = false;
-        public bool _crawling = false;
-        public int _attackType = 0;
-        public float _speed = 0.0f;
-        public float _isScreaming = 0.0f;
-
-        // Hashes
-        private int _speedHash = Animator.StringToHash("Speed");
-        private int _seekingHash = Animator.StringToHash("Seeking");
-        private int _feedingHash = Animator.StringToHash("Feeding");
-        private int _attackHash = Animator.StringToHash("Attack");
-        private int _crawlingHash = Animator.StringToHash("Crawling");
-        private int _screamingHash = Animator.StringToHash("Screaming");
-        private int _screamHash = Animator.StringToHash("Scream");
-        private int _hitTriggerHash = Animator.StringToHash("Hit");
-        private int _hitTypeHash = Animator.StringToHash("HitType");
-        private int _lowerBodyDamageHash = Animator.StringToHash("Lower Body Damage");
-        private int _upperBodyDamageHash = Animator.StringToHash("Upper Body Damage");
-        private int _reanimateFromBackHash = Animator.StringToHash("Reanimate From Back");
-        private int _reanimateFromFrontHash = Animator.StringToHash("Reanimate From Front");
-        private int _stateHash = Animator.StringToHash("State");
-        private int _upperBodyLayer = -1;
-        private int _lowerBodyLayer = -1;
-
+        private DismemberManager _dismanager;
         #region Monobehavior
         protected override void Awake()
         {
@@ -62,20 +37,7 @@ namespace ARFPS {
             base.Awake();
             _stateMachine = GetComponent<AIStateMachine>();
             _sds = GetComponent<SkinnedDecalSystem>();
-            _animator.SetTrigger("Reanimate From Front");
-            _animator.SetBool("Crawling", false);
-
-            //if( _crawling )
-            //{
-            //    Debug.Log("[Ani] _crawling: " + _crawling);
-            //    _animator.SetBool(_crawlingHash, true);
-            //} else
-            //{
-            //    _animator.SetInteger("Birth", Random.Range(0, 3));
-            //    _crawling = Random.value < 0.5f;
-            //    _speed = Random.Range(0.0f, 1.0f);
-            //    //_animator.SetFloat(_speedHash, _speed);
-            //}
+            _dismanager = GetComponent<DismemberManager>();
         }
 
         // Use this for initialization
@@ -218,11 +180,11 @@ namespace ARFPS {
             //    }
             //    //lastHitAnimationTime = Time.time;
             //}
-            //GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
-            //if (limbScript)
-            //{
-            //    limbScript.Damage(damageAmount, direction * forceAmount, canDismember);
-            //}
+            GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
+            if (limbScript)
+            {
+                limbScript.Damage(damageAmount, direction * forceAmount, canDismember);
+            }
         }
 
         protected override void BloodEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {

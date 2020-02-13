@@ -103,27 +103,16 @@ namespace ARZombieShooter
         /// </summary>
         public void Update()
         {
-            Handler();
-        }
-
-        #endregion
-
-        #region Privates for MonoBehaviour
-        /// <summary>
-        /// Enabled/Disabled menu and HUD by keycode action
-        /// </summary>
-        protected void Handler()
-        {
-            if (Input.GetButtonDown("Pause"))
-            {
-                if( state == State.Paused )
-                {
-                    Unpause();
-                } else
-                {
-                    Pause();
-                }
-            }
+            //if (Input.GetButtonDown("Pause"))
+            //{
+            //    if( state == State.Paused )
+            //    {
+            //        Unpause();
+            //    } else
+            //    {
+            //        Pause();
+            //    }
+            //}
 
             // for test
             if (Input.GetKeyDown(KeyCode.Z))
@@ -142,6 +131,10 @@ namespace ARZombieShooter
             //    if (pauseGame) Time.timeScale = (isActive) ? 0 : 1;
             //}
         }
+
+        #endregion
+
+        #region Privates for MonoBehaviour
         #endregion
 
         #region UI Binding Methods

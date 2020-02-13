@@ -308,7 +308,7 @@ namespace ARFPS
             NumberOfEnemies--;
             if (NumberOfEnemies < 0)
             {
-                Debug.LogError("[LEVEL] There should never be a negative number of enemies. Something broke!");
+                Debug.Log("[LEVEL] There should never be a negative number of enemies. Something broke!");
                 NumberOfEnemies = 0;
             }
             Debug.Log("DecrementNumberOfEnemies: " + NumberOfEnemies);

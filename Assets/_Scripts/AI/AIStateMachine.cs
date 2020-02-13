@@ -85,6 +85,7 @@ namespace DeadWave
 		protected AITarget _target = new AITarget();
 		protected int _rootPositionRefCount = 0;
 		protected int _rootRotationRefCount = 0;
+		protected List<(int, int)> _animatiorRootMotion = new List<(int, int)>();
 		protected bool _isTargetReached = false;
 		protected List<Rigidbody> _bodyParts = new List<Rigidbody>();
 		protected int _aiBodyPartLayer = -1;
