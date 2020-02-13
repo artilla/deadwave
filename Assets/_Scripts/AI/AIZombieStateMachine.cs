@@ -67,6 +67,7 @@ namespace DeadWave
 
 		// Components
 		private Health _health;
+		private Dispatcher _dispatcher;
 
 		public ZombieGenericEvent OnTakenDamage = new ZombieGenericEvent();
 		public ZombieGenericEvent OnRagdoll = new ZombieGenericEvent();
@@ -197,6 +198,7 @@ namespace DeadWave
         {
 			base.Awake();
 			_health = GetComponent<Health>();
+			_dispatcher = GetComponent<Dispatcher>();
         }
 
 		protected override void Start()
@@ -296,10 +298,10 @@ namespace DeadWave
 					_animator.SetLayerWeight(_upperBodyLayer, (_upperBodyDamage > _upperBodyThreshold && _lowerBodyDamage < _crawlThreshold) ? 1.0f : 0.0f);
 				}
 
-				_animator.SetBool(_crawlingHash, isCrawling);
-				_animator.SetInteger(_lowerBodyDamageHash, _lowerBodyDamage);
-				_animator.SetInteger(_upperBodyDamageHash, _upperBodyDamage);
-				_animator.SetBool(_lowerBodyDamagedHash, (_lowerBodyDamage > _limpThreshold && _lowerBodyDamage < _crawlThreshold) ? true : false);
+				_animator.SetBool   (_crawlingHash,         isCrawling);
+				_animator.SetInteger(_lowerBodyDamageHash,  _lowerBodyDamage);
+				_animator.SetInteger(_upperBodyDamageHash,  _upperBodyDamage);
+				_animator.SetBool   (_lowerBodyDamagedHash, (_lowerBodyDamage > _limpThreshold && _lowerBodyDamage < _crawlThreshold) ? true : false);
 
 				if (_lowerBodyDamage > _limpThreshold && _lowerBodyDamage < _crawlThreshold)
 					SetLayerActive("Lower Body", true);
@@ -362,7 +364,6 @@ namespace DeadWave
 					if (hitStrength > 1.0f)
 						bodyPart.AddForce(force, ForceMode.Impulse);
 
-
 					if (bodyPart.CompareTag("Head"))
 					{
 						_health.Value = (Mathf.Max(_health.Value - damage, 0));
@@ -398,14 +399,13 @@ namespace DeadWave
 							OnDeath.Invoke(this);
 					}
 				}
-
 				return;
 			}
 
 			// Get local space position of attacker
 			Vector3 attackerLocPos = transform.InverseTransformPoint(enemyHandler.transform.position);
 
-			bool shouldRagdoll = false; // (hitStrength > 1.0f);
+			bool shouldRagdoll = (hitStrength > 1.0f);
 
 			Debug.Log("[hit] hitStrength: " + hitStrength + ", health: "  + _health.Value);
 			if (bodyPart != null)
@@ -454,7 +454,7 @@ namespace DeadWave
 						hitType = 2;
 				}
 				else
-				if (bodyPart.CompareTag("Arm") || bodyPart.CompareTag("Body"))
+				if (bodyPart.gameObject.CompareTag("Arm") || bodyPart.gameObject.CompareTag("Body"))
 				{
 					if (angle < -20 || hitDirection == -1) hitType = 4;
 					else
@@ -469,7 +469,6 @@ namespace DeadWave
 					_animator.SetInteger(_hitTypeHash, hitType);
 					_animator.SetTrigger(_hitTriggerHash);
 				}
-
 
 				OnTakenDamage.Invoke(this);
 

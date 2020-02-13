@@ -63,40 +63,15 @@ namespace ARFPS {
             Debug.Log("[hit] OnHit: " + o.damage + ", tag:" + o.hit.transform.tag + ", " + o.hit.collider.tag + ", health: " + _health.Value);
             if (IsDead())
                 return;
-            if (_stateMachine)
-            {
+            if (_stateMachine) {
                 _stateMachine.TakeDamage(o.hit.point, o.force, (int)o.damage, o.hit.rigidbody,  this);
-            } else
-            {
+            } else {
                 _health.ApplyDamage(o.damage);
             }
-            if (o.hit.collider.tag == "Head" )
-            {
-                if (headshotClip != null)
-                {
-                    //_audioSource.Stop();
-                    //_audioSource.clip = headshotClip;
-                    _audioSource.PlayOneShot(headshotClip);
-                }
 
-                if (headshotEffect != null)
-                {
-                    GameObject effect = Instantiate(headshotEffect, o.hit.point, new Quaternion()) as GameObject;
-                    effect.transform.rotation = Quaternion.LookRotation(o.hit.normal);
-                    effect.transform.parent = o.hit.transform.parent;
-                    var childs = effect.GetComponentsInChildren<Transform>();
-                    foreach (var child in childs)
-                    {
-                        child.gameObject.SetActive(false);
-                        child.gameObject.SetActive(true);
-                    }
-                    //Destroy(effect, 0.5f);
-                }
-                //_health.ApplyDamage(_health.Value);
-                //o.dispatcher.Dispatch("OnEnemyKilled", (object)(this.type, this.score + this.headshotScore));
-                //this.HandleDead();
-            } else
-            {
+            if (o.hit.transform.CompareTag("Head") ) {
+                HandleHeadShot(o.hit);
+            } else {
                 HitEffect(o.hit, o.origin, o.rot, o.direction);
             }
 
@@ -121,65 +96,37 @@ namespace ARFPS {
         }
         #endregion
 
-        IEnumerator ExplodeObject(GameObject go) {
-            yield return new WaitForSeconds(1);
-            //if (ExploderSingleton.ExploderInstance != null)
-            //{
-            //    ExploderSingleton.ExploderInstance.ExplodeObject(go);
-            //}
-        }
-
-        IEnumerator PlaySoundRandomly()
+        public void HandleHeadShot(RaycastHit hit)
         {
-            bool canPlay = true;
-            while (canPlay && _health.IsAlive)
+            if (headshotClip != null)
             {
-                yield return new WaitForSeconds(Random.Range(5f, 10f));
-                Debug.Log("PlaySoundRandomly: !!!!! " + _health.IsAlive);
-                if (gameObject != null && gameObject.activeSelf && _health.IsAlive)
-                {
-                    if (!_audioSource.isPlaying && !_animator.GetCurrentAnimatorStateInfo(0).IsName("attack"))
-                    {
-                        PlaySFX(States.walk);
-                    }
-                }
-                else
-                {
-                    canPlay = false;
-                }
+                //_audioSource.Stop();
+                //_audioSource.clip = headshotClip;
+                _audioSource.PlayOneShot(headshotClip);
+            }
 
+            if (headshotEffect != null)
+            {
+                GameObject effect = Instantiate(headshotEffect, hit.point, new Quaternion()) as GameObject;
+                effect.transform.rotation = Quaternion.LookRotation(hit.normal);
+                effect.transform.parent = hit.transform.parent;
+                var childs = effect.GetComponentsInChildren<Transform>();
+                foreach (var child in childs)
+                {
+                    child.gameObject.SetActive(false);
+                    child.gameObject.SetActive(true);
+                }
+                //Destroy(effect, 0.5f);
             }
         }
 
         private float lastHitAnimationTime = 0f;
         private float HitAnimationTimeGap = 0.5f;
-
+        // 3가지 효과:  Blood Splitter / Decal / Dismembering 
         protected override void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
             Debug.Log("hit.transform.tag: " + hit.transform.tag);
             //PlaySFX(States.hit);
             BloodEffect(hit, origin, rot, direction);
-            //if ((Time.time - lastHitAnimationTime) >= HitAnimationTimeGap)
-            //{
-            //    Debug.Log("Set Hit");
-
-            //    if (hit.transform.tag == "Body")
-            //    {
-            //        _animator.SetTrigger("HitBody");
-            //    } else if (hit.transform.tag == "Head")
-            //    {
-            //        _animator.SetTrigger("HitHead");
-            //    } else
-            //    {
-            //        _animator.SetTrigger("Hit");
-            //    }
-            //    lastHitAnimationTime = Time.time;
-            //} else
-            //{
-            //    {
-            //        _animator.SetTrigger("Hit2");
-            //    }
-            //    //lastHitAnimationTime = Time.time;
-            //}
             GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
             if (limbScript)
             {
@@ -230,6 +177,37 @@ namespace ARFPS {
         public override void Initialize()
         {
 
+        }
+
+        IEnumerator ExplodeObject(GameObject go)
+        {
+            yield return new WaitForSeconds(1);
+            //if (ExploderSingleton.ExploderInstance != null)
+            //{
+            //    ExploderSingleton.ExploderInstance.ExplodeObject(go);
+            //}
+        }
+
+        IEnumerator PlaySoundRandomly()
+        {
+            bool canPlay = true;
+            while (canPlay && _health.IsAlive)
+            {
+                yield return new WaitForSeconds(Random.Range(5f, 10f));
+                Debug.Log("PlaySoundRandomly: !!!!! " + _health.IsAlive);
+                if (gameObject != null && gameObject.activeSelf && _health.IsAlive)
+                {
+                    if (!_audioSource.isPlaying && !_animator.GetCurrentAnimatorStateInfo(0).IsName("attack"))
+                    {
+                        PlaySFX(States.walk);
+                    }
+                }
+                else
+                {
+                    canPlay = false;
+                }
+
+            }
         }
     }
 

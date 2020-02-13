@@ -39,6 +39,9 @@ namespace ARFPS
         public int GetAttentuatedDamage(string bodyPart, float distance)
         {
             float normalizedDistance = Mathf.Clamp(distance / range, 0.0f, 1.0f);
+
+            Debug.Log("[hit] distance: " + distance + ", range: " + range + ", normalizedDistance: " + normalizedDistance);
+
             if (bodyPart.Equals("Head"))
                 return (int)(_damageAttenuation.Evaluate(normalizedDistance) * (damage * headShotMultiplier));
             else
@@ -151,20 +154,19 @@ namespace ARFPS
             {
                 Debug.Log("[hit] !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
 
-                if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(force * fwrd, hit.point);
-
                 // GameObject line;
                 // line = Instantiate(lineprefab, transform.position, transform.rotation) as GameObject;
                 // LineRenderer linerender = line.GetComponent<LineRenderer>();
                 // linerender.SetPosition(0, currentmuzzle.transform.position);
                 // linerender.SetPosition(1, hit.point);
 
+                //if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(force * fwrd, hit.point);
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
                 if (damageHandler)
                 {
                     float damage = GetAttentuatedDamage(hit.rigidbody.tag, hit.distance);
                     Vector3 _force  = ray.direction * GetAttentuatedForce(hit.distance);
-                    Debug.Log("[fire]: _force: " + _force + ", damage: " + damage);
+                    Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
                         (shooter, damge: damage, force: _force, hit,  pos: transform.position, rot: transform.rotation,
