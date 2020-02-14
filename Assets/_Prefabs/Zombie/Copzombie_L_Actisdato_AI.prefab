@@ -3554,6 +3554,17 @@ PrefabInstance:
       propertyPath: m_WarningMessage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3694069848529170184, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: headshotEffect
+      value: 
+      objectReference: {fileID: 1698979638433960, guid: 35f735ea8ab99424893b817d677b094d,
+        type: 3}
+    - target: {fileID: 3694069848529170184, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: headshotClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1f9bc96f2dca646af9ea36f15d5c73c7, type: 3}
     - target: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_LocalPosition.x

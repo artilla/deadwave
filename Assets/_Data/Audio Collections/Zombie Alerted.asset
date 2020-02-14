@@ -18,4 +18,4 @@ MonoBehaviour:
   _priority: 128
   _audioClipBanks:
   - Clips:
-    - {fileID: 8300000, guid: bc3645738f153b24cbd5564738f35ead, type: 3}
+    - {fileID: 8300000, guid: a156cc5851bea4b4a87df904c9939393, type: 3}

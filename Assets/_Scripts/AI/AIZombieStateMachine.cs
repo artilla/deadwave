@@ -318,7 +318,7 @@ namespace DeadWave
 
 		public override void TakeDamage(Vector3 position, Vector3 force, int damage, Rigidbody bodyPart, EnemyHandler enemyHandler, int hitDirection = 0)
 		{
-			Debug.Log("[hit] [TakeDamage] health: " + _health.Value);
+			Debug.Log("[hit] [TakeDamage] bodyPart.tag: " + bodyPart.tag + ", health: " + _health.Value);
 			//if (GameSceneManager.instance!=null && GameSceneManager.instance.bloodParticles!=null)
 			//{
 			//	ParticleSystem sys  = GameSceneManager.instance.bloodParticles;
@@ -369,7 +369,7 @@ namespace DeadWave
 						_health.Value = (Mathf.Max(_health.Value - damage, 0));
 					}
 					else
-					if (bodyPart.CompareTag("Arm") || bodyPart.CompareTag("Body"))
+					if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") || 
 					{
 						_upperBodyDamage += damage;
 					}
@@ -405,8 +405,9 @@ namespace DeadWave
 			// Get local space position of attacker
 			Vector3 attackerLocPos = transform.InverseTransformPoint(enemyHandler.transform.position);
 
-			bool shouldRagdoll = (hitStrength > 1.0f);
+			bool shouldRagdoll = (hitStrength > 100.0f);
 
+			Debug.Log("[hit] _upperBodyDamage: " + _upperBodyDamage + ", _lowerBodyDamage: " + _lowerBodyDamage);
 			Debug.Log("[hit] hitStrength: " + hitStrength + ", health: "  + _health.Value);
 			if (bodyPart != null)
 			{
@@ -416,7 +417,7 @@ namespace DeadWave
                     if (_health.Value == 0) shouldRagdoll = true;
                 }
 				else
-				if (bodyPart.CompareTag("Arm") || bodyPart.CompareTag("Body"))
+				if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") ||
 				{
 					_upperBodyDamage += damage;
 					UpdateAnimatorDamage();
@@ -426,7 +427,7 @@ namespace DeadWave
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();
-					shouldRagdoll = true;
+					//shouldRagdoll = true;
 				}
 
 				//_health.Value = Mathf.Max(_health.Value - damage, 0);
@@ -454,7 +455,7 @@ namespace DeadWave
 						hitType = 2;
 				}
 				else
-				if (bodyPart.gameObject.CompareTag("Arm") || bodyPart.gameObject.CompareTag("Body"))
+				if (bodyPart.gameObject.CompareTag("Body")) // bodyPart.gameObject.CompareTag("Arm") || 
 				{
 					if (angle < -20 || hitDirection == -1) hitType = 4;
 					else

@@ -18,7 +18,7 @@ MonoBehaviour:
   _priority: 128
   _audioClipBanks:
   - Clips:
-    - {fileID: 8300000, guid: 6f1a493df729a8a4e9c93b78a5aebfbb, type: 3}
-    - {fileID: 8300000, guid: 83141ee7827f7ee41833062a7403a079, type: 3}
-    - {fileID: 8300000, guid: 83df139cf7707cb4a8841afecdc3702b, type: 3}
-    - {fileID: 8300000, guid: 510a2c4f772fccc4a8038bb8b44b57c9, type: 3}
+    - {fileID: 8300000, guid: eeb6f227d87004a7a814e65d25cfcf6b, type: 3}
+    - {fileID: 8300000, guid: 38b951ad5efa74b088c7ef21cd388c96, type: 3}
+    - {fileID: 8300000, guid: 29ecbc602ab70496897c52f369a8d2db, type: 3}
+    - {fileID: 8300000, guid: 9de3caec0e24445d8b7d9a3e5664382c, type: 3}

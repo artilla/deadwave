@@ -58,7 +58,12 @@ namespace DeadWave
 			{
 				return AIStateType.Attack;
 			}
-			
+
+			if (Input.GetKeyDown(KeyCode.C))
+			{
+				_zombieStateMachine.speed = 3f;
+			}
+
 			// No state machine then bail
 			if (_zombieStateMachine == null)
 				return AIStateType.Idle;

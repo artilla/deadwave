@@ -151757,7 +151757,7 @@ PrefabInstance:
     - target: {fileID: 2535724525118607960, guid: 36b736d9a250c40cd91339ea73e7275f,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 179.99936
       objectReference: {fileID: 0}
     - target: {fileID: 2535741635067936634, guid: 36b736d9a250c40cd91339ea73e7275f,
         type: 3}

@@ -60,19 +60,21 @@ namespace ARFPS {
         #region Dispatcher Methods
         public override void OnHit((Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
         {
-            Debug.Log("[hit] OnHit: " + o.damage + ", tag:" + o.hit.transform.tag + ", " + o.hit.collider.tag + ", health: " + _health.Value);
-            if (IsDead())
+            Debug.Log("[hit] [OnHit] damage: " + o.damage + ", tag:" + o.hit.transform.tag + ", " + o.hit.collider.tag + ", health: " + _health.Value);
+            if ( IsDead() ) { 
                 return;
+            }
+
+            if (o.hit.rigidbody.CompareTag("Head")) {
+                HandleHeadShot(o.hit);
+            } else {
+                HitEffect(o.hit, o.origin, o.rot, o.direction);
+            }
+
             if (_stateMachine) {
                 _stateMachine.TakeDamage(o.hit.point, o.force, (int)o.damage, o.hit.rigidbody,  this);
             } else {
                 _health.ApplyDamage(o.damage);
-            }
-
-            if (o.hit.transform.CompareTag("Head") ) {
-                HandleHeadShot(o.hit);
-            } else {
-                HitEffect(o.hit, o.origin, o.rot, o.direction);
             }
 
             if (!_health.IsAlive && state != States.dead)
@@ -102,7 +104,13 @@ namespace ARFPS {
             {
                 //_audioSource.Stop();
                 //_audioSource.clip = headshotClip;
-                _audioSource.PlayOneShot(headshotClip);
+                //_audioSource.PlayOneShot(headshotClip);
+                AudioManager.instance.PlayOneShotSound("Zombies",
+                                        headshotClip,
+                                        transform.position,
+                                        0.486f,
+                                        1,
+                                        128);
             }
 
             if (headshotEffect != null)
@@ -116,7 +124,7 @@ namespace ARFPS {
                     child.gameObject.SetActive(false);
                     child.gameObject.SetActive(true);
                 }
-                //Destroy(effect, 0.5f);
+                Destroy(effect, 0.5f);
             }
         }
 
@@ -139,11 +147,11 @@ namespace ARFPS {
             GameObject prefab = null;
             if(hit.transform.tag.ToLower().Contains("arm"))
             {
-                Debug.Log("no effect !!!!!");
+                prefab = hitEffect[0];
             }
             else if (hit.transform.CompareTag("Body"))
             {
-                prefab = hitEffect[0];
+                prefab = hitEffect[2];
             }
             else
             {
@@ -162,7 +170,7 @@ namespace ARFPS {
                     child.gameObject.SetActive(false);
                     child.gameObject.SetActive(true);
                 }
-                Destroy(effect, 0.5f);
+                Destroy(effect, 1.0f);
 
 
                 Debug.Log("_sds: " + _sds);

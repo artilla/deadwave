@@ -44,11 +44,11 @@ GameObject:
   - component: {fileID: 7465324075621106963}
   - component: {fileID: 8187070973816196698}
   - component: {fileID: 3267004951103278433}
-  - component: {fileID: 3694069848529170184}
   - component: {fileID: 1268966898020044540}
   - component: {fileID: 620941316932489058}
   - component: {fileID: 992330221218044286}
   - component: {fileID: 7441640849821316025}
+  - component: {fileID: 3694069848529170184}
   - component: {fileID: 6454605858391207862}
   - component: {fileID: 278203033495097007}
   - component: {fileID: 5368777047008488012}
@@ -217,156 +217,10 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
-  m_WarningMessage: '
-
-    Transform ''LeftToeBase'' has been deleted
-
-    Transform ''LeftFoot'' has been deleted
-
-    Transform ''LeftLeg'' has been deleted
-
-    Transform ''LeftUpLeg'' has been deleted
-
-    Transform ''RightToeBase'' has been deleted
-
-    Transform ''RightFoot'' has been deleted
-
-    Transform ''RightLeg'' has been deleted
-
-    Transform ''RightUpLeg'' has been deleted
-
-    Transform ''LeftHandIndex3'' has been deleted
-
-    Transform ''LeftHandIndex2'' has been deleted
-
-    Transform ''LeftHandIndex1'' has been deleted
-
-    Transform ''LeftHandMiddle3'' has been deleted
-
-    Transform ''LeftHandMiddle2'' has been deleted
-
-    Transform ''LeftHandMiddle1'' has been deleted
-
-    Transform ''LeftHandPinky3'' has been deleted
-
-    Transform ''LeftHandPinky2'' has been deleted
-
-    Transform ''LeftHandPinky1'' has been deleted
-
-    Transform ''LeftHandRing3'' has been deleted
-
-    Transform ''LeftHandRing2'' has been deleted
-
-    Transform ''LeftHandRing1'' has been deleted
-
-    Transform ''LeftHandThumb3'' has been deleted
-
-    Transform ''LeftHandThumb2'' has been deleted
-
-    Transform ''LeftHandThumb1'' has been deleted
-
-    Transform ''LeftHand'' has been deleted
-
-    Transform ''LeftForeArm'' has been deleted
-
-    Transform ''LeftArm'' has been deleted
-
-    Transform ''LeftShoulder'' has been deleted
-
-    Transform ''Head'' has been deleted
-
-    Transform ''Neck'' has been deleted
-
-    Transform ''RightHandIndex3'' has been deleted
-
-    Transform ''RightHandIndex2'' has been deleted
-
-    Transform ''RightHandIndex1'' has been deleted
-
-    Transform ''RightHandMiddle3'' has been deleted
-
-    Transform ''RightHandMiddle2'' has been deleted
-
-    Transform ''RightHandMiddle1'' has been deleted
-
-    Transform ''RightHandPinky3'' has been deleted
-
-    Transform ''RightHandPinky2'' has been deleted
-
-    Transform ''RightHandPinky1'' has been deleted
-
-    Transform ''RightHandRing3'' has been deleted
-
-    Transform ''RightHandRing2'' has been deleted
-
-    Transform ''RightHandRing1'' has been deleted
-
-    Transform ''RightHandThumb3'' has been deleted
-
-    Transform ''RightHandThumb2'' has been deleted
-
-    Transform ''RightHandThumb1'' has been deleted
-
-    Transform ''RightHand'' has been deleted
-
-    Transform ''RightForeArm'' has been deleted
-
-    Transform ''RightArm'' has been deleted
-
-    Transform ''RightShoulder'' has been deleted
-
-    Transform ''Spine2'' has been deleted
-
-    Transform ''Spine1'' has been deleted
-
-    Transform ''Spine'' has been deleted
-
-    Transform ''Hips'' has been deleted'
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &3694069848529170184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3730153236744776576}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 097fb3bf466d645909290f22b8c1bc44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  type: 0
-  score: 0
-  demage: 0
-  m_Target: {fileID: 0}
-  state: 0
-  idleTime: 1
-  animControllers: {fileID: 11400000, guid: 681f30ec114c34133b1c607760d3fa2d, type: 2}
-  hitEffect:
-  - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
-  - {fileID: 1176165167328636, guid: 6f5c1fefc5a1904479713463a42c8402, type: 3}
-  sfx: {fileID: 11400000, guid: c6b202f91cb6f467689eb1e7eac8aaef, type: 2}
-  deadEffect: {fileID: 100024, guid: a402a5bf2f94b4c7bac16867370dbe2d, type: 3}
-  headshotEffect: {fileID: 0}
-  headshotClip: {fileID: 0}
-  headshotScore: 5
-  Decal: {fileID: 0}
-  skinnedDecal:
-  - {fileID: 11400000, guid: 9d0dd57a0f27b1c4c94f083f5a603396, type: 2}
-  - {fileID: 11400000, guid: ae7d0cc8172925e478aec02726bde84f, type: 2}
-  - {fileID: 11400000, guid: 82e2189f2ffc3c84892ee0b0946a1430, type: 2}
-  - {fileID: 11400000, guid: bee1e53fa30d524458a64855deb23c0f, type: 2}
-  canDismember: 1
-  damageAmount: 10
-  forceAmount: 0
-  _seeking: 0
-  _feeding: 0
-  _crawling: 0
-  _attackType: 0
-  _speed: 0
-  _isScreaming: 0
 --- !u!114 &1268966898020044540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -441,6 +295,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _ragdollRigid: {fileID: 0}
+--- !u!114 &3694069848529170184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3730153236744776576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097fb3bf466d645909290f22b8c1bc44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 0
+  score: 0
+  demage: 0
+  m_Target: {fileID: 0}
+  state: 0
+  idleTime: 1
+  animControllers: {fileID: 11400000, guid: 681f30ec114c34133b1c607760d3fa2d, type: 2}
+  hitEffect:
+  - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
+  - {fileID: 1176165167328636, guid: 6f5c1fefc5a1904479713463a42c8402, type: 3}
+  sfx: {fileID: 11400000, guid: c6b202f91cb6f467689eb1e7eac8aaef, type: 2}
+  deadEffect: {fileID: 100024, guid: a402a5bf2f94b4c7bac16867370dbe2d, type: 3}
+  headshotEffect: {fileID: 0}
+  headshotClip: {fileID: 0}
+  headshotScore: 5
+  Decal: {fileID: 0}
+  skinnedDecal:
+  - {fileID: 11400000, guid: 9d0dd57a0f27b1c4c94f083f5a603396, type: 2}
+  - {fileID: 11400000, guid: ae7d0cc8172925e478aec02726bde84f, type: 2}
+  - {fileID: 11400000, guid: 82e2189f2ffc3c84892ee0b0946a1430, type: 2}
+  - {fileID: 11400000, guid: bee1e53fa30d524458a64855deb23c0f, type: 2}
+  canDismember: 1
+  damageAmount: 10
+  forceAmount: 0
 --- !u!114 &6454605858391207862
 MonoBehaviour:
   m_ObjectHideFlags: 0

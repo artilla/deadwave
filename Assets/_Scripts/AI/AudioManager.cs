@@ -26,13 +26,13 @@ namespace DeadWave
 	// ------------------------------------------------------------------------------------------
 	public class AudioPoolItem
 	{
-		public GameObject GameObject = null;
-		public Transform Transform = null;
-		public AudioSource AudioSource = null;
-		public float Unimportance = float.MaxValue;
-		public bool Playing = false;
-		public IEnumerator Coroutine = null;
-		public ulong ID = 0;
+		public GameObject   GameObject = null;
+		public Transform    Transform = null;
+		public AudioSource  AudioSource = null;
+		public float        Unimportance = float.MaxValue;
+		public bool         Playing = false;
+		public IEnumerator  Coroutine = null;
+		public ulong        ID = 0;
 	}
 
 
@@ -63,12 +63,12 @@ namespace DeadWave
 		[SerializeField] int _maxSounds = 10;
 
 		// Private Variables
-		Dictionary<string, TrackInfo> _tracks = new Dictionary<string, TrackInfo>();
-		List<AudioPoolItem> _pool = new List<AudioPoolItem>();
-		Dictionary<ulong, AudioPoolItem> _activePool = new Dictionary<ulong, AudioPoolItem>();
-		List<LayeredAudioSource> _layeredAudio = new List<LayeredAudioSource>();
-		ulong _idGiver = 0;
-		Transform _listenerPos = null;
+		Dictionary<string, TrackInfo>       _tracks         = new Dictionary<string, TrackInfo>();
+		List<AudioPoolItem>                 _pool           = new List<AudioPoolItem>();
+		Dictionary<ulong, AudioPoolItem>    _activePool     = new Dictionary<ulong, AudioPoolItem>();
+		List<LayeredAudioSource>            _layeredAudio   = new List<LayeredAudioSource>();
+		ulong       _idGiver = 0;
+		Transform   _listenerPos = null;
 
 
 		void Awake()
@@ -212,7 +212,7 @@ namespace DeadWave
 		// -------------------------------------------------------------------------------
 		protected IEnumerator SetTrackVolumeInternal(string track, float volume, float fadeTime)
 		{
-			float startVolume = 0.0f;
+			float startVolume;
 			float timer = 0.0f;
 			_mixer.GetFloat(track, out startVolume);
 

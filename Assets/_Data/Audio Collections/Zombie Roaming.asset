@@ -18,14 +18,14 @@ MonoBehaviour:
   _priority: 128
   _audioClipBanks:
   - Clips:
-    - {fileID: 8300000, guid: 5c6cdc4957f733242aa81955b9396013, type: 3}
-    - {fileID: 8300000, guid: 7c1b9f45e2f46c643bd0db78e1a3722b, type: 3}
-    - {fileID: 8300000, guid: 1b1c3e075bda2804f9ca905c54a762af, type: 3}
-    - {fileID: 8300000, guid: c88b7b72574c0f14f98fa9c7c0cac4f4, type: 3}
-    - {fileID: 8300000, guid: 9f8306637491a5f4a9e957e188edaccd, type: 3}
-    - {fileID: 8300000, guid: a0088c0e59e597b468ab390973478b9a, type: 3}
-    - {fileID: 8300000, guid: aabb594e36685974e997e2a24233e166, type: 3}
-    - {fileID: 8300000, guid: 145389889eef8b24ab288690f3f39a7a, type: 3}
-    - {fileID: 8300000, guid: fc926446e17bf854c9fd6db912a9be84, type: 3}
-    - {fileID: 8300000, guid: cc232a71c979fbd418441efffb6ff212, type: 3}
-    - {fileID: 8300000, guid: 6f5c5471d73406745baa5342694e363e, type: 3}
+    - {fileID: 8300000, guid: 457935bc384914f4f8585762ea3b00cb, type: 3}
+    - {fileID: 8300000, guid: ee6498f87e09d4bc0adbc9f1b8ff5411, type: 3}
+    - {fileID: 8300000, guid: b6af6447d9f8749238a5fc9760d48aea, type: 3}
+    - {fileID: 8300000, guid: 8c0551f09d7a942b181fc9d6d396657f, type: 3}
+    - {fileID: 8300000, guid: f313eaef291c846b29ddb1185b65d5b4, type: 3}
+    - {fileID: 8300000, guid: 1c78292a432334be8bab9dbd09394fd2, type: 3}
+    - {fileID: 8300000, guid: e00adad59f541416c80377b0e850eb2b, type: 3}
+    - {fileID: 8300000, guid: 4523c4841a3d641f0836b733a305a7f5, type: 3}
+    - {fileID: 8300000, guid: 20fff3bbcee364825b75e1c9d362dc10, type: 3}
+    - {fileID: 8300000, guid: d3345619b19b946788fc8706c5a5f3e5, type: 3}
+    - {fileID: 8300000, guid: 2a8cbaa3e9b1c424baa6e670b925653e, type: 3}
