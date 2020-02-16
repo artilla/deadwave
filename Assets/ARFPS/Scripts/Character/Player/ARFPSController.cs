@@ -91,26 +91,25 @@ namespace ARFPS
         // Fixed update is called in sync with physics
         private void FixedUpdate()
         {
-            //float speed;
-            //Vector2 delta;
-            //GetInput(out delta, out speed);
+            if (!isAR)
+            {
 
-            //Move(delta, speed);
+                float speed;
+                Vector2 delta;
+                GetInput(out delta, out speed);
 
-            //ProgressStepCycle(speed);
+                Move(delta, speed);
+
+                //ProgressStepCycle(speed);
+            }
             //UpdateCameraPosition(speed);
 
             //UpdateCursorLock();
         }
 
-        private void UpdateCursorLock()
-        {
-
-        }
-
         private void Move(Vector2 delta, float speed)
         {
-            //transform.Translate(delta.x * speed * Time.fixedDeltaTime, 0f, delta.y * speed * Time.fixedDeltaTime);
+            transform.Translate(delta.x * speed * Time.fixedDeltaTime, 0f, delta.y * speed * Time.fixedDeltaTime);
         }
 
         private void ProgressStepCycle(float speed)
