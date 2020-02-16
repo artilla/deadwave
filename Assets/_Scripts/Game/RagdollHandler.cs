@@ -20,7 +20,7 @@ public class RagdollHandler : MonoBehaviour
 		if (mainCollider == null)
 			return;
 
-		var colliders = GetComponentsInChildren<Collider>();
+		var colliders = _ragdollRigid.transform.GetComponentsInChildren<Collider>();
 		for (int i = 0; i < colliders.Length; i++)
 		{
 			var collider = colliders[i];

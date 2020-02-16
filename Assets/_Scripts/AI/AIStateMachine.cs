@@ -41,18 +41,18 @@ namespace DeadWave
 		public void Set(AITargetType t, Collider c, Vector3 p, float d)
 		{
 			// Make sure that target is on the nav mesh otherwise AI will throw a bitch fit
-			NavMeshHit navMeshHit;
-			if (NavMesh.SamplePosition(p, out navMeshHit, 5.0f, NavMesh.AllAreas))
-			{
-				_position = navMeshHit.position;
-			}
-			else
-			{
-				Clear();
-				return;
-			}
+			//NavMeshHit navMeshHit;
+			//if (NavMesh.SamplePosition(p, out navMeshHit, 5.0f, NavMesh.AllAreas))
+			//{
+			//	_position = navMeshHit.position;
+			//}
+			//else
+			//{
+			//	Clear();
+			//	return;
+			//}
 
-
+			_position = p;
 			_type = t;
 			_collider = c;
 			_distance = d;

@@ -67,7 +67,7 @@ namespace DeadWave
 				AITargetType curType = _zombieStateMachine.VisualThreat.type;
 
 				// Is the collider that has entered our sensor a player
-				if (other.CompareTag("Player"))
+				if (other.transform.root.CompareTag("Player"))
 				{
 					// Get distance from the sensor origin to the collider
 					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.position);
@@ -86,19 +86,19 @@ namespace DeadWave
 						}
 					}
 				}
-				else
-				if (other.CompareTag("Flash Light") && curType != AITargetType.Visual_Player)
-				{
+				//else
+				//if (other.CompareTag("Flash Light") && curType != AITargetType.Visual_Player)
+				//{
 
-					BoxCollider flashLightTrigger = (BoxCollider)other;
-					float distanceToThreat = Vector3.Distance(_zombieStateMachine.sensorPosition, flashLightTrigger.transform.position);
-					float zSize = flashLightTrigger.size.z * flashLightTrigger.transform.lossyScale.z;
-					float aggrFactor = distanceToThreat / zSize;
-					if (aggrFactor <= _zombieStateMachine.sight && aggrFactor <= _zombieStateMachine.intelligence)
-					{
-						_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Light, other, other.transform.position, distanceToThreat);
-					}
-				}
+				//	BoxCollider flashLightTrigger = (BoxCollider)other;
+				//	float distanceToThreat = Vector3.Distance(_zombieStateMachine.sensorPosition, flashLightTrigger.transform.position);
+				//	float zSize = flashLightTrigger.size.z * flashLightTrigger.transform.lossyScale.z;
+				//	float aggrFactor = distanceToThreat / zSize;
+				//	if (aggrFactor <= _zombieStateMachine.sight && aggrFactor <= _zombieStateMachine.intelligence)
+				//	{
+				//		_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Light, other, other.transform.position, distanceToThreat);
+				//	}
+				//}
 				else
 				if (other.CompareTag("AI Sound Emitter"))
 				{
@@ -132,27 +132,27 @@ namespace DeadWave
 						_zombieStateMachine.AudioThreat.Set(AITargetType.Audio, other, soundPos, distanceToThreat);
 					}
 				}
-				else
+				//else
 				// Register the closest visual threat
-				if (other.CompareTag("AI Food") && curType != AITargetType.Visual_Player && curType != AITargetType.Visual_Light &&
-					_zombieStateMachine.satisfaction <= 0.9f && _zombieStateMachine.AudioThreat.type == AITargetType.None)
-				{
-					// How far away is the threat from us
-					float distanceToThreat = Vector3.Distance(other.transform.position, _zombieStateMachine.sensorPosition);
+				//if (other.CompareTag("AI Food") && curType != AITargetType.Visual_Player && curType != AITargetType.Visual_Light &&
+				//	_zombieStateMachine.satisfaction <= 0.9f && _zombieStateMachine.AudioThreat.type == AITargetType.None)
+				//{
+				//	// How far away is the threat from us
+				//	float distanceToThreat = Vector3.Distance(other.transform.position, _zombieStateMachine.sensorPosition);
 
-					// Is this smaller then anything we have previous stored
-					if (distanceToThreat < _zombieStateMachine.VisualThreat.distance)
-					{
-						// If so then check that it is in our FOV and it is within the range of this
-						// AIs sight
-						RaycastHit hitInfo;
-						if (ColliderIsVisible(other, out hitInfo, _visualLayerMask))
-						{
-							// Yep this is our most appealing target so far
-							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Food, other, other.transform.position, distanceToThreat);
-						}
-					}
-				}
+				//	// Is this smaller then anything we have previous stored
+				//	if (distanceToThreat < _zombieStateMachine.VisualThreat.distance)
+				//	{
+				//		// If so then check that it is in our FOV and it is within the range of this
+				//		// AIs sight
+				//		RaycastHit hitInfo;
+				//		if (ColliderIsVisible(other, out hitInfo, _visualLayerMask))
+				//		{
+				//			// Yep this is our most appealing target so far
+				//			_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Food, other, other.transform.position, distanceToThreat);
+				//		}
+				//	}
+				//}
 
 			}
 		}

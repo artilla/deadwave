@@ -22,8 +22,7 @@ public class FP_Lookpad : MonoBehaviour {
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("[Update] dragInput: " + dragInput + ", prevDelta: " + prevDelta);
-        if (Time.deltaTime > 0 )
+        if (Time.deltaTime > Mathf.Epsilon)
         {
             touchInput = (dragInput - prevDelta) / Time.deltaTime;
         } else
@@ -31,7 +30,6 @@ public class FP_Lookpad : MonoBehaviour {
             touchInput = Vector2.zero;
         }
         prevDelta = dragInput;
-        Debug.Log("[Update] " + touchInput + ", " + Time.deltaTime);
     }
 
     //Setup events;
@@ -57,7 +55,6 @@ public class FP_Lookpad : MonoBehaviour {
             var evData = (PointerEventData)data;
             data.Use();
             dragInput = evData.position;
-            Debug.Log("[AddListener] " + dragInput);
         });
 
         eventTrigger.triggers.Add(new EventTrigger.Entry { callback = b, eventID = EventTriggerType.Drag });
@@ -76,7 +73,6 @@ public class FP_Lookpad : MonoBehaviour {
     //Returns drag vector;
     public Vector2 LookInput()
     {
-        Debug.Log("[LookInput] " + touchInput + ", " + Time.deltaTime);
         return touchInput * Time.deltaTime;
     }
 

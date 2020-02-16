@@ -8,20 +8,21 @@ namespace DeadWave
 	{
 		void OnTriggerEnter(Collider col)
 		{
-			//AIStateMachine machine = GameSceneManager.instance.GetAIStateMachine( col.GetInstanceID() );
-			//if (machine)
-			//{
-			//	machine.inMeleeRange = true;
-			//}
-		}
+            AIStateMachine machine =col.transform.root.GetComponent<AIStateMachine>();
+            Debug.Log("[melee] [OnTriggerEnter] " + machine);
+            if (machine)
+            {
+                machine.inMeleeRange = true;
+            }
+        }
 
 		void OnTriggerExit(Collider col)
 		{
-			//AIStateMachine machine = GameSceneManager.instance.GetAIStateMachine( col.GetInstanceID() );
-			//if (machine)
-			//{
-			//	machine.inMeleeRange = false;
-			//}
-		}
+            AIStateMachine machine = col.transform.root.GetComponent<AIStateMachine>();
+            if (machine)
+            {
+                machine.inMeleeRange = false;
+            }
+        }
 	}
 }

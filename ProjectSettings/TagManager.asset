@@ -24,8 +24,8 @@ TagManager:
   - 
   - PostProcessing
   - 
-  - 
-  - 
+  - AI Trigger
+  - AI Entity Trigger
   - 
   - 
   - 
@@ -37,7 +37,7 @@ TagManager:
   - Weapon
   - Enemy
   - Item
-  - 
+  - Player
   - 
   - 
   - 
