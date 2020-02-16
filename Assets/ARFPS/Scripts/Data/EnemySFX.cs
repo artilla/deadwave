@@ -52,11 +52,11 @@ namespace ARFPS
                 case "Idle":
                     return idle[UnityEngine.Random.Range(0, idle.Length)];
                 case "Attack":
-                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                    return idle[UnityEngine.Random.Range(0, attack.Length)];
                 case "Hit":
-                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                    return idle[UnityEngine.Random.Range(0, hit.Length)];
                 case "Dead":
-                    return idle[UnityEngine.Random.Range(0, idle.Length)];
+                    return idle[UnityEngine.Random.Range(0, dead.Length)];
             }
             return null;
         }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 400000}
   - component: {fileID: 13500000}
   - component: {fileID: 11400000}
-  m_Layer: 20
+  m_Layer: 22
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 765a4418776f5413e95a1585ce9d1a5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemType: 0
+  itemType: 1
+  itemValue: 10
+  productId: 
   rotationSpeed: {x: 0, y: 45, z: 0}
   enableUpandDown: 1
   moveSpeed: 0
@@ -76,7 +78,7 @@ GameObject:
   - component: {fileID: 400002}
   - component: {fileID: 3300000}
   - component: {fileID: 2300000}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: lamp_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +156,7 @@ GameObject:
   - component: {fileID: 400004}
   - component: {fileID: 3300002}
   - component: {fileID: 2300002}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: hp
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using ARFPS;
 using ARZombieShooter;
+using DeadWave;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -146,23 +147,23 @@ namespace ARFPS
         public void ChangeState(States state)
         {
             Debug.Log("[ZombieHandler] ChangeState ");
-            switch (state)
-            {
-                case States.arise:
-                    //_animator.SetTrigger("Arise");
-                    _animator.SetFloat("AriseBlend", Random.Range(0, 2));
-                    break;
-                case States.idle:
-                    _animator.SetTrigger("Idle");
-                    break;
-                case States.walk:
-                    _animator.SetTrigger("Walk");
-                    _animator.SetFloat("WalkBlend", Random.Range(0f, 1f));
-                    break;
-                case States.run:
-                    _animator.SetTrigger("Run");
-                    break;
-            }
+            //switch (state)
+            //{
+            //    case States.arise:
+            //        //_animator.SetTrigger("Arise");
+            //        _animator.SetFloat("AriseBlend", Random.Range(0, 2));
+            //        break;
+            //    case States.idle:
+            //        _animator.SetTrigger("Idle");
+            //        break;
+            //    case States.walk:
+            //        _animator.SetTrigger("Walk");
+            //        _animator.SetFloat("WalkBlend", Random.Range(0f, 1f));
+            //        break;
+            //    case States.run:
+            //        _animator.SetTrigger("Run");
+            //        break;
+            //}
         }
 
         public void Attack()
@@ -229,7 +230,7 @@ namespace ARFPS
         {
             Debug.Log("[hit] HandleDead");
             state = States.dead;
-            Destroy(gameObject, 3f);
+            Destroy(transform.root.gameObject, 2f);
             SendMessage("OnLoot");
         }
 
@@ -295,9 +296,16 @@ namespace ARFPS
                 }
                 if( clip != null )
                 {
-                    _audioSource.Stop();
-                    _audioSource.clip = clip;
-                    _audioSource.Play();
+                    //_audioSource.Stop();
+                    //_audioSource.clip = clip;
+                    //_audioSource.Play();
+
+                    AudioManager.instance.PlayOneShotSound("Zombies",
+                        clip,
+                        transform.position,
+                        0.486f,
+                        1,
+                        128);
                 }
             }
         }

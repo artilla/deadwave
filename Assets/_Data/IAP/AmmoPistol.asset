@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AmmoPistol
   m_EditorClassIdentifier: 
   id: ammo_pistol
-  type: 5
-  usage: 10
+  type: 7
+  usage: 40
   refId: pistol
   displayName: Ammo
   description: Ammo

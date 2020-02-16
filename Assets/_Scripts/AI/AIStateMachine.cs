@@ -8,7 +8,7 @@ using UnityEngine.Events;
 namespace DeadWave
 {
 	// Public Enums of the AI System
-	public enum AIStateType { None, Idle, Alerted, Patrol, Attack, Feeding, Pursuit, Dead }
+	public enum AIStateType { None, Idle, Alerted, Patrol, Attack, Feeding, Pursuit, Dead, Rise }
 	public enum AITargetType { None, Waypoint, Visual_Player, Visual_Light, Visual_Food, Audio }
 	public enum AITriggerEventType { Enter, Stay, Exit }
 	public enum AIBoneAlignmentType { XAxis, YAxis, ZAxis, XAxisInverted, YAxisInverted, ZAxisInverted }
@@ -226,8 +226,8 @@ namespace DeadWave
 			if (GameSceneManager.instance != null)
 			{
 				// Register State Machines with Scene Database
-				if (_collider) GameSceneManager.instance.RegisterAIStateMachine(_collider.GetInstanceID(), this);
-				if (_sensorTrigger) GameSceneManager.instance.RegisterAIStateMachine(_sensorTrigger.GetInstanceID(), this);
+				//if (_collider) GameSceneManager.instance.RegisterAIStateMachine(_collider.GetInstanceID(), this);
+				//if (_sensorTrigger) GameSceneManager.instance.RegisterAIStateMachine(_sensorTrigger.GetInstanceID(), this);
 			}
 
 			if (_rootBone != null)
@@ -239,7 +239,7 @@ namespace DeadWave
 					if (bodyPart != null && bodyPart.gameObject.layer == _aiBodyPartLayer)
 					{
 						_bodyParts.Add(bodyPart);
-                        GameSceneManager.instance.RegisterAIStateMachine(bodyPart.GetInstanceID(), this);
+                        //GameSceneManager.instance.RegisterAIStateMachine(bodyPart.GetInstanceID(), this);
                     }
 				}
 			}
@@ -633,7 +633,7 @@ namespace DeadWave
 				_animatiorRootMotion.RemoveAt(_animatiorRootMotion.Count - 1);
 			}
 
-			Debug.Log("Adding Root Motion Request "+rootPosition+"   and    "+rootRotation);
+			//Debug.Log("Adding Root Motion Request "+rootPosition+"   and    "+rootRotation);
 		}
 
 

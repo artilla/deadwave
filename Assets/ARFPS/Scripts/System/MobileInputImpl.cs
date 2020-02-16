@@ -73,7 +73,7 @@ namespace ARFPS
                 //return MoveInput().x;
 
                 inputX = LookInput().x + ShotInput().x;
-                Debug.Log("[GetAxis] inputX: " + inputX);
+                //Debug.Log("[GetAxis] inputX: " + inputX);
                 return inputX;
 
             } else if (v == "Mouse Y")
@@ -81,7 +81,7 @@ namespace ARFPS
                 //return MoveInput().z;
 
                 inputY = LookInput().y + ShotInput().y;
-                Debug.Log("[GetAxis] inputY: " + inputY);
+                //Debug.Log("[GetAxis] inputY: " + inputY);
                 return inputY;
             }
 

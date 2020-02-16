@@ -7,6 +7,7 @@ using DeadWave;
 using Ungamed.Dismember;
 
 namespace ARFPS {
+
     public class ZombieHandler : EnemyHandler
     {
         public GameObject deadEffect;
@@ -30,6 +31,7 @@ namespace ARFPS {
 
         private AIStateMachine _stateMachine;
         private DismemberManager _dismanager;
+
         #region Monobehavior
         protected override void Awake()
         {

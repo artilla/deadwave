@@ -72,6 +72,25 @@ MonoBehaviour:
   - id: 1449149780.29395162
     name: Armory
     items:
+    - id: weapon_bat
+      type: 1
+      refId: 
+      title: Bat
+      description: Bat
+      realPrice: 
+      fetch: 0
+      icon: {fileID: 21300006, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 0
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 2
+      platformFoldout: 0
     - id: pistol
       type: 1
       refId: 

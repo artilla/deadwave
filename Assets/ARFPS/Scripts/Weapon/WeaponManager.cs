@@ -39,13 +39,24 @@ public class WeaponManager: MonoBehaviour {
             Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
             Weapons[i].gameObject.SetActive(false);
         }
-        if (m_PlayerHandler == null)
-        {
+        if (m_PlayerHandler == null) {
             m_PlayerHandler = GetComponent<PlayerHandler>();
         }
-        if (m_Inventory == null)
-        {
+        if (m_Inventory == null) {
             m_Inventory = GetComponent<PlayerInventory>();
+        }
+    }
+
+    public void SelectAvaiableWeapon()
+    {
+        m_Inventory.SortWeapons(Weapons);
+        int index = m_Inventory.GetAvaiableWeaponIndex();
+        if( index != -1 )
+        {
+            SelectWeapon(index);
+        } else
+        {
+            SelectWeapon(0);
         }
     }
 
@@ -56,7 +67,7 @@ public class WeaponManager: MonoBehaviour {
             ItemID weapon = m_Inventory.SelectWeapon(index);
             //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
             WeaponHandler handler = GetWeaponHandler(weapon);
-            print("index: " + index + ", weapon: " + weapon + ", handler:" + handler);
+            print("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
             if (weapon && handler)
             {
                 if (m_WeaponHandler)
@@ -67,7 +78,7 @@ public class WeaponManager: MonoBehaviour {
                 if (handler)
                 {
                     m_WeaponHandler = handler;
-                    // set ammo, weapon 각자가 
+                    // set ammo, weapon 각자가 onStart에서
                     m_WeaponHandler.ActivateTakeOut();
                     m_WeaponHandler.Owner = m_PlayerHandler;
                 }
@@ -85,8 +96,19 @@ public class WeaponManager: MonoBehaviour {
         return Weapons.Find(item => item.m_WeaponID.Id == weapon.Id);
     }
 
-    internal void UpdateCurrentWeaponAmmo(int v)
+    public void UpdateWeaponAmmon(ItemID ammo)
     {
-        m_WeaponHandler.m_Ammo += v;
+        if(ammo.RefId == m_WeaponHandler.m_WeaponID.Id )
+        {
+            m_WeaponHandler.m_Ammo.Set(ammo.Usage);
+        }
+    }
+
+    public void UpdateCurrentWeaponAmmo(int v)
+    {
+        if(m_WeaponHandler.m_Ammo.m_Value != -1 )
+        {
+            m_WeaponHandler.m_Ammo += v;
+        }
     }
 }

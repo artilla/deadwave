@@ -48,7 +48,7 @@ namespace ARFPS
                 xRot = Input.GetAxis("Vertical") * YSensitivity;
             }
 #endif
-            //Debug.Log("yRot" + yRot + ", xRot:" + xRot);
+            Debug.Log("yRot" + yRot + ", xRot:" + xRot);
             m_CharacterTargetRot *= Quaternion.Euler (0f, yRot, 0f);
             m_CameraTargetRot *= Quaternion.Euler (-xRot, 0f, 0f);
 

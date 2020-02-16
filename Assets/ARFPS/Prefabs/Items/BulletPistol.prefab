@@ -46,9 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 765a4418776f5413e95a1585ce9d1a5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemType: 11
+  itemType: 5
   itemValue: 10
-  productId: pistol
+  productId: ammo_pistol
   rotationSpeed: {x: 0, y: 45, z: 0}
   enableUpandDown: 1
   moveSpeed: 0
@@ -121,7 +121,6 @@ MeshRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:

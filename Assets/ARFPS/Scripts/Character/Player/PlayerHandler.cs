@@ -10,23 +10,20 @@ namespace ARFPS
 {
     public class PlayerHandler : Dispatcher
     {
-        public PlayerInventory m_Inventory;         
+        public PlayerInventory              m_Inventory;
         // Weapons under FPSCamera
         //public GameObject[] FPSWeapons;
+        [SerializeField] private AudioClip  m_HitSound;
+        [SerializeField] private AudioClip  m_DeadSound;
 
         private ARFPSController m_FpsController;
         private PlayerInventory m_PlayerInventory;
-        private WeaponManager m_WeaponManager;
-       
-        [SerializeField] private AudioClip m_HitSound;
-        [SerializeField] private AudioClip m_DeadSound;
-
-        private AudioSource m_AudioSource;
+        private WeaponManager   m_WeaponManager;
+        private AudioSource     m_AudioSource;
         //private PainFader m_PainFader;s
-        private Health m_Health;
+        private Health          m_Health;
         // Use this for initialization
-
-        private KillCam m_KillCam;
+        private KillCam         m_KillCam;
 
         private ILevelManager levelManager;
 
@@ -49,13 +46,13 @@ namespace ARFPS
         protected override void Awake()
         {
             base.Awake();
-            m_KillCam = GetComponent<KillCam>();
+            m_KillCam           = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
-            m_Health = GetComponent<Health>();
-            m_AudioSource = GetComponent<AudioSource>();
-            m_FpsController = GetComponent<ARFPSController>();
-            m_PlayerInventory = GetComponent<PlayerInventory>();
-            m_WeaponManager = GetComponent<WeaponManager>();
+            m_Health            = GetComponent<Health>();
+            m_AudioSource       = GetComponent<AudioSource>();
+            m_FpsController     = GetComponent<ARFPSController>();
+            m_PlayerInventory   = GetComponent<PlayerInventory>();
+            m_WeaponManager     = GetComponent<WeaponManager>();
         }
 
         private void Start()
@@ -65,19 +62,17 @@ namespace ARFPS
 
             // inventory update sync?
             // 0가 아니라 primary weapon index로 설정
-            m_WeaponManager.SelectWeapon(0);
+            m_WeaponManager.SelectAvaiableWeapon();
         }
 
         // Update is called once per frame
         void Update()
         {
-            if(m_FpsController.IsPaused )
-            {
+            if(m_FpsController.IsPaused ) {
                 return;
             }
 
-            if( !IsAlive() )
-            {
+            if( !IsAlive() ) {
                 HandleDead();
             }
 
@@ -194,7 +189,11 @@ namespace ARFPS
             if ( o.itemType == ItemType.Hp )
             {
                 GetHealed(o.value);
-            } else if( o.itemType == ItemType.RandomBullets )
+            } else if( o.itemType == ItemType.Gold )
+            {
+                m_PlayerInventory.AddFunds(o.value);
+            }
+            else if (o.itemType == ItemType.RandomBullets)
             {
                 m_Inventory.SetAmmo(o.productId, o.value);
             }
@@ -215,9 +214,13 @@ namespace ARFPS
 
         public string GetRandomBulletId()
         {
-            int rnd = Random.Range(0, m_Inventory.Compartments.Count);
-            ItemID weapon = m_Inventory.Compartments[rnd];
-            return weapon.Id;
+            List<ItemID> weapons = m_Inventory.Compartments.FindAll(t => (t.Type == ItemType.Weapon && t.Usage != -1));
+            int rnd = Random.Range(0, weapons.Count);
+            ItemID weapon = weapons[rnd];
+            if (weapon) {
+                return weapon.Id;
+            }
+            return string.Empty;
         }
 
         public void IncreaseCurrentAmmo()

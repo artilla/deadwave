@@ -31,7 +31,13 @@ public class FP_Button : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        touchInput = (dragInput - prevDelta) / Time.deltaTime;
+        if( Time.deltaTime > 0 )
+        {
+            touchInput = (dragInput - prevDelta) / Time.deltaTime;
+        } else
+        {
+            touchInput = Vector2.zero;
+        }
         prevDelta = dragInput;
 
         if (isPressed)

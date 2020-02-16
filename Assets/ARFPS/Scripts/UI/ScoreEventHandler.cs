@@ -14,30 +14,18 @@ public class ScoreEventHandler : MonoBehaviour
     #region MonoBehaviour
     private void OnEnable()
     {
-        MessageDispatcher.AddListener(eventName, OnHealthUpdated, true);
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        MessageDispatcher.AddListener(eventName, OnScoreUpdated, true);
     }
 
     private void OnDisable()
     {
-        MessageDispatcher.RemoveListener(eventName, OnHealthUpdated, true);
+        MessageDispatcher.RemoveListener(eventName, OnScoreUpdated, true);
     }
     #endregion
 
-    void OnHealthUpdated(IMessage rMessage)
+    void OnScoreUpdated(IMessage rMessage)
     {
-        Debug.Log("OnHealthUpdated" + rMessage.Data);
-        int score = (int)rMessage.Data;
-        scoreText.text = score.ToString();
+        Debug.Log("OnScoreUpdated: " + rMessage.Data);
+        scoreText.text = rMessage.Data.ToString();
     }
 }

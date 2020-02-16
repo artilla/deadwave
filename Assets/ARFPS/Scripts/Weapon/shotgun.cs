@@ -36,9 +36,6 @@ namespace ARFPS
 		private float inaccuracy = 0.02f;
 		public float spreadNormal = 0.08f;
 		public float spreadAim = 0.02f;
-		public float force = 500f;
-		public float damage = 50f;
-		public float range = 100f;
 
 		public float recoil = 5f;
 

@@ -67,64 +67,79 @@ namespace ARFPS
             Debug.DrawRay(transform.position, forward, Color.green);
         }
 
-        public void fireMelee()
+        public void fireMelee(Dispatcher shooter = null)
         {
             Vector3 fwrd = transform.forward;
 
             Ray ray = new Ray(transform.position, fwrd);
             RaycastHit hit = new RaycastHit();
+
             if (Physics.Raycast(ray, out hit, 3f, mask))
             {
-                if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(500 * fwrd, hit.point);
-                hit.transform.SendMessageUpwards("Damage", 100f, SendMessageOptions.DontRequireReceiver);
-                GameObject decal;
-                if (hit.transform.tag == "flesh")
+                Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
+                Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
+                if (damageHandler)
                 {
-                    decal =
-                        Instantiate(impactblood, hit.point,
+                    float damage = GetAttentuatedDamage(hit.transform.tag, hit.distance);
+                    Vector3 _force = ray.direction * GetAttentuatedForce(hit.distance);
+                    Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
+                    //Debug.Break();
+                    damageHandler.Dispatch("OnHit",
+                        (shooter, damge: damage, force: _force, hit, pos: transform.position, rot: transform.rotation,
+                            dir: ray.direction));
+                } else
+                {
+                    if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(500 * fwrd, hit.point);
+                    hit.transform.SendMessageUpwards("Damage", 100f, SendMessageOptions.DontRequireReceiver);
+                    GameObject decal;
+                    if (hit.transform.tag == "flesh")
+                    {
+                        decal =
+                            Instantiate(impactblood, hit.point,
+                                Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
+
+                        decal.transform.parent = hit.transform;
+                    }
+
+                    else if (hit.transform.tag == "Untagged")
+                    {
+                        decal = Instantiate(impactmeleenormal, hit.point,
                             Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
 
-                    decal.transform.parent = hit.transform;
-                }
+                        decal.transform.parent = hit.transform;
+                    }
+                    else if (hit.transform.tag == "dirt")
+                    {
+                        decal =
+                            Instantiate(impactdust, hit.point,
+                                Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
 
-                else if (hit.transform.tag == "Untagged")
-                {
-                    decal = Instantiate(impactmeleenormal, hit.point,
-                        Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
-
-                    decal.transform.parent = hit.transform;
-                }
-                else if (hit.transform.tag == "dirt")
-                {
-                    decal =
-                        Instantiate(impactdust, hit.point,
+                        decal.transform.parent = hit.transform;
+                    }
+                    else if (hit.transform.tag == "concrete")
+                    {
+                        decal = Instantiate(impactconcrete, hit.point,
                             Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
 
-                    decal.transform.parent = hit.transform;
-                }
-                else if (hit.transform.tag == "concrete")
-                {
-                    decal = Instantiate(impactconcrete, hit.point,
-                        Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
+                        decal.transform.parent = hit.transform;
+                    }
 
-                    decal.transform.parent = hit.transform;
-                }
+                    else if (hit.transform.tag == "metal")
 
-                else if (hit.transform.tag == "metal")
+                    {
+                        decal = Instantiate(impactmeleenormal, hit.point,
+                            Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
 
-                {
-                    decal = Instantiate(impactmeleenormal, hit.point,
-                        Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
+                        decal.transform.parent = hit.transform;
+                    }
 
-                    decal.transform.parent = hit.transform;
-                }
+                    else if (hit.transform.tag == "wood")
+                    {
+                        decal = Instantiate(impactmeleenormal, hit.point,
+                            Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
 
-                else if (hit.transform.tag == "wood")
-                {
-                    decal = Instantiate(impactmeleenormal, hit.point,
-                        Quaternion.FromToRotation(-Vector3.forward, hit.normal)) as GameObject;
-
-                    decal.transform.parent = hit.transform;
+                        decal.transform.parent = hit.transform;
+                    }
                 }
             }
         }
@@ -148,8 +163,7 @@ namespace ARFPS
             Vector3 wantedvector = fwrd;
             //wantedvector += Random.Range(-inaccuracy, inaccuracy) * camUp + Random.Range(-inaccuracy, inaccuracy) * camRight;
             Ray ray = new Ray(transform.position, wantedvector);
-            RaycastHit hit = new RaycastHit();
-
+            RaycastHit hit;
             if (Physics.Raycast(ray, out hit, range, mask))
             {
                 Debug.Log("[hit] !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
@@ -162,9 +176,10 @@ namespace ARFPS
 
                 //if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(force * fwrd, hit.point);
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
+                Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
                 if (damageHandler)
                 {
-                    float damage = GetAttentuatedDamage(hit.rigidbody.tag, hit.distance);
+                    float damage = GetAttentuatedDamage(hit.transform.tag, hit.distance);
                     Vector3 _force  = ray.direction * GetAttentuatedForce(hit.distance);
                     Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();

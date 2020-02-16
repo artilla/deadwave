@@ -5,20 +5,25 @@ using UnityEngine;
 using SIS;
 using ARZombieShooter;
 using com.ootii.Messages;
+using LHGame.Core;
 
 namespace ARFPS
 {
     public class PlayerInventory : MonoBehaviour
     {
         [SerializeField] private int space;
+        [SerializeField] private ItemID defaultWeapon;
         [SerializeField] List<ItemID> compartments = new List<ItemID>();
-        public List<ItemID> Ammos;
-        public List<ItemID> Weapons; // equipped weapon
+        public List<ItemID> Ammos = new List<ItemID>();
+        public List<ItemID> Weapons = new List<ItemID>(); // equipped weapon
 
+        public EventValue Funds = new EventValue("PlayerFunds", 0);
         public Action OnWeaponStateChanged;
 
         private int selWeaponIndex = -1;
-        IGameManager gameManager;
+
+        private IGameManager gameManager;
+        private WeaponManager weaponManager;
 
         public bool IsSelect { get; internal set; }
         public List<ItemID> Compartments
@@ -26,15 +31,16 @@ namespace ARFPS
             get { return compartments; }
         }
 
-        private void Awake()
+        void Awake()
         {
             gameManager = Binder<IGameManager>.Bind();
-
+            weaponManager = GetComponent<WeaponManager>();
             // load
             LoadInventory();
 
+            // GetAllPurchased() : purchased 또는 free
             List<string> allPurchased = DBManager.GetAllPurchased(true);
-            Debug.Log("[IAP][Start] allPurchased: " + allPurchased);
+            Debug.Log("[IAP][Awake] allPurchased: " + allPurchased);
             foreach (string item in allPurchased)
             {
                 Debug.Log("[IAP] item: " + item);
@@ -42,12 +48,13 @@ namespace ARFPS
 
             // bullet은 이것으로 얻어 올 수 없기 때문에 save를 따로 구현 해야한다.
             List<string> selected = DBManager.GetSelectedGroup("Armory");
-            List<IAPObject> armory = IAPManager.GetPurchasedIAPObjectsInGroup("Armory");
-            List<ItemID> weapons = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
-            foreach (IAPObject item in armory)
+            List<IAPObject> armoryInShop = IAPManager.GetPurchasedIAPObjectsInGroup("Armory");
+            List<ItemID> weaponsInDB = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
+            // purchased weapons을 db에서 확인하고 compartments/weapon에 추가
+            foreach (IAPObject item in armoryInShop)
             {
                 Debug.Log("[IAP] item: " + item);
-                ItemID weaponID = weapons.Find(t => t.Id.Equals(item.id));
+                ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.id));
                 Debug.Log("[IAP] item weaponID: " + weaponID);
                 if (weaponID)
                 {
@@ -61,16 +68,17 @@ namespace ARFPS
             }
 
             List<(string, int)> list = DBManager.GetAllPlayerData();
-            List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+            List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
             foreach (var item in list)
             {
                 Debug.Log("[IAP] item: " + item);
-                ItemID ammoID = ammos.Find(t => t.Id.Equals(item.Item1));
+                ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Item1));
                 Debug.Log("[IAP] item ammoID: " + ammoID);
                 if (ammoID)
                 {
                     var temp = compartments.Find(t => t.Id == item.Item1);
-                    if( temp == null )
+                    Debug.Log("[IAP] ready in compartments : " + ammoID);
+                    if ( temp == null )
                     {
                         ammoID.Usage = item.Item2;
                         compartments.Add(ammoID);
@@ -82,59 +90,65 @@ namespace ARFPS
                     DBManager.RemovePlayerData(item.Item1);
                 }
             }
+
+            Funds.m_Value = DBManager.GetFunds("coins");
+
             SaveInventory();
-        }
-
-        private void LoadInventory()
-        {
-            Debug.Log("[Inventory] Load");
-            try
-            {
-                compartments = ES3.Load<List<ItemID>>("PlayerInventory");
-                List<ItemID> weapons = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
-                List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
-                foreach (var item in compartments)
-                {
-                    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
-                    ItemID weaponID = weapons.Find(t => t.Id.Equals(item.Id));
-                    if (weaponID)
-                    {
-                        Weapons.Add(weaponID);
-                    }
-                    else
-                    {
-                        ItemID ammoID = ammos.Find(t => t.Id.Equals(item.Id));
-                        if (ammoID)
-                        {
-                            Ammos.Add(item);
-                        }
-                    }
-                }
-            } catch(Exception e)
-            {
-                Debug.Log(e);
-            }
-        }
-
-        private void SaveInventory()
-        {
-            Debug.Log("[Inventory] Save");
-            foreach (var item in compartments)
-            {
-                Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
-            }
-            ES3.Save<List<ItemID>>("PlayerInventory", compartments);
         }
 
         void Start()
         {
+            Funds.Update();
+        }
+
+        public void SortWeapons(List<WeaponHandler> weaponHandlers)
+        {
+            for (int i = 0; i < (Weapons.Count - 1); i++)
+            {
+                ItemID item1 = Weapons[i];
+                WeaponHandler handler1 = weaponHandlers.Find(t => t.m_WeaponID.Id == item1.Id);
+                ItemID item2 = Weapons[i+1];
+                WeaponHandler handler2 = weaponHandlers.Find(t => t.m_WeaponID.Id == item2.Id);
+                if( handler1.damage > handler2.damage )
+                {
+                    Weapons[i] = item2;
+                    Weapons[i + 1] = item1;
+                }
+            }
+            Debug.Log("[Inventory] sort : " + Weapons);
+            foreach (var item in Weapons)
+            {
+                Debug.Log("[Inventory] item : " + item);
+            }
+        }
+
+        public void SetDefaultWeapon()
+        {
+            if( defaultWeapon )
+            {
+                ItemID item = compartments.Find(t => t.Id.Equals(defaultWeapon.Id));
+                if( !item )
+                {
+                    compartments.Add(defaultWeapon);
+                    Weapons.Add(defaultWeapon);
+                }
+            }
 
         }
 
-        // Update is called once per frame
-        void Update()
+        public int GetAvaiableWeaponIndex()
         {
-
+            int index = -1;
+            for( int i = 0; i < Weapons.Count; i++)
+            {
+                ItemID weapon = Weapons[i];
+                if( GetWeaponAmmo(weapon.Id) > 0 )
+                {
+                    index = i;
+                }
+            }
+            Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index);
+            return index;
         }
 
         public ItemID SelectWeapon(int index = 0)
@@ -167,16 +181,43 @@ namespace ARFPS
             return 0;
         }
 
+        // ammo id : ammo_xxx
         public void SetAmmo(string productId, float value)
         {
+            Debug.Log("[Inventory] [SetAmmo]: " + productId);
             ItemID ammo = Ammos.Find(t => t.Id.Equals(productId));
-            ammo.Usage += (int)value;
+            if( ammo )
+            {
+                ammo.Usage += (int)value;
+            } else
+            {
+                List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                ammo = ammos.Find(t => t.Id.Equals(productId));
+                Debug.Log("[Inventory] item ammo: " + ammo);
+                if (ammo)
+                {
+                    ammo.Usage = (int)value;
+                    compartments.Add(ammo);
+                    Ammos.Add(ammo);
+                }
+            }
+
             // Notify WeaponManager to Update
             //MessageDispatcher.SendMessage(null, "Weapon", , 0);
+            if (ammo) {
+                weaponManager.UpdateWeaponAmmon(ammo);
+            }
             // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
             //SaveInventory();
         }
 
+        internal void AddFunds(float value)
+        {
+            Funds += value;
+            DBManager.SetFunds("coins", (int)Funds.m_Value);
+        }
+
+        // weapons call this when reloading to update ammo 
         public void UpdateCurrentWeaponAmmo(float value)
         {
             ItemID ammo = Ammos.Find(t => t.RefId.Equals(GetActiveWeapon().Id));
@@ -186,5 +227,56 @@ namespace ARFPS
             }
             //SaveInventory();
         }
+
+        #region Private 
+        private void LoadInventory()
+        {
+            Debug.Log("[Inventory] Load");
+            try
+            {
+                compartments = ES3.Load<List<ItemID>>("PlayerInventory");
+                // Master DB
+                List<ItemID> weaponsInDB = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
+                List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                foreach (var item in compartments)
+                {
+                    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
+                    // if inventory item is weapon, put weapon list
+                    // else ammo, put ammo list for quick search
+                    ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.Id));
+                    if (weaponID)
+                    {
+                        Weapons.Add(weaponID);
+                    }
+                    else
+                    {
+                        ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Id));
+                        if (ammoID)
+                        {
+                            Ammos.Add(item);
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.Log(e);
+            }
+
+            SetDefaultWeapon();
+
+            Debug.Log("[Inventory] compartments: " + compartments + ", Weapons: " + Weapons + ", Ammos: " + Ammos);
+        }
+
+        private void SaveInventory()
+        {
+            Debug.Log("[Inventory] [Save] compartments: " + compartments);
+            foreach (var item in compartments)
+            {
+                Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
+            }
+            ES3.Save<List<ItemID>>("PlayerInventory", compartments);
+        }
+        #endregion
     }
 }

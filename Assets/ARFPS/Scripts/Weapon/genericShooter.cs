@@ -30,9 +30,6 @@ namespace ARFPS
         private float inaccuracy = 0.02f;
         public float spreadNormal = 0.08f;
         public float spreadAim = 0.02f;
-        public float force = 500f;
-        public float damage = 50f;
-        public float range = 100f;
 
         private float recoil;
 
@@ -96,14 +93,6 @@ namespace ARFPS
         void Start()
         {
             Debug.Log("[Start]");
-            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
-            if( m_CurrentAmmo.m_Value == 0 )
-            {
-                m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
-                m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
-
-                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
-            }
             //clipSize = (int)m_CurrentAmmo.m_Value;
 
             nextField = normalFOV;
@@ -251,6 +240,15 @@ namespace ARFPS
         void onstart()
         {
             Debug.Log("[onstart] isreloading: " + isreloading);
+            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+            if (m_CurrentAmmo.m_Value == 0)
+            {
+                m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
+                m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
+
+                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+            }
+
             myanimation.Stop();
             myAudioSource.Stop();
             fireAudioSource.Stop();
@@ -404,11 +402,6 @@ namespace ARFPS
             canaim = true;
             canfire = true;
             grenadethrower.gameObject.SetActive(false);
-        }
-
-        void pickAmmo(int inventoryAmmo)
-        {
-            m_Ammo.m_Value = inventoryAmmo;
         }
 
         IEnumerator setMelee()

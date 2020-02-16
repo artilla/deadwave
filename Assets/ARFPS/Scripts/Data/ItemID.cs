@@ -10,7 +10,7 @@ namespace ARFPS
 
         [SerializeField] private string id = "";
         [SerializeField] private ItemType type;
-        [SerializeField] private int usage;
+        [SerializeField] private int usage; // if -1 no Ammo
         [SerializeField] private string refId;
         [SerializeField] private string displayName;
         [SerializeField] private string description;

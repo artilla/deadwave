@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3946711972939062262}
   - component: {fileID: 613660037169918316}
   - component: {fileID: 1250998418179393112}
+  - component: {fileID: 8548357381636958736}
   m_Layer: 20
   m_Name: ARFPSCamera
   m_TagString: MainCamera
@@ -59,23 +60,23 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.3
   far clip plane: 1000
-  field of view: 65
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 2097463
-  m_RenderingPath: -1
+    m_Bits: 6291511
+  m_RenderingPath: 1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
   m_TargetEye: 3
-  m_HDR: 0
-  m_AllowMSAA: 0
+  m_HDR: 1
+  m_AllowMSAA: 1
   m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
+  m_ForceIntoRT: 1
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
@@ -105,13 +106,49 @@ MonoBehaviour:
   headShotMultiplier: 2
   _damageAttenuation:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0000025390182
+      value: 1.000035
+      inSlope: -0.03715917
+      outSlope: -0.03715917
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 1
+    - serializedVersion: 3
+      time: 1
+      value: 0.00046391785
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   _forceAttenuation:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
@@ -146,6 +183,24 @@ MonoBehaviour:
   aimSens: 2
   normalSens: 6
   smooth: 0.5
+--- !u!114 &8548357381636958736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893913765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2a9c34df4095f47b9ca8f975175f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Device: 0
+  m_PoseSource: 6
+  m_PoseProviderComponent: {fileID: 0}
+  m_TrackingType: 0
+  m_UpdateType: 0
+  m_UseRelativeTransform: 1
 --- !u!1 &9374526711777227
 GameObject:
   m_ObjectHideFlags: 0
@@ -887,7 +942,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8475700028487841137
 Transform:
   m_ObjectHideFlags: 0
@@ -1037,6 +1092,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_WeaponID: {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
+  force: 1000
+  damage: 75
+  range: 100
   m_Ammo:
     m_Name: Ammo
     m_Value: 200
@@ -1065,9 +1123,6 @@ MonoBehaviour:
   projectilecount: 1
   spreadNormal: 0.02
   spreadAim: 0.001
-  force: 1000
-  damage: 75
-  range: 100
   fireAnim: {fileID: 7400000, guid: 0ec6719df47cee044802a55a691e50dd, type: 3}
   fireAnimSpeed: 1.2
   reloadAnim: {fileID: 7400002, guid: 0ec6719df47cee044802a55a691e50dd, type: 3}
@@ -43540,6 +43595,7 @@ GameObject:
   - component: {fileID: 7299458706881134283}
   - component: {fileID: 7299458706881134280}
   - component: {fileID: 7299458706881134281}
+  - component: {fileID: 8365676781243421395}
   m_Layer: 20
   m_Name: arms@shotgun2
   m_TagString: Untagged
@@ -43686,6 +43742,75 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
+--- !u!114 &8365676781243421395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7299458706881134284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e4e56b940e6b41feb020aecc2e23f09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_WeaponID: {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
+  force: 500
+  damage: 30
+  range: 60
+  m_Ammo:
+    m_Name: Ammo
+    m_Value: 100
+    m_MaxValue: 100
+    m_MinValue: 0
+  m_CurrentAmmo:
+    m_Name: CurrentAmmo
+    m_Value: 12
+    m_MaxValue: 12
+    m_MinValue: 0
+  ClipSize: 12
+  normalposition: {x: 0.1, y: -0.22, z: 0.21}
+  aimposition: {x: 0, y: -0.162, z: 0.2}
+  retractPos: {x: 0, y: -0.5, z: -0.5}
+  aimFOV: 45
+  normalFOV: 65
+  weaponnormalFOV: 40
+  weaponaimFOV: 20
+  speed: 2
+  myAudioSource: {fileID: 7299458706881134281}
+  fireAudioSource: {fileID: 7299458707126188295}
+  handshell: {fileID: 7299458708605646369}
+  emptySound: {fileID: 8300000, guid: 92ab4f36bc20b00458c1a4f27b8c18f3, type: 3}
+  fireSound: {fileID: 8300000, guid: 8ff80822cd841485090d65a2ff86e955, type: 3}
+  pumpSound: {fileID: 8300000, guid: e473025a9611a4b2785076dcfcf63917, type: 3}
+  readySound: {fileID: 8300000, guid: 3e4fac31106e3425391bed82c905d552, type: 3}
+  reloadonceSound: {fileID: 8300000, guid: caf938bce25f546979451821f265fb8a, type: 3}
+  reloadlastSound: {fileID: 8300000, guid: e671716c8e5094a6aa323b1f72c26e6e, type: 3}
+  projectilecount: 12
+  spreadNormal: 0.1
+  spreadAim: 0.05
+  recoil: 5
+  fireAnim: {fileID: 7400000, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  toreloadAnim: {fileID: 7400004, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  reloadonceAnim: {fileID: 7400006, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  reloadlastAnim: {fileID: 7400008, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  readyAnim: {fileID: 7400010, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  pumpAnim: {fileID: 7400002, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  hideAnim: {fileID: 7400012, guid: 9539dcf683dd7ce499628774897c0197, type: 3}
+  shell: {fileID: 136134, guid: c3b509735c3de411187fc8f113091573, type: 3}
+  shellPos: {fileID: 7299458708679738935}
+  shellejectdelay: 0.2
+  muzzle: {fileID: 7299458707330696063}
+  muzzlesmoke: {fileID: 7299458708721584198}
+  weaponcamera: {fileID: 7299458706789873727}
+  recoilCamera: {fileID: 893913769}
+  runXrotation: 10
+  runYrotation: -15
+  runposition: {x: 0.13, y: -0.2, z: 0.2}
+  grenadethrower: {fileID: 7299458707622001975}
+  rayfirer: {fileID: 893913769}
+  player: {fileID: 7299458708253425193}
+  meleeweapon: {fileID: 7299458707426520628}
 --- !u!1 &7299458706881594321
 GameObject:
   m_ObjectHideFlags: 0
@@ -109872,6 +109997,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_WeaponID: {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}
+  force: 1000
+  damage: 50
+  range: 100
   m_Ammo:
     m_Name: Ammo
     m_Value: 200
@@ -109906,9 +110034,6 @@ MonoBehaviour:
   inaccuracy: 0.02
   spreadNormal: 0.08
   spreadAim: 0.02
-  force: 1000
-  damage: 50
-  range: 100
   smoothdamping: 2
   recoil: 5
   fireAnim: {fileID: 7400004, guid: 2b94e68ba552e004eabfc27afaf78462, type: 3}
@@ -130095,9 +130220,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47a214cbb0604d04ab33d05c15595ad8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_WeaponID: {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c, type: 2}
+  force: 0
+  damage: 10
+  range: 2
+  m_Ammo:
+    m_Name: Ammo
+    m_Value: 200
+    m_MaxValue: 100
+    m_MinValue: 0
+  m_CurrentAmmo:
+    m_Name: CurrentAmmo
+    m_Value: 20
+    m_MaxValue: 100
+    m_MinValue: 0
+  ClipSize: 20
   normalposition: {x: 0, y: -0.18, z: 0.26}
   speed: 2
-  player: {fileID: 0}
   myAudioSource: {fileID: 7299458707512084377}
   fireAudioSource: {fileID: 7299458707423060473}
   fireSounds:
@@ -130112,18 +130251,16 @@ MonoBehaviour:
   weaponnormalFOV: 40
   fireAnimSpeed: 1.1
   inaccuracy: 0.02
-  force: 600
-  damage: 100
-  range: 2
   readyAnim: {fileID: 7400004, guid: 598b7ed16279f374db75d25b0bab3088, type: 3}
   hideAnim: {fileID: 7400006, guid: 598b7ed16279f374db75d25b0bab3088, type: 3}
   retractPos: {x: 0, y: -0.8, z: -0.5}
-  rayfirer: {fileID: 0}
+  rayfirer: {fileID: 893913769}
   grenadethrower: {fileID: 7299458707622001975}
   runXrotation: 10
   runYrotation: 0
   runposition: {x: 0, y: -0.18, z: 0.26}
   weaponcamera: {fileID: 7299458706789873727}
+  player: {fileID: 7299458708253425193}
 --- !u!1 &7299458707512118095
 GameObject:
   m_ObjectHideFlags: 0
@@ -188002,16 +188139,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e604aa71415f1514abc2b46e05ee6412, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_WeaponID: {fileID: 0}
+  m_WeaponID: {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}
+  force: 500
+  damage: 40
+  range: 100
   m_Ammo:
     m_Name: Ammo
-    m_Value: 200
-    m_MaxValue: 100
+    m_Value: 0
+    m_MaxValue: 999
     m_MinValue: 0
   m_CurrentAmmo:
     m_Name: CurrentAmmo
-    m_Value: 20
-    m_MaxValue: 100
+    m_Value: 0
+    m_MaxValue: 12
     m_MinValue: 0
   ClipSize: 20
   normalposition: {x: 0, y: -0.24, z: 0.24}
@@ -188032,9 +188172,6 @@ MonoBehaviour:
   projectilecount: 1
   spreadNormal: 0.01
   spreadAim: 0.001
-  force: 500
-  damage: 40
-  range: 100
   smoothdamping: 2
   recoil: 1
   fireAnim1: {fileID: 7400000, guid: cd914a83b3e226742871a5fcda81510e, type: 3}
@@ -188052,14 +188189,14 @@ MonoBehaviour:
   muzzle2: {fileID: 7299458706912752201}
   muzzlesmoke2: {fileID: 7299458707289310895}
   weaponcamera: {fileID: 7299458706789873727}
-  recoilCamera: {fileID: 0}
+  recoilCamera: {fileID: 893913769}
   runXrotation: -35
   runYrotation: 0
   runposition: {x: 0, y: -0.25, z: 0.2}
   grenadethrower: {fileID: 7299458707622001975}
   meleeweapon: {fileID: 7299458707426520628}
-  rayfirer: {fileID: 0}
-  player: {fileID: 0}
+  rayfirer: {fileID: 893913769}
+  player: {fileID: 7299458708253425193}
 --- !u!1 &7299458707953625617
 GameObject:
   m_ObjectHideFlags: 0
@@ -195578,7 +195715,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7299458708009483631
 Transform:
   m_ObjectHideFlags: 0
@@ -209301,6 +209438,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_WeaponID: {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
+  force: 0
+  damage: 50
+  range: 60
   m_Ammo:
     m_Name: Ammo
     m_Value: 100
@@ -209329,9 +209469,6 @@ MonoBehaviour:
   projectilecount: 1
   spreadNormal: 0.01
   spreadAim: 0.001
-  force: 500
-  damage: 50
-  range: 60
   fireAnim: {fileID: 7400000, guid: d3c15ca621eae614497732ca2a62b538, type: 3}
   fireAnimSpeed: 1.1
   reloadAnim: {fileID: 7400002, guid: d3c15ca621eae614497732ca2a62b538, type: 3}
@@ -210302,7 +210439,7 @@ MonoBehaviour:
     smooth: 1
     smoothTime: 5
     lockCursor: 1
-    useAccelerator: 1
+    useAccelerator: 0
   m_UseHeadBob: 0
   m_HeadBob:
     HorizontalBobRange: 0.1
@@ -210377,7 +210514,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Weapons:
-  - {fileID: 0}
+  - {fileID: 7299458707512084378}
+  - {fileID: 6517817424973769203}
+  - {fileID: 7299458707953103754}
+  - {fileID: 8365676781243421395}
+  - {fileID: 7299458707292990557}
 --- !u!114 &7299458708253425186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210391,10 +210532,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   space: 10
-  compartments:
-  - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
+  defaultWeapon: {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c, type: 2}
+  compartments: []
   Ammos: []
   Weapons: []
+  Funds:
+    m_Name: PlayerFunds
+    m_Value: 0
+    m_MaxValue: 100
+    m_MinValue: 0
 --- !u!114 &7299458708253425187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210423,7 +210569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_HealthValue:
-    m_Name: 
+    m_Name: PlayerHealth
     m_Value: 100
     m_MaxValue: 100
     m_MinValue: 0

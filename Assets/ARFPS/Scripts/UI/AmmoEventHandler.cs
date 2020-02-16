@@ -11,6 +11,8 @@ public class AmmoEventHandler : MonoBehaviour
     [SerializeField] private Text clipCount;
     #endregion
 
+    private CanvasGroup _canvasGroup;
+
     #region MonoBehaviour
 
     private void OnEnable()
@@ -26,16 +28,10 @@ public class AmmoEventHandler : MonoBehaviour
         MessageDispatcher.RemoveListener("Ammo", OnAmmoUpdated, true);
         MessageDispatcher.RemoveListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
     }
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        
+        _canvasGroup = GetComponent<CanvasGroup>();
     }
 
     #endregion
@@ -43,7 +39,25 @@ public class AmmoEventHandler : MonoBehaviour
     void OnAmmoUpdated(IMessage rMessage)
     {
         Debug.Log("OnAmmoUpdated" + rMessage.Data);
-        clipCount.text = rMessage.Data.ToString();
+        float data = (float)rMessage.Data;
+        if ((int)data == -1)
+        {
+            if( _canvasGroup )
+            {
+                _canvasGroup.alpha = 0;
+                _canvasGroup.interactable = false;
+                _canvasGroup.blocksRaycasts = false;
+            }
+        } else
+        {
+            if (_canvasGroup && _canvasGroup.alpha != 1)
+            {
+                _canvasGroup.alpha = 1;
+                _canvasGroup.interactable = true;
+                _canvasGroup.blocksRaycasts = true;
+            }
+            clipCount.text = rMessage.Data.ToString();
+        }
         //bulletCount.text = (string)rMessage.Data.bulletCount;
         //clipCount.text = (string)rMessage.Data.clipCount;
     }

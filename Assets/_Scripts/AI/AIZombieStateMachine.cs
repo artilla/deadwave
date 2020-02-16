@@ -67,7 +67,7 @@ namespace DeadWave
 
 		// Components
 		private Health _health;
-		private Dispatcher _dispatcher;
+		private ZombieHandler _zombieHandler;
 
 		public ZombieGenericEvent OnTakenDamage = new ZombieGenericEvent();
 		public ZombieGenericEvent OnRagdoll = new ZombieGenericEvent();
@@ -170,8 +170,6 @@ namespace DeadWave
 			_dontReanimateOverride += reanimate ? 1 : -1;
 		}
 
-
-
 		// Set the Trigger to cause screaming
 		public bool Scream()
 		{
@@ -198,7 +196,7 @@ namespace DeadWave
         {
 			base.Awake();
 			_health = GetComponent<Health>();
-			_dispatcher = GetComponent<Dispatcher>();
+			_zombieHandler = GetComponent<ZombieHandler>();
         }
 
 		protected override void Start()
@@ -268,8 +266,6 @@ namespace DeadWave
 				_animator.SetInteger(_seekingHash,  _seeking);
 				_animator.SetInteger(_attackHash,   _attackType);
 				_animator.SetInteger(_stateHash,    (int)_currentStateType);
-
-
 				// Are we screaming or not
 				_isScreaming = IsLayerActive("Cinematic") ? 0.0f : _animator.GetFloat(_screamingHash);
 
@@ -312,7 +308,6 @@ namespace DeadWave
 					SetLayerActive("Upper Body", true);
 				else
 					SetLayerActive("Upper Body", false);
-
 			}
 		}
 
@@ -346,24 +341,29 @@ namespace DeadWave
 			{
 				if (bodyPart != null)
 				{
-					if (Time.time > _nextRagdollSoundTime && _ragdollCollection != null && _health.Value > 0)
-					{
-						AudioClip clip = _ragdollCollection[1];
-						if (clip && AudioManager.instance)
+                    // headshot은 ZombieHandler에서 처리 
+					if (!bodyPart.CompareTag("Head"))
+                    {
+						if (Time.time > _nextRagdollSoundTime && _ragdollCollection != null && _health.Value > 0)
 						{
-							_nextRagdollSoundTime = Time.time + clip.length;
-							AudioManager.instance.PlayOneShotSound(_ragdollCollection.audioGroup,
-																	clip,
-																	position,
-																	_ragdollCollection.volume,
-																	_ragdollCollection.spatialBlend,
-																	_ragdollCollection.priority);
+							AudioClip clip = _ragdollCollection[1];
+							if (clip && AudioManager.instance)
+							{
+								_nextRagdollSoundTime = Time.time + clip.length;
+								AudioManager.instance.PlayOneShotSound(_ragdollCollection.audioGroup,
+																		clip,
+																		position,
+																		_ragdollCollection.volume,
+																		_ragdollCollection.spatialBlend,
+																		_ragdollCollection.priority);
+							}
 						}
 					}
 
-					if (hitStrength > 1.0f)
+					if (hitStrength > 1.0f) {
 						bodyPart.AddForce(force, ForceMode.Impulse);
-
+					}
+						
 					if (bodyPart.CompareTag("Head"))
 					{
 						_health.Value = (Mathf.Max(_health.Value - damage, 0));
@@ -386,17 +386,18 @@ namespace DeadWave
 
 					if (_health.Value > 0)
 					{
-						if (_reanimationCoroutine != null)
+						if (_reanimationCoroutine != null) {
 							StopCoroutine(_reanimationCoroutine);
-
+						}
 						_reanimationCoroutine = Reanimate();
 						StartCoroutine(_reanimationCoroutine);
 					}
 					else
 					{
 						// If we were alive but now we are not then die :)
-						if (prevHealth > 0)
+						if (prevHealth > 0) {
 							OnDeath.Invoke(this);
+						}
 					}
 				}
 				return;
@@ -475,7 +476,7 @@ namespace DeadWave
 
 				return;
 			}
-			else // ragdoll로 쓰러졌다가 다시 일어남 
+			else // AIBoneControlType을 ragdoll 만들고 쓰러졌다가 다시 일어남 
 			{
 				if (_currentState)
 				{
@@ -489,8 +490,9 @@ namespace DeadWave
 				if (_collider) _collider.enabled = false;
 
 				// Mute Audio While Ragdoll is happening
-				if (_layeredAudioSource != null)
+				if (_layeredAudioSource != null) {
 					_layeredAudioSource.Mute(true);
+				}
 
 				if (Time.time > _nextRagdollSoundTime && _ragdollCollection != null && prevHealth > 0)
 				{

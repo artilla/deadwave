@@ -55,7 +55,7 @@ public class WeaponEventHandler : MonoBehaviour
     // ScrollSnap calls multiple times
     private void OnWeaponPageChanged(int page)
     {
-        Debug.Log("page: " + page);
+        //Debug.Log("page: " + page);
         if (lastWeapon != page)
         {
             //inventory.SelectWeapon(page);

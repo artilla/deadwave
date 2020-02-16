@@ -39,6 +39,8 @@ MonoBehaviour:
     - _item_hp
     - _item_power
     - _item_gold
+    - _item_ammo_pistol
+    - weapon_bat
     - pistol
     - pistol3
     - shotgun2
@@ -50,6 +52,8 @@ MonoBehaviour:
     - _item_hp
     - _item_power
     - _item_gold
+    - _item_ammo_pistol
+    - weapon_bat
     - pistol
     - pistol3
     - shotgun2
@@ -61,6 +65,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e5842606dbad94428a353ff022a84fb8, type: 2}
     - {fileID: 11400000, guid: b79006dbf72754a95a515dc3e04ae9b6, type: 2}
     - {fileID: 11400000, guid: 90a0520b29d4640089f0e93d95470e26, type: 2}
+    - {fileID: 11400000, guid: df06833884c004f02981c2389cf283cc, type: 2}
+    - {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c, type: 2}
     - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
     - {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}
     - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}

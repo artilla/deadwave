@@ -180,6 +180,12 @@ namespace ARZombieShooter
             Unpause();
         }
 
+        public void OnScoreClicked()
+        {
+            Debug.Log("OnScoreClicked");
+            gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
+        }
+
         #endregion
 
         #region Public Methods
@@ -224,12 +230,6 @@ namespace ARZombieShooter
         Application.Quit ();
 #endif
 
-        }
-
-        public void OnScoreClicked()
-        {
-            Debug.Log("OnScoreClicked");
-            gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }
 
         #endregion

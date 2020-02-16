@@ -35,7 +35,7 @@ namespace ARFPS
         private bool isPaused = false;
         IGameManager gameManager;
         private bool isAR;
-        private bool useMobieInput;
+        private bool useMobileInput;
 
         public bool IsPaused
         {
@@ -53,7 +53,7 @@ namespace ARFPS
         private void Awake()
         {
             isAR = Store.Get<bool>("IsAR");
-            useMobieInput = Store.Get<bool>("UseMobieInput");
+            useMobileInput = Store.Get<bool>("UseMobileInput");
             // Debug.Log("isAR: " + isAR + ", useMobieInput: " + useMobieInput);
             // MobileInput.InputImpl.UseMobileInput = useMobieInput;
         }
@@ -75,7 +75,7 @@ namespace ARFPS
             m_CapsuleCenter = m_Capsule.center;
 
             m_MouseLook.Init(transform, m_Camera.transform);
-            m_MouseLook.SetCursorLock(!useMobieInput);
+            m_MouseLook.SetCursorLock(!useMobileInput);
         }
 
 
@@ -181,7 +181,10 @@ namespace ARFPS
         public void SetPause(bool flag)
         {
             this.isPaused = flag;
-            m_MouseLook.SetCursorLock(!flag);
+            if( !flag && !useMobileInput)
+            {
+                m_MouseLook.SetCursorLock(!flag);
+            }
         }
 
         //private void OnControllerColliderHit(ControllerColliderHit hit)

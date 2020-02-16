@@ -10,6 +10,10 @@ namespace ARFPS
     {
         public ItemID m_WeaponID;
 
+        public float force = 500f;
+        public float damage = 50f;
+        public float range = 100f;
+
         public EventValue m_Ammo = new EventValue("Ammo", 200);
         public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
         public int ClipSize = 20;

@@ -4,40 +4,27 @@ using System.Collections;
 namespace ARFPS
 {
 
-	public class baseballbat : MonoBehaviour
+	public class baseballbat : WeaponHandler
 	{
-
-
 		public Vector3 normalposition;
 		public float speed = 2f;
-		public Transform player;
 
 		public AudioSource myAudioSource;
-
-
 		public AudioSource fireAudioSource;
-
 		public AudioClip[] fireSounds;
-
 		public AudioClip readySound;
-
 		public AnimationClip[] fireAnimsA;
-
-
 
 		public float normalFOV = 65f;
 		public float weaponnormalFOV = 32f;
 
 		public float fireAnimSpeed = 1.1f;
 		public float inaccuracy = 0.02f;
-		public float force = 500f;
-		public float damage = 50f;
-		public float range = 2f;
+
 		public AnimationClip readyAnim;
 		public AnimationClip hideAnim;
 
 		public Vector3 retractPos;
-
 
 		private bool retract = false;
 		private bool canfire = true;
@@ -49,32 +36,31 @@ namespace ARFPS
 
 		private Vector3 wantedrotation;
 		public Camera weaponcamera;
+		public Transform player;
 		raycastfire weaponfirer;
-		weaponselector inventory;
-		playercontroller playercontrol;
+		PlayerInventory inventory;
+		//playercontroller playercontrol;
 		Animation myanimation;
 
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
-			playercontrol = player.GetComponent<playercontroller>();
+			//playercontrol = player.GetComponent<playercontroller>();
+			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
-
 		}
 
 		void Start()
 		{
-
 			myanimation.Stop();
 			onstart();
-
 		}
 
 		void Update()
 		{
 			float step = speed * Time.deltaTime;
 
-			inventory.currentammo = 0;
+			//inventory.currentammo = 0;
 
 			float newField = Mathf.Lerp(Camera.main.fieldOfView, normalFOV, Time.deltaTime * 2);
 			float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnormalFOV, Time.deltaTime * 2);
@@ -88,13 +74,13 @@ namespace ARFPS
 				transform.localPosition = Vector3.MoveTowards(transform.localPosition, retractPos, 5 * Time.deltaTime);
 
 			}
-			else if (playercontrol.running)
-			{
-				canfire = true;
-				transform.localPosition = Vector3.MoveTowards(transform.localPosition, runposition, step);
-				wantedrotation = new Vector3(runXrotation, runYrotation, 0f);
+			//else if (playercontrol.running)
+			//{
+			//	canfire = true;
+			//	transform.localPosition = Vector3.MoveTowards(transform.localPosition, runposition, step);
+			//	wantedrotation = new Vector3(runXrotation, runYrotation, 0f);
 
-			}
+			//}
 			else
 			{
 				canfire = true;
@@ -107,14 +93,14 @@ namespace ARFPS
 			transform.localRotation =
 				Quaternion.Lerp(transform.localRotation, Quaternion.Euler(wantedrotation), step * 3f);
 
-			if (Input.GetButton("ThrowGrenade") && !GetComponent<Animation>().isPlaying && inventory.grenade > 0)
-			{
-				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-				{
-					inventory.lastGrenade = Time.timeSinceLevelLoad;
-					StartCoroutine(setThrowGrenade());
-				}
-			}
+			//if (Input.GetButton("ThrowGrenade") && !GetComponent<Animation>().isPlaying && inventory.grenade > 0)
+			//{
+			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+			//	{
+			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
+			//		StartCoroutine(setThrowGrenade());
+			//	}
+			//}
 
 
 			if (Input.GetButton("Fire1") && canfire || Input.GetAxis("Fire1") > 0.1 && canfire)
@@ -127,6 +113,9 @@ namespace ARFPS
 
 		void onstart()
 		{
+			Debug.Log("[onstart]");
+			m_Ammo.m_Value = -1; // inventory.GetWeaponAmmo(m_WeaponID.Id);
+
 			myAudioSource.Stop();
 			fireAudioSource.Stop();
 			retract = false;
@@ -139,14 +128,14 @@ namespace ARFPS
 			weaponfirer.force = force;
 			weaponfirer.projectilecount = 1;
 
-			if (inventory == null)
-			{
-				inventory = player.GetComponent<weaponselector>();
-				//Init the Current Weapon with ammo value
-				inventory.InitCurrentWeaponAmmo(-1);
-			}
+			//if (inventory == null)
+			//{
+			//	inventory = player.GetComponent<weaponselector>();
+			//	//Init the Current Weapon with ammo value
+			//	inventory.InitCurrentWeaponAmmo(-1);
+			//}
 
-			inventory.showAIM(false);
+			//inventory.showAIM(false);
 
 			myAudioSource.clip = readySound;
 			myAudioSource.loop = false;
@@ -156,13 +145,14 @@ namespace ARFPS
 			myanimation.Play(readyAnim.name);
 			canfire = true;
 
+			m_Ammo.Update();
+			m_CurrentAmmo.Update();
 		}
 
 		void fire()
 		{
 			if (!myanimation.isPlaying)
 			{
-
 				fireAudioSource.clip = fireSounds[Random.Range(0, fireSounds.Length)];
 				fireAudioSource.pitch = 0.98f + 0.1f * Random.value;
 				fireAudioSource.Play();
@@ -171,8 +161,6 @@ namespace ARFPS
 				StartCoroutine(firedelayed(0.3f));
 			}
 		}
-
-
 
 		void doRetract()
 		{
@@ -188,7 +176,7 @@ namespace ARFPS
 		IEnumerator firedelayed(float waitTime)
 		{
 			yield return new WaitForSeconds(waitTime);
-			weaponfirer.fireMelee();
+			weaponfirer.fireMelee(Owner);
 		}
 
 		IEnumerator setThrowGrenade()
@@ -202,6 +190,16 @@ namespace ARFPS
 			grenadethrower.gameObject.SetActive(false);
 		}
 
+		protected override void TakeOut()
+		{
+			Debug.Log("[baseballbat/TakeOut]");
+			onstart();
+		}
+
+		protected override void TakeIn()
+		{
+			doRetract();
+		}
 	}
 }
 

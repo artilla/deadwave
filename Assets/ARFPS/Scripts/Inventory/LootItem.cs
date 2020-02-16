@@ -7,7 +7,7 @@ public class LootItem : Dispatcher
 {
     public ItemType itemType;
     public float itemValue;
-    public string productId;
+    public string productId; // IAP Item ID not in-game item id
 
     bool moveUp = false;
     public Vector3 rotationSpeed = new Vector3(0f, 45f, 0f);
@@ -88,21 +88,16 @@ public class LootItem : Dispatcher
 
     }
 
-    //public void OnHit(object o)
-    //{
-    //    Debug.Log("[OnHit] object: " + o);
-    //}
-
-    public void OnHit((Dispatcher dispatcher, float damage, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
+    public void OnHit((Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
     {
         Debug.Log("[OnHit] dispatcher: " + o);
-        if (o.hit.transform.gameObject.layer == PhysicsLayer.PLAYER)
+        if (o.dispatcher.transform.root.CompareTag("Player"))
         {
             o.dispatcher.Dispatch("OnPickUp", (object)(itemType, itemValue, productId));
             //shooter.OnDamage();
             //Player player = GameApp.GetInstance().GetGameScene().GetPlayer();
             //player.OnPickUp(itemType);
-            //Destroy(gameObject);
+            Destroy(gameObject);
         }
     }
 }
