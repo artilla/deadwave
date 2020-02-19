@@ -50,6 +50,7 @@ public class GameConfig : ScriptableObject {
 
     public ItemID FindItemByRefId(string refId, ItemType type)
     {
+        Debug.Log("[FindItemByRefId] refId: " + refId + ", type: " + type);
         var query = items.Where(t => t.Value.RefId == refId && t.Value.Type == type).Select(x => x.Value);
         Debug.Log("[loot] " + query.ToList<ItemID>()[0]);
         return query.ToList<ItemID>()[0];

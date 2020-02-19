@@ -3531,7 +3531,7 @@ PrefabInstance:
     - target: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Name
-      value: Copzombie_L_Actisdato_AI
+      value: Copzombie_L_Actisdato_AI (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
@@ -3571,7 +3571,7 @@ PrefabInstance:
     - target: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3
+      value: 2.99
       objectReference: {fileID: 0}
     - target: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
@@ -3656,12 +3656,12 @@ PrefabInstance:
     - target: {fileID: 8535262329091493302, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_IsKinematic
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8535262329091493302, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Constraints
-      value: 112
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2097577967357173317, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}

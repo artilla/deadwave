@@ -72,7 +72,7 @@ namespace DeadWave
 
 		void OnTriggerEnter(Collider col)
 		{
-			Debug.Log("[hit] [OnTriggerEnter]");
+			//Debug.Log("[hit] [OnTriggerEnter]");
 			if (!_animator)
 				return;
 

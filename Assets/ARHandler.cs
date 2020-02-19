@@ -6,7 +6,9 @@ using UnityEngine.XR.ARFoundation;
 
 public class ARHandler : TrackedPoseDriver
 {
+    [Tooltip("FPS Camera")]
     public Camera m_Camera;
+    [Tooltip("AR Camera Manager")]
     public ARCameraManager m_CameraManager;
 
 

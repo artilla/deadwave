@@ -24,14 +24,6 @@ namespace ARFPS
 
         public UnityAction OnComplete;
 
-        private Health _health;
-        private bool isKillStarting;
-
-        private void Awake()
-        {
-            _health = GetComponent<Health>();
-        }
-
         private void Update()
         {
             //if (_health.IsAlive)
@@ -60,8 +52,12 @@ namespace ARFPS
         public void StartKillCam()
         {
             _StartKillCam();
-            isKillStarting = true;
             StartCoroutine(CoUpdateKillCam());
+        }
+
+        public void StartDeadBody()
+        {
+            bodyModel.SetActive(true);
         }
 
         IEnumerator CoUpdateKillCam()

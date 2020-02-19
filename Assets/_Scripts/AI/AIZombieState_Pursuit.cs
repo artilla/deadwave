@@ -32,6 +32,8 @@ namespace DeadWave
 			if (_zombieStateMachine == null)
 				return;
 
+			Debug.Log("[AI] OnEnterState " + this.GetType());
+
 			// Configure State Machine
 			_zombieStateMachine.NavAgentControl(true, false);
 			_zombieStateMachine.seeking = 0;

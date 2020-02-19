@@ -67,6 +67,7 @@ namespace DeadWave
 				// What is the type of the current visual threat we have stored
 				AITargetType curType = _zombieStateMachine.VisualThreat.type;
 
+				Debug.Log("[AI] OnTriggerEvent root.tag: " + other.transform.root.tag);
 				// Is the collider that has entered our sensor a player
 				if (other.transform.root.CompareTag("Player"))
 				{
@@ -82,9 +83,11 @@ namespace DeadWave
 						RaycastHit hitInfo;
 						if (ColliderIsVisible(other, out hitInfo, _playerLayerMask))
 						{
+							Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
 							// Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
 							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
 						}
+						Debug.Log("[AI] Failed !!! VisualThreat.Set(AITargetType.Visual_Player)");
 					}
 				}
 				//else
@@ -176,10 +179,15 @@ namespace DeadWave
 			Vector3 direction = other.transform.position - head;
 			float angle = Vector3.Angle(direction, transform.forward);
 
+
 			// If thr angle is greater than half our FOV then it is outside the view cone so
 			// return false - no visibility
 			if (angle > _zombieStateMachine.fov * 0.5f)
+            {
+				Debug.Log("[AI] angle: " + angle  + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f));
 				return false;
+			}
+				
 
 			// Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
 			// of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
@@ -221,6 +229,7 @@ namespace DeadWave
 
 			// If the closest hit is the collider we are testing against, it means we have line-of-sight
 			// so return true.
+			Debug.Log("[AI] closestCollider.gameObject: " + closestCollider.gameObject + ", other.gameObject: " + other.gameObject);
 			if (closestCollider && closestCollider.gameObject == other.gameObject) return true;
 
 			// otherwise, something else is closer to us than the collider so line-of-sight is blocked

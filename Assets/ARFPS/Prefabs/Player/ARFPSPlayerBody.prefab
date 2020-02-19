@@ -269,6 +269,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
+      propertyPath: m_ClearFlags
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 14687287
+      objectReference: {fileID: 0}
     - target: {fileID: 893913769, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.17
@@ -283,6 +291,11 @@ PrefabInstance:
       propertyPath: m_RootOrder
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7232454374691993322, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 6993738423875831358}
     - target: {fileID: 7299458706789873728, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_LocalPosition.y
@@ -306,7 +319,7 @@ PrefabInstance:
     - target: {fileID: 7299458708253425192, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7299458708253425192, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
@@ -400,6 +413,12 @@ Transform:
 --- !u!1 &306846275538744646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7299458707286784478, guid: 997d0112f15d84662b52858e6d7ccc0f,
+    type: 3}
+  m_PrefabInstance: {fileID: 6993738424600923288}
+  m_PrefabAsset: {fileID: 0}
+--- !u!20 &6993738423875831358 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f,
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}

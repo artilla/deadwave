@@ -57,7 +57,7 @@ namespace DeadWave
 		[Header("Reanimation Settings")]
 		[SerializeField] bool _reanimate = true;
 		[SerializeField] float _reanimationBlendTime = 1.5f;
-		[SerializeField] float _reanimationWaitTime = 3.0f;
+		[SerializeField] float _reanimationWaitTime = 1.0f;
 		[SerializeField] float _headFeetHeightError = 0.18f;
 		[SerializeField] LayerMask _geometryLayers = 0;
 
@@ -74,18 +74,18 @@ namespace DeadWave
 		public ZombieGenericEvent OnDeath = new ZombieGenericEvent();
 
 		// Private
-		private int _seeking = 0;
-		private bool _feeding = false;
-		private bool _crawling = false;
-		private int _attackType = 0;
-		private float _speed = 0.0f;
-		private float _speedOverride = -1;
-		private float _isScreaming = 0.0f;
-		private float _nextRagdollSoundTime = 0.0f;
-		private float _currentLookAtWeight = 0.0f;
+		private int     _seeking = 0;
+		private bool    _feeding = false;
+		private bool    _crawling = false;
+		private int     _attackType = 0;
+		private float   _speed = 0.0f;
+		private float   _speedOverride = -1;
+		private float   _isScreaming = 0.0f;
+		private float   _nextRagdollSoundTime = 0.0f;
+		private float   _currentLookAtWeight = 0.0f;
 		private Vector3 _currentLookAtPosition = Vector3.zero;
-		private float _playerTrackingTimer = 0.0f;
-		private int _dontReanimateOverride = 0;
+		private float   _playerTrackingTimer = 0.0f;
+		private int     _dontReanimateOverride = 0;
 
 		// Ragdoll Stuff
 		//private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
@@ -119,17 +119,17 @@ namespace DeadWave
 		private int _lowerBodyLayer = -1;
 
 		// Public Properties
-		public float replenishRate { get { return _replenishRate; } }
-		public float fov { get { return _fov; } }
-		public float hearing { get { return _hearing; } }
-		public float sight { get { return _sight; } }
-		public bool crawling { get { return _crawling; } }
-		public float intelligence { get { return _intelligence; } }
-		public float satisfaction { get { return _satisfaction; } set { _satisfaction = value; } }
-		public float aggression { get { return _aggression; } set { _aggression = value; } }
-		public int attackType { get { return _attackType; } set { _attackType = value; } }
-		public bool feeding { get { return _feeding; } set { _feeding = value; } }
-		public int seeking { get { return _seeking; } set { _seeking = value; } }
+		public float    replenishRate { get { return _replenishRate; } }
+		public float    fov { get { return _fov; } }
+		public float    hearing { get { return _hearing; } }
+		public float    sight { get { return _sight; } }
+		public bool     crawling { get { return _crawling; } }
+		public float    intelligence { get { return _intelligence; } }
+		public float    satisfaction { get { return _satisfaction; } set { _satisfaction = value; } }
+		public float    aggression { get { return _aggression; } set { _aggression = value; } }
+		public int      attackType { get { return _attackType; } set { _attackType = value; } }
+		public bool     feeding { get { return _feeding; } set { _feeding = value; } }
+		public int      seeking { get { return _seeking; } set { _seeking = value; } }
 
 		public float speed
 		{
@@ -428,9 +428,11 @@ namespace DeadWave
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();
-					//shouldRagdoll = true;
+                    if(_lowerBodyDamage > 50)
+                    {
+						shouldRagdoll = true;
+					}
 				}
-
 				//_health.Value = Mathf.Max(_health.Value - damage, 0);
 				//if (_health.Value == 0) shouldRagdoll = true;
 			}
@@ -535,12 +537,12 @@ namespace DeadWave
 
 				if (_health.Value > 0)
                 {
-                    //if (_reanimationCoroutine != null)
-                    //    StopCoroutine(_reanimationCoroutine);
+                    if (_reanimationCoroutine != null)
+                        StopCoroutine(_reanimationCoroutine);
 
-                    //_reanimationCoroutine = Reanimate();
-                    //StartCoroutine(_reanimationCoroutine);
-				}
+                    _reanimationCoroutine = Reanimate();
+                    StartCoroutine(_reanimationCoroutine);
+                }
 				else
 				{
 					if (prevHealth > 0)
@@ -560,16 +562,24 @@ namespace DeadWave
 			if (_boneControlType != AIBoneControlType.Ragdoll || _animator == null) yield break;
 
 			// Wait for the desired number of seconds before initiating the reanimation process
-			yield return new WaitForSeconds(_reanimationWaitTime);
-
-			// Record time at start of reanimation procedure
-			_ragdollEndTime = Time.time;
-
+			yield return new WaitForSeconds(2);
 			// Set rigidbodies back to being kinematic
 			foreach (Rigidbody body in _bodyParts)
 			{
 				body.isKinematic = true;
 			}
+
+			// Wait for the desired number of seconds before initiating the reanimation process
+			yield return new WaitForSeconds(_reanimationWaitTime);
+
+			// Record time at start of reanimation procedure
+			_ragdollEndTime = Time.time;
+
+			//// Set rigidbodies back to being kinematic
+			//foreach (Rigidbody body in _bodyParts)
+			//{
+			//	body.isKinematic = true;
+			//}
 
             // Put us in reanimation mode
             _boneControlType = AIBoneControlType.RagdollToAnim;

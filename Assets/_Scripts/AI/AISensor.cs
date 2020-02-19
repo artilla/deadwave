@@ -11,6 +11,7 @@ namespace DeadWave
 
 		void OnTriggerEnter(Collider col)
 		{
+			Debug.Log("[AI] OnTriggerEnter root.tag: " + col.transform.root.tag);
 			if (_parentStateMachine != null)
 				_parentStateMachine.OnTriggerEvent(AITriggerEventType.Enter, col);
 		}
@@ -23,6 +24,7 @@ namespace DeadWave
 
 		void OnTriggerExit(Collider col)
 		{
+			Debug.Log("[AI] OnTriggerExit root.tag: " + col.transform.root.tag);
 			if (_parentStateMachine != null)
 				_parentStateMachine.OnTriggerEvent(AITriggerEventType.Exit, col);
 		}

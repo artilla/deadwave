@@ -33,7 +33,7 @@ namespace DeadWave
 			_zombieStateMachine.NavAgentControl(true, false);
 			_zombieStateMachine.seeking = 0;
 			_zombieStateMachine.feeding = false;
-			_zombieStateMachine.attackType = 30; // Random.Range(1, 100); ;
+			_zombieStateMachine.attackType = Random.Range(1, 100); ;
 			_zombieStateMachine.speed = _speed;
 			_currentLookAtWeight = 0.0f;
 		}
@@ -57,6 +57,7 @@ namespace DeadWave
 			else
 				_zombieStateMachine.speed = _speed;
 
+			Debug.Log("[ai] VisualThreat.type: " + _zombieStateMachine.VisualThreat.type + ", inMeleeRange: " + _zombieStateMachine.inMeleeRange + ", distance: " + Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition));
 			// Do we have a visual threat that is the player
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
 			{
@@ -75,7 +76,7 @@ namespace DeadWave
 					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
 				}
 
-				_zombieStateMachine.attackType = 30; // Random.Range(1, 100);
+				_zombieStateMachine.attackType = Random.Range(1, 100);
 
 				return AIStateType.Attack;
 			}
@@ -90,11 +91,11 @@ namespace DeadWave
 				_zombieStateMachine.transform.rotation = newRot;
 			}
 
-			_zombieStateMachine.attackType = 30; // Random.Range(1, 100);
-			return AIStateType.Attack;
-			// Stay in Patrol State
-			//return AIStateType.Alerted;
-		}
+            //_zombieStateMachine.attackType = 30; // Random.Range(1, 100);
+            //return AIStateType.Attack;
+            // Stay in Patrol State
+            return AIStateType.Alerted;
+        }
 
 		// -----------------------------------------------------------------------
 		// Name	:	OnAnimatorIKUpdated

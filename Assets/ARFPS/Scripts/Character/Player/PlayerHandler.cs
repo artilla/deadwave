@@ -145,8 +145,16 @@ namespace ARFPS
                     m_AudioSource.clip = m_DeadSound;
                     m_AudioSource.Play();
                 }
-                m_KillCam.StartKillCam();
+                StartCoroutine(WaitForDeath());
+                //m_KillCam.StartKillCam();
             }
+        }
+
+        IEnumerator WaitForDeath()
+        {
+            m_KillCam.StartDeadBody();
+            yield return new WaitForSeconds(5);
+            levelManager?.HandlePlayerDeath?.Invoke();
         }
 
         private void OnKillCamComplete()

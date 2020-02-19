@@ -589,21 +589,21 @@ namespace DeadWave
         // -----------------------------------------------------------
         protected virtual void OnAnimatorMove()
         {
-            if (_boneControlType == AIBoneControlType.Animated)
-            {
-                //if (useRootPosition)
-                //{
-                //    transform.position += _animator.deltaPosition;
-                //}
-                if (useRootRotation)
-                {
-                    transform.rotation *= _animator.deltaRotation;
-                }
-                Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
-                //v.y = _rigidbody.velocity.y;
-                _rigidbody.velocity = v;
-            }
-            else
+            //if (_boneControlType == AIBoneControlType.Animated)
+            //{
+            //    //if (useRootPosition)
+            //    //{
+            //    //    transform.position += _animator.deltaPosition;
+            //    //}
+            //    if (useRootRotation)
+            //    {
+            //        transform.rotation *= _animator.deltaRotation;
+            //    }
+            //    Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
+            //    //v.y = _rigidbody.velocity.y;
+            //    _rigidbody.velocity = v;
+            //}
+            //else
             {
                 if (_currentState != null)
                     _currentState.OnAnimatorUpdated();
