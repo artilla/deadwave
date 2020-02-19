@@ -8,7 +8,7 @@ namespace DeadWave
 	{
 		void OnTriggerEnter(Collider col)
 		{
-            AIStateMachine machine =col.transform.root.GetComponent<AIStateMachine>();
+            AIStateMachine machine = col.transform.root.GetComponent<AIStateMachine>();
             Debug.Log("[melee] [OnTriggerEnter] " + machine);
             if (machine)
             {

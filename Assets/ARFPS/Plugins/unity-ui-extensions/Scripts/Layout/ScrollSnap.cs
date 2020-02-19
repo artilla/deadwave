@@ -136,7 +136,8 @@ namespace UnityEngine.UI.Extensions
             }
             if (_scroll_rect.horizontalScrollbar != null && _scroll_rect.horizontal)
             {
-                var hscroll = _scroll_rect.horizontalScrollbar.gameObject.GetOrAddComponent<ScrollSnapScrollbarHelper>();
+                
+                   var hscroll = _scroll_rect.horizontalScrollbar.gameObject.GetOrAddComponent<ScrollSnapScrollbarHelper>();
                 hscroll.ss = this;
             }
             if (_scroll_rect.verticalScrollbar != null && _scroll_rect.vertical)
@@ -179,7 +180,7 @@ namespace UnityEngine.UI.Extensions
                         {
                             var childLayout = child.GetComponent<LayoutElement>();
 
-                            if (!childLayout)
+                            if (childLayout == null)
                             {
                                 childLayout = child.AddComponent<LayoutElement>();
                             }
@@ -197,7 +198,7 @@ namespace UnityEngine.UI.Extensions
                         {
                             var childLayout = child.GetComponent<LayoutElement>();
 
-                            if (!childLayout)
+                            if (childLayout == null)
                             {
                                 childLayout = child.AddComponent<LayoutElement>();
                             }
@@ -306,14 +307,14 @@ namespace UnityEngine.UI.Extensions
             {
                 if (direction == ScrollDirection.Horizontal)
                 {
-                    if (_scroll_rect.horizontalScrollbar)
+                    if (_scroll_rect.horizontalScrollbar != null)
                     {
                         _scroll_rect.horizontalScrollbar.numberOfSteps = _pages;
                     }
                 }
                 else
                 {
-                    if (_scroll_rect.verticalScrollbar)
+                    if (_scroll_rect.verticalScrollbar != null)
                     {
                         _scroll_rect.verticalScrollbar.numberOfSteps = _pages;
                     }
@@ -323,14 +324,14 @@ namespace UnityEngine.UI.Extensions
             {
                 if (direction == ScrollDirection.Horizontal)
                 {
-                    if (_scroll_rect.horizontalScrollbar)
+                    if (_scroll_rect.horizontalScrollbar != null)
                     {
                         _scroll_rect.horizontalScrollbar.numberOfSteps = 0;
                     }
                 }
                 else
                 {
-                    if (_scroll_rect.verticalScrollbar)
+                    if (_scroll_rect.verticalScrollbar != null)
                     {
                         _scroll_rect.verticalScrollbar.numberOfSteps = 0;
                     }

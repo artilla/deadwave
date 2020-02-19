@@ -178,7 +178,7 @@ namespace ARFPS
                 //Debug.Log("Attack" + " dis: " + distanceFromTarget + " / tolerance: " + tolerance);
                 if (distanceFromTarget <= AttackDistance || tolerance < attackTolerance)
                 {
-                    m_TargetHandler.TakeDamage(demage);
+                    m_TargetHandler.TakeDamage((demage, true, true));
                 }
             }
         }

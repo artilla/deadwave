@@ -70,9 +70,9 @@ namespace ARFPS
             m_Jumping = false;
             m_AudioSource = GetComponent<AudioSource>();
 
-            m_Capsule = GetComponent<CapsuleCollider>();
-            m_CapsuleHeight = m_Capsule.height;
-            m_CapsuleCenter = m_Capsule.center;
+            //m_Capsule = GetComponent<CapsuleCollider>();
+            //m_CapsuleHeight = m_Capsule.height;
+            //m_CapsuleCenter = m_Capsule.center;
 
             m_MouseLook.Init(transform, m_Camera.transform);
             m_MouseLook.SetCursorLock(!useMobileInput);
@@ -91,7 +91,7 @@ namespace ARFPS
         // Fixed update is called in sync with physics
         private void FixedUpdate()
         {
-            if (!isAR)
+            if (!useMobileInput)
             {
 
                 float speed;

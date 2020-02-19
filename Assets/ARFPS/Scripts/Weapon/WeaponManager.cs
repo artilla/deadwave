@@ -50,17 +50,17 @@ public class WeaponManager: MonoBehaviour {
     public void SelectAvaiableWeapon()
     {
         m_Inventory.SortWeapons(Weapons);
-        int index = m_Inventory.GetAvaiableWeaponIndex();
+        int index = m_Inventory.GetAvaiableWeaponIndex(Weapons);
         if( index != -1 )
         {
-            SelectWeapon(index);
+            SelectWeapon(index, true);
         } else
         {
-            SelectWeapon(0);
+            SelectWeapon(0, true);
         }
     }
 
-    public void SelectWeapon(int index)
+    public void SelectWeapon(int index, bool refreshWeapons = false)
     {
         if (m_Inventory.GetActiveIndex() != index)
         {
@@ -82,7 +82,11 @@ public class WeaponManager: MonoBehaviour {
                     m_WeaponHandler.ActivateTakeOut();
                     m_WeaponHandler.Owner = m_PlayerHandler;
                 }
-                MessageDispatcher.SendMessage(null, "Weapon", m_Inventory.Weapons, 0);
+                if(refreshWeapons)
+                {
+                    print("[Inventory] SendMessage!!!");
+                    MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, index), 0);
+                } 
             }
         }
         else

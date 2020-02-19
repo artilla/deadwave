@@ -28,8 +28,6 @@ namespace DeadWave
 		// Default Handlers
 		public override void OnEnterState()
 		{
-
-
 			base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
@@ -91,12 +89,12 @@ namespace DeadWave
 
 			// If for any reason the nav agent has lost its path then call then drop into alerted state
 			// so it will try to re-aquire the target or eventually giveup and resume patrolling
-			if (_zombieStateMachine.navAgent.isPathStale ||
-				(!_zombieStateMachine.navAgent.hasPath && !_zombieStateMachine.navAgent.pathPending) ||
-				_zombieStateMachine.navAgent.pathStatus != UnityEngine.AI.NavMeshPathStatus.PathComplete)
-			{
-				return AIStateType.Alerted;
-			}
+			//if (_zombieStateMachine.navAgent.isPathStale ||
+			//	(!_zombieStateMachine.navAgent.hasPath && !_zombieStateMachine.navAgent.pathPending) ||
+			//	_zombieStateMachine.navAgent.pathStatus != UnityEngine.AI.NavMeshPathStatus.PathComplete)
+			//{
+			//	return AIStateType.Alerted;
+			//}
 
 			if (_zombieStateMachine.navAgent.pathPending)
 				_zombieStateMachine.speed = 0;
@@ -112,16 +110,16 @@ namespace DeadWave
 					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
 					_zombieStateMachine.transform.rotation = newRot;
 				}
-				else
-				// SLowly update our rotation to match the nav agents desired rotation BUT only if we are not persuing the player and are really close to him
-				if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
-				{
-					// Generate a new Quaternion representing the rotation we should have
-					Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
-
-					// Smoothly rotate to that new rotation over time
-					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
-				}
+				//else
+				//// SLowly update our rotation to match the nav agents desired rotation BUT only if we are not persuing the player and are really close to him
+				//if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
+				//{
+				//	// Generate a new Quaternion representing the rotation we should have
+				//	Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
+				//	Debug.Log("[pursuit] newRot: " + newRot);
+				//	// Smoothly rotate to that new rotation over time
+				//	_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+				//}
 				else if (_zombieStateMachine.isTargetReached)
 				{
 					return AIStateType.Alerted;

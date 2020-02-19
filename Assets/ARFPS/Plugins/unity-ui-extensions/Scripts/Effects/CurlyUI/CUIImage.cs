@@ -1,7 +1,4 @@
-﻿/// Credit Titinious (https://github.com/Titinious)
-/// Sourced from - https://github.com/Titinious/CurlyUI
-
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace UnityEngine.UI.Extensions
 {

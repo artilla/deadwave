@@ -114,12 +114,15 @@ namespace DeadWave
 		// Layered Audio Control
 		protected ILayeredAudioSource _layeredAudioSource = null;
 
-		// Component Cache
-		protected Animator _animator = null;
-		protected CustomNavAgent _navAgent = null;
-		protected Collider _collider = null;
-		protected Transform _transform = null;
+		protected AIBoneControlType _boneControlType = AIBoneControlType.Animated;
 
+		// Component Cache
+		protected Animator          _animator = null;
+		protected CustomNavAgent    _navAgent = null;
+		protected Rigidbody         _rigidbody = null;
+        protected Collider          _collider = null;
+		protected Transform         _transform = null;
+        
 		// Public Properties
 		public bool isTargetReached { get { return _isTargetReached; } }
 		public bool inMeleeRange { get; set; }
@@ -210,10 +213,11 @@ namespace DeadWave
         protected virtual void Awake()
 		{
 			// Cache all frequently accessed components
-			_transform = transform;
-			_animator = GetComponent<Animator>();
-			_navAgent = GetComponent<CustomNavAgent>();
-			_collider = GetComponent<Collider>();
+			_transform  = transform;
+			_animator   = GetComponent<Animator>();
+			_navAgent   = GetComponent<CustomNavAgent>();
+			_collider   = GetComponent<Collider>();
+			_rigidbody  = GetComponent<Rigidbody>();
 
 			// Cache Audio Source Reference for Layered AI Audio
 			AudioSource audioSource = GetComponent<AudioSource>();
@@ -576,17 +580,34 @@ namespace DeadWave
 				_currentState.OnTriggerEvent(type, other);
 		}
 
-		// -----------------------------------------------------------
-		// Name	:	OnAnimatorMove
-		// Desc	:	Called by Unity after root motion has been
-		//			evaluated but not applied to the object.
-		//			This allows us to determine via code what to do
-		//			with the root motion information
-		// -----------------------------------------------------------
-		protected virtual void OnAnimatorMove()
-		{
-			if (_currentState != null)
-				_currentState.OnAnimatorUpdated();
+        // -----------------------------------------------------------
+        // Name	:	OnAnimatorMove
+        // Desc	:	Called by Unity after root motion has been
+        //			evaluated but not applied to the object.
+        //			This allows us to determine via code what to do
+        //			with the root motion information
+        // -----------------------------------------------------------
+        protected virtual void OnAnimatorMove()
+        {
+            if (_boneControlType == AIBoneControlType.Animated)
+            {
+                //if (useRootPosition)
+                //{
+                //    transform.position += _animator.deltaPosition;
+                //}
+                if (useRootRotation)
+                {
+                    transform.rotation *= _animator.deltaRotation;
+                }
+                Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
+                //v.y = _rigidbody.velocity.y;
+                _rigidbody.velocity = v;
+            }
+            else
+            {
+                if (_currentState != null)
+                    _currentState.OnAnimatorUpdated();
+            }
 		}
 
 		// ----------------------------------------------------------

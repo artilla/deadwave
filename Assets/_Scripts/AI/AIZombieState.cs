@@ -27,7 +27,8 @@ namespace DeadWave
 			_visualLayerMask = LayerMask.GetMask("Player", "AI Body Part", "Visual Aggravator") + 1;
 
 			// Get the layer index of the AI Body Part layer
-			_bodyPartLayer = LayerMask.NameToLayer("AI Body Part");
+			//_bodyPartLayer = LayerMask.NameToLayer("AI Body Part");
+			_bodyPartLayer = LayerMask.NameToLayer("Enemy");
 		}
 
 		// -------------------------------------------------------------------------------------

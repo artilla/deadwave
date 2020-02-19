@@ -16,6 +16,8 @@ namespace ARFPS
         [SerializeField] private AudioClip  m_HitSound;
         [SerializeField] private AudioClip  m_DeadSound;
 
+        [SerializeField] private GameObject _meleeZoneTrigger;
+
         private ARFPSController m_FpsController;
         private PlayerInventory m_PlayerInventory;
         private WeaponManager   m_WeaponManager;
@@ -46,6 +48,11 @@ namespace ARFPS
         protected override void Awake()
         {
             base.Awake();
+            bool isAR = Store.Get<bool>("IsAR");
+            if( isAR )
+            {
+                GetComponent<ARHandler>().enabled = true;
+            }
             m_KillCam           = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
             m_Health            = GetComponent<Health>();
@@ -79,7 +86,7 @@ namespace ARFPS
             if (Input.GetKeyDown("space"))
             {
                 print("space key was pressed");
-                TakeDamage(10);
+                TakeDamage((10, true, true));
             }
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
@@ -129,6 +136,10 @@ namespace ARFPS
             if( !isDead )
             {
                 isDead = true;
+                if( _meleeZoneTrigger )
+                {
+                    _meleeZoneTrigger.SetActive(false);
+                }
                 if (m_AudioSource != null && m_DeadSound != null)
                 {
                     m_AudioSource.clip = m_DeadSound;
@@ -141,29 +152,6 @@ namespace ARFPS
         private void OnKillCamComplete()
         {
             levelManager?.HandlePlayerDeath?.Invoke();
-        }
-
-        public void TakeDamage(float damage)
-        {
-            Debug.Log("[TakeDamage] damage: " + damage);
-            if ( IsAlive() )
-            {
-                if (m_Health)
-                {
-                    m_Health.ApplyDamage(damage);
-                }
-                if (m_AudioSource && m_HitSound )
-                {
-                    //m_AudioSource.clip = m_HitSound;
-                    m_AudioSource.PlayOneShot(m_HitSound, 0.5f);
-                }
-                //Debug.Log("m_PainFader: " + m_PainFader);
-                //if (m_PainFader != null)
-                //{
-                //    m_PainFader.StartFade();
-                //}
-                MessageDispatcher.SendMessage(null, "PainFader", 0, 0);
-            }
         }
 
         public Transform GetTransform()
@@ -182,6 +170,27 @@ namespace ARFPS
 
 
         #region Dispatch Methods
+
+        public void TakeDamage((float damage, bool damageSound, bool painSound) o)
+        {
+            float damage = o.damage;
+            bool damageSound = o.damageSound;
+
+            Debug.Log("[TakeDamage] damage: " + damage);
+            if (IsAlive())
+            {
+                if (m_Health)
+                {
+                    m_Health.ApplyDeltaDamage(damage);
+                }
+                if (damageSound && m_AudioSource && m_HitSound)
+                {
+                    //m_AudioSource.clip = m_HitSound;
+                    m_AudioSource.PlayOneShot(m_HitSound, 0.5f);
+                }
+                MessageDispatcher.SendMessage(null, "PainFader", 0, 0);
+            }
+        }
 
         public void OnPickUp((ItemType itemType, float value, string productId) o)
         {

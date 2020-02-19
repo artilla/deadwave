@@ -88,7 +88,7 @@ namespace DeadWave
 		private int _dontReanimateOverride = 0;
 
 		// Ragdoll Stuff
-		private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
+		//private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
 		private List<BodyPartSnapshot> _bodyPartSnapShots = new List<BodyPartSnapshot>();
 		private float _ragdollEndTime = float.MinValue;
 		private Vector3 _ragdollHipPosition;
@@ -488,7 +488,11 @@ namespace DeadWave
 				if (_navAgent) _navAgent.enabled = false;
 				if (_animator) _animator.enabled = false;
 				if (_collider) _collider.enabled = false;
-
+				//if (_rigidbody)
+				//{
+				//	_rigidbody.isKinematic = true;
+				//	_rigidbody.detectCollisions = false;
+				//}
 				// Mute Audio While Ragdoll is happening
 				if (_layeredAudioSource != null) {
 					_layeredAudioSource.Mute(true);
@@ -531,11 +535,11 @@ namespace DeadWave
 
 				if (_health.Value > 0)
                 {
-                    if (_reanimationCoroutine != null)
-                        StopCoroutine(_reanimationCoroutine);
+                    //if (_reanimationCoroutine != null)
+                    //    StopCoroutine(_reanimationCoroutine);
 
-                    _reanimationCoroutine = Reanimate();
-                    StartCoroutine(_reanimationCoroutine);
+                    //_reanimationCoroutine = Reanimate();
+                    //StartCoroutine(_reanimationCoroutine);
 				}
 				else
 				{

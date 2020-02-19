@@ -33,7 +33,7 @@ namespace DeadWave
 			_zombieStateMachine.NavAgentControl(true, false);
 			_zombieStateMachine.seeking = 0;
 			_zombieStateMachine.feeding = false;
-			_zombieStateMachine.attackType = Random.Range(1, 100); ;
+			_zombieStateMachine.attackType = 30; // Random.Range(1, 100); ;
 			_zombieStateMachine.speed = _speed;
 			_currentLookAtWeight = 0.0f;
 		}
@@ -75,7 +75,7 @@ namespace DeadWave
 					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
 				}
 
-				_zombieStateMachine.attackType = Random.Range(1, 100);
+				_zombieStateMachine.attackType = 30; // Random.Range(1, 100);
 
 				return AIStateType.Attack;
 			}
@@ -90,7 +90,7 @@ namespace DeadWave
 				_zombieStateMachine.transform.rotation = newRot;
 			}
 
-			_zombieStateMachine.attackType = 25; // Random.Range(1, 100);
+			_zombieStateMachine.attackType = 30; // Random.Range(1, 100);
 			return AIStateType.Attack;
 			// Stay in Patrol State
 			//return AIStateType.Alerted;

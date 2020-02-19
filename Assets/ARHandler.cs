@@ -18,13 +18,13 @@ public class ARHandler : TrackedPoseDriver
     protected override void OnEnable()
     {
         base.OnEnable();
-        m_CameraManager.frameReceived += OnCameraFrameReceived;
+        if( m_CameraManager ) m_CameraManager.frameReceived += OnCameraFrameReceived;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
-        m_CameraManager.frameReceived -= OnCameraFrameReceived;
+        if (m_CameraManager) m_CameraManager.frameReceived -= OnCameraFrameReceived;
     }
 
     protected void Start()

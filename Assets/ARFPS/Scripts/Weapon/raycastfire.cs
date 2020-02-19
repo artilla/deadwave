@@ -72,7 +72,7 @@ namespace ARFPS
             Vector3 fwrd = transform.forward;
 
             Ray ray = new Ray(transform.position, fwrd);
-            RaycastHit hit = new RaycastHit();
+            RaycastHit hit;
 
             if (Physics.Raycast(ray, out hit, 3f, mask))
             {

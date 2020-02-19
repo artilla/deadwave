@@ -49,5 +49,10 @@ namespace ARFPS
             m_HealthValue -= (int)damage;
             Debug.Log("m_HealthValue: " + m_HealthValue.m_Value);
         }
+
+        public void ApplyDeltaDamage(float amount)
+        {
+            m_HealthValue.Set(Mathf.Max(m_HealthValue.m_Value - (amount * Time.deltaTime), 0.0f));
+        }
     }
 }

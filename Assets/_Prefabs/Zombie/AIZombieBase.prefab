@@ -25,7 +25,7 @@ GameObject:
   - component: {fileID: 7588217961689710754}
   - component: {fileID: 4239049762500233612}
   - component: {fileID: 7808917903815176521}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: AIZombieBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -507,7 +507,7 @@ GameObject:
   - component: {fileID: 3855236220383114182}
   - component: {fileID: 7334097789555403774}
   - component: {fileID: 5168810782256688311}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

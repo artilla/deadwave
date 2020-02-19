@@ -5,13 +5,16 @@ using UnityEngine.UI;
 using com.ootii.Messages;
 using UnityEngine.UI.Extensions;
 using ARFPS;
+using System;
+using DanielLochner.Assets.SimpleScrollSnap;
 
 public class WeaponEventHandler : MonoBehaviour
 {
     [SerializeField] private Text weaponName;
     [SerializeField] private Sprite weaponImage;
-    [SerializeField] private ScrollSnap weaponScrollSnap;
+    [SerializeField] private SimpleScrollSnap weaponScrollSnap;
     [SerializeField] private List<GameObject> weaponScrollItems;
+    [SerializeField] private GameObject UIItem;
 
     #region Cache
     private int lastHealth;
@@ -53,9 +56,10 @@ public class WeaponEventHandler : MonoBehaviour
 
     #region ScrollSnap
     // ScrollSnap calls multiple times
-    private void OnWeaponPageChanged(int page)
+    void OnWeaponPageChanged()
     {
-        //Debug.Log("page: " + page);
+        int page = weaponScrollSnap.CurrentPanel;
+        Debug.Log("[snap] [OnWeaponPageChanged] page: " + page);
         if (lastWeapon != page)
         {
             //inventory.SelectWeapon(page);
@@ -68,20 +72,29 @@ public class WeaponEventHandler : MonoBehaviour
 
     private void OnWeaponChanged(IMessage rMessage)
     {
-        List<ItemID> compartments = (List<ItemID>) rMessage.Data;
-        for (int i = 0; i < weaponScrollItems.Count; i++)
+        Tuple<List<ItemID>, int > data = (Tuple<List<ItemID>, int>)rMessage.Data;
+        //for (int i = 0; i < weaponScrollItems.Count; i++)
+        //{
+        //    weaponScrollItems[i].SetActive(false);
+        //}
+        if(data != null)
         {
-            weaponScrollItems[i].SetActive(false);
-        }
-        for (int i = 0; i < compartments.Count; i++)
-        {
-            Debug.Log(i + ", " + weaponScrollItems.Count + ", " + compartments[i]);
-            if (compartments[i] != null)
+            for (int i = 0; i < data.Item1.Count; i++)
             {
-                weaponScrollItems[i].SetActive(true);
-                weaponScrollItems[i].GetComponentsInChildren<Image>()[1].sprite = compartments[i].Image;
+                //Debug.Log(i + ", " + weaponScrollItems.Count + ", " + data.Item1[i]);
+                //if (data.Item1[i] != null)
+                //{
+                //    weaponScrollItems[i].SetActive(true);
+                //    weaponScrollItems[i].GetComponentsInChildren<Image>()[1].sprite = data.Item1[i].Image;
+                //}
+                UIItem.GetComponentsInChildren<Image>()[0].sprite = data.Item1[i].Image;
+                weaponScrollSnap.Add(UIItem, i);
             }
+            //Debug.Log("[inventory] data.Item2: " + data.Item2);
+            weaponScrollSnap.GoToPanel(data.Item2);
         }
+        //weaponScrollSnap.UpdateListItemsSize();
+        //weaponScrollSnap.ChangePage(data.Item2);
     }
 
     /// <summary>
@@ -90,7 +103,8 @@ public class WeaponEventHandler : MonoBehaviour
     protected void SafelySubscribe()
     {
         //inventory.OnWeaponStateChanged += OnWeaponStateChanged;
-        weaponScrollSnap.onPageChange += OnWeaponPageChanged;
+        //weaponScrollSnap.onPageChange += OnWeaponPageChanged;
+        weaponScrollSnap.onPanelChanged.AddListener(OnWeaponPageChanged);
     }
 
     /// <summary>
@@ -98,7 +112,8 @@ public class WeaponEventHandler : MonoBehaviour
     /// </summary>
     protected void SafelyUnsubscribe()
     {
-        weaponScrollSnap.onPageChange -= OnWeaponPageChanged;
+        //weaponScrollSnap.onPageChange -= OnWeaponPageChanged;
         //inventory.OnWeaponStateChanged -= OnWeaponStateChanged;
+        weaponScrollSnap.onPanelChanged.RemoveListener(OnWeaponPageChanged);
     }
 }

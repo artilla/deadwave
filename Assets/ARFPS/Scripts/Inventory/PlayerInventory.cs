@@ -103,17 +103,24 @@ namespace ARFPS
 
         public void SortWeapons(List<WeaponHandler> weaponHandlers)
         {
-            for (int i = 0; i < (Weapons.Count - 1); i++)
+            int j = 0;
+            for (int i = 1; i < Weapons.Count; i++)
             {
                 ItemID item1 = Weapons[i];
                 WeaponHandler handler1 = weaponHandlers.Find(t => t.m_WeaponID.Id == item1.Id);
-                ItemID item2 = Weapons[i+1];
-                WeaponHandler handler2 = weaponHandlers.Find(t => t.m_WeaponID.Id == item2.Id);
-                if( handler1.damage > handler2.damage )
+                for(j = i - 1; j >= 0; j--)
                 {
-                    Weapons[i] = item2;
-                    Weapons[i + 1] = item1;
+                    ItemID item2 = Weapons[j];
+                    WeaponHandler handler2 = weaponHandlers.Find(t => t.m_WeaponID.Id == item2.Id);
+                    if (handler2.damage > handler1.damage)
+                    {
+                        Weapons[j + 1] = item2;
+                    } else
+                    {
+                        break;
+                    }
                 }
+                Weapons[j + 1] = item1;
             }
             Debug.Log("[Inventory] sort : " + Weapons);
             foreach (var item in Weapons)
@@ -136,13 +143,17 @@ namespace ARFPS
 
         }
 
-        public int GetAvaiableWeaponIndex()
+        public int GetAvaiableWeaponIndex(List<WeaponHandler> weaponHandlers)
         {
             int index = -1;
-            for( int i = 0; i < Weapons.Count; i++)
+            Debug.Log("[Inventory] Player.primaryWeapon: " + gameManager.playerData.primaryWeapon);
+            for ( int i = 0; i < Weapons.Count; i++)
             {
                 ItemID weapon = Weapons[i];
-                if( GetWeaponAmmo(weapon.Id) > 0 )
+                bool isPrimary = (weapon.Id == gameManager.playerData.primaryWeapon) ? true : false;
+                WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
+                Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
+                if (isPrimary || GetWeaponAmmo(weapon.Id) > 0 || handler.m_CurrentAmmo.m_Value > 0)
                 {
                     index = i;
                 }

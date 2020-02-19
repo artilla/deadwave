@@ -41,8 +41,38 @@ namespace DeadWave
 			//_gameSceneManager = GameSceneManager.instance;
 		}
 
+		void OnCollisionEnter(Collision col)
+        {
+			Debug.Log("[hit] [OnCollisionEnter]");
+			if (!_animator)
+				return;
+
+			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
+				_firstContact = true;
+		}
+
+		void OnCollisionStay(Collision col)
+		{
+			// If we don't have an animator return
+			if (!_animator)
+				return;
+
+			// If this is the player object and our parameter is set for damage
+			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
+			{
+
+				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
+				if (dispatcher)
+				{
+					dispatcher.Dispatch("TakeDamage", (damage: _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
+				}
+				_firstContact = false;
+			}
+		}
+
 		void OnTriggerEnter(Collider col)
 		{
+			Debug.Log("[hit] [OnTriggerEnter]");
 			if (!_animator)
 				return;
 
@@ -86,6 +116,11 @@ namespace DeadWave
 				//	}
 				//}
 
+				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
+                if( dispatcher )
+                {
+					dispatcher.Dispatch("TakeDamage", (damage : _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
+                }
 				_firstContact = false;
 			}
 		}

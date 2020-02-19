@@ -1,5 +1,3 @@
-///Credit judah4
-///Sourced from - http://forum.unity3d.com/threads/color-picker.267043/
 using System.Collections.Generic;
 
 namespace UnityEngine.UI.Extensions.ColorPicker

@@ -16,12 +16,12 @@ public class ARCameraHandler : MonoBehaviour
 
     void OnEnable()
     {
-        m_CameraManager.frameReceived += OnCameraFrameReceived;
+        if(m_CameraManager) m_CameraManager.frameReceived += OnCameraFrameReceived;
     }
 
     void OnDisable()
     {
-        m_CameraManager.frameReceived -= OnCameraFrameReceived;
+        if (m_CameraManager) m_CameraManager.frameReceived -= OnCameraFrameReceived;
     }
 
     void OnCameraFrameReceived(ARCameraFrameEventArgs eventArgs)

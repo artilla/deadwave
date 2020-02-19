@@ -6753,7 +6753,7 @@ GameObject:
   - component: {fileID: 6817564222737315213}
   - component: {fileID: 3614608919666919473}
   - component: {fileID: 7657316079982167999}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Melee Zone Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -209345,7 +209345,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7299458708231646086
 Transform:
   m_ObjectHideFlags: 0
@@ -209497,7 +209497,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_WeaponID: {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
   force: 0
-  damage: 50
+  damage: 20
   range: 60
   m_Ammo:
     m_Name: Ammo
@@ -210328,6 +210328,7 @@ GameObject:
   - component: {fileID: 7299458708253425186}
   - component: {fileID: 7299458708253425187}
   - component: {fileID: 3371912066493737612}
+  - component: {fileID: 7232454374691993322}
   m_Layer: 20
   m_Name: ARFPSPlayer
   m_TagString: Player
@@ -210632,6 +210633,26 @@ MonoBehaviour:
     m_Value: 100
     m_MaxValue: 100
     m_MinValue: 0
+--- !u!114 &7232454374691993322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7299458708253425194}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b574a8180d1f24114ad3bdff1aec00ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Device: 0
+  m_PoseSource: 2
+  m_PoseProviderComponent: {fileID: 0}
+  m_TrackingType: 0
+  m_UpdateType: 0
+  m_UseRelativeTransform: 0
+  m_Camera: {fileID: 0}
+  m_CameraManager: {fileID: 0}
 --- !u!1 &7299458708253555336
 GameObject:
   m_ObjectHideFlags: 0
