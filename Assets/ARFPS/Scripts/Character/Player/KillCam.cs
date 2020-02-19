@@ -58,6 +58,7 @@ namespace ARFPS
         public void StartDeadBody()
         {
             bodyModel.SetActive(true);
+            fpsModel.SetActive(false);
         }
 
         IEnumerator CoUpdateKillCam()

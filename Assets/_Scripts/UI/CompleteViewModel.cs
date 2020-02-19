@@ -42,7 +42,7 @@ public class CompleteViewModel : ViewModel
     protected override void OnGameStateChanged(IMessage rMessage)
     {
         GameState state = (GameState)rMessage.Data;
-        Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current);
+        //Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current);
         switch (state.Current)
         {
             case GameState.State.Normal:

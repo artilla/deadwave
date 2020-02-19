@@ -27,7 +27,7 @@ namespace DeadWave
 		public override AIStateType GetStateType() { return AIStateType.Rise; }
 		public override void OnEnterState()
 		{
-			Debug.Log("[AI] OnEnterState " + this.GetType());
+			//Debug.Log("[AI] OnEnterState " + this.GetType());
 
 			base.OnEnterState();
 			if (_zombieStateMachine == null)
@@ -49,7 +49,7 @@ namespace DeadWave
 				_riseType = (RiseType)Random.Range(1, 6);
 
 			}
-			Debug.Log("[ai] _riseType: " + _riseType);
+			//Debug.Log("[ai] _riseType: " + _riseType);
 			switch (_riseType)
 			{
 				case RiseType.ReanimateFromBack:

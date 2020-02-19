@@ -17,14 +17,14 @@ public class AmmoEventHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log("[OnEnable]");
+        //Debug.Log("[OnEnable]");
         MessageDispatcher.AddListener("Ammo", OnAmmoUpdated, true);
         MessageDispatcher.AddListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
     }
 
     private void OnDisable()
     {
-        Debug.Log("[OnDisable]");
+        //Debug.Log("[OnDisable]");
         MessageDispatcher.RemoveListener("Ammo", OnAmmoUpdated, true);
         MessageDispatcher.RemoveListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
     }
@@ -38,7 +38,7 @@ public class AmmoEventHandler : MonoBehaviour
 
     void OnAmmoUpdated(IMessage rMessage)
     {
-        Debug.Log("OnAmmoUpdated" + rMessage.Data);
+        //Debug.Log("OnAmmoUpdated" + rMessage.Data);
         float data = (float)rMessage.Data;
         if ((int)data == -1)
         {
@@ -64,7 +64,7 @@ public class AmmoEventHandler : MonoBehaviour
 
     void OnCurrentAmmoUpdated(IMessage rMessage)
     {
-        Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
+        //Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
         bulletCount.text = rMessage.Data.ToString();
         //clipCount.text = (string)rMessage.Data.clipCount;
     }

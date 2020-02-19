@@ -29,7 +29,7 @@ namespace DeadWave
 		// ------------------------------------------------------------------
 		public override void OnEnterState()
 		{
-			Debug.Log("[AI] OnEnterState " + this.GetType());
+			//Debug.Log("[AI] OnEnterState " + this.GetType());
 			base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
@@ -47,56 +47,35 @@ namespace DeadWave
 			_zombieStateMachine.ClearTarget();
 		}
 
-		// -------------------------------------------------------------------
-		// Name	:	OnUpdate
-		// Desc	:	Called by the state machine each frame
-		// -------------------------------------------------------------------
 		public override AIStateType OnUpdate()
 		{
-            // todo: for test
-			if( Input.GetKeyDown(KeyCode.X) )
-			{
-				return AIStateType.Attack;
-			}
-
-			if (Input.GetKeyDown(KeyCode.C))
-			{
-				_zombieStateMachine.speed = 3f;
-			}
-
-			// No state machine then bail
 			if (_zombieStateMachine == null)
 				return AIStateType.Idle;
 
-			// Is the player visible
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 				return AIStateType.Pursuit;
 			}
 
-			// Is the threat a flashlight
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Light)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 				return AIStateType.Alerted;
 			}
 
-			// Is the threat an audio emitter
 			if (_zombieStateMachine.AudioThreat.type == AITargetType.Audio)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);
 				return AIStateType.Alerted;
 			}
 
-			// Is the threat food
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Food)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
 				return AIStateType.Pursuit;
 			}
 
-			// Update the idle timer
 			_timer += Time.deltaTime;
 
 			// Patrol if idle time has been exceeded
@@ -110,7 +89,6 @@ namespace DeadWave
 				return AIStateType.Alerted;
 			}
 
-			// No state change required
 			return AIStateType.Idle;
 		}
 	}

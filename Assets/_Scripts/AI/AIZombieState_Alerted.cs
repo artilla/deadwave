@@ -7,37 +7,27 @@ namespace DeadWave
 	public class AIZombieState_Alerted : AIZombieState
 	{
 		// Inspector Assigned
-		[SerializeField] [Range(1, 60)] float _maxDuration = 10.0f;
-		[SerializeField] float _waypointAngleThreshold = 90.0f;
-		[SerializeField] float _threatAngleThreshold = 10.0f;
-		[SerializeField] float _directionChangeTime = 1.5f;
-		[SerializeField] float _slerpSpeed = 45.0f;
+		[SerializeField] [Range(1, 60)] float _maxDuration  = 10.0f;
+		[SerializeField] float _waypointAngleThreshold      = 90.0f;
+		[SerializeField] float _threatAngleThreshold        = 10.0f;
+		[SerializeField] float _directionChangeTime         = 1.5f;
+		[SerializeField] float _slerpSpeed                  = 45.0f;
 
 		// Private Fields
-		float _timer = 0.0f;
+		float _timer                = 0.0f;
 		float _directionChangeTimer = 0.0f;
-		float _screamChance = 0.0f;
-		float _nextScream = 0.0f;
-		float _screamFrequency = 120.0f;
+		float _screamChance         = 0.0f;
+		float _nextScream           = 0.0f;
+		float _screamFrequency      = 120.0f;
 
-		// ------------------------------------------------------------------
-		// Name	:	GetStateType
-		// Desc	:	Returns the type of the state
-		// ------------------------------------------------------------------
 		public override AIStateType GetStateType()
 		{
 			return AIStateType.Alerted;
 		}
 
-		// ------------------------------------------------------------------
-		// Name	:	OnEnterState
-		// Desc	:	Called by the State Machine when first transitioned into
-		//			this state. It initializes a timer and configures the
-		//			the state machine
-		// ------------------------------------------------------------------
 		public override void OnEnterState()
 		{
-			Debug.Log("[AI] OnEnterState " + this.GetType());
+			//Debug.Log("[AI] OnEnterState " + this.GetType());
 			base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
@@ -54,17 +44,13 @@ namespace DeadWave
 			_screamChance = _zombieStateMachine.screamChance - Random.value;
 		}
 
-		// ---------------------------------------------------------------------
-		// Name	:	OnUpdate
-		// Desc	:	The engine of this state
-		// ---------------------------------------------------------------------
 		public override AIStateType OnUpdate()
 		{
 			// Reduce Timer
 			_timer -= Time.deltaTime;
 			_directionChangeTimer += Time.deltaTime;
 
-			// Transition into a patrol state if available
+			// If we have timed out searching for a target then transition set a new target along the waypoint route
 			if (_timer <= 0.0f)
 			{
                 if(_zombieStateMachine.navAgent)

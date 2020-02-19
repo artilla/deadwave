@@ -24,13 +24,13 @@ namespace ARFPS {
         {
             base.Awake();
             m_Manager = Binder<IAgentManager>.Bind();
-            Debug.Log("m_Manager Bind:" + m_Manager);
+            //Debug.Log("m_Manager Bind:" + m_Manager);
         }
 
         protected virtual void Start()
         {
             // Awake 가 Initialize 보다 먼저 호출됨 
-            Debug.Log("[Start] m_Manager: " + m_Manager);
+            //Debug.Log("[Start] m_Manager: " + m_Manager);
             m_Manager?.OnCreated?.Invoke(this);
             //Store.Get("Agent").dispatch("OnCreat3ed");
             //AgentStore.dispatch("OnCreat3ed");

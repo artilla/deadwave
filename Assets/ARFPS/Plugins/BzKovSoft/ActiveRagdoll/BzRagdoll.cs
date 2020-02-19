@@ -265,7 +265,7 @@ namespace BzKovSoft.ActiveRagdoll
 
 		private void Awake()
 		{
-            UnityEngine.Debug.Log("[Awake]");
+            //UnityEngine.Debug.Log("[Awake]");
 			_animator = GetComponent<Animator>();
 
 			EnableRigids(false);

@@ -48,7 +48,7 @@ public class CustomIAPItem : MonoBehaviour
 
     public void Init(IAPObject obj)
     {
-        Debug.Log("[Init] obj.title: " + obj.title + ", gameObject.name: " + gameObject.name);
+        //Debug.Log("[Init] obj.title: " + obj.title + ", gameObject.name: " + gameObject.name);
         //cache
         _name = obj.title;
         _desc = obj.description.Replace("\\n", "\n");

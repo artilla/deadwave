@@ -67,9 +67,9 @@ namespace DeadWave
 				// What is the type of the current visual threat we have stored
 				AITargetType curType = _zombieStateMachine.VisualThreat.type;
 
-				Debug.Log("[AI] OnTriggerEvent root.tag: " + other.transform.root.tag);
+				//Debug.Log("[AI] OnTriggerEvent root.tag: " + other.tag);
 				// Is the collider that has entered our sensor a player
-				if (other.transform.root.CompareTag("Player"))
+				if (other.CompareTag("Player"))
 				{
 					// Get distance from the sensor origin to the collider
 					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.position);
@@ -83,11 +83,13 @@ namespace DeadWave
 						RaycastHit hitInfo;
 						if (ColliderIsVisible(other, out hitInfo, _playerLayerMask))
 						{
-							Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
+							//Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
 							// Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
 							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
+						} else
+                        {
+							//Debug.Log("[AI] Failed !!! VisualThreat.Set(AITargetType.Visual_Player)");
 						}
-						Debug.Log("[AI] Failed !!! VisualThreat.Set(AITargetType.Visual_Player)");
 					}
 				}
 				//else
@@ -184,7 +186,7 @@ namespace DeadWave
 			// return false - no visibility
 			if (angle > _zombieStateMachine.fov * 0.5f)
             {
-				Debug.Log("[AI] angle: " + angle  + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f));
+				//Debug.Log("[AI] angle: " + angle  + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f));
 				return false;
 			}
 				
@@ -229,11 +231,43 @@ namespace DeadWave
 
 			// If the closest hit is the collider we are testing against, it means we have line-of-sight
 			// so return true.
-			Debug.Log("[AI] closestCollider.gameObject: " + closestCollider.gameObject + ", other.gameObject: " + other.gameObject);
+			//Debug.Log("[AI] closestCollider.gameObject: " + (closestCollider.gameObject == other.gameObject));
 			if (closestCollider && closestCollider.gameObject == other.gameObject) return true;
 
 			// otherwise, something else is closer to us than the collider so line-of-sight is blocked
 			return false;
 		}
+
+		public override void OnAnimatorIKUpdated()
+		{
+			if (_zombieStateMachine == null) return;
+
+			if (_zombieStateMachine.targetType != AITargetType.None)
+			{
+				// Look Vector factoring out Y
+				Vector3 noYLook = new Vector3(_zombieStateMachine.targetPosition.x, _zombieStateMachine.animator.GetBoneTransform(HumanBodyBones.Head).position.y, _zombieStateMachine.targetPosition.z);
+
+				// This is where we are trying to look
+				Vector3 newLookAtTarget = Vector3.Lerp(_zombieStateMachine.currentLookAtPosition, noYLook, Time.deltaTime);
+
+				// We have a max rotate angle of 120 so calculate our current LookAt angle to target as a T value in that range
+				float weight = Mathf.Clamp01(Mathf.InverseLerp(0.0f,
+																120,
+																Vector3.Angle(_zombieStateMachine.transform.forward,
+																			  newLookAtTarget - _zombieStateMachine.transform.position)
+															   ));
+
+				// The new look angle is 1-weight so influence dilutes as angle grows and lerp towards that value
+				_zombieStateMachine.currentLookAtWeight = Mathf.Lerp(_zombieStateMachine.currentLookAtWeight, 1 - weight, Time.deltaTime);
+				_zombieStateMachine.currentLookAtPosition = newLookAtTarget;
+
+				// Set look at position and weight
+				_zombieStateMachine.animator.SetLookAtPosition(_zombieStateMachine.currentLookAtPosition);
+				_zombieStateMachine.animator.SetLookAtWeight(_zombieStateMachine.currentLookAtWeight);
+			}
+
+
+		}
+
 	}
 }

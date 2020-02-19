@@ -43,7 +43,7 @@ namespace DeadWave
 
 		void OnCollisionEnter(Collision col)
         {
-			Debug.Log("[hit] [OnCollisionEnter]");
+			//Debug.Log("[hit] [OnCollisionEnter]");
 			if (!_animator)
 				return;
 

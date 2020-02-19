@@ -251,7 +251,7 @@ namespace DeadWave
 			// Register the Layered Audio Source
 			if (_animator && audioSource && AudioManager.instance)
 			{
-				Debug.Log("class: " + this.GetType() + ", audiSource: " + audioSource);
+				//Debug.Log("class: " + this.GetType() + ", audiSource: " + audioSource);
 				_layeredAudioSource = AudioManager.instance.RegisterLayeredAudioSource(audioSource, _animator.layerCount);
 			}
 		}
@@ -453,6 +453,7 @@ namespace DeadWave
 			// Assign the new target
 			_target = t;
 
+			//Debug.Log("[ai] SetTarget: " + t.position);
 			// Configure and enable the target trigger at the correct
 			// position and with the correct radius
 			if (_targetTrigger != null)

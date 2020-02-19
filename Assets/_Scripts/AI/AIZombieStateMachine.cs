@@ -313,7 +313,7 @@ namespace DeadWave
 
 		public override void TakeDamage(Vector3 position, Vector3 force, int damage, Rigidbody bodyPart, EnemyHandler enemyHandler, int hitDirection = 0)
 		{
-			Debug.Log("[hit] [TakeDamage] bodyPart.tag: " + bodyPart.tag + ", health: " + _health.Value);
+			//Debug.Log("[hit] [TakeDamage] bodyPart.tag: " + bodyPart.tag + ", health: " + _health.Value);
 			//if (GameSceneManager.instance!=null && GameSceneManager.instance.bloodParticles!=null)
 			//{
 			//	ParticleSystem sys  = GameSceneManager.instance.bloodParticles;
@@ -408,8 +408,8 @@ namespace DeadWave
 
 			bool shouldRagdoll = (hitStrength > 100.0f);
 
-			Debug.Log("[hit] _upperBodyDamage: " + _upperBodyDamage + ", _lowerBodyDamage: " + _lowerBodyDamage);
-			Debug.Log("[hit] hitStrength: " + hitStrength + ", health: "  + _health.Value);
+			//Debug.Log("[hit] _upperBodyDamage: " + _upperBodyDamage + ", _lowerBodyDamage: " + _lowerBodyDamage);
+			//Debug.Log("[hit] hitStrength: " + hitStrength + ", health: "  + _health.Value);
 			if (bodyPart != null)
 			{
 				if (bodyPart.CompareTag("Head"))
@@ -467,7 +467,7 @@ namespace DeadWave
 						hitType = 5;
 				}
 
-				Debug.Log("[hit] angle: " + angle + ", hitType: " + hitType);
+				//Debug.Log("[hit] angle: " + angle + ", hitType: " + hitType);
 				if (_animator)
 				{
 					_animator.SetInteger(_hitTypeHash, hitType);
@@ -694,7 +694,7 @@ namespace DeadWave
 					}
 					else
 					{
-						Debug.Log("Couldn't find position on nav mesh");
+						//Debug.Log("Couldn't find position on nav mesh");
 						transform.position = newRootPosition + baseOffset;
 					}
 

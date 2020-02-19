@@ -20,23 +20,23 @@ public class Binder<T> where T : new()
 
     public static T Bind()
     {
-        Debug.Log("Bind typeof: " + typeof(T));
+        //Debug.Log("Bind typeof: " + typeof(T));
         if ( !dic.ContainsKey(typeof(T)) )
         {
-            Debug.Log("Bind add: " + typeof(T));
+            //Debug.Log("Bind add: " + typeof(T));
             dic.Add(typeof(T), new Value(new T()));
         } 
         Value value = dic[typeof(T)];
-        Debug.Log("Bind value: " + value.obj + ", ref: " + value.reference);
+        //Debug.Log("Bind value: " + value.obj + ", ref: " + value.reference);
         value.reference++;
         return value.obj;
     }
 
     public static void Unbind()
     {
-        Debug.Log("Unbind typeof: " + typeof(T));
+        //Debug.Log("Unbind typeof: " + typeof(T));
         Value value = dic[typeof(T)];
-        Debug.Log("Unbind value: " + value.obj + ", ref: " + value.reference );
+        //Debug.Log("Unbind value: " + value.obj + ", ref: " + value.reference );
         if( value != null )
         {
             if( value.reference > 1 )
@@ -44,7 +44,7 @@ public class Binder<T> where T : new()
                 value.reference--;
             } else
             {
-                Debug.Log("Bind remove: " + typeof(T));
+                //Debug.Log("Bind remove: " + typeof(T));
                 dic.Remove(typeof(T));
             }
         }

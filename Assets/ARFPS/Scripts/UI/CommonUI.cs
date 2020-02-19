@@ -27,7 +27,7 @@ namespace ARFPS
 
         public static void DisplayMessage(string message, int duration = 2)
         {
-            Debug.Log("message: " + message);
+            //Debug.Log("message: " + message);
             if ( instance != null)
             {
                 instance.StartCoroutine(instance.DisplayWaveTitle(message, duration));
