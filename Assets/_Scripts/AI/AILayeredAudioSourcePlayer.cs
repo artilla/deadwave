@@ -8,9 +8,10 @@ namespace DeadWave
 	{
 		// Inspector Assigned
 		[SerializeField] AudioCollection _collection = null;
-		[SerializeField] int _bank = 0;
-		[SerializeField] bool _looping = true;
-		[SerializeField] bool _stopOnExit = false;
+		[SerializeField] int    _bank = 0;
+		[SerializeField] bool   _looping = true;
+		[SerializeField] bool   _stopOnExit = false;
+		[SerializeField] [Range(0.0f, 1.0f)] float _random = 0.3f;
 
 		// Private
 		float _prevLayerWeight = 0.0f;
@@ -31,7 +32,12 @@ namespace DeadWave
 			{
 				// I used 0.5 weight as the threshold but my layers are either 1 or 0
 				if (layerIndex == 0 || layerWeight > 0.5f)
-					_stateMachine.PlayAudio(_collection, _bank, layerIndex, _looping);
+                {
+					if (Random.Range(0f, 1f) <= _random)
+					{
+						_stateMachine.PlayAudio(_collection, _bank, layerIndex, _looping);
+					}
+				}
 				else
 					_stateMachine.StopAudio(layerIndex);
 			}
@@ -57,7 +63,13 @@ namespace DeadWave
 			// If its changes we might need to start or stop the audio layer assigned to it
 			if (layerWeight != _prevLayerWeight && _collection != null)
 			{
-				if (layerWeight > 0.5f) _stateMachine.PlayAudio(_collection, _bank, layerIndex, true);
+				if (layerWeight > 0.5f)
+				{
+                    if(Random.Range(0f, 1f) <= _random )
+                    {
+						_stateMachine.PlayAudio(_collection, _bank, layerIndex, true);
+					}
+				}
 				else _stateMachine.StopAudio(layerIndex);
 			}
 

@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class RagdollHandler : MonoBehaviour
 {
-	[SerializeField]
-	Rigidbody _ragdollRigid;
+	[SerializeField] Rigidbody _ragdollRigid;
+	[SerializeField] LayerMask _layerMask;
 
 	// Start is called before the first frame update
 	void Start()
@@ -26,9 +26,11 @@ public class RagdollHandler : MonoBehaviour
 			var collider = colliders[i];
 			if (collider == mainCollider)
 				continue;
-
-			Physics.IgnoreCollision(mainCollider, collider, offCollision);
-			collider.isTrigger = !offCollision;
+			if (collider.gameObject.layer == _layerMask)
+			{
+				Physics.IgnoreCollision(mainCollider, collider, offCollision);
+				collider.isTrigger = !offCollision;
+			}
 		}
 
 	}

@@ -57,6 +57,7 @@ namespace ARFPS
 
         public void StartDeadBody()
         {
+            killCamera.gameObject.SetActive(true);
             bodyModel.SetActive(true);
             fpsModel.SetActive(false);
         }

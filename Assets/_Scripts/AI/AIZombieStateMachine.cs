@@ -26,52 +26,52 @@ namespace DeadWave
 	{
 		// Inspector Assigned
 		[Header("General Settings")]
-		[SerializeField] [Range(10.0f, 360.0f)] float _fov = 50.0f;
-		[SerializeField] [Range(0.0f, 1.0f)] float _sight = 0.5f;
-		[SerializeField] [Range(0.0f, 1.0f)] float _hearing = 1.0f;
-		[SerializeField] [Range(0.0f, 1.0f)] float _aggression = 0.5f;
-		[SerializeField] [Range(0.0f, 1.0f)] float _intelligence = 0.5f;
+		[SerializeField] [Range(10.0f, 360.0f)] float   _fov = 50.0f;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _sight = 0.5f;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _hearing = 1.0f;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _aggression = 0.5f;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _intelligence = 0.5f;
 
 		[Header("Feeding Settings")]
-		[SerializeField] [Range(0.0f, 1.0f)] float _satisfaction = 1.0f;
-		[SerializeField] float _replenishRate = 0.5f;
-		[SerializeField] float _depletionRate = 0.1f;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _satisfaction = 1.0f;
+		[SerializeField]                        float   _replenishRate = 0.5f;
+		[SerializeField]                        float   _depletionRate = 0.1f;
 
 		[Header("Damage Settings")]
-		[SerializeField] [Range(0, 100)] int _lowerBodyDamage = 0;
-		[SerializeField] [Range(0, 100)] int _upperBodyDamage = 0;
-		[SerializeField] [Range(0, 100)] int _upperBodyThreshold = 30;
-		[SerializeField] [Range(0, 100)] int _limpThreshold = 30;
-		[SerializeField] [Range(0, 100)] int _crawlThreshold = 90;
+		[SerializeField] [Range(0, 100)]        int     _lowerBodyDamage = 0;
+		[SerializeField] [Range(0, 100)]        int     _upperBodyDamage = 0;
+		[SerializeField] [Range(0, 100)]        int     _upperBodyThreshold = 30;
+		[SerializeField] [Range(0, 100)]        int     _limpThreshold = 30;
+		[SerializeField] [Range(0, 100)]        int     _crawlThreshold = 90;
 
 		[Header("Target Path Prediction Timing")]
-		[SerializeField] [Range(0, 10)] int _predictionBase = 5;
-		[SerializeField] [Range(0, 20)] int _predictionIntelligenceScale = 10;
+		[SerializeField] [Range(0, 10)]         int     _predictionBase = 5;
+		[SerializeField] [Range(0, 20)]         int     _predictionIntelligenceScale = 10;
 
 		[Header("Scream Settings")]
-		[SerializeField] [Range(0.0f, 1.0f)] float _screamChance = 1.0f;
-		[SerializeField] [Range(0.0f, 50.0f)] float _screamRadius = 20.0f;
-		[SerializeField] AIScreamPosition _screamPosition = AIScreamPosition.Entity;
-		[SerializeField] AISoundEmitter _screamPrefab = null;
+		[SerializeField] [Range(0.0f, 1.0f)]    float   _screamChance = 1.0f;
+		[SerializeField] [Range(0.0f, 50.0f)]   float   _screamRadius = 20.0f;
+		[SerializeField] AIScreamPosition               _screamPosition = AIScreamPosition.Entity;
+		[SerializeField] AISoundEmitter                 _screamPrefab = null;
 
 		[Header("Reanimation Settings")]
-		[SerializeField] bool _reanimate = true;
-		[SerializeField] float _reanimationBlendTime = 1.5f;
-		[SerializeField] float _reanimationWaitTime = 1.0f;
-		[SerializeField] float _headFeetHeightError = 0.18f;
-		[SerializeField] LayerMask _geometryLayers = 0;
+		[SerializeField] bool       _reanimate              = true;
+		[SerializeField] float      _reanimationBlendTime   = 1.5f;
+		[SerializeField] float      _reanimationWaitTime    = 1.0f;
+		[SerializeField] float      _headFeetHeightError    = 0.18f;
+		[SerializeField] LayerMask  _geometryLayers         = 0;
 
 		[Header("Other Settings")]
 		[SerializeField] AudioCollection _ragdollCollection = null;
 		[SerializeField] int _noCrawlingNavAreaIndex = -1;
 
 		// Components
-		private Health _health;
-		private ZombieHandler _zombieHandler;
+		private Health          _health;
+		private ZombieHandler   _zombieHandler;
 
 		public ZombieGenericEvent OnTakenDamage = new ZombieGenericEvent();
-		public ZombieGenericEvent OnRagdoll = new ZombieGenericEvent();
-		public ZombieGenericEvent OnDeath = new ZombieGenericEvent();
+		public ZombieGenericEvent OnRagdoll     = new ZombieGenericEvent();
+		public ZombieGenericEvent OnDeath       = new ZombieGenericEvent();
 
 		// Private
 		private int     _seeking = 0;
@@ -90,31 +90,31 @@ namespace DeadWave
 		// Ragdoll Stuff
 		//private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
 		private List<BodyPartSnapshot> _bodyPartSnapShots = new List<BodyPartSnapshot>();
-		private float _ragdollEndTime = float.MinValue;
-		private Vector3 _ragdollHipPosition;
-		private Vector3 _ragdollFeetPosition;
-		private Vector3 _ragdollHeadPosition;
+		private float       _ragdollEndTime = float.MinValue;
+		private Vector3     _ragdollHipPosition;
+		private Vector3     _ragdollFeetPosition;
+		private Vector3     _ragdollHeadPosition;
 		private IEnumerator _reanimationCoroutine = null;
-		private float _mecanimTransitionTime = 0.1f;
+		private float       _mecanimTransitionTime = 0.1f;
 
 		// Hashes
-		private int _speedHash = Animator.StringToHash("Speed");
-		private int _seekingHash = Animator.StringToHash("Seeking");
-		private int _feedingHash = Animator.StringToHash("Feeding");
-		private int _attackHash = Animator.StringToHash("Attack");
-		private int _crawlingHash = Animator.StringToHash("Crawling");
-		private int _screamingHash = Animator.StringToHash("Screaming");
-		private int _screamHash = Animator.StringToHash("Scream");
-		private int _hitTriggerHash = Animator.StringToHash("Hit");
-		private int _hitTypeHash = Animator.StringToHash("HitType");
-		private int _lowerBodyDamageHash = Animator.StringToHash("Lower Body Damage");
-		private int _upperBodyDamageHash = Animator.StringToHash("Upper Body Damage");
-		private int _lowerBodyDamagedHash = Animator.StringToHash("Lower Body Damaged");
-		private int _reanimateFromBackHash = Animator.StringToHash("Reanimate From Back");
+		private int _speedHash              = Animator.StringToHash("Speed");
+		private int _seekingHash            = Animator.StringToHash("Seeking");
+		private int _feedingHash            = Animator.StringToHash("Feeding");
+		private int _attackHash             = Animator.StringToHash("Attack");
+		private int _crawlingHash           = Animator.StringToHash("Crawling");
+		private int _screamingHash          = Animator.StringToHash("Screaming");
+		private int _screamHash             = Animator.StringToHash("Scream");
+		private int _hitTriggerHash         = Animator.StringToHash("Hit");
+		private int _hitTypeHash            = Animator.StringToHash("HitType");
+		private int _lowerBodyDamageHash    = Animator.StringToHash("Lower Body Damage");
+		private int _upperBodyDamageHash    = Animator.StringToHash("Upper Body Damage");
+		private int _lowerBodyDamagedHash   = Animator.StringToHash("Lower Body Damaged");
+		private int _reanimateFromBackHash  = Animator.StringToHash("Reanimate From Back");
 		private int _reanimateFromFrontHash = Animator.StringToHash("Reanimate From Front");
 
 		// Footstep Maker Hashes
-		private int _stateHash = Animator.StringToHash("State");
+		private int _stateHash      = Animator.StringToHash("State");
 		private int _upperBodyLayer = -1;
 		private int _lowerBodyLayer = -1;
 

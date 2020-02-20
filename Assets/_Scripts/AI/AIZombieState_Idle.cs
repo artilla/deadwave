@@ -29,8 +29,8 @@ namespace DeadWave
 		// ------------------------------------------------------------------
 		public override void OnEnterState()
 		{
-			//Debug.Log("[AI] OnEnterState " + this.GetType());
-			base.OnEnterState();
+            Debug.Log("[AI] OnEnterState " + this.GetType());
+            base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
 
@@ -45,6 +45,8 @@ namespace DeadWave
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
 			_zombieStateMachine.ClearTarget();
+			// LHSG
+			_zombieStateMachine.TriggerCollider.enabled = true;
 		}
 
 		public override AIStateType OnUpdate()

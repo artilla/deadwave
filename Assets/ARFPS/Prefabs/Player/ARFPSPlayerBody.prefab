@@ -677,6 +677,12 @@ PrefabInstance:
       propertyPath: _meleeZoneTrigger
       value: 
       objectReference: {fileID: 3334171500393233565}
+    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: _painSounds
+      value: 
+      objectReference: {fileID: 11400000, guid: 96884dab93a9242ac82b5143d25bb1e1,
+        type: 2}
     - target: {fileID: 7299458708253425189, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_UseGravity

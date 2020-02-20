@@ -136,7 +136,7 @@ namespace DeadWave
 		// ------------------------------------------------------------------------------
 		void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 		{
-			_listenerPos = FindObjectOfType<AudioListener>().transform;
+			_listenerPos = FindObjectOfType<AudioListener>()?.transform;
 		}
 
 		void Update()

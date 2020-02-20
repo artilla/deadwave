@@ -23,23 +23,18 @@ namespace DeadWave
 		{
 			// Get a mask for line of sight testing with the player. (+1) is a hack to include the
 			// default layer in the current version of unity.
-			_playerLayerMask = LayerMask.GetMask("Player", "AI Body Part") + 1;
-			_visualLayerMask = LayerMask.GetMask("Player", "AI Body Part", "Visual Aggravator") + 1;
+			_playerLayerMask = LayerMask.GetMask("Player", "Enemy") + 1;
+			_visualLayerMask = LayerMask.GetMask("Player", "Enemy", "Visual Aggravator") + 1;
 
 			// Get the layer index of the AI Body Part layer
 			//_bodyPartLayer = LayerMask.NameToLayer("AI Body Part");
 			_bodyPartLayer = LayerMask.NameToLayer("Enemy");
 		}
 
-		// -------------------------------------------------------------------------------------
-		// Name	:	SetStateMachine
-		// Desc	:	Check for type compliance and store reference as derived type
-		// -------------------------------------------------------------------------------------
 		public override void SetStateMachine(AIStateMachine stateMachine)
 		{
 			if (stateMachine.GetType() == typeof(AIZombieStateMachine))
 			{
-
 				base.SetStateMachine(stateMachine);
 				_zombieStateMachine = (AIZombieStateMachine)stateMachine;
 
@@ -160,7 +155,7 @@ namespace DeadWave
 				//	}
 				//}
 
-			}
+			} 
 		}
 
 		// -------------------------------------------------------------------------------------
@@ -184,10 +179,10 @@ namespace DeadWave
 
 			// If thr angle is greater than half our FOV then it is outside the view cone so
 			// return false - no visibility
-			if (angle > _zombieStateMachine.fov * 0.5f)
+			if (angle > _zombieStateMachine.fov * (hitInfo.distance > _zombieStateMachine.sight ? 0.5f : 1.0f) )
             {
-				//Debug.Log("[AI] angle: " + angle  + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f));
-				return false;
+                Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
+                return false;
 			}
 				
 

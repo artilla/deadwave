@@ -10,36 +10,32 @@ namespace ARFPS {
 
     public class ZombieHandler : EnemyHandler
     {
-        public GameObject deadEffect;
-        public GameObject headshotEffect;
-        public AudioClip headshotClip;
-        public int headshotScore = 5;
+        public GameObject   deadEffect;
+        public GameObject   headshotEffect;
+        public AudioClip    headshotClip;
+        public int          headshotScore = 5;
         
-        //public ExploderObject exploder = null;
-
-        Color current;
-        float DecalSize = 1.0f;
-        public Texture2D Decal;
-        public SkinnedDecal[] skinnedDecal;
-        private SkinnedDecalSystem _sds;
+        public SkinnedDecal[]       skinnedDecal;
+        private SkinnedDecalSystem  _sds;
 
         [Header("Can this ammotype dismember limbs")]
-        public bool canDismember = true;
-        public float damageAmount = 10f;
+        public bool canDismember    = true;
+        public float damageAmount   = 10f;
         [Header("How much force is given to the target")]
-        public float forceAmount = 0f;
+        public float forceAmount    = 0f;
 
         private AIStateMachine _stateMachine;
         private DismemberManager _dismanager;
+        //public ExploderObject exploder = null;
 
         #region Monobehavior
         protected override void Awake()
         {
             Debug.Log("[ZombieHandler] Awake");
             base.Awake();
-            _stateMachine = GetComponent<AIStateMachine>();
-            _sds = GetComponent<SkinnedDecalSystem>();
-            _dismanager = GetComponent<DismemberManager>();
+            _stateMachine   = GetComponent<AIStateMachine>();
+            _sds            = GetComponent<SkinnedDecalSystem>();
+            _dismanager     = GetComponent<DismemberManager>();
         }
 
         // Use this for initialization
@@ -47,15 +43,7 @@ namespace ARFPS {
         {
             Debug.Log("[ZombieHandler] Start");
             base.Start();
-            current = new Color(256, 1, 1, 0.3f);
-            // StartCoroutine(PlaySoundRandomly());
         }
-
-        //protected override void Update()
-        //{
-        //    Debug.Log("[ZombieHandler] Update");
-        //    base.Update();
-        //}
 
         #endregion
 
@@ -84,18 +72,8 @@ namespace ARFPS {
                 Debug.Log("SetTrigger/Dead");
                 o.dispatcher?.Dispatch("OnEnemyKilled", (object)(this.type, this.score + this.headshotScore));
                 HandleDead();
-                //state = States.dead;
-                //_animator.SetTrigger("Dead");
-                //Destroy(gameObject, 3f);
-
                 PlaySFX(state);
-                //_animator.SetTrigger("Idle");
-                //BloodEffect(deadEffect, hit);
                 StartCoroutine(ExplodeObject(gameObject));
-                //if( ExploderSingleton.ExploderInstance)
-                //{
-                //    ExploderSingleton.ExploderInstance.ExplodeObject(gameObject);
-                //}
             }
         }
         #endregion

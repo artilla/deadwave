@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131678a24b48a449ad376455e36237c, type: 3}
+  m_Name: Player Pain
+  m_EditorClassIdentifier: 
+  _audioGroup: Player
+  _volume: 0.251
+  _spatialBlend: 1
+  _priority: 128
+  _audioClipBanks:
+  - Clips:
+    - {fileID: 8300000, guid: bc20cfd5e78ab475c841c3f8d4b757c5, type: 3}
+    - {fileID: 8300000, guid: 0bd917b9019a04451a9cb1695c910f9e, type: 3}
+    - {fileID: 8300000, guid: 60ca1197c08f744a99f990359df1a6be, type: 3}
+    - {fileID: 8300000, guid: c4d655a999134496bb41c473c5dcf3c5, type: 3}
+    - {fileID: 8300000, guid: 0aa236224f17e45c5985bb0433578b38, type: 3}
+    - {fileID: 8300000, guid: 786aeebe4bf824ab1b6abf85df93be39, type: 3}
+    - {fileID: 8300000, guid: 765c14a59e9ba41969be946d600a382e, type: 3}

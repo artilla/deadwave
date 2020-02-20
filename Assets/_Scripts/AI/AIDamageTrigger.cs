@@ -9,14 +9,14 @@ namespace DeadWave
 	{
 		// Inspector Variables
 		[SerializeField] string _parameter = "";
-		[SerializeField] int _bloodParticlesBurstAmount = 10;
-		[SerializeField] float _damageAmount = 0.1f;
-		[SerializeField] bool _doDamageSound = true;
-		[SerializeField] bool _doPainSound = true;
+		[SerializeField] int    _bloodParticlesBurstAmount = 10;
+		[SerializeField] float  _damageAmount = 0.1f;
+		[SerializeField] bool   _doDamageSound = true;
+		[SerializeField] bool   _doPainSound = true;
 
 		// Private Variables
-		AIStateMachine _stateMachine = null;
-		Animator _animator = null;
+		AIStateMachine  _stateMachine = null;
+		Animator        _animator = null;
 
 		int _parameterHash = -1;
 

@@ -18,18 +18,18 @@ namespace DeadWave
 		// Inspector Assigned
 		[SerializeField] RiseType _riseType = RiseType.None;
 
-		private int _riseLayerIndex = -1;
+		private int _riseLayerIndex         = -1;
 		private int _reanimateFromBackHash  = Animator.StringToHash("Reanimate From Back");
 		private int _reanimateFromFrontHash = Animator.StringToHash("Reanimate From Front");
 		private int _riseHash               = Animator.StringToHash("RiseType");
 
 		// Mandatory Overrides
 		public override AIStateType GetStateType() { return AIStateType.Rise; }
-		public override void OnEnterState()
+		public override void        OnEnterState()
 		{
-			//Debug.Log("[AI] OnEnterState " + this.GetType());
+            Debug.Log("[AI] OnEnterState " + this.GetType());
 
-			base.OnEnterState();
+            base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
 
@@ -40,6 +40,9 @@ namespace DeadWave
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
 			_zombieStateMachine.ClearTarget();
+
+			// LHSG
+			_zombieStateMachine.TriggerCollider.enabled = false;
 
 			// Get layer index
 			if (_riseLayerIndex == -1)

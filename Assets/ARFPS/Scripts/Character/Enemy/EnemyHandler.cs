@@ -22,17 +22,19 @@ namespace ARFPS
 
     public class EnemyHandler : Agent
     {
-        public GameObject m_Target;
-        public States state = States.idle;
-        public float idleTime = 1.0f;
+        public GameObject       m_Target;
+        public States state     = States.idle;
+        public float idleTime   = 1.0f;
 
-        public AnimatorControllers animControllers;
-        public GameObject[] hitEffect;
-        public EnemySFX sfx;
+        public AnimatorControllers  animControllers;
+        public GameObject[]         hitEffect;
+        public EnemySFX             sfx;
 
-        protected Animator _animator;
-        protected AudioSource _audioSource;
-        protected Health _health;
+        protected Animator      _animator;
+        protected AudioSource   _audioSource;
+        protected Health        _health;
+
+        private LootManager     _lootManager;
 
         protected float AttackDistance = 1.5f;
         protected float attackTolerance = 0.5f;
@@ -56,9 +58,10 @@ namespace ARFPS
         protected override void Awake()
         {
             base.Awake();
-            _animator = GetComponent<Animator>();
-            _audioSource = GetComponent<AudioSource>();
-            _health = GetComponent<Health>();
+            _animator       = GetComponent<Animator>();
+            _audioSource    = GetComponent<AudioSource>();
+            _health         = GetComponent<Health>();
+            _lootManager    = GetComponent<LootManager>();
             //_animator.runtimeAnimatorController = animControllers.GetRandomController();
         }
 
@@ -81,20 +84,6 @@ namespace ARFPS
                 m_TargetHandler = m_Target.GetComponent<PlayerHandler>();
             }
             ChangeState(state);
-        }
-
-        // Update is called once per frame
-        protected virtual void Update()
-        {
-            if (!_health.IsAlive)
-            {
-                return;
-            }
-        }
-
-        void FixedUpdate()
-        {
-
         }
 
         protected override void OnDestroy()
@@ -230,8 +219,8 @@ namespace ARFPS
         {
             Debug.Log("[hit] HandleDead");
             state = States.dead;
-            Destroy(transform.root.gameObject, 2f);
-            SendMessage("OnLoot");
+            Destroy(transform.root.gameObject, 5f);
+            _lootManager.OnLoot();
         }
 
         protected virtual void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)

@@ -27,16 +27,16 @@ namespace DeadWave
 	public struct AITarget
 	{
 		private AITargetType _type;         // The type of target
-		private Collider _collider;     // The collider
-		private Vector3 _position;      // Current position in the world
-		private float _distance;        // Distance from player
-		private float _time;            // Time the target was last ping'd
+		private Collider    _collider;     // The collider
+		private Vector3     _position;      // Current position in the world
+		private float       _distance;        // Distance from player
+		private float       _time;            // Time the target was last ping'd
 
-		public AITargetType type { get { return _type; } }
-		public Collider collider { get { return _collider; } }
-		public Vector3 position { get { return _position; } }
-		public float distance { get { return _distance; } set { _distance = value; } }
-		public float time { get { return _time; } }
+		public AITargetType type        { get { return _type; } }
+		public Collider     collider    { get { return _collider; } }
+		public Vector3      position    { get { return _position; } }
+		public float        distance    { get { return _distance; } set { _distance = value; } }
+		public float        time        { get { return _time; } }
 
 		public void Set(AITargetType t, Collider c, Vector3 p, float d)
 		{
@@ -76,40 +76,40 @@ namespace DeadWave
 	public abstract class AIStateMachine : MonoBehaviour
 	{
 		// Public
-		public AITarget VisualThreat = new AITarget();
-		public AITarget AudioThreat = new AITarget();
+		public AITarget VisualThreat    = new AITarget();
+		public AITarget AudioThreat     = new AITarget();
 
 		// Protected
-		protected AIState _currentState = null;
-		protected Dictionary<AIStateType, AIState> _states = new Dictionary<AIStateType, AIState>();
-		protected AITarget _target = new AITarget();
-		protected int _rootPositionRefCount = 0;
-		protected int _rootRotationRefCount = 0;
-		protected List<(int, int)> _animatiorRootMotion = new List<(int, int)>();
-		protected bool _isTargetReached = false;
-		protected List<Rigidbody> _bodyParts = new List<Rigidbody>();
-		protected int _aiBodyPartLayer = -1;
-		protected float _speedModifier = 1;
+		protected AIState                           _currentState = null;
+		protected Dictionary<AIStateType, AIState>  _states = new Dictionary<AIStateType, AIState>();
+		protected AITarget          _target = new AITarget();
+		protected int               _rootPositionRefCount = 0;
+		protected int               _rootRotationRefCount = 0;
+		protected List<(int, int)>  _animatiorRootMotion = new List<(int, int)>();
+		protected bool              _isTargetReached = false;
+		protected List<Rigidbody>   _bodyParts = new List<Rigidbody>();
+		protected int               _aiBodyPartLayer = -1;
+		protected float             _speedModifier = 1;
 
 
 		// Animation Layer Manager
 		protected Dictionary<string, bool> _animLayersActive = new Dictionary<string, bool>();
 
 		// Protected Inspector Assigned
-		[SerializeField] protected AIStateType _currentStateType = AIStateType.Idle;
-		[SerializeField] protected Transform _rootBone = null;
-		[SerializeField] protected AIBoneAlignmentType _rootBoneAlignment = AIBoneAlignmentType.ZAxis;
-		[SerializeField] protected SphereCollider _targetTrigger = null;
-		[SerializeField] protected SphereCollider _sensorTrigger = null;
-		[SerializeField] protected AIWaypointNetwork _waypointNetwork = null;
-		[SerializeField] protected bool _randomPatrol = false;
-		[SerializeField] protected int _currentWaypoint = -1;
+		[SerializeField] protected AIStateType          _currentStateType = AIStateType.Idle;
+		[SerializeField] protected Transform            _rootBone = null;
+		[SerializeField] protected AIBoneAlignmentType  _rootBoneAlignment = AIBoneAlignmentType.ZAxis;
+		[SerializeField] protected SphereCollider       _targetTrigger = null;
+		[SerializeField] protected SphereCollider       _sensorTrigger = null;
+		[SerializeField] protected AIWaypointNetwork    _waypointNetwork = null;
+		[SerializeField] protected bool                 _randomPatrol = false;
+		[SerializeField] protected int                  _currentWaypoint = -1;
 		[SerializeField]
-		[Range(0, 15)] protected float _stoppingDistance = 1.0f;
+		[Range(0, 15)] protected   float                _stoppingDistance = 1.0f;
 
 		// Events
-		public OnAnimatorMoveEvent AnimatorMoveEvent = new OnAnimatorMoveEvent();
-		public OnAnimatorIKEvent AnimatorIKEvent = new OnAnimatorIKEvent();
+		public OnAnimatorMoveEvent  AnimatorMoveEvent   = new OnAnimatorMoveEvent();
+		public OnAnimatorIKEvent    AnimatorIKEvent     = new OnAnimatorIKEvent();
 
 		// Layered Audio Control
 		protected ILayeredAudioSource _layeredAudioSource = null;
@@ -128,6 +128,7 @@ namespace DeadWave
 		public bool inMeleeRange { get; set; }
 		public Animator animator { get { return _animator; } }
 		public CustomNavAgent navAgent { get { return _navAgent; } }
+		public Collider TriggerCollider { get { return _collider; } }
 		public Vector3 sensorPosition
 		{
 			get
@@ -493,7 +494,15 @@ namespace DeadWave
 				_target.distance = Vector3.Distance(_transform.position, _target.position);
 			}
 
-			_isTargetReached = false;
+            // todo: review
+            if( _target.distance < 0.2f )
+            {
+				_isTargetReached = true;
+            } else
+            {
+				_isTargetReached = false;
+			}
+			//_isTargetReached = false;
 		}
 
 		// -------------------------------------------------------------------
@@ -608,7 +617,14 @@ namespace DeadWave
             {
                 if (_currentState != null)
                     _currentState.OnAnimatorUpdated();
-            }
+
+                // prevent force to working at body
+                if( _rigidbody )
+                {
+					_rigidbody.velocity = Vector3.zero;
+					_rigidbody.angularVelocity = Vector3.zero;
+				}
+			}
 		}
 
 		// ----------------------------------------------------------

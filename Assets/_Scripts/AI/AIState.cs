@@ -24,11 +24,6 @@ namespace DeadWave
 		// Protected Fields
 		protected AIStateMachine _stateMachine;
 
-		// ------------------------------------------------------------------
-		// Name	:	OnAnimatorUpdated
-		// Desc	:	Called by the parent state machine to allow root motion
-		//			processing
-		// ------------------------------------------------------------------
 		public virtual void OnAnimatorUpdated()
 		{
 
@@ -52,10 +47,6 @@ namespace DeadWave
             {
 				transform.rotation *= _stateMachine.animator.deltaRotation;
 			}
-
-
-			//transform.SetPositionAndRotation(pos, rot);
-
 		}
 
 		// -----------------------------------------------------------------------------

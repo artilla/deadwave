@@ -1,5 +1,21 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1177419445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3882796863062827918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d098c5c6f2945aa812f4d783acb6d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _ragdollRigid: {fileID: 1742562197347938484}
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 2097152
 --- !u!1 &5689248681145799687
 GameObject:
   m_ObjectHideFlags: 0
@@ -3548,11 +3564,6 @@ PrefabInstance:
       propertyPath: _fov
       value: 126
       objectReference: {fileID: 0}
-    - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
-        type: 3}
-      propertyPath: _currentStateType
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4239049762500233612, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: _riseType
@@ -3621,7 +3632,7 @@ PrefabInstance:
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Height
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
@@ -3631,7 +3642,7 @@ PrefabInstance:
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Center.z
-      value: 0.18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
@@ -3681,10 +3692,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2097577967357173317, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
+    - {fileID: 8044861706111321347, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
+    - {fileID: 7619260172515328005, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
 --- !u!4 &3264968695269628343 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
+    type: 3}
+  m_PrefabInstance: {fileID: 1205408803367821774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3882796863062827918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 1205408803367821774}
   m_PrefabAsset: {fileID: 0}

@@ -5,6 +5,7 @@ using com.ootii.Messages;
 using Core;
 using System;
 using Random = UnityEngine.Random;
+using DeadWave;
 
 namespace ARFPS
 {
@@ -13,8 +14,11 @@ namespace ARFPS
         public PlayerInventory              m_Inventory;
         // Weapons under FPSCamera
         //public GameObject[] FPSWeapons;
-        [SerializeField] private AudioClip  m_HitSound;
-        [SerializeField] private AudioClip  m_DeadSound;
+        [SerializeField] private AudioClip m_DeadSound;
+        [SerializeField] private AudioCollection    _painSounds         = null;
+        [SerializeField] private float              _nextPainSoundTime  = 0.0f;
+        [SerializeField] private float              _painSoundOffset    = 0.35f;
+        [SerializeField] private float              _tauntRadius        = 10.0f;
 
         [SerializeField] private GameObject _meleeZoneTrigger;
 
@@ -22,10 +26,10 @@ namespace ARFPS
         private PlayerInventory m_PlayerInventory;
         private WeaponManager   m_WeaponManager;
         private AudioSource     m_AudioSource;
-        //private PainFader m_PainFader;s
         private Health          m_Health;
         // Use this for initialization
         private KillCam         m_KillCam;
+        private Collider        _collider;
 
         private ILevelManager levelManager;
 
@@ -53,13 +57,15 @@ namespace ARFPS
             {
                 GetComponent<ARHandler>().enabled = true;
             }
-            m_KillCam           = GetComponent<KillCam>();
-            m_KillCam.OnComplete = this.OnKillCamComplete;
             m_Health            = GetComponent<Health>();
             m_AudioSource       = GetComponent<AudioSource>();
             m_FpsController     = GetComponent<ARFPSController>();
             m_PlayerInventory   = GetComponent<PlayerInventory>();
             m_WeaponManager     = GetComponent<WeaponManager>();
+            m_KillCam = GetComponent<KillCam>();
+            m_KillCam.OnComplete = this.OnKillCamComplete;
+
+            _collider   = GetComponent<Collider>();
         }
 
         private void Start()
@@ -136,10 +142,8 @@ namespace ARFPS
             if( !isDead )
             {
                 isDead = true;
-                if( _meleeZoneTrigger )
-                {
-                    _meleeZoneTrigger.SetActive(false);
-                }
+                if( _collider ) _collider.enabled = false;
+                _meleeZoneTrigger?.SetActive(false);
                 if (m_AudioSource != null && m_DeadSound != null)
                 {
                     m_AudioSource.clip = m_DeadSound;
@@ -181,20 +185,38 @@ namespace ARFPS
 
         public void TakeDamage((float damage, bool damageSound, bool painSound) o)
         {
-            float damage = o.damage;
-            bool damageSound = o.damageSound;
-
+            float damage        = o.damage;
+            bool damageSound    = o.damageSound;
+            bool painSound      = o.painSound;
             Debug.Log("[TakeDamage] damage: " + damage);
             if (IsAlive())
             {
-                if (m_Health)
+                m_Health?.ApplyDeltaDamage(damage);
+                // Do Pain / Damage Sounds
+                if (AudioManager.instance)
                 {
-                    m_Health.ApplyDeltaDamage(damage);
-                }
-                if (damageSound && m_AudioSource && m_HitSound)
-                {
-                    //m_AudioSource.clip = m_HitSound;
-                    m_AudioSource.PlayOneShot(m_HitSound, 0.5f);
+                    //if (doDamage && _damageSounds != null)
+                    //    AudioManager.instance.PlayOneShotSound(_damageSounds.audioGroup,
+                    //                                            _damageSounds.audioClip, transform.position,
+                    //                                            _damageSounds.volume,
+                    //                                            _damageSounds.spatialBlend,
+                    //                                            _damageSounds.priority);
+
+                    if (painSound && _painSounds != null && _nextPainSoundTime < Time.time)
+                    {
+                        AudioClip painClip = _painSounds.audioClip;
+                        if (painClip)
+                        {
+                            _nextPainSoundTime = Time.time + painClip.length;
+                            StartCoroutine(AudioManager.instance.PlayOneShotSoundDelayed(_painSounds.audioGroup,
+                                                                                              painClip,
+                                                                                              transform.position,
+                                                                                              _painSounds.volume,
+                                                                                              _painSounds.spatialBlend,
+                                                                                              _painSoundOffset,
+                                                                                              _painSounds.priority));
+                        }
+                    }
                 }
                 MessageDispatcher.SendMessage(null, "PainFader", 0, 0);
             }
