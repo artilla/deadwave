@@ -11,14 +11,14 @@ namespace ARFPS
 {
     public class PlayerInventory : MonoBehaviour
     {
-        [SerializeField] private int space;
+        [SerializeField] private int    space;
         [SerializeField] private ItemID defaultWeapon;
-        [SerializeField] List<ItemID> compartments = new List<ItemID>();
-        public List<ItemID> Ammos = new List<ItemID>();
-        public List<ItemID> Weapons = new List<ItemID>(); // equipped weapon
+        [SerializeField] List<ItemID>   compartments = new List<ItemID>();
+        public List<ItemID>             Ammos = new List<ItemID>();
+        public List<ItemID>             Weapons = new List<ItemID>(); // equipped weapon
 
-        public EventValue Funds = new EventValue("PlayerFunds", 0);
-        public Action OnWeaponStateChanged;
+        public EventValue               Funds = new EventValue("PlayerFunds", 0);
+        public Action                   OnWeaponStateChanged;
 
         private int selWeaponIndex = -1;
 
@@ -205,7 +205,7 @@ namespace ARFPS
             ItemID ammo = Ammos.Find(t => t.Id.Equals(productId));
             if( ammo )
             {
-                ammo.Usage += (int)value;
+                ammo.Usage = (int)value;
             } else
             {
                 List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);

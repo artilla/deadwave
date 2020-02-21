@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ammo_rifle
   type: 7
-  usage: 10
+  usage: 0
   refId: scar
   displayName: Ammo
   description: Ammo

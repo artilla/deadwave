@@ -44,22 +44,22 @@ namespace ARZombieShooter
         public delegate void d_GetVolumes(out float master, out float sfx, out float music);
         public delegate void d_SetVolumes(float master, float sfx, float music, bool save);
 
-        public d_SetNextLevel SetNextLevel;
-		public d_LoadLevel LoadLevel;
-		public d_SaveLevelData SaveLevelData;
+        public d_SetNextLevel   SetNextLevel;
+		public d_LoadLevel      LoadLevel;
+		public d_SaveLevelData  SaveLevelData;
 
         public d_SavePlayerData SavePlayerData;
 
-        public d_LoadHome LoadHome;
-        public d_RestartLevel RestartLevel;
-        public d_LoadNextLevel LoadNextLevel;
+        public d_LoadHome       LoadHome;
+        public d_RestartLevel   RestartLevel;
+        public d_LoadNextLevel  LoadNextLevel;
 
-        public d_GetVolumes GetVolumes;
-        public d_SetVolumes SetVolumes;
+        public d_GetVolumes     GetVolumes;
+        public d_SetVolumes     SetVolumes;
 
-        public List<Level> LevelList; 
-        public int currentLevel; // completedLevel과 혼동하지 않도록한다.
-		public int completedLevel;
+        public List<Level>      LevelList; 
+        public int              currentLevel; // completedLevel과 혼동하지 않도록한다.
+		public int              completedLevel;
 
         //
         public GameConfig GameConfig;
@@ -75,6 +75,7 @@ namespace ARZombieShooter
     {
         [SerializeField] private bool m_IsAR;
         [SerializeField] private bool m_UseMobileInput = false;
+        [SerializeField] private bool _resetDatabase = false;
 
         public GameConfig gameConfig;
 
@@ -83,27 +84,27 @@ namespace ARZombieShooter
         /// <summary>
         /// File name of saved game
         /// </summary>
-        const string k_SavedGameFile = "save";
+        const string        k_SavedGameFile = "save";
 
         /// <summary>
         /// Reference to audio mixer for volume changing
         /// </summary>
-        public AudioMixer gameMixer;
+        public AudioMixer   gameMixer;
 
         /// <summary>
         /// Master volume parameter on the mixer
         /// </summary>
-        public string masterVolumeParameter;
+        public string       masterVolumeParameter;
 
         /// <summary>
         /// SFX volume parameter on the mixer
         /// </summary>
-        public string sfxVolumeParameter;
+        public string       sfxVolumeParameter;
 
         /// <summary>
         /// Music volume parameter on the mixer
         /// </summary>
-        public string musicVolumeParameter;
+        public string       musicVolumeParameter;
 
 
         protected JsonSaver<GameDataStore> m_DataSaver;
@@ -118,9 +119,9 @@ namespace ARZombieShooter
         //
         private IGameManager _binder;
 
-        private Camera fpsCamera;
-        private bool isPaused;
-        private GameUIManager gameUIManager;
+        private Camera          fpsCamera;
+        private bool            isPaused;
+        private GameUIManager   gameUIManager;
 
 
         #region Getter/Setter
@@ -167,6 +168,11 @@ namespace ARZombieShooter
             Store.Set<bool>("UseMobileInput", m_UseMobileInput);
 
             base.Awake();
+
+            if( _resetDatabase )
+            {
+                ES3.DeleteKey("PlayerInventory");
+            }
 
             if (instance == this)
             {

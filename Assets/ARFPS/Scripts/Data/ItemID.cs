@@ -8,15 +8,15 @@ namespace ARFPS
     public class ItemID : ScriptableObject
     {
 
-        [SerializeField] private string id = "";
-        [SerializeField] private ItemType type;
-        [SerializeField] private int usage; // if -1 no Ammo
-        [SerializeField] private string refId;
-        [SerializeField] private string displayName;
-        [SerializeField] private string description;
-        [SerializeField] private int space;
-        [SerializeField] private Sprite image;
-        [SerializeField] private GameObject drop;
+        [SerializeField] private string         id = "";
+        [SerializeField] private ItemType       type;
+        [SerializeField] private int            usage; // if -1 no Ammo
+        [SerializeField] private string         refId;
+        [SerializeField] private string         displayName;
+        [SerializeField] private string         description;
+        [SerializeField] private int            space;
+        [SerializeField] private Sprite         image;
+        [SerializeField] private GameObject     drop;
 
 
         /// <summary>

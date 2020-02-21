@@ -182,7 +182,7 @@ MonoBehaviour:
       usageCount: 24
       virtualPrice:
       - name: coins
-        amount: 10
+        amount: 20
       req:
         entry: shotgun2
         target: 1
@@ -198,10 +198,10 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 1
+      usageCount: 40
       virtualPrice:
       - name: coins
-        amount: 0
+        amount: 30
       req:
         entry: 
         target: 0

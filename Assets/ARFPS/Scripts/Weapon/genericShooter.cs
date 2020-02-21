@@ -41,51 +41,51 @@ namespace ARFPS
         public AnimationClip readyAnim;
 
         public AnimationClip hideAnim;
-        public GameObject shell;
+        public GameObject   shell;
 
-        public Transform shellPos;
+        public Transform    shellPos;
 
-        public float shellejectdelay = 0;
+        public float        shellejectdelay = 0;
         //public int ammo = 200;
         //public int currentammo = 20;
 
-        public Transform muzzle;
-        public Transform muzzlesmoke;
-        public Transform clipShell;
+        public Transform    muzzle;
+        public Transform    muzzlesmoke;
+        public Transform    clipShell;
 
 
-        public Camera weaponcamera;
-        public Transform recoilCamera;
-        public float runXrotation = 20f;
-        public float runYrotation = 0f;
-        public Vector3 runposition = Vector3.zero;
-        private float nextField;
-        private float weaponnextfield;
+        public Camera       weaponcamera;
+        public Transform    recoilCamera;
+        public float        runXrotation = 20f;
+        public float        runYrotation = 0f;
+        public Vector3      runposition = Vector3.zero;
+        private float       nextField;
+        private float       weaponnextfield;
 
 
-        private Vector3 wantedrotation;
-        private bool canaim = true;
+        private Vector3     wantedrotation;
+        private bool        canaim = true;
 
-        private bool canfire = true;
-        private bool canreload = true;
-        private bool retract = false;
-        private bool isreloading = false;
-        public Transform grenadethrower;
-        public Transform meleeweapon;
-        public Transform rayfirer;
-        public Transform player;
+        private bool        canfire = true;
+        private bool        canreload = true;
+        private bool        retract = false;
+        private bool        isreloading = false;
+        public Transform    grenadethrower;
+        public Transform    meleeweapon;
+        public Transform    rayfirer;
+        public Transform    player;
 
-        raycastfire weaponfirer;
-        PlayerInventory inventory;
-        camerarotate cameracontroller;
-        Animation myanimation;
+        raycastfire         weaponfirer;
+        PlayerInventory     inventory;
+        camerarotate        cameracontroller;
+        Animation           myanimation;
 
         void Awake()
         {
-            weaponfirer = rayfirer.GetComponent<raycastfire>();
-            inventory = player.GetComponent<PlayerInventory>();
-            myanimation = GetComponent<Animation>();
-            cameracontroller = recoilCamera.GetComponent<camerarotate>();
+            weaponfirer         = rayfirer.GetComponent<raycastfire>();
+            inventory           = player.GetComponent<PlayerInventory>();
+            myanimation         = GetComponent<Animation>();
+            cameracontroller    = recoilCamera.GetComponent<camerarotate>();
             Debug.Log("[Awake] rayfirer: " + rayfirer);
             Debug.Log("[Awake] weaponfirer: " + weaponfirer);
         }

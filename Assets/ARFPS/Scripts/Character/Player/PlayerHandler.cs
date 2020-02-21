@@ -72,6 +72,12 @@ namespace ARFPS
             // consumer는 start 에서 
             levelManager = Binder<ILevelManager>.Bind();
 
+            StartCoroutine(SelectWeapon());
+        }
+
+        IEnumerator SelectWeapon()
+        {
+            yield return new WaitForSeconds(1f);
             // inventory update sync?
             // 0가 아니라 primary weapon index로 설정
             m_WeaponManager.SelectAvaiableWeapon();
