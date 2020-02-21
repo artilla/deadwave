@@ -20,12 +20,12 @@ namespace ARFPS
         public EventValue               Funds = new EventValue("PlayerFunds", 0);
         public Action                   OnWeaponStateChanged;
 
-        private int selWeaponIndex = -1;
+        private int                     selWeaponIndex = -1;
 
-        private IGameManager gameManager;
-        private WeaponManager weaponManager;
+        private IGameManager            gameManager;
+        private WeaponManager           weaponManager;
 
-        public bool IsSelect { get; internal set; }
+        public bool         IsSelect { get; internal set; }
         public List<ItemID> Compartments
         {
             get { return compartments; }
@@ -33,8 +33,8 @@ namespace ARFPS
 
         void Awake()
         {
-            gameManager = Binder<IGameManager>.Bind();
-            weaponManager = GetComponent<WeaponManager>();
+            gameManager     = Binder<IGameManager>.Bind();
+            weaponManager   = GetComponent<WeaponManager>();
             // load
             LoadInventory();
 

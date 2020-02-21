@@ -28,17 +28,6 @@ public class CompleteViewModel : ViewModel
         Binder<ILevelManager>.Unbind();
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        // levelManager.OnLevelFailed += 
-    }
-
-    // Update is called once per frame
-    void Update()
-    {       
-    }
-
     protected override void OnGameStateChanged(IMessage rMessage)
     {
         GameState state = (GameState)rMessage.Data;

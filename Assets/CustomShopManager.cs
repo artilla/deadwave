@@ -156,7 +156,7 @@ public class CustomShopManager : MonoBehaviour
                     foreach (Transform child in item.model.transform)
                     {
                         if( child.gameObject.name != "IconLock" ) {
-                            Destroy(child.gameObject);
+                            child.transform.SetParent(null);
                         }   
                     }
                     GameObject go = Instantiate(itemModel.Drop);

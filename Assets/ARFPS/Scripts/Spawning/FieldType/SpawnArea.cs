@@ -16,17 +16,6 @@ namespace ARFPS
         {
             Debug.Log("[SpawnArea] Awake name: " + gameObject.name);
         }
-        // Start is called before the first frame update
-        void Start()
-        {
-            Debug.Log("[SpawnArea] Start name: " + gameObject.name);
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
 
         //    /// <summary>
         //    /// Called by Unity to render spawn links.
