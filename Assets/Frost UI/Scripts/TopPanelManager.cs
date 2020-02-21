@@ -82,6 +82,17 @@ namespace Michsky.UI.Frost
                     MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.5f);
                 }
 
+                if (IsInTargetShop(currentPanel, "Items", 1))
+                {
+                    MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
+                    MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", false, 0f);
+                }
+                else if (IsInTargetShop(nextPanel, "Items", 1))
+                {
+                    MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
+                    MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.5f);
+                }
+
                 currentButton = buttons[currentButtonlIndex];
 
                 currentButtonlIndex = newPanel;
@@ -106,6 +117,23 @@ namespace Michsky.UI.Frost
                 }
             }
             else if (panel.name.Equals("Weapons"))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private bool IsInTargetShop(GameObject panel, string target, int index)
+        {
+            if (panel.name.Equals("Shop"))
+            {
+                TopPanelManager manager = panel.GetComponent<TopPanelManager>();
+                if (manager && manager.currentPanelIndex == index)
+                {
+                    return true;
+                }
+            }
+            else if (panel.name.Equals(target))
             {
                 return true;
             }

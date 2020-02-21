@@ -42,6 +42,11 @@ namespace DeadWave
 			Vector3 targetPos;
 			Quaternion newRot;
 
+            if( _pause )
+            {
+				return AIStateType.Attack;
+			}
+
 			if (Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) < _stoppingDistance)
 				_zombieStateMachine.speed = 0;
 			else

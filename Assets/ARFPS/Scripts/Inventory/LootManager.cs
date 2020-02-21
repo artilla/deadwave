@@ -18,14 +18,9 @@ public class LootManager : MonoBehaviour
         gameManager = Binder<IGameManager>.Bind();
     }
 
-
-    void Start()
+    private void OnDestroy()
     {
-    }
-
-    void Update()
-    {
-
+        Binder<IGameManager>.Unbind();
     }
 
     //WeaponConfig BonusEquipment(int wave)

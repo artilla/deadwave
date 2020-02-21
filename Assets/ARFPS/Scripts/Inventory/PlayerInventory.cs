@@ -40,7 +40,7 @@ namespace ARFPS
 
             // GetAllPurchased() : purchased 또는 free
             List<string> allPurchased = DBManager.GetAllPurchased(true);
-            Debug.Log("[IAP][Awake] allPurchased: " + allPurchased);
+            Debug.Log("[IAP][Awake] allPurchased: " + allPurchased.Count);
             foreach (string item in allPurchased)
             {
                 Debug.Log("[IAP] item: " + item);
@@ -67,6 +67,9 @@ namespace ARFPS
                 }
             }
 
+            // 새로 구매한 ammo가 item db에 있는 것인지 cross check를 하고
+            // 새로운 ammo일 경우 새로 추가 하고, 
+            // 기존에 있는 ammo 이면 usage에 구매한 양만큼 더한다
             List<(string, int)> list = DBManager.GetAllPlayerData();
             List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
             foreach (var item in list)
@@ -74,12 +77,15 @@ namespace ARFPS
                 Debug.Log("[IAP] item: " + item);
                 ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Item1));
                 Debug.Log("[IAP] item ammoID: " + ammoID);
+                // 구매한 ammo가 db에 존재하는 item일 경우
                 if (ammoID)
                 {
+                    // 기존 inventory에 있는지 체크
                     var temp = compartments.Find(t => t.Id == item.Item1);
                     Debug.Log("[IAP] ready in compartments : " + ammoID);
                     if ( temp == null )
                     {
+                        // 기존 inventory에 없을 경우 새로 추가
                         ammoID.Usage = item.Item2;
                         compartments.Add(ammoID);
                         Ammos.Add(ammoID);
@@ -153,7 +159,7 @@ namespace ARFPS
                 bool isPrimary = (weapon.Id == gameManager.playerData.primaryWeapon) ? true : false;
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
                 Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
-                if (isPrimary || GetWeaponAmmo(weapon.Id) > 0 || handler.m_CurrentAmmo.m_Value > 0)
+                if (isPrimary || GetWeaponAmmo(weapon.RefId) > 0 || handler.m_CurrentAmmo.m_Value > 0)
                 {
                     index = i;
                 }
@@ -182,9 +188,9 @@ namespace ARFPS
             return selWeaponIndex;
         }
 
-        public int GetWeaponAmmo(string weaponId)
+        public int GetWeaponAmmo(string refId)
         {
-            var ammo = Ammos.Find(t => t.RefId.Equals(weaponId));
+            var ammo = Ammos.Find(t => t.Id.Equals(refId));
             if( ammo )
             {
                 return ammo.Usage;
@@ -231,12 +237,8 @@ namespace ARFPS
         // weapons call this when reloading to update ammo 
         public void UpdateCurrentWeaponAmmo(float value)
         {
-            ItemID ammo = Ammos.Find(t => t.RefId.Equals(GetActiveWeapon().Id));
-            if(ammo)
-            {
-                ammo.Usage = (int)value;
-            }
-            //SaveInventory();
+            string ammoId = GetActiveWeapon().RefId;
+            SetAmmo(ammoId, value);
         }
 
         #region Private 
@@ -281,7 +283,7 @@ namespace ARFPS
 
         private void SaveInventory()
         {
-            Debug.Log("[Inventory] [Save] compartments: " + compartments);
+            Debug.Log("[Inventory] [Save] compartments: " + compartments.Count);
             foreach (var item in compartments)
             {
                 Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);

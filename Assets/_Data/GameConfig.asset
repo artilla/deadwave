@@ -40,43 +40,43 @@ MonoBehaviour:
     - _item_power
     - _item_gold
     - _item_ammo_pistol
-    - _item_ammo_pistol3
     - weapon_bat
     - pistol
     - pistol3
     - shotgun2
+    - scar
     - mingun
     - ammo_pistol
-    - ammo_pistol3
     - ammo_shotgun2
+    - ammo_rifle
     _keys:
     - _item_hp
     - _item_power
     - _item_gold
     - _item_ammo_pistol
-    - _item_ammo_pistol3
     - weapon_bat
     - pistol
     - pistol3
     - shotgun2
+    - scar
     - mingun
     - ammo_pistol
-    - ammo_pistol3
     - ammo_shotgun2
+    - ammo_rifle
     _values:
     - {fileID: 11400000, guid: e5842606dbad94428a353ff022a84fb8, type: 2}
     - {fileID: 11400000, guid: b79006dbf72754a95a515dc3e04ae9b6, type: 2}
     - {fileID: 11400000, guid: 90a0520b29d4640089f0e93d95470e26, type: 2}
     - {fileID: 11400000, guid: df06833884c004f02981c2389cf283cc, type: 2}
-    - {fileID: 11400000, guid: 010c11aedb81f42f1b178ccbebf747f3, type: 2}
     - {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c, type: 2}
     - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
     - {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}
     - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
+    - {fileID: 11400000, guid: 0c9450bfa419a44ad9ca81bc4cc1b975, type: 2}
     - {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}
     - {fileID: 11400000, guid: eae18d5702f6a42c7ac55d938cd2ff1f, type: 2}
-    - {fileID: 11400000, guid: 5c63e8fff3e7243449d48db38fb632e3, type: 2}
     - {fileID: 11400000, guid: fe465f20e1dbe42438821493d720c87d, type: 2}
+    - {fileID: 11400000, guid: 4a8bbb5fce40440dc82078ec42ca9b9b, type: 2}
   spawnAreas:
   - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}

@@ -1,0 +1,86 @@
+﻿using UnityEngine;
+using System.Collections;
+
+public class DayAndNightControl : MonoBehaviour {
+	public bool StartDay; //start game as day time
+	public int currentDay = 0; //day 8287... still stuck in this grass prison... no esacape... no freedom...
+	public float SecondsInAFullDay = 120f; //in realtime, this is about two minutes by default. (every 1 minute/60 seconds is day in game)
+	[Range(0,1)]
+	public float currentTime = 0; //at default when you press play, it will be nightTime. (0 = night, 1 = day)
+	[HideInInspector]
+	public float timeMultiplier = 1f; //how fast the day goes by regardless of the secondsInAFullDay var. lower values will make the days go by longer, while higher values make it go faster. This may be useful if you're siumulating seasons where daylight and night times are altered.
+
+	// Use this for initialization
+	void Start () {
+		if (StartDay) {
+			currentTime = 0.3f; //start at morning
+		}
+	}
+	
+	// Update is called once per frame
+	void Update () {
+		UpdateLight();
+		currentTime += (Time.deltaTime / SecondsInAFullDay) * timeMultiplier;
+		if (currentTime >= 1) {
+			currentTime = 0;//once we hit "midnight"; any time after that sunrise will begin.
+			currentDay++; //make the day counter go up
+		}
+	}
+
+	void UpdateLight()
+	{
+		float intensityMultiplier = 1;
+
+		if (currentTime <= 0.23f || currentTime >= 0.75f) 
+		{
+			intensityMultiplier = 0; //when the sun is below the horizon, or setting, the intensity needs to be 0 or else it'll look weird
+		}
+		else if (currentTime <= 0.25f) 
+		{
+			intensityMultiplier = Mathf.Clamp01((currentTime - 0.23f) * (1 / 0.02f));
+		}
+		else if (currentTime <= 0.73f) 
+		{
+			intensityMultiplier = Mathf.Clamp01(1 - ((currentTime - 0.73f) * (1 / 0.02f)));
+		}
+
+
+		//change env colors to add mood
+
+		if (currentTime <= 0.2f) { // night
+		}
+		if (currentTime > 0.2f && currentTime < 0.4f) { // dawn -> morning
+		}
+		if (currentTime > 0.4f && currentTime < 0.75f) { // day
+		}
+		if (currentTime > 0.75f) { // day -> evening
+		}
+	}
+
+	public string TimeOfDay ()
+	{
+	string dayState = "";
+		if (currentTime > 0f && currentTime < 0.1f) {
+			dayState = "Midnight";
+		}
+		if (currentTime < 0.5f && currentTime > 0.1f)
+		{
+			dayState = "Morning";
+
+		}
+		if (currentTime > 0.5f && currentTime < 0.6f)
+		{
+			dayState = "Mid Noon";
+		}
+		if (currentTime > 0.6f && currentTime < 0.8f)
+		{
+			dayState = "Evening";
+
+		}
+		if (currentTime > 0.8f && currentTime < 1f)
+		{
+			dayState = "Night";
+		}
+		return dayState;
+	}
+}

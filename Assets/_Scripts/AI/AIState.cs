@@ -24,6 +24,10 @@ namespace DeadWave
 		// Protected Fields
 		protected AIStateMachine _stateMachine;
 
+		protected bool _pause = false;
+
+		public bool pause { get { return _pause; } set { _pause = value; } }
+
 		public virtual void OnAnimatorUpdated()
 		{
 

@@ -416,7 +416,7 @@ namespace DeadWave
 				{
                     _health.Value = Mathf.Max(_health.Value - damage, 0);
                     if (_health.Value == 0) shouldRagdoll = true;
-                }
+				}
 				else
 				if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") ||
 				{
@@ -428,11 +428,13 @@ namespace DeadWave
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();
-                    if(_lowerBodyDamage > 50)
-                    {
-						shouldRagdoll = true;
-					}
 				}
+
+				if ((_upperBodyDamage + _lowerBodyDamage) > 50)
+				{
+					shouldRagdoll = true;
+				}
+
 				//_health.Value = Mathf.Max(_health.Value - damage, 0);
 				//if (_health.Value == 0) shouldRagdoll = true;
 			}
@@ -475,7 +477,7 @@ namespace DeadWave
 				}
 
 				OnTakenDamage.Invoke(this);
-
+				// Attack -> Pursuit으로 전이?
 				return;
 			}
 			else // AIBoneControlType을 ragdoll 만들고 쓰러졌다가 다시 일어남 

@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: pistol3
   type: 4
+  usage: 0
+  refId: ammo_pistol
   displayName: Dual Pistols
   description: Dual Pistols
   space: 2
   image: {fileID: 21300038, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 0}
+  drop: {fileID: 6772382873369241936, guid: 8af31be12e8f0496a86f324c987ffb43, type: 3}

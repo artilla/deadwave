@@ -102,17 +102,17 @@ public class WeaponManager: MonoBehaviour {
 
     public void UpdateWeaponAmmon(ItemID ammo)
     {
-        if(ammo.RefId == m_WeaponHandler.m_WeaponID.Id )
+        if(ammo.Id == m_WeaponHandler.m_WeaponID.RefId )
         {
             m_WeaponHandler.m_Ammo.Set(ammo.Usage);
         }
     }
 
-    public void UpdateCurrentWeaponAmmo(int v)
-    {
-        if(m_WeaponHandler.m_Ammo.m_Value != -1 )
-        {
-            m_WeaponHandler.m_Ammo += v;
-        }
-    }
+    //public void UpdateCurrentWeaponAmmo(int v)
+    //{
+    //    if(m_WeaponHandler.m_Ammo.m_Value != -1 )
+    //    {
+    //        m_WeaponHandler.m_Ammo += v;
+    //    }
+    //}
 }

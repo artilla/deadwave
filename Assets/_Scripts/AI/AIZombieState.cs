@@ -11,14 +11,6 @@ namespace DeadWave
 		protected int _visualLayerMask = -1;
 		protected AIZombieStateMachine _zombieStateMachine = null;
 
-		// -------------------------------------------------------------------------------------
-		// Name	:	Awake
-		// Desc	:	Calculate the masks and layers used for raycasting and layer testing
-		// NOTE	:	In the Lesson 18 video I incorrectly used LayerMask.GetMask to
-		//			fetch _bodyPartLayer where as I should have used LayerMask.NameToLayer.
-		//			This is because we want the index of layer not the mass of the layer (oops)
-		//			but this has been fixed below
-		// -------------------------------------------------------------------------------------
 		void Awake()
 		{
 			// Get a mask for line of sight testing with the player. (+1) is a hack to include the
@@ -41,14 +33,6 @@ namespace DeadWave
 			}
 		}
 
-		// -------------------------------------------------------------------------------------
-		// Name	:	OnTriggerEvent
-		// Desc	:	Called by the parent state machine when threats enter/stay/exit the zombie's
-		//			sensor trigger, This will be any colliders assigned to the Visual or Audio
-		//			Aggravator layers or the player.
-		//			It examines the threat and stored it in the parent machine Visual or Audio
-		//			threat members if found to be a higher priority threat.
-		// --------------------------------------------------------------------------------------
 		public override void OnTriggerEvent(AITriggerEventType eventType, Collider other)
 		{
 			// If we don't have a parent state machine then bail

@@ -1,18 +1,33 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using SIS;
-using UnityEngine;
+﻿using UnityEngine;
+using com.ootii.Messages;
 
 public class ItemShopManager : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public GameObject listView;
+
     void Start()
     {
+        listView.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
+        MessageDispatcher.AddListener("ItemShop", "OnShow", OnShow, true);
+    }
+
+    private void OnDisable()
+    {
+        MessageDispatcher.RemoveListener("ItemShop", "OnShow", OnShow, true);
+    }
+
+    public void OnShow(IMessage rMessage)
+    {
+        bool flag = (bool)rMessage.Data;
+        Debug.Log("[ItemShopManager] [OnShow] " + flag);
+        if (listView)
+        {
+            listView.SetActive(flag);
+        }
     }
 }

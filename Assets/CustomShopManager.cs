@@ -6,10 +6,12 @@ using UnityEngine.UI;
 
 using SIS;
 using ARZombieShooter;
+using ARFPS;
 
 public class CustomShopManager : MonoBehaviour
 {
-    public WeaponModelData weaponModelData;
+    //public ItemModelData weaponModelData;
+    //public ItemModelData ItemModelData;
     /// <summary>
     /// Instantiated shop items, ordered by their ID.
     /// </summary>
@@ -26,11 +28,22 @@ public class CustomShopManager : MonoBehaviour
     public GameObject IAPArmory;
     public GameObject IAPItem;
 
-    private static CustomShopManager instance;
+    private IGameManager gameManager;
 
+    private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
     {
         return instance;
+    }
+
+    private void Awake()
+    {
+        gameManager = Binder<IGameManager>.Bind();
+    }
+
+    private void OnDestroy()
+    {
+        Binder<IGameManager>.Unbind();
     }
 
     // Start is called before the first frame update
@@ -135,6 +148,19 @@ public class CustomShopManager : MonoBehaviour
                 //they could get overwritten by online data later
                 item.Init(obj);
                 item._group = group.name;
+                ItemID itemModel;
+                gameManager.GameConfig.items.TryGetValue(item.productId, out itemModel);
+                // armory일 경우 icon item일 경우 model
+                if( itemModel != null && item.model != null )
+                {
+                    foreach (Transform child in item.model.transform)
+                    {
+                        Destroy(child.gameObject);
+                    }
+
+                    GameObject go = Instantiate(itemModel.Drop);
+                    go.transform.SetParent(item.model.transform, false);
+                }
             }
 
             index += group.items.Count;
@@ -233,8 +259,9 @@ public class CustomShopManager : MonoBehaviour
         if (detailView != null)
         {
             bool isPurchased = DBManager.GetPurchase(item.productId) > 0;
-            WeaponModel weapon = weaponModelData.Find(item.productId);
-            detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.model);
+            ItemID weapon;
+            gameManager.GameConfig.items.TryGetValue(item.productId, out weapon);
+            detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.Drop);
         }
     }
 

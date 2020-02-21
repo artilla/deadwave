@@ -72,28 +72,9 @@ MonoBehaviour:
   - id: 1449149780.29395162
     name: Armory
     items:
-    - id: weapon_bat
-      type: 1
-      refId: 
-      title: Bat
-      description: Bat
-      realPrice: 
-      fetch: 0
-      icon: {fileID: 21300006, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-      usageCount: 1
-      virtualPrice:
-      - name: coins
-        amount: 0
-      req:
-        entry: 
-        target: 0
-        labelText: 
-        nextId: 
-      editorType: 2
-      platformFoldout: 0
     - id: pistol
       type: 1
-      refId: 
+      refId: ammo_pistol
       title: Pistol
       description: battle tested standard.
       realPrice: 
@@ -112,7 +93,7 @@ MonoBehaviour:
       platformFoldout: 0
     - id: pistol3
       type: 1
-      refId: 
+      refId: ammo_pistol
       title: Dual pistols
       description: handy, rapid fire.
       realPrice: 
@@ -131,7 +112,7 @@ MonoBehaviour:
       platformFoldout: 0
     - id: shotgun2
       type: 1
-      refId: 
+      refId: ammo_shutgun
       title: Shotgun
       description: robust, gas- operated rifle.
       realPrice: 
@@ -148,14 +129,14 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
-    - id: m4
+    - id: scar
       type: 1
-      refId: 
-      title: m4
+      refId: ammo_rifle
+      title: SCAR
       description: elegant, more precise rifle.
       realPrice: 
       fetch: 0
-      icon: {fileID: 21300000, guid: 4aa7ec9fd3cc7ff439a4d99cd812272d, type: 3}
+      icon: {fileID: 21300000, guid: 02b06eb09edd64879a156ec6541e7bed, type: 3}
       usageCount: 1
       virtualPrice:
       - name: coins
@@ -173,12 +154,12 @@ MonoBehaviour:
     items:
     - id: ammo_pistol
       type: 0
-      refId: pistol
+      refId: 
       title: Pistol Bullet
-      description: bullet
+      description: bullet for pistol
       realPrice: 
       fetch: 0
-      icon: {fileID: 21300000, guid: f79e7b766efd7e647a48a4d2501f68e9, type: 3}
+      icon: {fileID: 0}
       usageCount: 24
       virtualPrice:
       - name: coins
@@ -190,28 +171,9 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
-    - id: ammo_pistol3
+    - id: ammo_shotgun
       type: 0
-      refId: pistol3
-      title: Dual Pistols Bullet
-      description: bullet for dual pistols
-      realPrice: 
-      fetch: 0
-      icon: {fileID: 21300000, guid: f79e7b766efd7e647a48a4d2501f68e9, type: 3}
-      usageCount: 24
-      virtualPrice:
-      - name: coins
-        amount: 10
-      req:
-        entry: pistol3
-        target: 1
-        labelText: Buy Dual Pistols
-        nextId: 
-      editorType: 2
-      platformFoldout: 0
-    - id: ammo_shotgun2
-      type: 0
-      refId: shotgun2
+      refId: 
       title: Shotgun Bullet
       description: bullet for shotgun
       realPrice: 
@@ -228,9 +190,28 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
+    - id: ammo_rifle
+      type: 0
+      refId: 
+      title: Rifle Bullet
+      description: bullet for rifle
+      realPrice: 
+      fetch: 0
+      icon: {fileID: 0}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 0
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 2
+      platformFoldout: 0
     - id: ammo_mingun
       type: 0
-      refId: mingun
+      refId: 
       title: Mingun Bullet
       description: bullet for Minigun
       realPrice: 

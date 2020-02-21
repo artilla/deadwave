@@ -3554,6 +3554,11 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: _rootBone
@@ -3642,7 +3647,7 @@ PrefabInstance:
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Center.z
-      value: 0
+      value: 0.18
       objectReference: {fileID: 0}
     - target: {fileID: 5625833871620736368, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}

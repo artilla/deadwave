@@ -56,7 +56,7 @@ namespace ARFPS {
             }
 
             if (o.hit.rigidbody.CompareTag("Head")) {
-                HandleHeadShot(o.hit);
+                HandleHeadShot(o.hit, o.origin, o.direction);
             } else {
                 HitEffect(o.hit, o.origin, o.rot, o.direction);
             }
@@ -78,7 +78,7 @@ namespace ARFPS {
         }
         #endregion
 
-        public void HandleHeadShot(RaycastHit hit)
+        public void HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
         {
             if (headshotClip != null)
             {
@@ -105,6 +105,13 @@ namespace ARFPS {
                     child.gameObject.SetActive(true);
                 }
                 Destroy(effect, 0.5f);
+            }
+
+            Debug.Log("_sds: " + _sds);
+            if (_sds)
+            {
+                _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
+                //Debug.Log("hit: " + hit.transform.tag);
             }
         }
 

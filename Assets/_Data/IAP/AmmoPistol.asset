@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: ammo_pistol
   type: 7
-  usage: 40
+  usage: 10
   refId: pistol
   displayName: Ammo
   description: Ammo
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 198624, guid: ebf7052c45ee8c14f888a1e13e8d09d8, type: 3}
+  drop: {fileID: 3547085267432811787, guid: e7293a1a809044d318e5ebd3a59e62a9, type: 3}

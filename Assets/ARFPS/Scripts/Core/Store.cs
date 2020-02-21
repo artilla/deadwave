@@ -19,11 +19,11 @@ public static class Store
 
     public static T Get<T>(string key)
     {
-        Debug.Log("Store.Get: " +  key);
+        //Debug.Log("Store.Get: " +  key);
         if (dic.ContainsKey(key))
         {
             object val = dic[key];
-            Debug.Log("Store.Get val: " + val);
+            //Debug.Log("Store.Get val: " + val);
             return (T)val;
         }
         return default(T);

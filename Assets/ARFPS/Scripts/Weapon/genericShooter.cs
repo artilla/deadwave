@@ -240,7 +240,7 @@ namespace ARFPS
         void onstart()
         {
             Debug.Log("[onstart] isreloading: " + isreloading);
-            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.Id);
+            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
             if (m_CurrentAmmo.m_Value == 0)
             {
                 m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));

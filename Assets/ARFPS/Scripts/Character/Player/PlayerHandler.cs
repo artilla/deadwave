@@ -11,7 +11,6 @@ namespace ARFPS
 {
     public class PlayerHandler : Dispatcher
     {
-        public PlayerInventory              m_Inventory;
         // Weapons under FPSCamera
         //public GameObject[] FPSWeapons;
         [SerializeField] private AudioClip m_DeadSound;
@@ -23,7 +22,7 @@ namespace ARFPS
         [SerializeField] private GameObject _meleeZoneTrigger;
 
         private ARFPSController m_FpsController;
-        private PlayerInventory m_PlayerInventory;
+        private PlayerInventory m_Inventory;
         private WeaponManager   m_WeaponManager;
         private AudioSource     m_AudioSource;
         private Health          m_Health;
@@ -60,7 +59,7 @@ namespace ARFPS
             m_Health            = GetComponent<Health>();
             m_AudioSource       = GetComponent<AudioSource>();
             m_FpsController     = GetComponent<ARFPSController>();
-            m_PlayerInventory   = GetComponent<PlayerInventory>();
+            m_Inventory         = GetComponent<PlayerInventory>();
             m_WeaponManager     = GetComponent<WeaponManager>();
             m_KillCam = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
@@ -230,7 +229,7 @@ namespace ARFPS
                 GetHealed(o.value);
             } else if( o.itemType == ItemType.Gold )
             {
-                m_PlayerInventory.AddFunds(o.value);
+                m_Inventory.AddFunds(o.value);
             }
             else if (o.itemType == ItemType.RandomBullets)
             {
@@ -264,7 +263,8 @@ namespace ARFPS
 
         public void IncreaseCurrentAmmo()
         {
-            m_WeaponManager.UpdateCurrentWeaponAmmo(100);
+            m_Inventory.UpdateCurrentWeaponAmmo(100);
+            //m_WeaponManager.UpdateCurrentWeaponAmmo(100);
         }
     }
 

@@ -13,6 +13,7 @@ public class CustomIAPItem : MonoBehaviour
     public Text         locText;
     public Text         price;
     public GameObject   sold;
+    public GameObject   model;
 
     public bool uppercase = false;
 
@@ -60,7 +61,18 @@ public class CustomIAPItem : MonoBehaviour
         productId = obj.id;
 
         Debug.Log("icon: ", icon);
-        if (icon) icon.sprite = obj.icon;
+
+
+        if (icon)
+        {
+            if(obj.icon)
+            {
+                icon.enabled = true;
+                icon.sprite = obj.icon;
+            } else {
+                icon.enabled = false;
+            }
+        } 
         //when 'uppercase' has been checked,
         //convert title and description text to uppercase,
         //otherwise just keep and set them as they are
@@ -148,7 +160,23 @@ public class CustomIAPItem : MonoBehaviour
         for (int i = 0; i < showOnUnlock.Length; i++)
             showOnUnlock[i].SetActive(flag);
 
-        if( gameObject.activeInHierarchy)
+        if (icon)
+        {
+            if (flag)
+            {
+                var tempColor = icon.color;
+                tempColor.a = 1f;
+                icon.color = tempColor;
+            }
+            else
+            {
+                var tempColor = icon.color;
+                tempColor.a = 0.05f;
+                icon.color = tempColor;
+            }
+        }
+
+        if ( gameObject.activeInHierarchy)
         {
             StartCoroutine(ExecuteAfterTime(0.01f));
         }
