@@ -103,7 +103,7 @@ public class LootManager : MonoBehaviour
             case ItemType.Hp:
             case ItemType.Power:
             case ItemType.Gold:
-                item = Object.Instantiate(rConf.FindItemByType(itemType).Drop, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                item = Object.Instantiate(rConf.FindItemByType(itemType).Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
                 item.GetComponent<LootItem>().itemType = itemType;
                 break;
             //case ItemType.Power:
@@ -121,7 +121,7 @@ public class LootManager : MonoBehaviour
                     string weaponId = playerHandler.GetRandomBulletId();
                     if(weaponId != null )
                     {
-                        item = Object.Instantiate(rConf.FindItemByRefId(weaponId, itemType).Drop, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                        item = Object.Instantiate(rConf.FindItemByRefId(weaponId, itemType).Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
                         item.GetComponent<LootItem>().itemType = itemType;
                     }
                 }

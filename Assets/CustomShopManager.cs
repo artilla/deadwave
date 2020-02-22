@@ -159,7 +159,7 @@ public class CustomShopManager : MonoBehaviour
                             child.transform.SetParent(null);
                         }   
                     }
-                    GameObject go = Instantiate(itemModel.Drop);
+                    GameObject go = Instantiate(itemModel.Model);
                     go.transform.SetParent(item.model.transform, false);
                 }
             }
@@ -262,7 +262,7 @@ public class CustomShopManager : MonoBehaviour
             bool isPurchased = DBManager.GetPurchase(item.productId) > 0;
             ItemID weapon;
             gameManager.GameConfig.items.TryGetValue(item.productId, out weapon);
-            detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.Drop);
+            detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.Model);
         }
     }
 

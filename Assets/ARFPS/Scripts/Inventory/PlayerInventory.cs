@@ -188,11 +188,10 @@ namespace ARFPS
             return selWeaponIndex;
         }
 
-        public int GetWeaponAmmo(string refId)
+        public int GetWeaponAmmo(string weaponRefId)
         {
-            var ammo = Ammos.Find(t => t.Id.Equals(refId));
-            if( ammo )
-            {
+            var ammo = Ammos.Find(t => t.Id.Equals(weaponRefId));
+            if( ammo ) {
                 return ammo.Usage;
             }
             return 0;
@@ -253,7 +252,7 @@ namespace ARFPS
                 List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
                 foreach (var item in compartments)
                 {
-                    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
+                    Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage);
                     // if inventory item is weapon, put weapon list
                     // else ammo, put ammo list for quick search
                     ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.Id));
@@ -266,7 +265,7 @@ namespace ARFPS
                         ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Id));
                         if (ammoID)
                         {
-                            Ammos.Add(item);
+                            Ammos.Add(ammoID);
                         }
                     }
                 }
@@ -278,7 +277,7 @@ namespace ARFPS
 
             SetDefaultWeapon();
 
-            Debug.Log("[Inventory] compartments: " + compartments + ", Weapons: " + Weapons + ", Ammos: " + Ammos);
+            Debug.Log("[Inventory] compartments: " + compartments.Count + ", Weapons: " + Weapons.Count + ", Ammos: " + Ammos.Count);
         }
 
         private void SaveInventory()

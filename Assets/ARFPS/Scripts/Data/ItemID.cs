@@ -16,7 +16,7 @@ namespace ARFPS
         [SerializeField] private string         description;
         [SerializeField] private int            space;
         [SerializeField] private Sprite         image;
-        [SerializeField] private GameObject     drop;
+        [SerializeField] private GameObject     model;
 
 
         /// <summary>
@@ -141,16 +141,11 @@ namespace ARFPS
         /// <summary>
         /// Weapon drop prefab 
         /// </summary>
-        public GameObject Drop
+        public GameObject Model
         {
             get
             {
-                return drop;
-            }
-
-            set
-            {
-                drop = value;
+                return model;
             }
         }
     }

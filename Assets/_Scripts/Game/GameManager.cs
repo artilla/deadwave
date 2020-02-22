@@ -63,11 +63,8 @@ namespace ARZombieShooter
 
         //
         public GameConfig GameConfig;
-
         public GameObject Player { get; set; }
-
         public PlayerData playerData;
-
         public AudioMixer gameMixer;
     }
 

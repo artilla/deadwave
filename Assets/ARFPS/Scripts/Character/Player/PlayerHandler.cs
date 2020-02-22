@@ -52,8 +52,7 @@ namespace ARFPS
         {
             base.Awake();
             bool isAR = Store.Get<bool>("IsAR");
-            if( isAR )
-            {
+            if( isAR ) {
                 GetComponent<ARHandler>().enabled = true;
             }
             m_Health            = GetComponent<Health>();
@@ -61,7 +60,7 @@ namespace ARFPS
             m_FpsController     = GetComponent<ARFPSController>();
             m_Inventory         = GetComponent<PlayerInventory>();
             m_WeaponManager     = GetComponent<WeaponManager>();
-            m_KillCam = GetComponent<KillCam>();
+            m_KillCam           = GetComponent<KillCam>();
             m_KillCam.OnComplete = this.OnKillCamComplete;
 
             _collider   = GetComponent<Collider>();
