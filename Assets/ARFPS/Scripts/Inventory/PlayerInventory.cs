@@ -22,7 +22,7 @@ namespace ARFPS
 
         private int                     selWeaponIndex = -1;
 
-        private IGameManager            gameManager;
+        private GameManager             _gameManager;
         private WeaponManager           weaponManager;
 
         public bool         IsSelect { get; internal set; }
@@ -33,7 +33,7 @@ namespace ARFPS
 
         void Awake()
         {
-            gameManager     = Binder<IGameManager>.Bind();
+            _gameManager    = Store.Get<GameManager>(Store.GameManager);
             weaponManager   = GetComponent<WeaponManager>();
             // load
             LoadInventory();
@@ -49,7 +49,7 @@ namespace ARFPS
             // bullet은 이것으로 얻어 올 수 없기 때문에 save를 따로 구현 해야한다.
             List<string> selected = DBManager.GetSelectedGroup("Armory");
             List<IAPObject> armoryInShop = IAPManager.GetPurchasedIAPObjectsInGroup("Armory");
-            List<ItemID> weaponsInDB = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
+            List<ItemID> weaponsInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
             // purchased weapons을 db에서 확인하고 compartments/weapon에 추가
             foreach (IAPObject item in armoryInShop)
             {
@@ -71,7 +71,7 @@ namespace ARFPS
             // 새로운 ammo일 경우 새로 추가 하고, 
             // 기존에 있는 ammo 이면 usage에 구매한 양만큼 더한다
             List<(string, int)> list = DBManager.GetAllPlayerData();
-            List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+            List<ItemID> ammosInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
             foreach (var item in list)
             {
                 Debug.Log("[IAP] item: " + item);
@@ -152,11 +152,11 @@ namespace ARFPS
         public int GetAvaiableWeaponIndex(List<WeaponHandler> weaponHandlers)
         {
             int index = -1;
-            Debug.Log("[Inventory] Player.primaryWeapon: " + gameManager.playerData.primaryWeapon);
+            Debug.Log("[Inventory] Player.primaryWeapon: " + _gameManager.PlayerData.primaryWeapon);
             for ( int i = 0; i < Weapons.Count; i++)
             {
                 ItemID weapon = Weapons[i];
-                bool isPrimary = (weapon.Id == gameManager.playerData.primaryWeapon) ? true : false;
+                bool isPrimary = (weapon.Id == _gameManager.PlayerData.primaryWeapon) ? true : false;
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
                 Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
                 if (isPrimary || GetWeaponAmmo(weapon.RefId) > 0 || handler.m_CurrentAmmo.m_Value > 0)
@@ -214,7 +214,7 @@ namespace ARFPS
                 
             } else
             {
-                List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                List<ItemID> ammos = _gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
                 ammo = ammos.Find(t => t.Id.Equals(productId));
                 Debug.Log("[Inventory] item ammo: " + ammo);
                 if (ammo)
@@ -255,8 +255,8 @@ namespace ARFPS
             {
                 compartments = ES3.Load<List<ItemID>>("PlayerInventory");
                 // Master DB
-                List<ItemID> weaponsInDB = gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
-                List<ItemID> ammosInDB = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                List<ItemID> weaponsInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
+                List<ItemID> ammosInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
                 foreach (var item in compartments)
                 {
                     Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage);

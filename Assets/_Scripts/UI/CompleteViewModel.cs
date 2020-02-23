@@ -4,6 +4,7 @@ using com.ootii.Messages;
 using UnityEngine;
 using UnityEngine.UI;
 using Core;
+using ARFPS;
 
 public class CompleteViewModel : ViewModel
 {
@@ -14,18 +15,21 @@ public class CompleteViewModel : ViewModel
     public Text Title;
     public GameObject ButtonNext;
 
-    private ILevelManager levelManager;
+    private LevelManager _levelManager;
 
     protected override void Awake()
     {
         base.Awake();
-        levelManager = Binder<ILevelManager>.Bind();
+    }
+
+    private void Start()
+    {
+        _levelManager = Store.Get<LevelManager>(Store.LevelManager);
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        Binder<ILevelManager>.Unbind();
     }
 
     protected override void OnGameStateChanged(IMessage rMessage)
@@ -42,11 +46,11 @@ public class CompleteViewModel : ViewModel
                 UpdateModel();
                 if ( state.Sub == GameState.SubState.Complete )
                 {
-                    this.Title.text = "complete";
+                    this.Title.text = "Complete";
                     this.ButtonNext.SetActive(true);
                 } else
                 {
-                    this.Title.text = "defeat";
+                    this.Title.text = "Defeat";
                     this.ButtonNext.SetActive(false);
                 }
                 break;
@@ -55,11 +59,11 @@ public class CompleteViewModel : ViewModel
 
     private void UpdateModel()
     {
-        score.text = levelManager.LevelScore.ToString();
-        string minutes = Mathf.Floor(levelManager.LevelTime / 60).ToString("00");
-        string seconds = (levelManager.LevelTime % 60).ToString("00");
+        score.text = _levelManager.LevelScore.ToString();
+        string minutes = Mathf.Floor(_levelManager.LevelTime / 60).ToString("00");
+        string seconds = (_levelManager.LevelTime % 60).ToString("00");
         time.text = string.Format("{0}:{1}", minutes, seconds);
-        killed.text = levelManager.LevelKilled.ToString();
+        killed.text = _levelManager.LevelKilled.ToString();
     }
 
     private void OnLevelFailed()

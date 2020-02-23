@@ -15,14 +15,12 @@ public abstract class Spawner : MonoBehaviour
 
     public virtual void StartSpawn()
     {
-        //OnSpawnStarted?.Invoke();
         MessageDispatcher.SendMessage("Spawner", "OnSpawnStarted");
     }
 
     public virtual void EndSpawn()
     {
         Debug.Log("[SafelyCallSpawningCompleted]");
-        //OnSpawnCompleted?.Invoke();
         MessageDispatcher.SendMessage("Spawner", "OnSpawnCompleted", EnumMessageDelay.NEXT_UPDATE);
     }
 

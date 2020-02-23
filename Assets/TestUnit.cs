@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using com.ootii.Messages;
+using ARFPS;
+using Input = UnityEngine.Input;
+using ARZombieShooter;
 
 public class TestUnit : MonoBehaviour
 {
@@ -21,7 +24,19 @@ public class TestUnit : MonoBehaviour
             //TakeDamage(10);
             //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
 
-            Binder<ILevelManager>.Bind().OnLevelCompleted.Invoke();
+            Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
         }
+
+        // for test
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            Store.Get<GameUIManager>(Store.GameUIManager).OnScoreClicked();
+        }
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            Store.Get<GameUIManager>(Store.GameUIManager).OnLevelCompleted();
+        }
+
     }
 }

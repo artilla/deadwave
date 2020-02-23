@@ -30,9 +30,9 @@ namespace ARFPS
         private KillCam         m_KillCam;
         private Collider        _collider;
 
-        private ILevelManager levelManager;
+        private LevelManager    _levelManager;
 
-        private bool isDead = false;
+        private bool            isDead = false;
 
         private void OnEnable()
         {
@@ -69,7 +69,7 @@ namespace ARFPS
         private void Start()
         {
             // consumer는 start 에서 
-            levelManager = Binder<ILevelManager>.Bind();
+            _levelManager = Store.Get<LevelManager>(Store.LevelManager);
 
             StartCoroutine(SelectWeapon());
         }
@@ -162,12 +162,12 @@ namespace ARFPS
         {
             m_KillCam.StartDeadBody();
             yield return new WaitForSeconds(5);
-            levelManager?.HandlePlayerDeath?.Invoke();
+            _levelManager?.HandlePlayerDeath();
         }
 
         private void OnKillCamComplete()
         {
-            levelManager?.HandlePlayerDeath?.Invoke();
+            _levelManager?.HandlePlayerDeath();
         }
 
         public Transform GetTransform()
@@ -245,7 +245,7 @@ namespace ARFPS
         public void OnEnemyKilled((int type, int score) o)
         {
             Debug.Log("[OnEnemyKilled] " + o);
-            levelManager?.HanldePlayerScore?.Invoke(o.score);
+            _levelManager?.HanldePlayerScore(o.score);
         }
 
         #endregion

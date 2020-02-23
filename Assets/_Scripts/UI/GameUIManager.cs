@@ -7,6 +7,7 @@ using Core;
 using State = Core.GameState.State;
 using SubState = Core.GameState.SubState;
 using System.Collections;
+using SIS;
 
 namespace ARZombieShooter
 {
@@ -16,9 +17,9 @@ namespace ARZombieShooter
         public delegate void d_OnHome();
         public delegate void d_OnResume();
 
-        public d_OnPause OnPause;
-        public d_OnHome OnHome;
-        public d_OnResume OnResume;
+        public d_OnPause    OnPause;
+        public d_OnHome     OnHome;
+        public d_OnResume   OnResume;
     }
   
     public class GameUIManager : Singleton<GameUIManager>
@@ -45,9 +46,9 @@ namespace ARZombieShooter
 
         //private ARFPSController playerController;
         //private Health playerHealth;
-        //private GameManager gameManager;
-        private ILevelManager levelManager;
-        private IGameManager gameManager;
+        private LevelManager    _levelManager;
+        private GameManager     _gameManager;
+        private PopupViewModel  _popupManager;
 
         #region MonoBehaviour
         /// <summary>
@@ -57,32 +58,29 @@ namespace ARZombieShooter
         protected override void Awake()
         {
             base.Awake();
-            Time.timeScale = 1;
-            // singleton의 경우 다른 instance들은 생성되었다가 destory되기 때문ㅇ binding되었다가 unbinding됨
-            if(instance == this )
+            if (instance == this)
             {
-                gameManager = Binder<IGameManager>.Bind();
-                levelManager = Binder<ILevelManager>.Bind();
+                Store.Set<GameUIManager>(Store.GameUIManager, this);
             }
-            Debug.Log("GameUIManager [Awake] levelManager: " + levelManager);
-        }
 
-        private void OnEnable()
-        {
-            Debug.Log("GameUIManager [OnEnable]");
-            levelManager.OnLevelCompleted += OnLevelCompleted;
-            levelManager.OnLevelFailed += OnLevelFailed;
-        }
-
-        private void OnDisable()
-        {
-            levelManager.OnLevelCompleted -= OnLevelCompleted;
-            levelManager.OnLevelFailed -= OnLevelFailed;
+            Time.timeScale = 1;
         }
 
         void Start()
         {
             Debug.Log("GameUIManager [Start]");
+            // singleton의 경우 다른 instance들은 생성되었다가 destory되기 때문에 binding되었다가 unbinding됨
+            if (instance == this)
+            {
+                _gameManager = Store.Get<GameManager>(Store.GameManager);
+                _levelManager = Store.Get<LevelManager>(Store.LevelManager);
+                _popupManager = GetComponentInChildren<PopupViewModel>();
+
+                _levelManager.OnLevelCompleted += OnLevelCompleted;
+                _levelManager.OnLevelFailed += OnLevelFailed;
+            }
+            Debug.Log("GameUIManager [Start] levelManager: " + _levelManager);
+
             SetState(State.Normal);
         }
 
@@ -93,45 +91,11 @@ namespace ARZombieShooter
             // singleton일 경우 
             if (instance == this)
             {
-                Binder<IGameManager>.Unbind();
-                Binder<ILevelManager>.Unbind();
+                Store.Set<GameUIManager>(Store.GameUIManager, null);
+                _levelManager.OnLevelCompleted -= OnLevelCompleted;
+                _levelManager.OnLevelFailed -= OnLevelFailed;
             }
         }
-
-        /// <summary>
-        /// Called every frame
-        /// </summary>
-        public void Update()
-        {
-            //if (Input.GetButtonDown("Pause"))
-            //{
-            //    if( state == State.Paused )
-            //    {
-            //        Unpause();
-            //    } else
-            //    {
-            //        Pause();
-            //    }
-            //}
-
-            // for test
-            if (Input.GetKeyDown(KeyCode.Z))
-            {
-                OnScoreClicked();
-            }
-
-            //if (InputManager.GetButtonDown("Menu"))
-            //{
-            //    isActive = !isActive;
-            //    menuCanvas.SetActive(isActive);
-            //    hudCanvas.SetActive(!isActive);
-            //    if (playerHealth.IsAlive)
-            //        Game.Instance.PlayerControllPause(isActive);
-            //    playerController.MouseLook.SetCursorLock(!isActive);
-            //    if (pauseGame) Time.timeScale = (isActive) ? 0 : 1;
-            //}
-        }
-
         #endregion
 
         #region Privates for MonoBehaviour
@@ -151,21 +115,21 @@ namespace ARZombieShooter
         {
             Debug.Log("OnHomeButton");
             SetState(State.Normal);
-            gameManager.LoadHome();
+            _gameManager.LoadHome();
         }
 
         public void OnRestartButton()
         {
             Debug.Log("OnRestartButton");
             SetState(State.Normal);
-            gameManager.RestartLevel();
+            _gameManager.RestartLevel();
         }
 
         public void OnNextButton()
         {
             Debug.Log("OnNextButton");
             SetState(State.Normal);
-            gameManager.LoadNextLevel();
+            _gameManager.LoadNextLevel();
         }
 
         public void OnPauseButton()
@@ -180,10 +144,22 @@ namespace ARZombieShooter
             Unpause();
         }
 
+        public void OnContinueButton()
+        {
+            Debug.Log("OnContinueButton");
+            if (DBManager.GetFunds("coins") < 50 )
+            {
+                _popupManager.Show("Not enough coins! \n Buy coins at Shop menu");
+            } else
+            {
+
+            }
+        }
+
         public void OnScoreClicked()
         {
             Debug.Log("OnScoreClicked");
-            gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
+            _gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }
 
         #endregion
@@ -235,13 +211,13 @@ namespace ARZombieShooter
         #endregion
 
         #region Privates 
-        void OnLevelFailed()
+        public void OnLevelFailed()
         {
             Debug.Log("OnLevelFailed");
             GameOver(SubState.Fail);
         }
 
-        void OnLevelCompleted()
+        public void OnLevelCompleted()
         {
             Debug.Log("OnLevelCompleted");
             //if( CompleteView != null )

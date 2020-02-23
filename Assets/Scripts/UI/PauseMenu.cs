@@ -8,7 +8,7 @@ namespace ARZombieShooter
 	/// <summary>
 	/// In-game pause menu
 	/// </summary>
-	public class PauseMenu : MonoBehaviour
+	public class PauseMenu : ViewModel
 	{
 		/// <summary>
 		/// Enum to represent state of pause menu
@@ -58,24 +58,11 @@ namespace ARZombieShooter
         /// <summary>
         /// Hide the pause menu on awake
         /// </summary>
-        protected void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             SetPauseMenuCanvas(false);
             m_State = State.Closed;
-        }
-
-        private void OnEnable()
-        {
-            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
-            MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
-            //MessageDispatcher.AddListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
-        }
-
-        private void OnDisable()
-        {
-            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
-            MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
-            //MessageDispatcher.RemoveListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
         }
 
         /// <summary>
@@ -134,10 +121,10 @@ namespace ARZombieShooter
             m_State = State.Closed;
         }
 
-		/// <summary>
-		/// Fired when GameUI's State changes
-		/// </summary>
-		protected void OnGameStateChanged(IMessage rMessage)
+        /// <summary>
+        /// Fired when GameUI's State changes
+        /// </summary>
+        protected override void OnGameStateChanged(IMessage rMessage)
 		{
             GameState state = (GameState)rMessage.Data;
             Debug.Log("OnGameStateChanged: " + state.Current);
@@ -190,6 +177,5 @@ namespace ARZombieShooter
 		{
 			pauseMenuCanvas.enabled = enable;
 		}
-
-	}
+    }
 }

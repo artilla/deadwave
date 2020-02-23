@@ -54,6 +54,7 @@ namespace ARFPS {
             //    transform.LookAt(m_Manager.GetPlayer().transform.position);
             //}
             //}
+
         }
 
         public virtual void Uninitialize()

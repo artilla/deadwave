@@ -4,7 +4,9 @@ using UnityEngine;
 
 public static class Store
 {
-    public static string LevelManager = "LevelManager";
+    public static string GameManager    = "GameManager";
+    public static string LevelManager   = "LevelManager";
+    public static string GameUIManager  = "GameUIManager";
 
     private static readonly Dictionary<string, object> dic = new Dictionary<string, object>();
 
@@ -28,6 +30,7 @@ public static class Store
             //Debug.Log("Store.Get val: " + val);
             return (T)val;
         }
+        Debug.LogWarning(key + " not exist!!!");
         return default(T);
     }
 }
