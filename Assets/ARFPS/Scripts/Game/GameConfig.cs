@@ -45,6 +45,7 @@ public class GameConfig : ScriptableObject {
 
     public ItemID FindItemById(string id)
     {
+        Debug.Log("[FindItemById] id: " + id);
         return items[id];
     }
 

@@ -63,7 +63,7 @@ namespace ARZombieShooter
 
         //
         public GameConfig GameConfig;
-        public GameObject Player { get; set; }
+        public GameObject Player;
         public PlayerData playerData;
         public AudioMixer gameMixer;
     }
@@ -310,6 +310,7 @@ namespace ARZombieShooter
         public void SavePlayerData()
         {
             m_DataStore.playerData.Score = _binder.playerData.Score;
+            m_DataStore.playerData.primaryWeapon = _binder.playerData.primaryWeapon;
             SaveData();
         }
 
@@ -465,14 +466,15 @@ namespace ARZombieShooter
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             Debug.Log("OnSceneLoaded: " + scene.name + ", " + mode);
+            _binder.Player = GameObject.FindGameObjectWithTag("Player");
             //if (scene.name != "MainMenu" ) {
             //    PlayerControllPause(false);
             //    SetGlobalVariables();
             //    Debug.Log("GameUIManager.instanceExists: " + GameUIManager.instanceExists);
-                //if (GameUIManager.instanceExists)
-                //{
-                //    GameUIManager.instance.Unpause();
-                //}           
+            //if (GameUIManager.instanceExists)
+            //{
+            //    GameUIManager.instance.Unpause();
+            //}           
             //} 
         }
 

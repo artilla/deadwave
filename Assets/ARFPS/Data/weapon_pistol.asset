@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Pistol
   space: 2
   image: {fileID: 21300034, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 3547085267432811787, guid: 2d7fa478de42149ca80dea5a5eafad4f, type: 3}
+  model: {fileID: 3547085267432811787, guid: 2d7fa478de42149ca80dea5a5eafad4f, type: 3}

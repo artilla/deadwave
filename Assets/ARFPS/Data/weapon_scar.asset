@@ -20,4 +20,4 @@ MonoBehaviour:
   description: SCAR
   space: 2
   image: {fileID: 21300064, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 3547085267432811787, guid: 926fd606e396a4e088790ca50e3fb0f7, type: 3}
+  model: {fileID: 3547085267432811787, guid: 926fd606e396a4e088790ca50e3fb0f7, type: 3}

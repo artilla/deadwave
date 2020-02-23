@@ -261,14 +261,14 @@ namespace ARFPS
             int rnd = Random.Range(0, weapons.Count);
             ItemID weapon = weapons[rnd];
             if (weapon) {
-                return weapon.Id;
+                return weapon.RefId;
             }
             return string.Empty;
         }
 
         public void IncreaseCurrentAmmo()
         {
-            m_Inventory.UpdateCurrentWeaponAmmo(100);
+            m_Inventory.UpdateCurrentWeaponAmmo(100, true);
             //m_WeaponManager.UpdateCurrentWeaponAmmo(100);
         }
     }

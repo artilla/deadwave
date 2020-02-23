@@ -119,17 +119,17 @@ namespace DeadWave
 		private int _lowerBodyLayer = -1;
 
 		// Public Properties
-		public float    replenishRate { get { return _replenishRate; } }
-		public float    fov { get { return _fov; } }
-		public float    hearing { get { return _hearing; } }
-		public float    sight { get { return _sight; } }
-		public bool     crawling { get { return _crawling; } }
-		public float    intelligence { get { return _intelligence; } }
-		public float    satisfaction { get { return _satisfaction; } set { _satisfaction = value; } }
-		public float    aggression { get { return _aggression; } set { _aggression = value; } }
-		public int      attackType { get { return _attackType; } set { _attackType = value; } }
-		public bool     feeding { get { return _feeding; } set { _feeding = value; } }
-		public int      seeking { get { return _seeking; } set { _seeking = value; } }
+		public float    replenishRate   { get { return _replenishRate; } }
+		public float    fov             { get { return _fov; } }
+		public float    hearing         { get { return _hearing; } }
+		public float    sight           { get { return _sight; } }
+		public bool     crawling        { get { return _crawling; } }
+		public float    intelligence    { get { return _intelligence; } }
+		public float    satisfaction    { get { return _satisfaction; } set { _satisfaction = value; } }
+		public float    aggression      { get { return _aggression; } set { _aggression = value; } }
+		public int      attackType      { get { return _attackType; } set { _attackType = value; } }
+		public bool     feeding         { get { return _feeding; } set { _feeding = value; } }
+		public int      seeking         { get { return _seeking; } set { _seeking = value; } }
 
 		public float speed
 		{

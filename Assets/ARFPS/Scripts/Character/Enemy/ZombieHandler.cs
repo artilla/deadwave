@@ -44,7 +44,6 @@ namespace ARFPS {
             Debug.Log("[ZombieHandler] Start");
             base.Start();
         }
-
         #endregion
 
         #region Dispatcher Methods

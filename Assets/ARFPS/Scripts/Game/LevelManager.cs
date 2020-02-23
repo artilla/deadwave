@@ -44,8 +44,6 @@ namespace ARFPS
 
     public class LevelManager : Singleton<LevelManager>
     {
-        public GameObject Player;
-
         //public Spawner spawnManager;
         //public string spawnManagerName;
         public string spawnerName;
@@ -57,7 +55,12 @@ namespace ARFPS
         public LevelState LevelState { get; protected set; }
 
         public int NumberOfEnemies { get; protected set; }
-        
+
+        private DayAndNightControl _timeController;
+        public DayAndNightControl TimeController {
+            get { return _timeController; }
+        }
+
         private float startTime;
         private float endTime;
 
@@ -151,11 +154,10 @@ namespace ARFPS
         protected override void Awake()
         {
             base.Awake();
-            if(Player == null)
-            {
-                Player = GameObject.FindGameObjectWithTag("Player");
-            }
 
+            _timeController = GetComponent<DayAndNightControl>();
+
+            Store.Set<LevelManager>(Store.LevelManager, this);
             // provider
             _binder = Binder<ILevelManager>.Bind();
             _binder.HandlePlayerDeath = this.HandlePlayerDeath;
@@ -163,7 +165,8 @@ namespace ARFPS
             _binder.GameManager = Binder<IGameManager>.Bind();
 
             spawnManager = GetComponent<SpawnManager>();
-            
+
+
             // Level Data
             GenerateSpawnData(_binder.GameManager.currentLevel);
             
@@ -196,12 +199,6 @@ namespace ARFPS
             //}
             InstantiateSpawnSystem();
             ChangeLevelState(LevelState.SpawningEnemies);
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
         }
 
         protected override void OnDestroy()

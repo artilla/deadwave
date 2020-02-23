@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Gold
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 100000, guid: cfa33ae142308434aa8bb89ce1607430, type: 3}
+  model: {fileID: 100000, guid: cfa33ae142308434aa8bb89ce1607430, type: 3}

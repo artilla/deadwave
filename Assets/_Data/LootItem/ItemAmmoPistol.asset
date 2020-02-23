@@ -15,9 +15,9 @@ MonoBehaviour:
   id: _item_ammo_pistol
   type: 5
   usage: 0
-  refId: pistol;pistol3
+  refId: ammo_pistol
   displayName: Pistol Ammo
-  description: Pistol Ammo
+  description: Loot Item for Pistol Ammo
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 7743097108694285522, guid: 41df71a80c9f049b89ede1e2f26d79ae, type: 3}
+  model: {fileID: 7743097108694285522, guid: 41df71a80c9f049b89ede1e2f26d79ae, type: 3}

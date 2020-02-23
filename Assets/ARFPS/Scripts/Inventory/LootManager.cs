@@ -118,10 +118,10 @@ public class LootManager : MonoBehaviour
                 PlayerHandler playerHandler = gameManager.Player.GetComponent<PlayerHandler>();
                 if(playerHandler)
                 {
-                    string weaponId = playerHandler.GetRandomBulletId();
-                    if(weaponId != null )
+                    string ammoId = playerHandler.GetRandomBulletId();
+                    if(!string.IsNullOrEmpty(ammoId) )
                     {
-                        item = Object.Instantiate(rConf.FindItemByRefId(weaponId, itemType).Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+                        item = Object.Instantiate(rConf.FindItemByRefId(ammoId, itemType)?.Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
                         item.GetComponent<LootItem>().itemType = itemType;
                     }
                 }

@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Bat
   space: 1
   image: {fileID: 21300006, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 0}
+  model: {fileID: 0}

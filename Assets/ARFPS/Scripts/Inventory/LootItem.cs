@@ -9,14 +9,14 @@ public class LootItem : Dispatcher
     public float itemValue;
     public string productId; // IAP Item ID not in-game item id
 
-    bool moveUp = false;
-    public Vector3 rotationSpeed = new Vector3(0f, 45f, 0f);
-    public bool enableUpandDown = true;
-    protected float deltaTime = 0;
-    public float moveSpeed = 0.2f;
-    public float HighPos = 1.2f;
-    public float LowPos = 1.0f;
-    protected float floorY = Constant.FLOORHEIGHT;
+    public      Vector3     rotationSpeed = new Vector3(0f, 45f, 0f);
+    public      bool        enableUpandDown = true;
+    protected   float       deltaTime = 0;
+    public      float       moveSpeed = 0.2f;
+    public      float       HighPos = 1.2f;
+    public      float       LowPos = 1.0f;
+    protected   float       floorY = Constant.FLOORHEIGHT;
+    private     bool        moveUp = false;
 
     // Start is called before the first frame update
     void Start()
@@ -96,7 +96,8 @@ public class LootItem : Dispatcher
             o.dispatcher.Dispatch("OnPickUp", (object)(itemType, itemValue, productId));
             //shooter.OnDamage();
             //Player player = GameApp.GetInstance().GetGameScene().GetPlayer();
-            //player.OnPickUp(itemType);
+            //player.OnPickUp(itemType);           
+            DamangePopupManager.instance.DisplayDamagePopup("+" + (int)itemValue, transform.gameObject.transform, Color.red);
             Destroy(gameObject);
         }
     }

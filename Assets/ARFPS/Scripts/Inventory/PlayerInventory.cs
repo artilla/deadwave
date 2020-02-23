@@ -198,13 +198,20 @@ namespace ARFPS
         }
 
         // ammo id : ammo_xxx
-        public void SetAmmo(string productId, float value)
+        public void SetAmmo(string productId, float value, bool add = false)
         {
             Debug.Log("[Inventory] [SetAmmo]: " + productId);
             ItemID ammo = Ammos.Find(t => t.Id.Equals(productId));
             if( ammo )
             {
-                ammo.Usage = (int)value;
+                if( add )
+                {
+                    ammo.Usage += (int)value;
+                } else
+                {
+                    ammo.Usage = (int)value;
+                }
+                
             } else
             {
                 List<ItemID> ammos = gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
@@ -234,10 +241,10 @@ namespace ARFPS
         }
 
         // weapons call this when reloading to update ammo 
-        public void UpdateCurrentWeaponAmmo(float value)
+        public void UpdateCurrentWeaponAmmo(float value, bool add = false)
         {
             string ammoId = GetActiveWeapon().RefId;
-            SetAmmo(ammoId, value);
+            SetAmmo(ammoId, value, add);
         }
 
         #region Private 

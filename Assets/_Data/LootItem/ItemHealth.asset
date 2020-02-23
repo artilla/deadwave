@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Health
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 100000, guid: 0426a134c28232b408502ae5d48b46db, type: 3}
+  model: {fileID: 100000, guid: 0426a134c28232b408502ae5d48b46db, type: 3}

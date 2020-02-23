@@ -165,7 +165,7 @@ namespace DeadWave
 			// return false - no visibility
 			if (angle > _zombieStateMachine.fov * (hitInfo.distance > _zombieStateMachine.sight ? 0.5f : 1.0f) )
             {
-                Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
+                //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
                 return false;
 			}
 				

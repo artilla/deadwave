@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Power
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 100000, guid: 96a8a1c75cac4b947bff2e8dd263bdf8, type: 3}
+  model: {fileID: 100000, guid: 96a8a1c75cac4b947bff2e8dd263bdf8, type: 3}

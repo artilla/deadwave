@@ -4,7 +4,7 @@ using System.Collections;
 public class DayAndNightControl : MonoBehaviour {
 	public bool StartDay; //start game as day time
 	public int currentDay = 0; //day 8287... still stuck in this grass prison... no esacape... no freedom...
-	public float SecondsInAFullDay = 120f; //in realtime, this is about two minutes by default. (every 1 minute/60 seconds is day in game)
+	public float SecondsInAFullDay = 360f; // 120f; //in realtime, this is about two minutes by default. (every 1 minute/60 seconds is day in game)
 	[Range(0,1)]
 	public float currentTime = 0; //at default when you press play, it will be nightTime. (0 = night, 1 = day)
 	[HideInInspector]
@@ -26,6 +26,14 @@ public class DayAndNightControl : MonoBehaviour {
 			currentDay++; //make the day counter go up
 		}
 	}
+
+    public override string ToString()
+    {
+		int scaledTime = (int)(1440.0f * currentTime);
+		int hours = scaledTime / 60;
+		int minutes = scaledTime - hours * 60;
+		return string.Format("{0:00}:{1:00}", hours, minutes);
+    }
 
 	void UpdateLight()
 	{

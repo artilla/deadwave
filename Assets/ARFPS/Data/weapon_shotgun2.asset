@@ -20,4 +20,4 @@ MonoBehaviour:
   description: shotgun2
   space: 2
   image: {fileID: 21300052, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 5357261266328040956, guid: 92f2ec410762645d4be1faa42945efc1, type: 3}
+  model: {fileID: 5357261266328040956, guid: 92f2ec410762645d4be1faa42945efc1, type: 3}
