@@ -259,7 +259,27 @@ namespace ARFPS
 
         void HandleLevelStart()
         {
+            Debug.Log("[HandleLevelStart]");
+            string title = "Day " + _timeController.currentDay;
+            string desc = "Zombie is comming";
+            GameUIManager.ShowDialog(title, desc);
             MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
+            _timeController.start = true;
+            this.startTime = Time.time;
+            _levelScore = 0;
+            _levelKilled = 0;
+            _levelTime = 0;
+            //StartCoroutine(_RoutineStartLevel());
+        }
+
+        IEnumerator _RoutineStartLevel()
+        {
+            yield return new WaitForSeconds(1f);
+            string title = "Day " + _timeController.currentDay;
+            string desc = "Zombie is comming";
+            GameUIManager.ShowDialog(title, desc);
+            MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
+            _timeController.start = true;
             this.startTime = Time.time;
             _levelScore = 0;
             _levelKilled = 0;
@@ -278,6 +298,11 @@ namespace ARFPS
             _levelKilled++;
             OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
+        }
+
+        public void OnDayPassed(int currentDay)
+        {
+            ChangeLevelState(LevelState.Win);
         }
 
         void HandleGameOver()
@@ -326,7 +351,7 @@ namespace ARFPS
                 NumberOfEnemies = 0;
             }
             Debug.Log("DecrementNumberOfEnemies: " + NumberOfEnemies);
-            if (NumberOfEnemies == 0 && LevelState == LevelState.AllEnemiesSpawned)
+            if (LevelState == LevelState.AllEnemiesSpawned && NumberOfEnemies == 0)
             {
                 ChangeLevelState(LevelState.Win);
             }
@@ -360,17 +385,18 @@ namespace ARFPS
                         ChangeLevelState(LevelState.Win);
                     }
                     break;
-                case LevelState.Lose:
-                    //LevelFailed?.Invoke();
-                    HandleGameOver();
-                    //MessageDispatcher.SendMessage("LevelManager", "LevelFailed");
-                    break;
                 case LevelState.Win:
                     //LevelCompleted?.Invoke();
                     HandleGameOver();
                     //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
                     //CommonUI.DisplayMessage("Win!!!");
                     break;
+                case LevelState.Lose:
+                    //LevelFailed?.Invoke();
+                    HandleGameOver();
+                    //MessageDispatcher.SendMessage("LevelManager", "LevelFailed");
+                    break;
+
             }
             Debug.Log("levelState: " + LevelState);
         }

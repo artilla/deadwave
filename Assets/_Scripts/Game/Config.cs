@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class Config
+public class Config
 {
     //public static UISfxConfig UISfxConfig = Resources.Load("");
+    public static UIConfig UIConfig = Resources.Load<UIConfig>("UIConfig");
 }

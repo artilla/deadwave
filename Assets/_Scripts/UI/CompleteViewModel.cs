@@ -15,11 +15,13 @@ public class CompleteViewModel : ViewModel
     public Text Title;
     public GameObject ButtonNext;
 
-    private LevelManager _levelManager;
+    private LevelManager    _levelManager;
+    private Animator        _animator;
 
     protected override void Awake()
     {
         base.Awake();
+        _animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -39,14 +41,20 @@ public class CompleteViewModel : ViewModel
         switch (state.Current)
         {
             case GameState.State.Normal:
-                FadeOut();
+                if (this.canvasGroup && this.canvasGroup.alpha == 1)
+                {
+                    _animator.Play("CanvasFadeOut");
+                }
                 break;
             case GameState.State.GameOver:
-                FadeIn();
+                if (this.canvasGroup && this.canvasGroup.alpha == 0)
+                {
+                    _animator.Play("CanvasFadeIn");
+                }
                 UpdateModel();
                 if ( state.Sub == GameState.SubState.Complete )
                 {
-                    this.Title.text = "Complete";
+                    this.Title.text = "Survived!";
                     this.ButtonNext.SetActive(true);
                 } else
                 {

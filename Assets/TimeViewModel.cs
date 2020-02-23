@@ -22,7 +22,7 @@ public class TimeViewModel : MonoBehaviour
     {
         if(_timeController )
         {
-            timeText.text = _timeController.ToString();
+            timeText.text = _timeController.TimeOfDay(); //.ToString();
         }
     }
 }

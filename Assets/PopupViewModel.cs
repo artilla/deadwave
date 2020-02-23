@@ -8,29 +8,45 @@ using UnityEngine.UI;
 
 public class PopupViewModel : ViewModel
 {
-    public Text _content;
-    public Button _ok;
-    public Button _cancel;
+    public Image        _bg;
+
+    public GameObject   _popup; // 배경이 있는 것
+    public Text         _content;
+    public Button       _ok;
+    public Button       _cancel;
+
+    public GameObject   _dialog; // 게임 화면 위에 잠시 나타는 것
+    public Text         _title;
+    public Text         _desc;
 
     public void Show(string str, UnityAction p = null)
     {
-        _content.text = str;
-        if (_ok)
+        if(_dialog) {
+            _dialog.SetActive(false);
+        }
+        if (_bg) {
+            _bg.enabled = true;
+        }
+        if (_popup)
         {
-            if (p != null)
+            _popup.SetActive(true);
+            _content.text = str;
+            if (_ok)
             {
-                _ok.onClick.AddListener(p);
-            }
-            else
-            {
-                _ok.onClick.AddListener(() =>
+                if (p != null)
                 {
-                    FadeOut();
-                });
+                    _ok.onClick.AddListener(p);
+                }
+                else
+                {
+                    _ok.onClick.AddListener(() =>
+                    {
+                        FadeOut();
+                    });
+                }
             }
-        } 
-
-        FadeIn();
+            FadeIn();
+        }
     }
 
     public void Hide()
@@ -38,8 +54,33 @@ public class PopupViewModel : ViewModel
         FadeOut();
     }
 
+    public void ShowDialog(string title, string desc, float showTime)
+    {
+        if (_popup)
+        {
+            _popup.SetActive(false);
+        }
+        if (_bg)
+        {
+            _bg.enabled = false;
+        }
+        if (_dialog)
+        {
+            _dialog.SetActive(true);
+            _title.text = title;
+            _desc.text = desc;
+            FadeIn();
+            StartCoroutine(_RoutineClose(showTime));
+        }
+    }
+
+    IEnumerator _RoutineClose(float showTime)
+    {
+        yield return new WaitForSeconds(showTime);
+        FadeOut();
+    }
+
     protected override void OnGameStateChanged(IMessage rMessage)
     {
     }
-
 }

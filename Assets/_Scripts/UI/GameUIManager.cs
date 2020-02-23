@@ -165,17 +165,11 @@ namespace ARZombieShooter
         #endregion
 
         #region Public Methods
-        /// <summary>
-        /// Called when the game is over
-        /// </summary>
         public void GameOver(SubState sub)
         {
             SetState(State.GameOver, sub);
         }
 
-        /// <summary>
-        /// Pause the game and display the pause menu
-        /// </summary>
         public void Pause()
         {
             Debug.Log("Pause");
@@ -183,9 +177,6 @@ namespace ARZombieShooter
             // Open PaseMenu
         }
 
-        /// <summary>
-        /// Resume the game and close the pause menu
-        /// </summary>
         public void Unpause()
         {
             Debug.Log("Unpause");
@@ -220,10 +211,6 @@ namespace ARZombieShooter
         public void OnLevelCompleted()
         {
             Debug.Log("OnLevelCompleted");
-            //if( CompleteView != null )
-            //{
-            //    CompleteView.SetActive(true);
-            //}
             GameOver(SubState.Complete);
         }
 
@@ -257,7 +244,7 @@ namespace ARZombieShooter
                     Debug.Log("set timeScale: " + Time.timeScale);
                     break;
                 case State.GameOver:
-                    //StartCoroutine(WaitKillCam(2.0f));
+                    Time.timeScale = 0f;
                     Debug.Log("set timeScale: " + Time.timeScale);
                     break;
                 default:
@@ -276,6 +263,14 @@ namespace ARZombieShooter
             yield return new WaitForSeconds(waitTime);
             Time.timeScale = 0f;
             Debug.Log("WaitKillCam: " + Time.time);
+        }
+
+        public static void ShowDialog(string title, string desc, float showTime = 1f)
+        {
+            if (instance )
+            {
+                instance._popupManager.ShowDialog(title, desc, showTime);
+            }
         }
         #endregion
 

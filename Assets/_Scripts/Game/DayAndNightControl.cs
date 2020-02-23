@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using ARFPS;
 
 public class DayAndNightControl : MonoBehaviour {
 	public bool StartDay; //start game as day time
@@ -10,6 +11,15 @@ public class DayAndNightControl : MonoBehaviour {
 	[HideInInspector]
 	public float timeMultiplier = 1f; //how fast the day goes by regardless of the secondsInAFullDay var. lower values will make the days go by longer, while higher values make it go faster. This may be useful if you're siumulating seasons where daylight and night times are altered.
 
+	public LevelManager levelManager;
+
+	private bool _start = false;
+
+    public bool start
+    {
+        get { return _start;  }
+        set { _start = value; }
+    }
 	// Use this for initialization
 	void Start () {
 		if (StartDay) {
@@ -19,11 +29,21 @@ public class DayAndNightControl : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		UpdateLight();
-		currentTime += (Time.deltaTime / SecondsInAFullDay) * timeMultiplier;
-		if (currentTime >= 1) {
-			currentTime = 0;//once we hit "midnight"; any time after that sunrise will begin.
-			currentDay++; //make the day counter go up
+        if( _start )
+        {
+			UpdateLight();
+			currentTime += (Time.deltaTime / SecondsInAFullDay) * timeMultiplier;
+			if (currentTime >= 1)
+			{
+				currentTime = 0;//once we hit "midnight"; any time after that sunrise will begin.
+				currentDay++; //make the day counter go up
+				_start = false;
+                if(levelManager)
+                {
+					levelManager.OnDayPassed(currentDay);
+                }
+
+			}
 		}
 	}
 
