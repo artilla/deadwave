@@ -8,12 +8,12 @@ using ARFPS;
 
 public class CompleteViewModel : ViewModel
 {
-    public Text score;
-    public Text time;
-    public Text killed;
-
-    public Text Title;
-    public GameObject ButtonNext;
+    public Text         score;
+    public Text         time;
+    public Text         killed;
+    public Text         Title;
+    public GameObject   ButtonContinue;
+    public GameObject   ButtonNext;
 
     private LevelManager    _levelManager;
     private Animator        _animator;
@@ -56,10 +56,12 @@ public class CompleteViewModel : ViewModel
                 {
                     this.Title.text = "Survived!";
                     this.ButtonNext.SetActive(true);
+                    this.ButtonContinue.SetActive(false);
                 } else
                 {
                     this.Title.text = "Defeat";
                     this.ButtonNext.SetActive(false);
+                    this.ButtonContinue.SetActive(true);
                 }
                 break;
         }
@@ -72,10 +74,5 @@ public class CompleteViewModel : ViewModel
         string seconds = (_levelManager.LevelTime % 60).ToString("00");
         time.text = string.Format("{0}:{1}", minutes, seconds);
         killed.text = _levelManager.LevelKilled.ToString();
-    }
-
-    private void OnLevelFailed()
-    {
-        
     }
 }

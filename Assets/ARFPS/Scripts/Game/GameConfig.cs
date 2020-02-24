@@ -40,6 +40,7 @@ public class GameConfig : ScriptableObject {
 
     public ItemID FindItemByType(ItemType type)
     {
+        Debug.Log("[FindItemByType] type: " + type);
         return items.FirstOrDefault(t => t.Value.Type == type).Value;
     }
 

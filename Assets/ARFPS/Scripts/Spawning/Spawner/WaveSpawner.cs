@@ -91,13 +91,18 @@ namespace ARFPS
 
         }
 
+        public override void StopSpawn()
+        {
+            Wave wave = waves[m_CurrentIndex];
+            wave.Stop();
+        }
+
         /// <summary>
         /// Inits the first wave
         /// </summary>
         protected virtual void Awake()
         {
             audioSource = GetComponent<AudioSource>();
-
         }
 
         protected void Start()

@@ -65,7 +65,7 @@ public abstract class ViewModel : MonoBehaviour
 
     protected void FadeIn(string animName)
     {
-        if (this.canvasGroup && this.canvasGroup.alpha == 0)
+        if (this.canvasGroup && this.canvasGroup.alpha < 1)
         {
             if (anim)
             {
@@ -85,7 +85,7 @@ public abstract class ViewModel : MonoBehaviour
 
     protected void FadeOut()
     {
-        if (this.canvasGroup && this.canvasGroup.alpha == 1)
+        if (this.canvasGroup && this.canvasGroup.alpha > 0)
         {
             if (anim)
             {

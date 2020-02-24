@@ -8,6 +8,7 @@ using State = Core.GameState.State;
 using SubState = Core.GameState.SubState;
 using System.Collections;
 using SIS;
+using UnityEngine.Events;
 
 namespace ARZombieShooter
 {
@@ -33,27 +34,17 @@ namespace ARZombieShooter
         [SerializeField] private bool pauseGame; //Set game pause
         [SerializeField] private bool isActive = false; //Menu active state
 
-        /// <summary>
-        /// Gets the current UI state
-        /// </summary>
         public State state { get; private set; }
 
-        /// <summary>
-        /// Fires when the <see cref="State"/> changes
-        /// should only allow firing when TouchUI is used
-        /// </summary>
         public event Action<State, State> stateChanged;
 
-        //private ARFPSController playerController;
-        //private Health playerHealth;
         private LevelManager    _levelManager;
         private GameManager     _gameManager;
         private PopupViewModel  _popupManager;
 
         #region MonoBehaviour
         /// <summary>
-        /// Set initial values, cache attached components
-        /// and configure the controls
+        /// Set initial values, cache attached components and configure the controls
         /// </summary>
         protected override void Awake()
         {
@@ -98,8 +89,6 @@ namespace ARZombieShooter
         }
         #endregion
 
-        #region Privates for MonoBehaviour
-        #endregion
 
         #region UI Binding Methods
 
@@ -129,7 +118,7 @@ namespace ARZombieShooter
         {
             Debug.Log("OnNextButton");
             SetState(State.Normal);
-            _gameManager.LoadNextLevel();
+            _gameManager.NextLevel();
         }
 
         public void OnPauseButton()
@@ -201,7 +190,8 @@ namespace ARZombieShooter
 
         #endregion
 
-        #region Privates 
+        #region Even Handler Methods
+        // LevelManager
         public void OnLevelFailed()
         {
             Debug.Log("OnLevelFailed");
@@ -213,6 +203,9 @@ namespace ARZombieShooter
             Debug.Log("OnLevelCompleted");
             GameOver(SubState.Complete);
         }
+        #endregion
+
+        #region Privates 
 
         /// <summary>
         /// Changes the state and fires <see cref="stateChanged"/>
@@ -265,11 +258,12 @@ namespace ARZombieShooter
             Debug.Log("WaitKillCam: " + Time.time);
         }
 
-        public static void ShowDialog(string title, string desc, float showTime = 1f)
+        public static void ShowDialog(string title, string desc, UnityAction action = null, float showTime = 2f)
         {
+            Debug.Log("[popup] [ShowDialog]");
             if (instance )
             {
-                instance._popupManager.ShowDialog(title, desc, showTime);
+                instance._popupManager.ShowDialog(title, desc, action, showTime);
             }
         }
         #endregion

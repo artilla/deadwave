@@ -35,9 +35,15 @@ namespace ARFPS
         {
             if (!startSpawnOnStart)
             {
-                MessageDispatcher.AddListener("SpawnManager", "StartSpawn", OnStartSpawn, true);
+                MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
             }
         }
+
+        private void OnDisable()
+        {
+            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
+        }
+
         // Start is called before the first frame update
         void Start()
         {
@@ -56,9 +62,20 @@ namespace ARFPS
 
         }
 
-        public void OnStartSpawn(IMessage rMessage)
+        public void OnLevelChanged(IMessage rMessage)
         {
-            StartSpawn();
+            string cmd = (string)rMessage.Data;
+            if( cmd == "Start" )
+            {
+                StartSpawn();
+            } else if( cmd == "End" )
+            {
+                for (int i = 0; i < spawners.Count; i++)
+                {
+                    spawners[i].StopSpawn();
+                }
+            }
+           
         }
 
         public void StartSpawn()

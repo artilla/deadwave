@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -62,6 +63,10 @@ namespace ARFPS {
 
         }
 
+        public void KillSelf()
+        {
+            Destroy(transform.root.gameObject);
+        }
     }
 }
 

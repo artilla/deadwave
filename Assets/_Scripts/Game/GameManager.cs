@@ -44,7 +44,6 @@ namespace ARZombieShooter
         public delegate void d_GetVolumes(out float master, out float sfx, out float music);
         public delegate void d_SetVolumes(float master, float sfx, float music, bool save);
 
-        public d_SetNextLevel   SetNextLevel;
 		public d_LoadLevel      LoadLevel;
 		public d_SaveLevelData  SaveLevelData;
 
@@ -135,6 +134,7 @@ namespace ARZombieShooter
         private Camera          fpsCamera;
         private bool            isPaused;
         private GameUIManager   gameUIManager;
+
         private GameObject      _player;
         private PlayerData      _playerData;
 
@@ -205,7 +205,6 @@ namespace ARZombieShooter
                 _playerData = new PlayerData();
                 _binder = Binder<IGameManager>.Bind();
                 _binder.GameConfig = _gameConfig;
-                _binder.SetNextLevel += SetNextLevel;
                 _binder.LoadLevel += LoadLevel;
                 _binder.SaveLevelData += SaveLevelData;
                 _binder.LoadHome += LoadHome;
@@ -237,7 +236,6 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Binder<IGameManager>.Unbind();
-                _binder.SetNextLevel -= SetNextLevel;
                 _binder.LoadLevel -= LoadLevel;
                 _binder.SaveLevelData -= SaveLevelData;
                 _binder.LoadHome -= LoadHome;
@@ -294,6 +292,10 @@ namespace ARZombieShooter
             _binder.playerData.primaryWeapon = id;
         }
 
+        public void NextLevel()
+        {
+
+        }
 
         public void SetNextLevel()
 		{

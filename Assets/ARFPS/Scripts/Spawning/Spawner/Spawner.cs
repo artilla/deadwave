@@ -20,9 +20,10 @@ public abstract class Spawner : MonoBehaviour
 
     public virtual void EndSpawn()
     {
-        Debug.Log("[SafelyCallSpawningCompleted]");
         MessageDispatcher.SendMessage("Spawner", "OnSpawnCompleted", EnumMessageDelay.NEXT_UPDATE);
     }
+
+    public abstract void StopSpawn();
 
     public Vector3 GetSpawnPosition()
     {

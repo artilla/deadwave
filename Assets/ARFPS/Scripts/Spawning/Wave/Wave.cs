@@ -162,5 +162,11 @@ namespace ARFPS
             }
             return Vector3.one;
         }
+
+        public void Stop()
+        {
+            StopTimer(m_SpawnTimer);
+            StopAllCoroutines();
+        }
     }
 }

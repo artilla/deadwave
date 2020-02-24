@@ -22,9 +22,10 @@ namespace ARFPS {
 
         public bool startSpawnOnStart;
 
+        private bool stopSpawn = false;
+
         void Start()
         {
-            Debug.Log("[SpawnManager/Start]");
             if (startSpawnOnStart)
             {
                 StartSpawn();
@@ -33,8 +34,13 @@ namespace ARFPS {
 
         public override void StartSpawn()
         {
+            Debug.Log("[SpawnManager/StartSpawn]");
             StartCoroutine(StartSwarm());
+        }
 
+        public override void StopSpawn()
+        {
+            StopAllCoroutines();
         }
 
         IEnumerator StartSwarm()
@@ -42,9 +48,9 @@ namespace ARFPS {
             // Time.timeScale = 0.1f;
             Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
-            for (int i = 0; i < swarmInstructions.Count; i++)
+            for (int i = 0; i < swarmInstructions.Count && !stopSpawn; i++)
             {
-                for (int j = 0; j < swarmInstructions[i].count; j++)
+                for (int j = 0; j < swarmInstructions[i].count && !stopSpawn; j++)
                 {
                     GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(),  Quaternion.identity) as GameObject;
                     // go.transform.localPosition = GetSpawnPosition();

@@ -54,8 +54,9 @@ public class PopupViewModel : ViewModel
         FadeOut();
     }
 
-    public void ShowDialog(string title, string desc, float showTime)
+    public void ShowDialog(string title, string desc, UnityAction action, float showTime)
     {
+        Debug.Log("[popup] PopupViewModel [ShowDialog]");
         if (_popup)
         {
             _popup.SetActive(false);
@@ -70,13 +71,15 @@ public class PopupViewModel : ViewModel
             _title.text = title;
             _desc.text = desc;
             FadeIn();
-            StartCoroutine(_RoutineClose(showTime));
+            StartCoroutine(_RoutineClose(action, showTime));
         }
     }
 
-    IEnumerator _RoutineClose(float showTime)
+    IEnumerator _RoutineClose(UnityAction action, float showTime)
     {
+        Debug.Log("[popup] _RoutineClose showTime: " + showTime);
         yield return new WaitForSeconds(showTime);
+        action?.Invoke();
         FadeOut();
     }
 

@@ -9,6 +9,7 @@ namespace ARFPS
 {
     public enum LevelState
     {
+        None = 0,
         Intro,
         Building,
         SpawningEnemies,
@@ -47,12 +48,7 @@ namespace ARFPS
         public delegate void d_OnScoreChanged(float score, int killed);
         public delegate void d_OnLevelFailed();
         public delegate void d_OnLevelCompleted();
-        public delegate void d_OnPlayerDied();
-        public delegate void d_HanldePlayerScore(int score);
-
-        // subscribe (inbound)
-        public d_OnPlayerDied       OnPlayerDied;
-        public d_HanldePlayerScore  HanldePlayerScore;
+        public delegate void d_OnPlayerDied();       
 
         // publish (outbound)
         public d_OnScoreChanged     OnScoreChanged;
@@ -99,6 +95,7 @@ namespace ARFPS
         private GameManager     _gameManager;
         private SpawnManager    spawnManager;
         private SpawnData       spawnData;
+        private List<Agent>     _agents = new List<Agent>();
 
         #region Initialization
 
@@ -183,9 +180,11 @@ namespace ARFPS
         #region Monobehavior
         protected override void Awake()
         {
+            Debug.Log("[Level] Awake");
             base.Awake();
 
             Store.Set<LevelManager>(Store.LevelManager, this);
+            agentManager = Binder<IAgentManager>.Bind();
 
             _timeController = GetComponent<DayAndNightControl>();
             spawnManager    = GetComponent<SpawnManager>();     
@@ -207,28 +206,33 @@ namespace ARFPS
         {
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
-            agentManager = Binder<IAgentManager>.Bind();
+ 
             Debug.Log("m_AgentManager Bind:" + agentManager);
-            // Level Data
-            GenerateSpawnData(_gameManager.currentLevel);
 
             agentManager.OnCreated += IncrementNumberOfEnemies;
             agentManager.OnDestroyed += DecrementNumberOfEnemies;
 
+            ChangeLevelState(LevelState.Intro);
+
+            // Level Data
+            //GenerateSpawnData(_gameManager.currentLevel);
+            //InstantiateSpawnSystem();
             //if (spawnManager != null)
             //{
             //    spawnManager.StartSpawn();
 
             //}
-            InstantiateSpawnSystem();
-            ChangeLevelState(LevelState.SpawningEnemies);
         }
 
         protected override void OnDestroy()
         {
-            agentManager.OnCreated -= IncrementNumberOfEnemies;
-            agentManager.OnDestroyed -= DecrementNumberOfEnemies;
-            Binder<IAgentManager>.Unbind();
+            Debug.Log("[Level] OnDestroy agentManager: " + agentManager);
+            if(agentManager != null)
+            {
+                agentManager.OnCreated -= IncrementNumberOfEnemies;
+                agentManager.OnDestroyed -= DecrementNumberOfEnemies;
+                Binder<IAgentManager>.Unbind();
+            }
 
             base.OnDestroy();
         }
@@ -242,48 +246,59 @@ namespace ARFPS
 
         void OnSpawnStart(IMessage rMessage)
         {
-            Debug.Log("OnSpawnStart");
+            Debug.Log("[Level] OnSpawnStart");
             string output = string.Format("{0} Start!!!", LevelName);
             CommonUI.DisplayMessage(output);
         }
 
         void OnSpawnComplete(IMessage rMessage)
         {
-            Debug.Log("OnSpawnComplete");
+            Debug.Log("[Level] OnSpawnComplete");
             CommonUI.DisplayMessage("OnSpawnComplete");
             ChangeLevelState(LevelState.AllEnemiesSpawned);
         }
 
         #endregion
 
-
+        /// <summary>
+        /// 
+        /// Entry Point
+        /// 
+        /// </summary>
         void HandleLevelStart()
         {
-            Debug.Log("[HandleLevelStart]");
+            Debug.Log("[Level] [HandleLevelStart]");
             string title = "Day " + _timeController.currentDay;
             string desc = "Zombie is comming";
-            GameUIManager.ShowDialog(title, desc);
-            MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
-            _timeController.start = true;
-            this.startTime = Time.time;
-            _levelScore = 0;
-            _levelKilled = 0;
-            _levelTime = 0;
-            //StartCoroutine(_RoutineStartLevel());
+            GameUIManager.ShowDialog(title, desc, StartLevel);
+            //MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
+            //_timeController.start = true;
+            //this.startTime = Time.time;
+            //_levelScore = 0;
+            //_levelKilled = 0;
+            //_levelTime = 0;
         }
 
-        IEnumerator _RoutineStartLevel()
+        void StartLevel()
         {
-            yield return new WaitForSeconds(1f);
-            string title = "Day " + _timeController.currentDay;
-            string desc = "Zombie is comming";
-            GameUIManager.ShowDialog(title, desc);
-            MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
+            Debug.Log("[Level] [StartLevel]");
+            //KillAllEnemy()
+            foreach (Agent agent in _agents) {
+                agent.KillSelf();
+            }
+            _agents.Clear();
             _timeController.start = true;
             this.startTime = Time.time;
             _levelScore = 0;
             _levelKilled = 0;
             _levelTime = 0;
+            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "Start", 0);
+        }
+
+        void EndLevel()
+        {
+            Debug.Log("[Level] [EndLevel]");
+            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "End", 0);
         }
 
         public void HandlePlayerDeath()
@@ -292,7 +307,7 @@ namespace ARFPS
             ChangeLevelState(LevelState.Lose);
         }
 
-        void HandlePlayerScore(int score)
+        public void HandlePlayerScore(int score)
         {
             _levelScore += score;
             _levelKilled++;
@@ -302,6 +317,8 @@ namespace ARFPS
 
         public void OnDayPassed(int currentDay)
         {
+            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
+            EndLevel();
             ChangeLevelState(LevelState.Win);
         }
 
@@ -320,12 +337,11 @@ namespace ARFPS
             if (LevelState == LevelState.Win)
             {
                 _gameManager.SaveLevelData(_gameManager.currentLevel, _levelScore, _levelTime, _levelKilled);
-                OnLevelCompleted?.Invoke();
-                //gameManager.SetNextLevel?.Invoke();
+                OnLevelCompleted?.Invoke(); // GameUIManager.OnLevelCompleted
             }
             else
             {
-                OnLevelFailed?.Invoke();
+                OnLevelFailed?.Invoke(); // GameUIManager.OnLevelFailed
             }
 
         }
@@ -335,6 +351,7 @@ namespace ARFPS
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
+            _agents.Add(agent);
             Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
         }
 
@@ -345,6 +362,7 @@ namespace ARFPS
         {
             //HandleScore(agent.score);
             NumberOfEnemies--;
+            _agents.Remove(agent);
             if (NumberOfEnemies < 0)
             {
                 Debug.Log("[LEVEL] There should never be a negative number of enemies. Something broke!");
@@ -367,15 +385,13 @@ namespace ARFPS
 
             LevelState oldState = LevelState;
             LevelState = newState;
-            //if (levelStateChanged != null)
-            //{
-            //    levelStateChanged(oldState, newState);
-            //}
-            Debug.Log("ChangeLevelState: " + newState);
+            Debug.Log("[Level] ChangeLevelState: " + newState);
             switch (newState)
             {
-                case LevelState.SpawningEnemies:
+                case LevelState.Intro:
                     HandleLevelStart();
+                    break;
+                case LevelState.SpawningEnemies:
                     break;
                 case LevelState.AllEnemiesSpawned:
                     // Win immediately if all enemies are already dead

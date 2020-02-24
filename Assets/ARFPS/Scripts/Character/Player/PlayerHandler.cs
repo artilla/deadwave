@@ -37,6 +37,7 @@ namespace ARFPS
         private void OnEnable()
         {
             MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
             Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
             MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
         }
@@ -44,6 +45,7 @@ namespace ARFPS
         private void OnDisable()
         {
             MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
             Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
             MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
         }
@@ -71,16 +73,16 @@ namespace ARFPS
             // consumer는 start 에서 
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
 
-            StartCoroutine(SelectWeapon());
+            //StartCoroutine(SelectWeapon());
         }
 
-        IEnumerator SelectWeapon()
-        {
-            yield return new WaitForSeconds(1f);
-            // inventory update sync?
-            // 0가 아니라 primary weapon index로 설정
-            m_WeaponManager.SelectAvaiableWeapon();
-        }
+        //IEnumerator SelectWeapon()
+        //{
+        //    yield return new WaitForSeconds(1f);
+        //    // inventory update sync?
+        //    // 0가 아니라 primary weapon index로 설정
+        //    m_WeaponManager.SelectAvaiableWeapon();
+        //}
 
         // Update is called once per frame
         void Update()
@@ -112,6 +114,16 @@ namespace ARFPS
             {
                 print("Alpah3 was pressed");
                 m_WeaponManager.SelectWeapon(2);
+            }
+        }
+
+        void OnLevelChanged(IMessage rMessage)
+        {
+            Debug.Log("[OnLevelChanged] " + rMessage);
+            string cmd = (string)rMessage.Data;
+            if( cmd == "Start" )
+            {
+                m_WeaponManager.SelectAvaiableWeapon();
             }
         }
 
@@ -242,10 +254,11 @@ namespace ARFPS
             }
         }
 
+        // ZombileHandler/Dispatch("OnEnemyKilled")
         public void OnEnemyKilled((int type, int score) o)
         {
-            Debug.Log("[OnEnemyKilled] " + o);
-            _levelManager?.HanldePlayerScore(o.score);
+            Debug.Log("[OnEnemyKilled] " + o + ", levelManager: " + _levelManager);
+            _levelManager?.HandlePlayerScore(o.score);
         }
 
         #endregion
