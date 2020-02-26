@@ -70,17 +70,20 @@ public class WeaponManager: MonoBehaviour {
             Debug.Log("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
             if (weapon && handler)
             {
-                if (m_WeaponHandler)
+                if( handler != m_WeaponHandler )
                 {
-                    m_WeaponHandler.Deactivate();
-                }
-                Debug.Log("handler: " + handler.gameObject);
-                if (handler)
-                {
-                    m_WeaponHandler = handler;
-                    // set ammo, weapon 각자가 onStart에서
-                    m_WeaponHandler.ActivateTakeOut();
-                    m_WeaponHandler.Owner = m_PlayerHandler;
+                    if (m_WeaponHandler)
+                    {
+                        m_WeaponHandler.Deactivate();
+                    }
+                    Debug.Log("handler: " + handler.gameObject);
+                    if (handler)
+                    {
+                        m_WeaponHandler = handler;
+                        // set ammo, weapon 각자가 onStart에서
+                        m_WeaponHandler.ActivateTakeOut();
+                        m_WeaponHandler.Owner = m_PlayerHandler;
+                    }
                 }
                 if(refreshWeapons)
                 {
@@ -109,6 +112,19 @@ public class WeaponManager: MonoBehaviour {
         if(ammo.Id == m_WeaponHandler.m_WeaponID.RefId )
         {
             m_WeaponHandler.m_Ammo.Set(ammo.Usage);
+        }
+    }
+
+    public void UpdateWeapons()
+    {
+        m_Inventory.SortWeapons(Weapons);
+        int idx = m_Inventory.Weapons.FindIndex(item => item.Id == m_WeaponHandler.m_WeaponID.Id);
+        if( m_Inventory.GetActiveIndex() == idx )
+        {
+            MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, idx), 0);
+        } else
+        {
+            SelectWeapon(idx);
         }
     }
 

@@ -22,7 +22,7 @@ public class TimeViewModel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(_timeController )
+        if(_timeController && timeText)
         {
             timeText.text = _timeController.TimeOfDay(); //.ToString();
         }

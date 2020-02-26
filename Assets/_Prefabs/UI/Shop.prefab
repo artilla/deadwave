@@ -2486,7 +2486,7 @@ RectTransform:
   - {fileID: 4251598202984400797}
   - {fileID: 4251598203270701250}
   - {fileID: 4251598202783991432}
-  - {fileID: 4251598204112008758}
+  - {fileID: 6593692774199933701}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3679,7 +3679,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4251598204403108621}
   m_HandleRect: {fileID: 4251598204403108620}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -6091,7 +6091,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 121.99809, y: 0}
+  m_AnchoredPosition: {x: 122.5, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5574783523974566805
@@ -6782,7 +6782,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9436b873792f3411e915123cde407262, type: 3}
---- !u!224 &4251598204112008758 stripped
+--- !u!224 &6593692774199933701 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6953899423943869247, guid: 9436b873792f3411e915123cde407262,
     type: 3}

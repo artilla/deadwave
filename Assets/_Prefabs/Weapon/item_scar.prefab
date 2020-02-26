@@ -66,6 +66,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3547085267432811784}
     m_Modifications:
+    - target: {fileID: -5530669399371743829, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: c343252d7762f40969a3c2301b0c9c3a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -121,10 +126,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2732987401788221525, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: -927199367670048503, guid: c343252d7762f40969a3c2301b0c9c3a,
         type: 3}
       propertyPath: m_Name
       value: SCrifle
+      objectReference: {fileID: 0}
+    - target: {fileID: -927199367670048503, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -828017134738271043, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3890507712662401466, guid: c343252d7762f40969a3c2301b0c9c3a,
         type: 3}
@@ -136,6 +156,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 8531c2d5975fd5444bc0a85d79a533d7, type: 2}
+    - target: {fileID: 4941201629633109873, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6686387689424611204, guid: c343252d7762f40969a3c2301b0c9c3a,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -146,6 +171,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 8531c2d5975fd5444bc0a85d79a533d7, type: 2}
+    - target: {fileID: 8974421392660213188, guid: c343252d7762f40969a3c2301b0c9c3a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c343252d7762f40969a3c2301b0c9c3a, type: 3}
 --- !u!4 &4180628016338726776 stripped

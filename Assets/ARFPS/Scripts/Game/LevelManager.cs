@@ -193,6 +193,14 @@ namespace ARFPS
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "Start", 0);
         }
 
+        // 하루가 지나면 spawning을 멈춘다.
+        public void OnDayPassed(int currentDay)
+        {
+            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
+            RoutineLevelEnd();
+            //ChangeLevelState(LevelState.Win);
+        }
+
         void RoutineLevelEnd()
         {
             Debug.Log("[Level] [RoutineLevelEnd]");
@@ -306,14 +314,6 @@ namespace ARFPS
 
             }
             Debug.Log("levelState: " + LevelState);
-        }
-
-        // Time Attack mode일 경우에 사용하기로 
-        public void OnDayPassed(int currentDay)
-        {
-            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
-            RoutineLevelEnd();
-            //ChangeLevelState(LevelState.Win);
         }
 
         //#region IAgentManager Implementation

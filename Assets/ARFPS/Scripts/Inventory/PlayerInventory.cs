@@ -35,9 +35,35 @@ namespace ARFPS
         {
             _gameManager    = Store.Get<GameManager>(Store.GameManager);
             weaponManager   = GetComponent<WeaponManager>();
+            MessageDispatcher.AddListener("OnUpdateInventory", OnUpdateInventory, true);
             // load
             LoadInventory();
 
+            UpdateInventory();
+
+            SaveInventory();
+        }
+
+        void Start()
+        {
+            Funds.Update();
+        }
+
+        private void OnDestroy()
+        {
+            MessageDispatcher.RemoveListener("OnUpdateInventory", OnUpdateInventory, true);
+        }
+
+        private void OnUpdateInventory(IMessage rMessage)
+        {
+            Debug.Log("[IAP] [OnUpdateInventory]");
+            UpdateInventory(true);
+            SaveInventory();
+            Funds.Update();
+        }
+
+        private void UpdateInventory(bool OnUpdate = false)
+        {
             // GetAllPurchased() : purchased 또는 free
             List<string> allPurchased = DBManager.GetAllPurchased(true);
             Debug.Log("[IAP][Awake] allPurchased: " + allPurchased.Count);
@@ -51,6 +77,7 @@ namespace ARFPS
             List<IAPObject> armoryInShop = IAPManager.GetPurchasedIAPObjectsInGroup("Armory");
             List<ItemID> weaponsInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
             // purchased weapons을 db에서 확인하고 compartments/weapon에 추가
+            bool added = false;
             foreach (IAPObject item in armoryInShop)
             {
                 Debug.Log("[IAP] item: " + item);
@@ -59,12 +86,18 @@ namespace ARFPS
                 if (weaponID)
                 {
                     var temp = compartments.Find(t => t.Id == item.id);
-                    if( temp == null )
+                    if (temp == null)
                     {
                         compartments.Add(weaponID);
                         Weapons.Add(weaponID);
+                        added = true;
                     }
                 }
+            }
+
+            if (added && OnUpdate)
+            {
+                weaponManager.UpdateWeapons();
             }
 
             // 새로 구매한 ammo가 item db에 있는 것인지 cross check를 하고
@@ -82,31 +115,30 @@ namespace ARFPS
                 {
                     // 기존 inventory에 있는지 체크
                     var temp = compartments.Find(t => t.Id == item.Item1);
-                    Debug.Log("[IAP] ready in compartments : " + ammoID);
-                    if ( temp == null )
+                    Debug.Log("[IAP] ready in compartments : " + temp);
+                    if (temp == null)
                     {
                         // 기존 inventory에 없을 경우 새로 추가
                         ammoID.Usage = item.Item2;
                         compartments.Add(ammoID);
                         Ammos.Add(ammoID);
-                    } else 
+                        temp = ammoID;
+                    }
+                    else
                     {
                         temp.Usage += item.Item2;
+                    }
+                    if (OnUpdate) {
+                        weaponManager.UpdateWeaponAmmon(temp);
                     }
                     DBManager.RemovePlayerData(item.Item1);
                 }
             }
 
             Funds.m_Value = DBManager.GetFunds("coins");
-
-            SaveInventory();
         }
 
-        void Start()
-        {
-            Funds.Update();
-        }
-
+        // Sort Inventory Weapons by given Weapon Info
         public void SortWeapons(List<WeaponHandler> weaponHandlers)
         {
             int j = 0;

@@ -8,8 +8,10 @@ using UnityEngine;
 
 public class ShopUIViewModel : ViewModel
 {
-    public TopPanelHandler  _topPanelManager;
-
+    public TopPanelHandler  _topPanelHandler;
+    public Camera           _fpsCamera;
+    public Camera           _weaponCamera;
+    public Camera           _shopCamera;
     private Animator        _animator;
 
 
@@ -17,6 +19,7 @@ public class ShopUIViewModel : ViewModel
     {
         base.Awake();
         _animator = GetComponent<Animator>();
+        _topPanelHandler = GetComponent<TopPanelHandler>();
     }
 
     protected override void OnGameStateChanged(IMessage rMessage)
@@ -27,15 +30,21 @@ public class ShopUIViewModel : ViewModel
             case GameState.State.Paused:
                 if (state.Sub == GameState.SubState.Shop)
                 {
+                    _fpsCamera.enabled = false;
+                    _weaponCamera.enabled = false;
+                    _shopCamera.enabled = true;
                     if (this.canvasGroup && this.canvasGroup.alpha < 1)
                     {
                         _animator.Play("CanvasFadeIn");
                     }
 
-                    //_topPanelManager.Init();
+                    _topPanelHandler.Init();
                 }
                 break;
             default:
+                _fpsCamera.enabled = true;
+                _weaponCamera.enabled = true;
+                _shopCamera.enabled = false;
                 if (this.canvasGroup && this.canvasGroup.alpha > 0)
                 {
                     _animator.Play("CanvasFadeOut");

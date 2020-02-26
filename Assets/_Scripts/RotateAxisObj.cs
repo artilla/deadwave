@@ -11,6 +11,6 @@ public class RotateAxisObj : MonoBehaviour {
 	
 	// Update is called once per frame
 	void Update () {
-		transform.Rotate (0f,Speed*Time.deltaTime,0f);
+		transform.Rotate (0f,Speed*Time.fixedDeltaTime,0f);
 	}
 }

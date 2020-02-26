@@ -91,11 +91,11 @@ namespace ARFPS
             List<SpawnField> list = new List<SpawnField>();
             if (level < 4)
             {
-                list = source.GetRange(0,3);
+                list = source.GetRange(0,Mathf.Min(source.Count, 3));
             }
             else if (level < 10)
             {
-                list = source.GetRange(0, 6);
+                list = source.GetRange(0, Mathf.Min(source.Count, 6));
             }
             else
             {
@@ -158,6 +158,7 @@ namespace ARFPS
                     spawner.FieldMode = SpawnField.Mode.Area;
                     spawner.spawnFields = _spawnData.spawnFields;
                     spawner.swarmInstructions = _spawnData.instructions;
+                    spawner._infinite = true;
                     spawners.Add(spawner);
                 }
                 //else if (spawnData.type == SpawnManager.SpawnerType.Wave)

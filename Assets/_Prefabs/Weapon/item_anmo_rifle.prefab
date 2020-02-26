@@ -123,10 +123,20 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.6
       objectReference: {fileID: 0}
+    - target: {fileID: 638303491896343033, guid: e8eb64bbf72314a60985ddefe566519c,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 638303491896343035, guid: e8eb64bbf72314a60985ddefe566519c,
         type: 3}
       propertyPath: m_Name
       value: ammo_box Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 638303491896343035, guid: e8eb64bbf72314a60985ddefe566519c,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8eb64bbf72314a60985ddefe566519c, type: 3}
@@ -152,6 +162,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1239222696270788485, guid: f6a757ce5d95b4b4b82bb60d61786949,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1239222696271014821, guid: f6a757ce5d95b4b4b82bb60d61786949,
         type: 3}

@@ -136,10 +136,50 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644944, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644946, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644948, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644950, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7037281221196644952, guid: ec6a879eee5b542b182573e0164c6363,
         type: 3}
       propertyPath: m_Name
       value: pistol
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644952, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644954, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644956, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037281221196644958, guid: ec6a879eee5b542b182573e0164c6363,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec6a879eee5b542b182573e0164c6363, type: 3}

@@ -69,6 +69,7 @@ MonoBehaviour:
   locText: {fileID: 5141906335318763}
   price: {fileID: 4811939757758132263}
   sold: {fileID: 0}
+  model: {fileID: 0}
   uppercase: 0
   hideOnUnlock:
   - {fileID: 3558717238937140714}

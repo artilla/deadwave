@@ -135,6 +135,13 @@ namespace ARZombieShooter
             Unpause();
         }
 
+        public void OnShopReturnButton()
+        {
+            Debug.Log("OnShopReturnButton");
+            Unpause();
+            MessageDispatcher.SendMessage(null, "OnUpdateInventory", null, EnumMessageDelay.NEXT_UPDATE);
+        }
+
         public void OnContinueButton()
         {
             Debug.Log("OnContinueButton");

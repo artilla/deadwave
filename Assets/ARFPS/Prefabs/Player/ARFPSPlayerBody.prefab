@@ -691,11 +691,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_ClearFlags
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_CullingMask.m_Bits
       value: 14687287
+      objectReference: {fileID: 0}
+    - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 893913769, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -705,6 +709,16 @@ PrefabInstance:
         type: 3}
       propertyPath: mask.m_Bits
       value: 6291456
+      objectReference: {fileID: 0}
+    - target: {fileID: 6517817424973769203, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Ammo.m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6517817424973769203, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Ammo.m_MaxValue
+      value: 999
       objectReference: {fileID: 0}
     - target: {fileID: 6817564222737315213, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
@@ -716,6 +730,11 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 6993738423875831358}
+    - target: {fileID: 7299458706789873727, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7299458706789873728, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_LocalPosition.y
@@ -735,6 +754,11 @@ PrefabInstance:
         type: 3}
       propertyPath: force
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299458707953103754, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_CurrentAmmo.m_MaxValue
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7299458708231646084, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
@@ -882,6 +906,21 @@ PrefabInstance:
         type: 3}
       propertyPath: damage
       value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365676781243421395, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Ammo.m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365676781243421395, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_Ammo.m_MaxValue
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365676781243421395, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_CurrentAmmo.m_Value
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}

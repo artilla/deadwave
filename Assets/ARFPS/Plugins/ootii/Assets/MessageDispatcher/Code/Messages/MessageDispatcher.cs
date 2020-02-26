@@ -654,7 +654,7 @@ namespace com.ootii.Messages
                 else
                 {
                     // Reduce the delay
-                    lMessage.Delay -= Time.deltaTime;
+                    lMessage.Delay -= Time.fixedDeltaTime;
                     if (lMessage.Delay < 0)
                     {
                         lMessage.Delay = EnumMessageDelay.IMMEDIATE;

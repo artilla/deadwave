@@ -136,10 +136,35 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1538694761745964983, guid: 454aafc170cea4b6e8f87c27c0c8363b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1538694761745964985, guid: 454aafc170cea4b6e8f87c27c0c8363b,
         type: 3}
       propertyPath: m_Name
       value: shotgun2 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538694761745964985, guid: 454aafc170cea4b6e8f87c27c0c8363b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538694761745964987, guid: 454aafc170cea4b6e8f87c27c0c8363b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538694761745964989, guid: 454aafc170cea4b6e8f87c27c0c8363b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538694761745964991, guid: 454aafc170cea4b6e8f87c27c0c8363b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 454aafc170cea4b6e8f87c27c0c8363b, type: 3}

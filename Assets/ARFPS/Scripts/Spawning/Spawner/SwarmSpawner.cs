@@ -13,16 +13,14 @@ namespace ARFPS {
 
     public class SwarmSpawner : Spawner
     {
-        public int delayToStart = 3;
-        public int delayToSpawn = 1;
+        public int delayToStart         = 3;
+        public int delayToSpawn         = 1;
+        public List<SwarmInstruction>   swarmInstructions;
+        public GameObject               target;
+        public bool                     startSpawnOnStart;
+        public bool                     _infinite;
 
-        public List<SwarmInstruction> swarmInstructions;
-
-        public GameObject target;
-
-        public bool startSpawnOnStart;
-
-        private bool stopSpawn = false;
+        private bool _stopSpawn = false;
 
         void Start()
         {
@@ -40,6 +38,7 @@ namespace ARFPS {
 
         public override void StopSpawn()
         {
+            _stopSpawn = true;
             StopAllCoroutines();
         }
 
@@ -48,23 +47,26 @@ namespace ARFPS {
             // Time.timeScale = 0.1f;
             Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
-            for (int i = 0; i < swarmInstructions.Count && !stopSpawn; i++)
+            do
             {
-                for (int j = 0; j < swarmInstructions[i].count && !stopSpawn; j++)
+                for (int i = 0; i < swarmInstructions.Count && !_stopSpawn; i++)
                 {
-                    GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(),  Quaternion.identity) as GameObject;
-                    go.transform.localPosition = GetSpawnPosition();
-                    Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                    if( delayToSpawn > 0)
+                    for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
+                    {
+                        GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(), Quaternion.identity) as GameObject;
+                        go.transform.localPosition = GetSpawnPosition();
+                        Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
+                        if (delayToSpawn > 0)
+                        {
+                            yield return new WaitForSeconds(delayToSpawn);
+                        }
+                    }
+                    if (delayToSpawn > 0)
                     {
                         yield return new WaitForSeconds(delayToSpawn);
                     }
                 }
-                if (delayToSpawn > 0)
-                {
-                    yield return new WaitForSeconds(delayToSpawn);
-                }
-            }
+            } while (_infinite && !_stopSpawn);
         }
     }    
 }

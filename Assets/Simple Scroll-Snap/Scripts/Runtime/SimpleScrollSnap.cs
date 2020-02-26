@@ -28,6 +28,7 @@ namespace DanielLochner.Assets.SimpleScrollSnap
         private Graphic[] graphics;
         private Canvas canvas;
         private CanvasScaler canvasScaler;
+        private bool _updated = false;
 
         public MovementType movementType = MovementType.Fixed;
         public MovementAxis movementAxis = MovementAxis.Horizontal;
@@ -133,12 +134,24 @@ namespace DanielLochner.Assets.SimpleScrollSnap
             else
             {
                 throw new Exception("Invalid configuration.");
-            }      
+            }
         }
         private void Update()
         {
             if (NumberOfPanels == 0) return;
 
+            //OnSelectingAndSnapping();
+            //OnInfiniteScrolling();
+            //OnTransitionEffects();
+            //OnSwipeGestures();
+            if( !_updated )
+            {
+                _updated = true;
+                OnUpdate();
+            }
+        }
+
+        private void OnUpdate() {
             OnSelectingAndSnapping();
             OnInfiniteScrolling();
             OnTransitionEffects();
@@ -198,6 +211,7 @@ namespace DanielLochner.Assets.SimpleScrollSnap
                 releaseSpeed = ScrollRect.velocity.magnitude;
                 dragging = false;
             }
+            OnUpdate();
         }
         public void OnPointerUp(PointerEventData eventData)
         {
@@ -207,6 +221,7 @@ namespace DanielLochner.Assets.SimpleScrollSnap
             {
                 pressing = false;
             }
+            OnUpdate();
         }
 
         public bool Validate()
@@ -489,21 +504,25 @@ namespace DanielLochner.Assets.SimpleScrollSnap
         }
         private void SnapToTargetPanel()
         {
-            float xOffset = (movementAxis == MovementAxis.Horizontal || movementType == MovementType.Free) ? Viewport.GetComponent<RectTransform>().rect.width / 2f : 0f;
-            float yOffset = (movementAxis == MovementAxis.Vertical || movementType == MovementType.Free) ? Viewport.GetComponent<RectTransform>().rect.height / 2f : 0f;
-            Vector2 offset = new Vector2(xOffset, yOffset);
-
-            Vector2 targetPosition = (-(Vector2)panels[targetPanel].transform.localPosition + offset);
-            Content.anchoredPosition = Vector2.Lerp(Content.anchoredPosition, targetPosition, Time.unscaledDeltaTime * snappingSpeed);
-
-            if (DisplacementFromCenter(panels[targetPanel].transform.position).magnitude < (panels[targetPanel].GetComponent<RectTransform>().rect.width / 10f) && targetPanel != currentPanel)
+            if(targetPanel < panels.Length )
             {
-                currentPanel = targetPanel;
-                onPanelChanged.Invoke();
-            }
-            else if (ScrollRect.velocity != Vector2.zero)
-            {
-                onPanelChanging.Invoke();
+                Debug.Log("targetPanel: " + targetPanel + ",  panels.Length: " + panels.Length);
+                float xOffset = (movementAxis == MovementAxis.Horizontal || movementType == MovementType.Free) ? Viewport.GetComponent<RectTransform>().rect.width / 2f : 0f;
+                float yOffset = (movementAxis == MovementAxis.Vertical || movementType == MovementType.Free) ? Viewport.GetComponent<RectTransform>().rect.height / 2f : 0f;
+                Vector2 offset = new Vector2(xOffset, yOffset);
+
+                Vector2 targetPosition = (-(Vector2)panels[targetPanel].transform.localPosition + offset);
+                Content.anchoredPosition = Vector2.Lerp(Content.anchoredPosition, targetPosition, Time.unscaledDeltaTime * snappingSpeed);
+
+                if (DisplacementFromCenter(panels[targetPanel].transform.position).magnitude < (panels[targetPanel].GetComponent<RectTransform>().rect.width / 10f) && targetPanel != currentPanel)
+                {
+                    currentPanel = targetPanel;
+                    onPanelChanged.Invoke();
+                }
+                else if (ScrollRect.velocity != Vector2.zero)
+                {
+                    onPanelChanging.Invoke();
+                }
             }
         }
 
@@ -829,6 +848,22 @@ namespace DanielLochner.Assets.SimpleScrollSnap
                 }
                 Setup(true);
             }
+        }
+        public void RemoveAll()
+        {
+            Debug.Log("RemoveAll: " + NumberOfPanels);
+            if (NumberOfPanels == 0) return;
+            foreach (Transform child in Content.transform)
+            {
+                DestroyImmediate(child.gameObject);
+            }
+            for (int i = 0; i < panels.Length; i++) {
+                DestroyImmediate(panels[i]);
+            }
+            //Setup(true);
+            Array.Clear(panels, 0, panels.Length);
+            currentPanel = targetPanel = nearestPanel = startingPanel = 0;
+            Debug.Log("NumberOfPanels: " + NumberOfPanels);
         }
 
         public void AddVelocity(Vector2 velocity)

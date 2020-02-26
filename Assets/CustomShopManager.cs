@@ -19,6 +19,7 @@ public class CustomShopManager : MonoBehaviour
     public List<CustomIAPItem> ItemList = new List<CustomIAPItem>();
 
     public GameObject weaponScrollView;
+    // WeaponShopManager 참조
     public CustomIAPItemDetail detailView;
 
     public GameObject itemScrollView;
@@ -60,6 +61,7 @@ public class CustomShopManager : MonoBehaviour
 
     public void Init()
     {
+        Debug.Log("[Init]");
         DBManager.updatedDataEvent += Refresh;
 
         //get list of all shop groups from IAPManager
@@ -69,6 +71,11 @@ public class CustomShopManager : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+        foreach (Transform child in weaponScrollView.transform)
+        {
+            Destroy(child.gameObject);
+        }
+        IAPItems.Clear();
 
         Debug.Log("list: " + list);
         //loop over groups

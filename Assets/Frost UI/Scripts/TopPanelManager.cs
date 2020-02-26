@@ -66,7 +66,7 @@ namespace Michsky.UI.Frost
             currentPanelAnimator = currentPanel.GetComponent<Animator>();
             currentPanelAnimator.Play(panelFadeIn);
 
-            Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name);
+            Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name + ", panelFadeIn: " + panelFadeIn);
         }
 
         public void PanelAnim(int newPanel)

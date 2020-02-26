@@ -13,6 +13,9 @@ public class ImageCofing : MonoBehaviour
     private void Awake()
     {
         _image = GetComponent<Image>();
-        _image.sprite = Config.UIConfig.Get(_imageName);
+        if(!string.IsNullOrEmpty(_imageName))
+        {
+            _image.sprite = Config.UIConfig.Get(_imageName);
+        }
     }
 }

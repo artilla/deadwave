@@ -18,6 +18,7 @@ public class ItemShopManager : MonoBehaviour
 
     private void OnDisable()
     {
+        Debug.Log(this.name + " [OnEnable] " + "RemoveListener(GameState)");
         MessageDispatcher.RemoveListener("ItemShop", "OnShow", OnShow, true);
     }
 

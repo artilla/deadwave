@@ -66,10 +66,75 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6772382873369241939}
     m_Modifications:
+    - target: {fileID: 4099085379833535168, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535170, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535172, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535174, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535176, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535178, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535180, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535182, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535184, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535186, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535188, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4099085379833535190, guid: 8155aae4ff00b411c9915d40248f4595,
         type: 3}
       propertyPath: m_Name
       value: pistol3 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535190, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4099085379833535198, guid: 8155aae4ff00b411c9915d40248f4595,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4099085379833825014, guid: 8155aae4ff00b411c9915d40248f4595,
         type: 3}
