@@ -1,12 +1,14 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using ARFPS;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TimeViewModel : MonoBehaviour
 {
-    [SerializeField] private Text timeText;
+    [SerializeField] private TextMeshProUGUI dayText;
+    [SerializeField] private TextMeshProUGUI timeText;
 
     private LevelManager        _levelManager;
     private DayAndNightControl  _timeController;

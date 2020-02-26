@@ -69,7 +69,7 @@ namespace ARFPS
     {
         public FP_Joystick moveJoystick;
         public FP_Lookpad lookPad;
-        public FP_Button runButton, jumpButton, crouchButton, shotButton, reloadButton;
+        public FP_Button runButton, jumpButton, crouchButton, shotButton, reloadButton, changeButton; 
     }
 }
 

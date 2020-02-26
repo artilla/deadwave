@@ -18,29 +18,10 @@ namespace ARFPS
         Win
     }
 
-    class SpawnData
+    public enum LevelMode
     {
-        public SpawnManager.SpawnerType type;
-        // public GameObject[] spawnFields;
-
-        public int[] spawnFields;
-
-        public int[][] instructions;
-        
-        // Spawner
-        // FieldMode : None, Area, Point
-        // spawnFields
-        // DelayToStart
-        // DelayToSpawn
-        // 
-        // Swarm Spawner
-        // Instructions
-        //    Count
-        //    Prefab
-
-        // Wave Spawner 
-        // Waves
-
+        Story,
+        TimeAttack,
     }
 
     public class LevelManager : Singleton<LevelManager>
@@ -55,17 +36,14 @@ namespace ARFPS
         public d_OnLevelFailed      OnLevelFailed;
         public d_OnLevelCompleted   OnLevelCompleted;
 
-        //public Spawner spawnManager;
-        //public string spawnManagerName;
-        public string spawnerName;
-        //public event Action LevelCompleted;
-        //public event Action LevelFailed;
+        public string           LevelName = "Level";
+        public LevelMode        _levelMode = LevelMode.Story;
+        public LevelState       LevelState { get; protected set; }
 
-        public string LevelName = "Level";
-
-        public LevelState LevelState { get; protected set; }
-
-        public int NumberOfEnemies { get; protected set; }
+        public string           spawnerName;
+        public SpawnManager     spawnManager;
+        
+        public int              NumberOfEnemies { get; protected set; }
 
         private DayAndNightControl _timeController;
         public DayAndNightControl TimeController {
@@ -89,93 +67,12 @@ namespace ARFPS
         private int     _levelKilled;
         private float   startTime;
         private float   endTime;
-
+        
         IAgentManager agentManager;
 
         private GameManager     _gameManager;
-        private SpawnManager    spawnManager;
-        private SpawnData       spawnData;
         private List<Agent>     _agents = new List<Agent>();
 
-        #region Initialization
-
-        void GenerateSpawnData(int level)
-        {
-            Debug.Log("[GenerateSpawnData] level: " + level);
-            var Dummy = new
-            {
-                type = 2,
-                spawnFields = new[] {0, 1, 2},
-                // instructions = new[] { new[] {0, 5},  new[] {0, 5} }
-                instructions = new[]
-                {
-                    new [] {0, 3, 99999}, 
-                    new [] {0, 3, 99999}, 
-                    new [] {0, 3, 99999}, 
-                    new [] {0, 3, 9999}
-                }
-            };
-            spawnData = new SpawnData();
-            spawnData.type =  (SpawnManager.SpawnerType)Dummy.type;
-            spawnData.spawnFields = Dummy.spawnFields;
-            spawnData.instructions = Dummy.instructions;
-        }
-
-        void InstantiateSpawnSystem()
-        {
-            if( spawnManager )
-            {
-                GameObject spawnSystem = new GameObject("SpawnSystem");
-                spawnManager.spawners = new List<Spawner>();
-                if( spawnData.type == SpawnManager.SpawnerType.Swarm )
-                {
-                    SwarmSpawner spawner = spawnSystem.AddComponent<SwarmSpawner>();
-                    spawner.FieldMode = SpawnField.Mode.Area;
-                    spawner.spawnFields = new List<SpawnField>();
-                    foreach (var idx in spawnData.spawnFields)
-                    {
-                        GameObject go = Instantiate(_gameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
-                        spawner.spawnFields.Add(go.GetComponent<SpawnField>());
-                    }
-                    spawner.swarmInstructions = new List<SwarmInstruction>();
-                    foreach (var temp in spawnData.instructions)
-                    {
-                        SwarmInstruction instruction = new SwarmInstruction();
-                        instruction.prefab = _gameManager.GameConfig.enemies[temp[0]];
-                        instruction.count = temp[1];
-                        spawner.swarmInstructions.Add(instruction);   
-                    }
-
-                    spawnManager.spawners.Add(spawner);
-                } else if( spawnData.type == SpawnManager.SpawnerType.Wave )
-                {
-                    WaveSpawner spawner = spawnSystem.AddComponent<WaveSpawner>();
-                    spawner.FieldMode = SpawnField.Mode.Area;
-                    spawner.spawnFields = new List<SpawnField>();
-                    foreach (var idx in spawnData.spawnFields)
-                    {
-                        GameObject go = Instantiate(_gameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);   
-                        spawner.spawnFields.Add(go.GetComponent<SpawnField>());
-                    }
-                    spawner.waves = new List<Wave>();
-                    foreach (var temp in spawnData.instructions)
-                    {
-                        Wave wave = spawnSystem.AddComponent<Wave>();
-                        wave.spawnInstructions = new List<SpawnInstruction>();
-                        SpawnInstruction instruction = new SpawnInstruction();
-                        instruction.agentConfiguration = _gameManager.GameConfig.agentConfigurations[temp[0]];
-                        instruction.delayToSpawn = temp[1];
-                        instruction.count = temp[2];
-                        wave.spawnInstructions.Add(instruction); 
-                        spawner.waves.Add(wave);
-                    }
-
-                    spawnManager.spawners.Add(spawner);
-                }
-            }
-        }
-        
-        #endregion
 
         #region Monobehavior
         protected override void Awake()
@@ -187,7 +84,6 @@ namespace ARFPS
             agentManager = Binder<IAgentManager>.Bind();
 
             _timeController = GetComponent<DayAndNightControl>();
-            spawnManager    = GetComponent<SpawnManager>();     
         }
 
         private void OnEnable()
@@ -212,11 +108,12 @@ namespace ARFPS
             agentManager.OnCreated += IncrementNumberOfEnemies;
             agentManager.OnDestroyed += DecrementNumberOfEnemies;
 
-            ChangeLevelState(LevelState.Intro);
+            // set dynamic spawn data
+            spawnManager.GenerateSpawnData(_gameManager.currentLevel, _gameManager.GameConfig.enemies);
+            spawnManager.InstantiateSpawnSystem();
 
-            // Level Data
-            //GenerateSpawnData(_gameManager.currentLevel);
-            //InstantiateSpawnSystem();
+            StartLevel();
+
             //if (spawnManager != null)
             //{
             //    spawnManager.StartSpawn();
@@ -251,6 +148,7 @@ namespace ARFPS
             CommonUI.DisplayMessage(output);
         }
 
+
         void OnSpawnComplete(IMessage rMessage)
         {
             Debug.Log("[Level] OnSpawnComplete");
@@ -265,39 +163,39 @@ namespace ARFPS
         /// Entry Point
         /// 
         /// </summary>
-        void HandleLevelStart()
+        public void StartLevel()
         {
-            Debug.Log("[Level] [HandleLevelStart]");
-            string title = "Day " + _timeController.currentDay;
-            string desc = "Zombie is comming";
-            GameUIManager.ShowDialog(title, desc, StartLevel);
-            //MessageDispatcher.SendMessage("SpawnManager", "StartSpawn");
-            //_timeController.start = true;
-            //this.startTime = Time.time;
-            //_levelScore = 0;
-            //_levelKilled = 0;
-            //_levelTime = 0;
-        }
-
-        void StartLevel()
-        {
-            Debug.Log("[Level] [StartLevel]");
+            _timeController.currentDay = _gameManager.currentLevel;
             //KillAllEnemy()
             foreach (Agent agent in _agents) {
                 agent.KillSelf();
             }
             _agents.Clear();
-            _timeController.start = true;
-            this.startTime = Time.time;
             _levelScore = 0;
             _levelKilled = 0;
             _levelTime = 0;
+            ChangeLevelState(LevelState.Intro);
+        }
+
+        void HandleLevelStart()
+        {
+            Debug.Log("[Level] [HandleLevelStart]");
+            string title = "Day " + _gameManager.currentLevel;
+            string desc = "Zombie is comming";
+            GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
+        }
+
+        void RoutineLevelStart()
+        {
+            Debug.Log("[Level] [RoutineLevelStart]");
+            _timeController.start = true;
+            this.startTime = Time.time;
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "Start", 0);
         }
 
-        void EndLevel()
+        void RoutineLevelEnd()
         {
-            Debug.Log("[Level] [EndLevel]");
+            Debug.Log("[Level] [RoutineLevelEnd]");
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "End", 0);
         }
 
@@ -313,13 +211,6 @@ namespace ARFPS
             _levelKilled++;
             OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
-        }
-
-        public void OnDayPassed(int currentDay)
-        {
-            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
-            EndLevel();
-            ChangeLevelState(LevelState.Win);
         }
 
         void HandleGameOver()
@@ -415,6 +306,14 @@ namespace ARFPS
 
             }
             Debug.Log("levelState: " + LevelState);
+        }
+
+        // Time Attack mode일 경우에 사용하기로 
+        public void OnDayPassed(int currentDay)
+        {
+            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
+            RoutineLevelEnd();
+            //ChangeLevelState(LevelState.Win);
         }
 
         //#region IAgentManager Implementation

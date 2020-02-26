@@ -18,12 +18,11 @@ public class InputUIHandler : ViewModel
         GameState state = (GameState)rMessage.Data;
         switch (state.Current)
         {
-            case GameState.State.Paused:
-            case GameState.State.GameOver:
-                FadeOut();
-                break;
             case GameState.State.Normal:
                 FadeIn();
+                break;
+            default:
+                FadeOut();
                 break;
         }
     }

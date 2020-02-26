@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using com.ootii.Messages;
+using TMPro;
 
 public class AmmoEventHandler : MonoBehaviour
 {
     #region GUI Components
-    [SerializeField] private Text bulletCount;
-    [SerializeField] private Text clipCount;
+    [SerializeField] private TextMeshProUGUI bulletCount;
+    [SerializeField] private TextMeshProUGUI clipCount;
     #endregion
 
     private CanvasGroup _canvasGroup;
@@ -32,37 +33,22 @@ public class AmmoEventHandler : MonoBehaviour
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
-        if (_canvasGroup)
-        {
-            _canvasGroup.alpha = 0;
-            _canvasGroup.interactable = false;
-            _canvasGroup.blocksRaycasts = false;
-        }
     }
 
     #endregion
 
     void OnAmmoUpdated(IMessage rMessage)
     {
-        //Debug.Log("OnAmmoUpdated" + rMessage.Data);
+        Debug.Log("OnAmmoUpdated" + rMessage.Data);
         float data = (float)rMessage.Data;
         if ((int)data == -1)
         {
-            if( _canvasGroup )
-            {
-                _canvasGroup.alpha = 0;
-                _canvasGroup.interactable = false;
-                _canvasGroup.blocksRaycasts = false;
-            }
+            clipCount.text = "0";
+            bulletCount.text = "0";
         } else
         {
-            if (_canvasGroup && _canvasGroup.alpha != 1)
-            {
-                _canvasGroup.alpha = 1;
-                _canvasGroup.interactable = true;
-                _canvasGroup.blocksRaycasts = true;
-            }
-            clipCount.text = rMessage.Data.ToString();
+            string clip = rMessage.Data.ToString();
+            clipCount.text = clip;
         }
         //bulletCount.text = (string)rMessage.Data.bulletCount;
         //clipCount.text = (string)rMessage.Data.clipCount;
@@ -70,7 +56,7 @@ public class AmmoEventHandler : MonoBehaviour
 
     void OnCurrentAmmoUpdated(IMessage rMessage)
     {
-        //Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
+        Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
         bulletCount.text = rMessage.Data.ToString();
         //clipCount.text = (string)rMessage.Data.clipCount;
     }

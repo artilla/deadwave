@@ -129,8 +129,8 @@ namespace ARZombieShooter
         // 
         // Private
         //
-        private IGameManager _binder;
-
+        private IGameManager    _binder;
+        private LevelManager    _levelManager;
         private Camera          fpsCamera;
         private bool            isPaused;
         private GameUIManager   gameUIManager;
@@ -261,6 +261,7 @@ namespace ARZombieShooter
         private void Start()
         {
             Debug.Log("GameManager [Start]");
+            _levelManager = Store.Get<LevelManager>(Store.LevelManager);
             LoadData();
 			SetData();
 			SceneManager.sceneLoaded += OnSceneLoaded;
@@ -294,15 +295,12 @@ namespace ARZombieShooter
 
         public void NextLevel()
         {
-
-        }
-
-        public void SetNextLevel()
-		{
             _completedLevel++;
-			_binder.currentLevel++;
-			Debug.Log("SetNextLevel level: " + _binder.currentLevel);
-		}
+            _currentLevel++;
+            _binder.currentLevel++;
+            Debug.Log("NextLevel level: " + _currentLevel);
+            _levelManager.StartLevel();
+        }
 
 		public void LoadLevel(int level)
         {

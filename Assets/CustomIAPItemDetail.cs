@@ -7,22 +7,22 @@ using UnityEngine.UI;
 
 public class CustomIAPItemDetail : MonoBehaviour
 {
-    public GameObject modelView;
-    public Text desc;
-    public Text price;
+    public GameObject   modelView;
+    public Text         desc;
+    public Text         price;
     public GameObject[] showInCanBuy;
     public GameObject[] hideInCanBuy;
-    public GameObject primaryButton;
-    public Text primaryText;
+    public GameObject   primaryButton;
+    public Text         primaryText;
 
     [HideInInspector]
-    public string productId;
+    public string       productId;
 
-    private IGameManager gameManager;
+    private GameManager gameManager;
 
-    private void Awake()
+    private void Start()
     {
-        gameManager = Binder<IGameManager>.Bind();
+        gameManager = Store.Get<GameManager>(Store.GameManager);
     }
 
     private void OnDestroy()
@@ -47,7 +47,7 @@ public class CustomIAPItemDetail : MonoBehaviour
                 price.text = cost;
             }
         }
-        bool isPrimary = (productId == gameManager.playerData.primaryWeapon) ? true : false;
+        bool isPrimary = (productId == gameManager.PlayerData.primaryWeapon) ? true : false;
         this.SetPurchased(isPurchased);
         this.SetPrimary(isPrimary);
         this.SetModel(model);
@@ -117,7 +117,7 @@ public class CustomIAPItemDetail : MonoBehaviour
     public void OnSetPrimaryClicked()
     {
         Debug.Log("[OnSetPrimaryClicked]");
-        gameManager.playerData.primaryWeapon = this.productId;
+        gameManager.PlayerData.primaryWeapon = this.productId;
         gameManager.SavePlayerData();
         this.SetPrimary(true);
     }

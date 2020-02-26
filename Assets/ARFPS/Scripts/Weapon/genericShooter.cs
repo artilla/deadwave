@@ -109,7 +109,7 @@ namespace ARFPS
 
             if (Input.GetButton("Reload"))
             {
-                //Debug.Log("RELOAD");
+                Debug.Log("RELOAD");
                 if ((int)m_CurrentAmmo.m_Value != ClipSize && m_Ammo.m_Value > 0)
                 {
                     reload();

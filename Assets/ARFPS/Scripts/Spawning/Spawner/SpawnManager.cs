@@ -21,15 +21,172 @@ namespace ARFPS
             Wave = 2,
         }
 
-        /// <summary>
-        /// Whether the WaveManager starts waves on Awake - defaulted to null since the LevelManager should call this function
-        /// </summary>
+        class SpawnData
+        {
+            public SpawnManager.SpawnerType type;
+            public List<SpawnField>         spawnFields;
+            public List<SwarmInstruction>   instructions;
+
+            // Spawner
+            // FieldMode : None, Area, Point
+            // spawnFields
+            // DelayToStart
+            // DelayToSpawn
+            // 
+            // Swarm Spawner
+            // Instructions
+            //    Count
+            //    Prefab
+
+            // Wave Spawner 
+            // Waves
+
+        }
+
+        public bool IsDynamic = false;
         public bool startSpawnOnStart;
 
-        public SeriesType seriesType;
-        public List<Spawner> spawners;
+        [Header("[Config]")]
+        public SeriesType           seriesType;
+        public SpawnField.Mode      FieldMode = SpawnField.Mode.Point;
+        public GameObject           spawnerContainer;
+        public List<SpawnField>     spawnFields;
+        [SerializeField] protected AnimationCurve _ratio = new AnimationCurve();
+        [Header("[Spawner]")]
+        public List<Spawner>        spawners;
+        public event UnityAction    OnSpawnStart;
 
-        public event UnityAction OnSpawnStart;
+        private SpawnData           _spawnData;
+
+        /// <summary>
+        ///
+        /// Generate Dynamic Spawn Data
+        /// 
+        /// </summary>
+        //
+
+        public void GenerateSpawnData(int level, GameObject[] enemies)
+        {
+            Debug.Log("[GenerateSpawnData] level: " + level);
+            //var Dummy = new
+            //{
+            //    type = 2,
+            //    spawnFields = new[] { 0, 1, 2 },
+            //    // instructions = new[] { new[] {0, 5},  new[] {0, 5} }
+            //    instructions = new[]
+            //    {
+            //        new [] {0, 10, 99999},
+            //    }
+            //};
+            _spawnData = new SpawnData();
+            _spawnData.type = SpawnerType.Swarm;
+            _spawnData.spawnFields = PickRandomSpawnFields(level, spawnFields);
+            _spawnData.instructions = PickRandomInstructions(level, enemies);
+        }
+
+        public List<SpawnField> PickRandomSpawnFields(int level, List<SpawnField> source)
+        {
+            int count = level * 2;
+            System.Random rnd = new System.Random();
+            List<SpawnField> list = new List<SpawnField>();
+            if (level < 4)
+            {
+                list = source.GetRange(0,3);
+            }
+            else if (level < 10)
+            {
+                list = source.GetRange(0, 6);
+            }
+            else
+            {
+                if(count < source.Count)
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        list.Add(source[rnd.Next(source.Count)]);
+                    }
+                } else
+                {
+                    list = source;
+                }
+
+            }
+            return list;
+        }
+
+        public List<SwarmInstruction> PickRandomInstructions(int level, GameObject[] enemies)
+        {
+            float val = ((float)level)/100.0f;
+            System.Random rnd = new System.Random();
+            List<SwarmInstruction> list = new List<SwarmInstruction>();
+            SwarmInstruction instruction = new SwarmInstruction();
+            instruction.prefab = enemies[rnd.Next(enemies.Length)];
+            Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
+            instruction.count = 10; // (int)(100 * _ratio.Evaluate(val));
+            list.Add(instruction);
+            //if (level < 4)
+            //{
+            //    SwarmInstruction instruction = new SwarmInstruction();
+            //    instruction.prefab = enemies[rnd.Next(enemies.Length)];
+            //    instruction.count = (int)(100 * _ratio.Evaluate(val));
+            //}
+            //else if (level < 10)
+            //{
+
+            //}
+            //else
+            //{
+            //}
+            return list;
+        }
+
+
+        public void InstantiateSpawnSystem()
+        {
+            if( IsDynamic )
+            {
+                foreach (Transform child in spawnerContainer.transform)
+                {
+                    Destroy(child.gameObject);
+                }
+                spawners = new List<Spawner>();
+                if (_spawnData.type == SpawnManager.SpawnerType.Swarm)
+                {
+                    GameObject spawnSystem = new GameObject();
+                    spawnSystem.transform.parent = spawnerContainer.transform;
+                    SwarmSpawner spawner = spawnSystem.AddComponent<SwarmSpawner>();
+                    spawner.FieldMode = SpawnField.Mode.Area;
+                    spawner.spawnFields = _spawnData.spawnFields;
+                    spawner.swarmInstructions = _spawnData.instructions;
+                    spawners.Add(spawner);
+                }
+                //else if (spawnData.type == SpawnManager.SpawnerType.Wave)
+                //{
+                //    WaveSpawner spawner = spawnSystem.AddComponent<WaveSpawner>();
+                //    spawner.FieldMode = SpawnField.Mode.Area;
+                //    spawner.spawnFields = new List<SpawnField>();
+                //    foreach (var idx in spawnData.spawnFields)
+                //    {
+                //        GameObject go = Instantiate(_gameManager.GameConfig.spawnAreas[idx], spawnSystem.transform);
+                //        spawner.spawnFields.Add(go.GetComponent<SpawnField>());
+                //    }
+                //    spawner.waves = new List<Wave>();
+                //    foreach (var temp in spawnData.instructions)
+                //    {
+                //        Wave wave = spawnSystem.AddComponent<Wave>();
+                //        wave.spawnInstructions = new List<SpawnInstruction>();
+                //        SpawnInstruction instruction = new SpawnInstruction();
+                //        instruction.agentConfiguration = _gameManager.GameConfig.agentConfigurations[temp[0]];
+                //        instruction.delayToSpawn = temp[1];
+                //        instruction.count = temp[2];
+                //        wave.spawnInstructions.Add(instruction);
+                //        spawner.waves.Add(wave);
+                //    }
+
+                //    spawners.Add(spawner);
+                //}
+            }
+        }
 
         private void OnEnable()
         {
@@ -73,6 +230,7 @@ namespace ARFPS
                 for (int i = 0; i < spawners.Count; i++)
                 {
                     spawners[i].StopSpawn();
+                    spawners[i].EndSpawn();
                 }
             }
            

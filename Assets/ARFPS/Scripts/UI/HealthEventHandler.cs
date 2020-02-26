@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using com.ootii.Messages;
 using UnityEngine.UI;
+using TMPro;
 
 public class HealthEventHandler : MonoBehaviour
 {
     #region GUI Components
     [SerializeField] private string eventName;
-    [SerializeField] private Text healthText;
+    [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private Image healthBar;
     public Gradient HealthColorGradient;
     #endregion
@@ -32,10 +33,10 @@ public class HealthEventHandler : MonoBehaviour
     {
         Debug.Log("OnHealthUpdated" + rMessage.Data);
         float health = (float)rMessage.Data;
-        healthText.text = string.Concat(Mathf.FloorToInt(health), "<size=12>/", maxHealth, "</size>");
+        healthText.text = Mathf.FloorToInt(health).ToString(); //  string.Concat(Mathf.FloorToInt(health), "<size=12>/", maxHealth, "</size>");
         float deci = health * 0.01f;
         //CurColor = HealthColorGradient.Evaluate(deci);
-        if (healthBar != null) { healthBar.fillAmount = deci; healthBar.color = CurColor; }
+        //if (healthBar != null) { healthBar.fillAmount = deci; healthBar.color = CurColor; }
         //bulletCount.text = (string)rMessage.Data.bulletCount;
         //clipCount.text = (string)rMessage.Data.clipCount;
     }

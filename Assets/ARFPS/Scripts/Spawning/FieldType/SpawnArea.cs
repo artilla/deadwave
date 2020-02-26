@@ -52,6 +52,8 @@ namespace ARFPS
 #if UNITY_EDITOR
             Gizmos.color = Color.yellow;
             //Gizmos.DrawSphere(transform.position, 0.2f);
+            //var rotationMatrix4 = Matrix4x4.TRS(transform.position, transform.rotation, transform.lossyScale);
+            //Gizmos.matrix = rotationMatrix;
             Gizmos.DrawWireCube(transform.position, new Vector3(width, 0, height));
             Handles.Label(transform.position, "Spawner");
 #endif

@@ -149,11 +149,37 @@ namespace ARFPS
 
         }
 
+        public ItemID SelectWeapon(int index = 0)
+        {
+            if( index < Weapons.Count )
+            {
+                selWeaponIndex = index;
+                return Weapons[index];
+            }
+            return null;
+        }
+
+        public int GetNextWeaponIndex()
+        {
+            int index = selWeaponIndex + 1;
+            if (index >= Weapons.Count )
+            {
+                index = 0;
+            }
+            Debug.Log("[Inventory] GetNextWeaponIndex: selWeaponIndex: " + selWeaponIndex + ", index: " + index);
+            return index;
+        }
+
+        public ItemID GetActiveWeapon()
+        {
+            return Weapons[selWeaponIndex];
+        }
+
         public int GetAvaiableWeaponIndex(List<WeaponHandler> weaponHandlers)
         {
             int index = -1;
             Debug.Log("[Inventory] Player.primaryWeapon: " + _gameManager.PlayerData.primaryWeapon);
-            for ( int i = 0; i < Weapons.Count; i++)
+            for (int i = 0; i < Weapons.Count; i++)
             {
                 ItemID weapon = Weapons[i];
                 bool isPrimary = (weapon.Id == _gameManager.PlayerData.primaryWeapon) ? true : false;
@@ -166,21 +192,6 @@ namespace ARFPS
             }
             Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index);
             return index;
-        }
-
-        public ItemID SelectWeapon(int index = 0)
-        {
-            if( index < Weapons.Count )
-            {
-                selWeaponIndex = index;
-                return Weapons[index];
-            }
-            return null;
-        }
-
-        public ItemID GetActiveWeapon()
-        {
-            return Weapons[selWeaponIndex];
         }
 
         public int GetActiveIndex()

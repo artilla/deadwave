@@ -8,12 +8,12 @@ using ARFPS;
 
 public class CompleteViewModel : ViewModel
 {
-    public Text         score;
-    public Text         time;
-    public Text         killed;
-    public Text         Title;
-    public GameObject   ButtonContinue;
-    public GameObject   ButtonNext;
+    public Text             score;
+    public Text             time;
+    public Text             killed;
+    public Text             Title;
+    public GameObject       ButtonContinue;
+    public GameObject       ButtonNext;
 
     private LevelManager    _levelManager;
     private Animator        _animator;
@@ -40,14 +40,8 @@ public class CompleteViewModel : ViewModel
         //Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current);
         switch (state.Current)
         {
-            case GameState.State.Normal:
-                if (this.canvasGroup && this.canvasGroup.alpha == 1)
-                {
-                    _animator.Play("CanvasFadeOut");
-                }
-                break;
             case GameState.State.GameOver:
-                if (this.canvasGroup && this.canvasGroup.alpha == 0)
+                if (this.canvasGroup && this.canvasGroup.alpha < 1)
                 {
                     _animator.Play("CanvasFadeIn");
                 }
@@ -62,6 +56,12 @@ public class CompleteViewModel : ViewModel
                     this.Title.text = "Defeat";
                     this.ButtonNext.SetActive(false);
                     this.ButtonContinue.SetActive(true);
+                }
+                break;
+            default:
+                if (this.canvasGroup && this.canvasGroup.alpha > 0)
+                {
+                    _animator.Play("CanvasFadeOut");
                 }
                 break;
         }

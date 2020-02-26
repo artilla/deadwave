@@ -13,27 +13,26 @@ namespace ARFPS
     {
         // Weapons under FPSCamera
         //public GameObject[] FPSWeapons;
-        [SerializeField] private AudioClip m_DeadSound;
+        [SerializeField] private AudioClip          m_DeadSound;
         [SerializeField] private AudioCollection    _painSounds         = null;
         [SerializeField] private float              _nextPainSoundTime  = 0.0f;
         [SerializeField] private float              _painSoundOffset    = 0.35f;
         [SerializeField] private float              _tauntRadius        = 10.0f;
+        [SerializeField] private GameObject         _meleeZoneTrigger;
 
-        [SerializeField] private GameObject _meleeZoneTrigger;
-
-        private ARFPSController m_FpsController;
-        private PlayerInventory m_Inventory;
-        private WeaponManager   m_WeaponManager;
-        private AudioSource     m_AudioSource;
-        private Health          m_Health;
+        private ARFPSController     m_FpsController;
+        private PlayerInventory     m_Inventory;
+        private WeaponManager       m_WeaponManager;
+        private AudioSource         m_AudioSource;
+        private Health              m_Health;
         // Use this for initialization
-        private KillCam         m_KillCam;
-        private Collider        _collider;
+        private KillCam             m_KillCam;
+        private Collider            _collider;
 
-        private LevelManager    _levelManager;
+        private LevelManager        _levelManager;
 
-        private bool            isDead = false;
-
+        private bool                isDead = false;
+        private float               _changeWeaponTime = 0;
         private void OnEnable()
         {
             MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
@@ -95,6 +94,12 @@ namespace ARFPS
                 HandleDead();
             }
 
+            if (Input.GetButton("Change") && (Time.time - _changeWeaponTime > 0.5f) )
+            {
+                m_WeaponManager.SelectNextWeapon();
+                _changeWeaponTime = Time.time;
+            }
+
             if (Input.GetKeyDown("space"))
             {
                 print("space key was pressed");
@@ -127,6 +132,7 @@ namespace ARFPS
             }
         }
 
+        // UI ScrollSnap.OnWeaponPageChanged calls it
         void OnSelectWeapon(IMessage rMessage)
         {
             Debug.Log("[OnSelectWeapon] " + rMessage);

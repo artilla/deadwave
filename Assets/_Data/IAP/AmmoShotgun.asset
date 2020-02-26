@@ -20,4 +20,4 @@ MonoBehaviour:
   description: Ammo
   space: 1
   image: {fileID: 0}
-  drop: {fileID: 136134, guid: c3b509735c3de411187fc8f113091573, type: 3}
+  model: {fileID: 100000, guid: 5a0782bd3f594d5419e6a9ef7f184ce8, type: 3}

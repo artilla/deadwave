@@ -53,18 +53,8 @@ namespace ARFPS {
                 for (int j = 0; j < swarmInstructions[i].count && !stopSpawn; j++)
                 {
                     GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(),  Quaternion.identity) as GameObject;
-                    // go.transform.localPosition = GetSpawnPosition();
-                    // go.transform.eulerAngles = new Vector3(0f, 0f, 7f);
+                    go.transform.localPosition = GetSpawnPosition();
                     Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                    //go.SetActive(false);
-                    if ( target )
-                    {
-                        // zombie.transform.LookAt(target.transform);
-                    }
-                    //ZombieHandler handler = zombie.GetComponent<ZombieHandler>();
-                    //if( handler != null ) {
-                    //    handler.m_Target = target;
-                    //}
                     if( delayToSpawn > 0)
                     {
                         yield return new WaitForSeconds(delayToSpawn);

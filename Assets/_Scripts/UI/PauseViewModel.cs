@@ -49,28 +49,28 @@ public class PauseViewModel : ViewModel
                 pauseButton.SetActive(false);
                 if (state.Sub == GameState.SubState.Pause)
                 {
-                    if (this.canvasGroup && this.canvasGroup.alpha == 0) { 
+                    if (this.canvasGroup && this.canvasGroup.alpha < 1) { 
                         animator.Play("CanvasFadeIn");
                     }
                     //FadeIn("PauseFadeIn");
                 }
                 break;
-            case GameState.State.GameOver:
-                pauseButton.SetActive(false);
-                if (this.canvasGroup && this.canvasGroup.alpha == 1)
-                {
-                    animator.Play("CanvasFadeOut");
-                }
-                //FadeOut();
-                break;
             case GameState.State.Normal:
                 pauseButton.SetActive(true);
-                if (this.canvasGroup && this.canvasGroup.alpha == 1)
+                if (this.canvasGroup && this.canvasGroup.alpha > 0)
                 {
                     animator.Play("CanvasFadeOut");
                 }
                 //FadeOut();
                 break;
+            default:
+                pauseButton.SetActive(false);
+                if (this.canvasGroup && this.canvasGroup.alpha > 0)
+                {
+                    animator.Play("CanvasFadeOut");
+                }
+                break;
+
         }
     }
 }

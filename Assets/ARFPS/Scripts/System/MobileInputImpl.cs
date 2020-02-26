@@ -99,8 +99,13 @@ namespace ARFPS
                 return Shoot();
             } else if (v == "Reload")
             {
-                //Debug.Log("[GetButton] Fire1, " + mobileInputs.shotButton.IsPressed());
+                //Debug.Log("[GetButton] Reload, " + mobileInputs.reloadButton.OnRelease());
                 return Reload();
+            }
+            else if (v == "Change")
+            {
+                //Debug.Log("[GetButton] Change, " + mobileInputs.changeButton.OnRelease());
+                return Change();
             }
             return false;
         }
@@ -143,6 +148,11 @@ namespace ARFPS
         public bool Crouch()
         {
             return mobileInputs.crouchButton != null ? mobileInputs.crouchButton.Toggle() : false;
+        }
+
+        public bool Change()
+        {
+            return mobileInputs.changeButton != null ? mobileInputs.changeButton.OnRelease() : false;
         }
     }
 

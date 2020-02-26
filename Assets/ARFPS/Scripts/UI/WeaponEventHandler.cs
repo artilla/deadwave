@@ -79,16 +79,19 @@ public class WeaponEventHandler : MonoBehaviour
         //}
         if(data != null)
         {
-            for (int i = 0; i < data.Item1.Count; i++)
+            if( data.Item1 != null )
             {
-                //Debug.Log(i + ", " + weaponScrollItems.Count + ", " + data.Item1[i]);
-                //if (data.Item1[i] != null)
-                //{
-                //    weaponScrollItems[i].SetActive(true);
-                //    weaponScrollItems[i].GetComponentsInChildren<Image>()[1].sprite = data.Item1[i].Image;
-                //}
-                UIItem.GetComponentsInChildren<Image>()[0].sprite = data.Item1[i].Image;
-                weaponScrollSnap.Add(UIItem, i);
+                for (int i = 0; i < data.Item1.Count; i++)
+                {
+                    //Debug.Log(i + ", " + weaponScrollItems.Count + ", " + data.Item1[i]);
+                    //if (data.Item1[i] != null)
+                    //{
+                    //    weaponScrollItems[i].SetActive(true);
+                    //    weaponScrollItems[i].GetComponentsInChildren<Image>()[1].sprite = data.Item1[i].Image;
+                    //}
+                    UIItem.GetComponentsInChildren<Image>()[0].sprite = data.Item1[i].Image;
+                    weaponScrollSnap.Add(UIItem, i);
+                }
             }
             //Debug.Log("[inventory] data.Item2: " + data.Item2);
             weaponScrollSnap.GoToPanel(data.Item2);

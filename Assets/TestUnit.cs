@@ -30,7 +30,7 @@ public class TestUnit : MonoBehaviour
         // for test
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            Store.Get<GameUIManager>(Store.GameUIManager).OnScoreClicked();
+            Store.Get<GameUIManager>(Store.GameUIManager).OnCoinsClicked();
         }
 
         if (Input.GetKeyDown(KeyCode.C))

@@ -32,7 +32,7 @@ namespace ARFPS
 
         internal static bool GetButton(string v)
         {
-            // Debug.Log("[GetButton] " + v + ", " + MobileInput.InputImpl.UseMobileInput);
+            //Debug.Log("[GetButton] " + v + ", " + MobileInput.InputImpl.UseMobileInput);
             if (MobileInput.InputImpl.UseMobileInput)
             {
                 return MobileInput.InputImpl.GetButton(v);

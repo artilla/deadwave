@@ -11,23 +11,15 @@ namespace Core
 		/// </summary>
 		public enum State
 		{
-			/// <summary>
-			/// The game is in its normal state. Here the player can pan the camera, select units and towers
-			/// </summary>
+            Intro,
+
 			Normal,
 
-			/// <summary>
-			/// The game is Paused. Here, the player can restart the level, or quit to the main menu
-			/// </summary>
 			Paused,
 
-			/// <summary>
-			/// The game is over and the level was failed/completed
-			/// </summary>
 			GameOver,
 
-
-            PopuUp
+            Insert,
 		}
 
         public enum SubState
@@ -35,7 +27,8 @@ namespace Core
             Complete,
             Fail,
             Pause,
-            Popup
+            Popup,
+            Shop
         }
 
 		public State Old { get { return old; } }

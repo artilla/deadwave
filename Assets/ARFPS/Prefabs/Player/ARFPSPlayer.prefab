@@ -130284,13 +130284,13 @@ MonoBehaviour:
   range: 2
   m_Ammo:
     m_Name: Ammo
-    m_Value: 200
-    m_MaxValue: 100
+    m_Value: 0
+    m_MaxValue: 0
     m_MinValue: 0
   m_CurrentAmmo:
     m_Name: CurrentAmmo
-    m_Value: 20
-    m_MaxValue: 100
+    m_Value: 0
+    m_MaxValue: 0
     m_MinValue: 0
   ClipSize: 20
   normalposition: {x: 0, y: -0.18, z: 0.26}
@@ -209345,7 +209345,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7299458708231646086
 Transform:
   m_ObjectHideFlags: 0
@@ -210613,9 +210613,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c42a6d84f5d412f8695ff6ca3c5950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Inventory: {fileID: 7299458708253425186}
-  m_HitSound: {fileID: 8300000, guid: e6b12773beb7c4157b79e133d2c9881c, type: 3}
   m_DeadSound: {fileID: 8300000, guid: a3b3c95262d9d44fab02cc99b86ac536, type: 3}
+  _painSounds: {fileID: 0}
+  _nextPainSoundTime: 0
+  _painSoundOffset: 0.35
+  _tauntRadius: 10
+  _meleeZoneTrigger: {fileID: 0}
 --- !u!114 &3371912066493737612
 MonoBehaviour:
   m_ObjectHideFlags: 0

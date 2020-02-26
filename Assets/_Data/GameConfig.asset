@@ -85,7 +85,7 @@ MonoBehaviour:
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}
   - {fileID: 5264574647244265647, guid: 9d58bad5a5d81439589f2bcc1cc7f3ec, type: 3}
   enemies:
-  - {fileID: 5646701647034507661, guid: b15c45e21db424e888a0b73a69a5b33d, type: 3}
+  - {fileID: 3882796863062827918, guid: c2ec0413b88f04e7fa0388dd1fe53eef, type: 3}
   agentConfigurations:
   - {fileID: 11400000, guid: 3bd4405619deb456b97886af9dd1c822, type: 2}
   weapons:

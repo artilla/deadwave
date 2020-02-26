@@ -15,28 +15,20 @@ namespace DeadWave
         private string panelFadeIn = "Panel In";
         private string panelFadeOut = "Panel Out";
 
-        private GameObject currentPanel;
-        private GameObject nextPanel;
-
         [Header("SETTINGS")]
         public int currentPanelIndex = 0;
 
-        private Animator currentPanelAnimator;
-        private Animator nextPanelAnimator;
+        private GameObject      currentPanel;
+        private GameObject      nextPanel;
+        private Animator        currentPanelAnimator;
+        private Animator        nextPanelAnimator;
 
         void Start()
         {
             Debug.Log("[Start]" + this.gameObject.name);
 
             currentPanel = panels[currentPanelIndex];
-            currentPanelAnimator = currentPanel.GetComponent<Animator>();
-            currentPanelAnimator.Play(panelFadeIn);
-
-            Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name);
-            //if(IsInWeapons(currentPanel))
-            //{
-            //    MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 1.5f);
-            //}
+            SetCurrentPanel(currentPanel);
         }
 
         public void PanelAnim(int newPanel)
@@ -46,16 +38,13 @@ namespace DeadWave
             if (newPanel != currentPanelIndex)
             {
                 currentPanel = panels[currentPanelIndex];
+                currentPanelAnimator = currentPanel.GetComponent<Animator>();
+                currentPanelAnimator.Play(panelFadeOut);
 
                 currentPanelIndex = newPanel;
                 nextPanel = panels[currentPanelIndex];
-
-                currentPanelAnimator = currentPanel.GetComponent<Animator>();
-                nextPanelAnimator = nextPanel.GetComponent<Animator>();
-
-                currentPanelAnimator.Play(panelFadeOut);
-                nextPanelAnimator.Play(panelFadeIn);
-
+                SetCurrentPanel(nextPanel);
+                
                 if (IsInWeapons(currentPanel))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
@@ -76,6 +65,22 @@ namespace DeadWave
                     MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
                     MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.5f);
                 }
+            }
+        }
+
+        private void SetCurrentPanel(GameObject panel)
+        {
+            Debug.Log("[TopPanelManager] panel.name:" + panel.name);
+            currentPanelAnimator = panel.GetComponent<Animator>();
+            currentPanelAnimator.Play(panelFadeIn);
+            TopPanelManager _topPanelManager = panel.GetComponent<TopPanelManager>();
+            if (_topPanelManager)
+            {
+                _topPanelManager.Init();
+            }
+            if (panel.name.Equals("Shop"))
+            {
+                CustomShopManager.GetInstance().Init();
             }
         }
 

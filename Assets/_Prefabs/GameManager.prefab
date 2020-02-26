@@ -45,606 +45,607 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ARSession: {fileID: 0}
   ARSessionOrigin: {fileID: 0}
-  m_IsAR: 1
+  m_IsAR: 0
   m_UseMobileInput: 1
-  gameConfig: {fileID: 11400000, guid: e0a27a8f358ef49a9bc696313e0e8717, type: 2}
-  LevelList:
-  - SceneName: TestLevel1
-    LevelName: Level1
-    UnLocked: 1
+  _resetDatabase: 0
+  _gameConfig: {fileID: 11400000, guid: e0a27a8f358ef49a9bc696313e0e8717, type: 2}
+  _levelList:
+  - SceneName: LevelAR
+    LevelName: Level
+    UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level2
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level3
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0
     killed: 0
-  - SceneName: TestLevel1
-    LevelName: Level1
+  - SceneName: LevelAR
+    LevelName: Level
     UnLocked: 0
     score: 0
     time: 0

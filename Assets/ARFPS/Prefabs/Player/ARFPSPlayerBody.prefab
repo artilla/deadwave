@@ -736,16 +736,21 @@ PrefabInstance:
       propertyPath: force
       value: 50
       objectReference: {fileID: 0}
-    - target: {fileID: 7299458708231646087, guid: 997d0112f15d84662b52858e6d7ccc0f,
+    - target: {fileID: 7299458708231646084, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
-      propertyPath: m_IsActive
+      propertyPath: m_PlayOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299458708231646084, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: BypassReverbZones
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7299458708253425186, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: defaultWeapon
       value: 
-      objectReference: {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275,
+      objectReference: {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c,
         type: 2}
     - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}

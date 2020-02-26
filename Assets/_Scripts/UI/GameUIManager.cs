@@ -67,12 +67,13 @@ namespace ARZombieShooter
                 _levelManager = Store.Get<LevelManager>(Store.LevelManager);
                 _popupManager = GetComponentInChildren<PopupViewModel>();
 
+                MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
                 _levelManager.OnLevelCompleted += OnLevelCompleted;
                 _levelManager.OnLevelFailed += OnLevelFailed;
             }
             Debug.Log("GameUIManager [Start] levelManager: " + _levelManager);
 
-            SetState(State.Normal);
+            SetState(State.Intro);
         }
 
         protected override void OnDestroy()
@@ -83,6 +84,7 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameUIManager>(Store.GameUIManager, null);
+                MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
                 _levelManager.OnLevelCompleted -= OnLevelCompleted;
                 _levelManager.OnLevelFailed -= OnLevelFailed;
             }
@@ -145,10 +147,11 @@ namespace ARZombieShooter
             }
         }
 
-        public void OnScoreClicked()
+        public void OnCoinsClicked()
         {
-            Debug.Log("OnScoreClicked");
-            _gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
+            Debug.Log("OnCoinsClicked");
+            SetState(State.Paused, SubState.Shop);
+            //_gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }
 
         #endregion
@@ -190,8 +193,18 @@ namespace ARZombieShooter
 
         #endregion
 
-        #region Even Handler Methods
+        #region Event Handler Methods
         // LevelManager
+        void OnLevelChanged(IMessage rMessage)
+        {
+            Debug.Log("[OnLevelChanged] " + rMessage);
+            string cmd = (string)rMessage.Data;
+            if (cmd == "Start")
+            {
+                SetState(State.Normal);
+            }
+        }
+
         public void OnLevelFailed()
         {
             Debug.Log("OnLevelFailed");
@@ -229,6 +242,7 @@ namespace ARZombieShooter
 
             switch (newState)
             {
+                case State.Intro:
                 case State.Normal:
                     Time.timeScale = 1f;
                     break;
@@ -250,14 +264,6 @@ namespace ARZombieShooter
         #endregion
 
         #region utilities
-        private IEnumerator WaitKillCam(float waitTime)
-        {
-            Debug.Log("WaitKillCam: " + Time.time);
-            yield return new WaitForSeconds(waitTime);
-            Time.timeScale = 0f;
-            Debug.Log("WaitKillCam: " + Time.time);
-        }
-
         public static void ShowDialog(string title, string desc, UnityAction action = null, float showTime = 2f)
         {
             Debug.Log("[popup] [ShowDialog]");

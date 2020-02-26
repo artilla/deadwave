@@ -67,7 +67,7 @@ public class WeaponManager: MonoBehaviour {
             ItemID weapon = m_Inventory.SelectWeapon(index);
             //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
             WeaponHandler handler = GetWeaponHandler(weapon);
-            print("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
+            Debug.Log("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
             if (weapon && handler)
             {
                 if (m_WeaponHandler)
@@ -86,7 +86,10 @@ public class WeaponManager: MonoBehaviour {
                 {
                     print("[Inventory] SendMessage!!!");
                     MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, index), 0);
-                } 
+                } else
+                {
+                    MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(null, index), 0);
+                }
             }
         }
         else
@@ -97,6 +100,7 @@ public class WeaponManager: MonoBehaviour {
 
     private WeaponHandler GetWeaponHandler(ItemID weapon)
     {
+        Debug.Log("[Inventory] GetWeaponHandler: " + weapon);
         return Weapons.Find(item => item.m_WeaponID.Id == weapon.Id);
     }
 
@@ -106,6 +110,11 @@ public class WeaponManager: MonoBehaviour {
         {
             m_WeaponHandler.m_Ammo.Set(ammo.Usage);
         }
+    }
+
+    internal void SelectNextWeapon()
+    {
+        SelectWeapon(m_Inventory.GetNextWeaponIndex(), false);
     }
 
     //public void UpdateCurrentWeaponAmmo(int v)

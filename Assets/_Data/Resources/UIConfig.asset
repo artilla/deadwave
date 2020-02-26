@@ -42,5 +42,5 @@ MonoBehaviour:
     - coin
     - coins
     _values:
-    - sprite: {fileID: 21300000, guid: b27147a2fdb2946a18846c72e2c6abd2, type: 3}
+    - sprite: {fileID: 21300000, guid: 8c06dddcdf3c6414a9a6a807d99a75b5, type: 3}
     - sprite: {fileID: 21300000, guid: 2f10dd560882741448d01fe1bf0f8cb0, type: 3}

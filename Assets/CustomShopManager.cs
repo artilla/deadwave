@@ -38,6 +38,7 @@ public class CustomShopManager : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
         gameManager = Binder<IGameManager>.Bind();
     }
 
@@ -49,13 +50,7 @@ public class CustomShopManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Init();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        //Init();
     }
 
     void OnDisable()
@@ -65,12 +60,15 @@ public class CustomShopManager : MonoBehaviour
 
     public void Init()
     {
-        instance = this;
         DBManager.updatedDataEvent += Refresh;
 
         //get list of all shop groups from IAPManager
         List<IAPGroup> list = IAPManager.GetInstance().IAPs;
         int index = 0;
+        foreach (Transform child in itemScrollView.transform)
+        {
+            Destroy(child.gameObject);
+        }
 
         Debug.Log("list: " + list);
         //loop over groups
@@ -156,9 +154,10 @@ public class CustomShopManager : MonoBehaviour
                     foreach (Transform child in item.model.transform)
                     {
                         if( child.gameObject.name != "IconLock" ) {
-                            Destroy(child);
+                            Destroy(child.gameObject);
                         }   
                     }
+                    Debug.Log("itemModel: " + itemModel.Id);
                     GameObject go = Instantiate(itemModel.Model);
                     go.transform.SetParent(item.model.transform, false);
                 }
