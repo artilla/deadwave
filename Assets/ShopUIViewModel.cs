@@ -32,7 +32,7 @@ public class ShopUIViewModel : ViewModel
                         _animator.Play("CanvasFadeIn");
                     }
 
-
+                    //_topPanelManager.Init();
                 }
                 break;
             default:

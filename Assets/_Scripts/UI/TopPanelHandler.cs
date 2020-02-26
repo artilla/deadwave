@@ -31,6 +31,14 @@ namespace DeadWave
             SetCurrentPanel(currentPanel);
         }
 
+        //public void Init()
+        //{
+        //    Debug.Log("[Start]" + this.gameObject.name);
+
+        //    currentPanel = panels[currentPanelIndex];
+        //    SetCurrentPanel(currentPanel);
+        //}
+
         public void PanelAnim(int newPanel)
         {
             Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);

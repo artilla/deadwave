@@ -51,12 +51,12 @@ MonoBehaviour:
   - id: 1580928792.4631859
     name: IAP
     items:
-    - id: com.lhsg.DeadWave.coin100
+    - id: com.lhsg.DeadWave.coins
       storeIDs: []
       type: 0
       refId: 
       title: Coins
-      description: 100 coins to unlock items.
+      description: 1000 coins to unlock items.
       realPrice: 1.99
       fetch: 1
       icon: {fileID: 21300000, guid: be156e93a0da3cd4689f5fcd8c6badea, type: 3}
@@ -189,7 +189,7 @@ MonoBehaviour:
       usageCount: 24
       virtualPrice:
       - name: coins
-        amount: 20
+        amount: 10
       req:
         entry: shotgun2
         target: 1
@@ -206,10 +206,10 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 40
+      usageCount: 1
       virtualPrice:
       - name: coins
-        amount: 30
+        amount: 20
       req:
         entry: 
         target: 0

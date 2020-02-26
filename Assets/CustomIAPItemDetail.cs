@@ -20,7 +20,7 @@ public class CustomIAPItemDetail : MonoBehaviour
 
     private GameManager gameManager;
 
-    private void Start()
+    void Awake()
     {
         gameManager = Store.Get<GameManager>(Store.GameManager);
     }
