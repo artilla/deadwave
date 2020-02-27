@@ -55,15 +55,15 @@ namespace DeadWave
 		[SerializeField] AISoundEmitter                 _screamPrefab = null;
 
 		[Header("Reanimation Settings")]
-		[SerializeField] bool       _reanimate              = true;
-		[SerializeField] float      _reanimationBlendTime   = 1.5f;
-		[SerializeField] float      _reanimationWaitTime    = 1.0f;
-		[SerializeField] float      _headFeetHeightError    = 0.18f;
-		[SerializeField] LayerMask  _geometryLayers         = 0;
+		[SerializeField]                        bool    _reanimate              = true;
+		[SerializeField]                        float   _reanimationBlendTime   = 1.5f;
+		[SerializeField]                        float   _reanimationWaitTime    = 1.0f;
+		[SerializeField]                        float   _headFeetHeightError    = 0.18f;
+		[SerializeField]                    LayerMask   _geometryLayers         = 0;
 
 		[Header("Other Settings")]
-		[SerializeField] AudioCollection _ragdollCollection = null;
-		[SerializeField] int _noCrawlingNavAreaIndex = -1;
+		[SerializeField] AudioCollection    _ragdollCollection = null;
+		[SerializeField] int                _noCrawlingNavAreaIndex = -1;
 
 		// Components
 		private Health          _health;

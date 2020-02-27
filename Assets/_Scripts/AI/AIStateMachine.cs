@@ -80,7 +80,7 @@ namespace DeadWave
 		public AITarget AudioThreat     = new AITarget();
 
 		// Protected
-		protected AIState                           _currentState = null;
+		protected AIState           _currentState = null;
 		protected Dictionary<AIStateType, AIState>  _states = new Dictionary<AIStateType, AIState>();
 		protected AITarget          _target = new AITarget();
 		protected int               _rootPositionRefCount = 0;
@@ -124,12 +124,12 @@ namespace DeadWave
 		protected Transform         _transform = null;
         
 		// Public Properties
-		public bool isTargetReached { get { return _isTargetReached; } }
-		public bool inMeleeRange { get; set; }
-		public Animator animator { get { return _animator; } }
-		public CustomNavAgent navAgent { get { return _navAgent; } }
-		public Collider TriggerCollider { get { return _collider; } }
-		public Vector3 sensorPosition
+		public bool                 isTargetReached { get { return _isTargetReached; } }
+		public bool                 inMeleeRange { get; set; }
+		public Animator             animator { get { return _animator; } }
+		public CustomNavAgent       navAgent { get { return _navAgent; } }
+		public Collider             TriggerCollider { get { return _collider; } }
+		public Vector3              sensorPosition
 		{
 			get
 			{
@@ -154,11 +154,11 @@ namespace DeadWave
 			}
 		}
 
-		public bool useRootPosition { get { return _rootPositionRefCount > 0; } }
-		public bool useRootRotation { get { return _rootRotationRefCount > 0; } }
-		public AITargetType targetType { get { return _target.type; } }
-		public Vector3 targetPosition { get { return _target.position; } }
-		public int targetColliderID
+		public bool         useRootPosition     { get { return _rootPositionRefCount > 0; } }
+		public bool         useRootRotation     { get { return _rootRotationRefCount > 0; } }
+		public AITargetType targetType          { get { return _target.type; } }
+		public Vector3      targetPosition      { get { return _target.position; } }
+		public int          targetColliderID
 		{
 			get
 			{
