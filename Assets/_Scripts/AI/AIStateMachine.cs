@@ -615,16 +615,19 @@ namespace DeadWave
             //}
             //else
             {
-                if (_currentState != null)
-                    _currentState.OnAnimatorUpdated();
+                //if (_currentState != null)
+                //    _currentState.OnAnimatorUpdated();
 
                 // prevent force to working at body
-                if( _rigidbody )
+                if (_rigidbody)
                 {
-					_rigidbody.velocity = Vector3.zero;
-					_rigidbody.angularVelocity = Vector3.zero;
-				}
-			}
+                    Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
+                    //v.y = _rigidbody.velocity.y;
+                    _rigidbody.velocity = v;
+                    //_rigidbody.velocity = Vector3.zero;
+                    //_rigidbody.angularVelocity = Vector3.zero;
+                }
+            }
 		}
 
 		// ----------------------------------------------------------

@@ -13,9 +13,7 @@ GameObject:
   - component: {fileID: 8535262329091493302}
   - component: {fileID: 5625833871620736368}
   - component: {fileID: 572514025202773773}
-  - component: {fileID: 2645865340687116896}
-  - component: {fileID: 4865711992851120061}
-  - component: {fileID: 5037020033204619966}
+  - component: {fileID: 4628848483684146327}
   - component: {fileID: 4332636816984803066}
   - component: {fileID: 3209158520749190089}
   - component: {fileID: 4739453222359382540}
@@ -24,6 +22,9 @@ GameObject:
   - component: {fileID: 7588217961689710754}
   - component: {fileID: 4239049762500233612}
   - component: {fileID: 7808917903815176521}
+  - component: {fileID: 2645865340687116896}
+  - component: {fileID: 4865711992851120061}
+  - component: {fileID: 5037020033204619966}
   m_Layer: 21
   m_Name: AIZombieBase
   m_TagString: Untagged
@@ -154,10 +155,10 @@ Rigidbody:
   m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
-  m_UseGravity: 1
-  m_IsKinematic: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &5625833871620736368
 CapsuleCollider:
@@ -169,10 +170,10 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  m_Radius: 0.5
-  m_Height: 1
+  m_Radius: 0.25
+  m_Height: 1.5
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0.18}
 --- !u!95 &572514025202773773
 Animator:
   serializedVersion: 3
@@ -192,7 +193,7 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &2645865340687116896
+--- !u!114 &4628848483684146327
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -201,58 +202,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2690918125800669760}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3cc6b04b2598e47a39580ca297ce5ccc, type: 3}
+  m_Script: {fileID: 11500000, guid: f5d098c5c6f2945aa812f4d783acb6d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_HealthValue:
-    m_Name: 
-    m_Value: 100
-    m_MaxValue: 100
-    m_MinValue: 0
---- !u!114 &4865711992851120061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2690918125800669760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a60b5253b4b9d3840be82f5966ace850, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skinnedMeshes: []
-  findAllChildSkinnedMeshes: 1
-  builders: []
-  combineMeshesOfSameDecalType: 1
-  runThreaded: 1
-  markDynamic: 0
-  updateWhenOffscreen: 0
-  allowOver65kVertices: 0
-  splitVerticeLimit: 65000
-  instantiateMaterial: 0
-  editorDecal: {fileID: 0}
-  totalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
---- !u!114 &5037020033204619966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2690918125800669760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 304d436e89eaf45f695d591f070c6721, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropRate: 1
-  itemTables: 050000000100000002000000
-  rateTables:
-  - 0.65
-  - 0.3
-  - 0.05
+  _ragdollRigid: {fileID: 0}
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 2097152
 --- !u!114 &4332636816984803066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -446,6 +402,67 @@ MonoBehaviour:
   _repathAudioMinDuration: 0.25
   _repathAudioMaxDuration: 5
   _maxDuration: 40
+--- !u!114 &2645865340687116896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690918125800669760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cc6b04b2598e47a39580ca297ce5ccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HealthValue:
+    m_Name: 
+    m_Value: 100
+    m_MaxValue: 100
+    m_MinValue: 0
+--- !u!114 &4865711992851120061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690918125800669760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a60b5253b4b9d3840be82f5966ace850, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skinnedMeshes: []
+  findAllChildSkinnedMeshes: 1
+  builders: []
+  combineMeshesOfSameDecalType: 1
+  runThreaded: 1
+  markDynamic: 0
+  updateWhenOffscreen: 0
+  allowOver65kVertices: 0
+  splitVerticeLimit: 65000
+  instantiateMaterial: 0
+  editorDecal: {fileID: 0}
+  totalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+--- !u!114 &5037020033204619966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690918125800669760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304d436e89eaf45f695d591f070c6721, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropRate: 1
+  itemTables: 050000000100000002000000
+  rateTables:
+  - 0.65
+  - 0.3
+  - 0.05
 --- !u!1 &6805712317120402529
 GameObject:
   m_ObjectHideFlags: 0
