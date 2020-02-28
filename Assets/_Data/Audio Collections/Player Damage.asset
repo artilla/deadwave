@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131678a24b48a449ad376455e36237c, type: 3}
+  m_Name: Player Damage
+  m_EditorClassIdentifier: 
+  _audioGroup: Player
+  _volume: 0.141
+  _spatialBlend: 1
+  _priority: 128
+  _audioClipBanks:
+  - Clips:
+    - {fileID: 8300000, guid: 8a86b4c0e16454af3a9c4feddf387c5e, type: 3}
+    - {fileID: 8300000, guid: ab5805581133045fcabd1d38d06c894e, type: 3}
+    - {fileID: 8300000, guid: 47c286a1796424b87ae849cd24071d60, type: 3}
+    - {fileID: 8300000, guid: 378cf75850e8e4eef898150647a10a0d, type: 3}
+    - {fileID: 8300000, guid: e228009bdf5f8495c80e97cc4aff892e, type: 3}
+    - {fileID: 8300000, guid: 38a9673bcc8d244878105fd30fa17b5b, type: 3}
+    - {fileID: 8300000, guid: 6be72354ae83445aa8a03bdad9aee5b5, type: 3}

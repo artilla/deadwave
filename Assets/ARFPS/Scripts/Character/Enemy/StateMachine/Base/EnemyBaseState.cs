@@ -11,14 +11,14 @@ namespace ARFPS {
         [HideInInspector]
         public CapsuleCollider m_Capsule;
         [HideInInspector]
-        public EnemyHandler handler;
+        public CharacterHandler handler;
 
         private void Awake()
         {
             NPC = transform.gameObject;
             animator = NPC.GetComponent<Animator>();
             //m_Capsule = NPC.GetComponent<CapsuleCollider>();
-            handler = NPC.GetComponent<EnemyHandler>();
+            handler = NPC.GetComponent<CharacterHandler>();
         }
     }
 

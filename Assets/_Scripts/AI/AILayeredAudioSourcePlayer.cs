@@ -11,7 +11,7 @@ namespace DeadWave
 		[SerializeField] int    _bank = 0;
 		[SerializeField] bool   _looping = true;
 		[SerializeField] bool   _stopOnExit = false;
-		[SerializeField] [Range(0.0f, 1.0f)] float _random = 0.3f;
+		[SerializeField] [Range(0.0f, 1.0f)] float _random = 1.0f;
 
 		// Private
 		float _prevLayerWeight = 0.0f;

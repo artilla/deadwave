@@ -64,7 +64,7 @@ namespace DeadWave
 				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
 				if (dispatcher)
 				{
-					dispatcher.Dispatch("TakeDamage", (damage: _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
+					dispatcher.Dispatch("TakeDamage", new object[] { transform, _damageAmount, _doDamageSound && _firstContact, _doPainSound });
 				}
 				_firstContact = false;
 			}
@@ -119,8 +119,9 @@ namespace DeadWave
 				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
                 if( dispatcher )
                 {
-					dispatcher.Dispatch("TakeDamage", (damage : _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
-                }
+					//dispatcher.Dispatch("TakeDamage", (transform, damage : _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
+					dispatcher.Dispatch("TakeDamage", new object[] { transform, _damageAmount, _doDamageSound && _firstContact, _doPainSound });
+				}
 				_firstContact = false;
 			}
 		}

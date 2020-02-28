@@ -27,8 +27,8 @@ namespace DeadWave
 
 		public override void OnEnterState()
 		{
-			//Debug.Log("[AI] OnEnterState " + this.GetType());
-			base.OnEnterState();
+            Debug.Log("[AI] OnEnterState " + this.GetType());
+            base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
 

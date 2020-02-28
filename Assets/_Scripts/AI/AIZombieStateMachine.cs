@@ -195,8 +195,8 @@ namespace DeadWave
         protected override void Awake()
         {
 			base.Awake();
-			_health = GetComponent<Health>();
-			_zombieHandler = GetComponent<ZombieHandler>();
+			_health         = GetComponent<Health>();
+			_zombieHandler  = GetComponent<ZombieHandler>();
         }
 
 		protected override void Start()
@@ -225,10 +225,6 @@ namespace DeadWave
 			UpdateAnimatorDamage();
 		}
 
-		// ---------------------------------------------------------
-		// Name :   StartPlayerTracking
-		// Desc :
-		// ---------------------------------------------------------
 		public virtual void StartPlayerTracking()
 		{
 			// Just make sure we turn player tracking off for 1 second
@@ -243,10 +239,6 @@ namespace DeadWave
 			_playerTrackingTimer = 0;
 		}
 
-		// ---------------------------------------------------------
-		// Name :   isTrackingPlayer
-		// Desc :   
-		// ---------------------------------------------------------
 		public virtual bool isTrackingPlayer
 		{
 			get { return _playerTrackingTimer > 0.0f; }
@@ -428,15 +420,13 @@ namespace DeadWave
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();
-				}
-
-				if ((_upperBodyDamage + _lowerBodyDamage) > 50)
-				{
 					shouldRagdoll = true;
 				}
 
-				//_health.Value = Mathf.Max(_health.Value - damage, 0);
-				//if (_health.Value == 0) shouldRagdoll = true;
+				//if ((_upperBodyDamage + _lowerBodyDamage) > 50)
+				//{
+				//	shouldRagdoll = true;
+				//}
 			}
 
 			if (_boneControlType != AIBoneControlType.Animated || isCrawling || IsLayerActive("Cinematic") || attackerLocPos.z < 0) shouldRagdoll = true;
@@ -563,13 +553,11 @@ namespace DeadWave
 			// Only reanimate if we are in a ragdoll state
 			if (_boneControlType != AIBoneControlType.Ragdoll || _animator == null) yield break;
 
-			// Wait for the desired number of seconds before initiating the reanimation process
 			yield return new WaitForSeconds(2);
-			// Set rigidbodies back to being kinematic
-			foreach (Rigidbody body in _bodyParts)
-			{
-				body.isKinematic = true;
-			}
+			//foreach (Rigidbody body in _bodyParts)
+			//{
+			//	body.isKinematic = true;
+			//}
 
 			// Wait for the desired number of seconds before initiating the reanimation process
 			yield return new WaitForSeconds(_reanimationWaitTime);

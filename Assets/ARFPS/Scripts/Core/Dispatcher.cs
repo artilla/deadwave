@@ -13,18 +13,11 @@ public class Dispatcher : MonoBehaviour
         thisType = this.GetType();
     }
 
-    public void Dispatch(string method, object o = null)
+    public void Dispatch(string method, object[] parameters = null)
     {
-        Debug.Log("[Dispatch] method:" + method + ", o: " + o);
+        Debug.Log("[Dispatch] method:" + method + ", o: " + parameters);
         MethodInfo theMethod = thisType.GetMethod(method);
         Debug.Log("thisType:" + thisType + " / theMethod:" + theMethod);
-        if (o != null)
-        {
-            theMethod.Invoke(this, new object[] { o } );     
-        }
-        else
-        {
-            theMethod.Invoke(this, null );   
-        }
+        theMethod.Invoke(this, parameters);
     }
 }

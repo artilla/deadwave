@@ -274,9 +274,12 @@ namespace ARZombieShooter
         public static void ShowDialog(string title, string desc, UnityAction action = null, float showTime = 2f)
         {
             Debug.Log("[popup] [ShowDialog]");
-            if (instance )
+            if (instance && instance._popupManager)
             {
                 instance._popupManager.ShowDialog(title, desc, action, showTime);
+            } else
+            {
+                action?.Invoke();
             }
         }
         #endregion

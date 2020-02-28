@@ -46,9 +46,9 @@ namespace DeadWave
 				// What is the type of the current visual threat we have stored
 				AITargetType curType = _zombieStateMachine.VisualThreat.type;
 
-				//Debug.Log("[AI] OnTriggerEvent root.tag: " + other.tag);
-				// Is the collider that has entered our sensor a player
-				if (other.CompareTag("Player"))
+                //Debug.Log("[AI] OnTriggerEvent other.tag: " + other.tag + ", name: " + other.name);
+                // Is the collider that has entered our sensor a player
+                if (other.CompareTag("Player"))
 				{
 					// Get distance from the sensor origin to the collider
 					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.position);
@@ -60,11 +60,12 @@ namespace DeadWave
 					{
 						// Is the collider within our view cone and do we have line or sight
 						RaycastHit hitInfo;
-						if (ColliderIsVisible(other, out hitInfo, _playerLayerMask))
+						if (_zombieStateMachine.isTrackingPlayer || ColliderIsVisible(other, out hitInfo, _playerLayerMask))
 						{
-							//Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
-							// Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
-							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
+                            //Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
+                            // Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
+                            _zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
+							_zombieStateMachine.StartPlayerTracking();
 						} else
                         {
 							//Debug.Log("[AI] Failed !!! VisualThreat.Set(AITargetType.Visual_Player)");
@@ -113,6 +114,7 @@ namespace DeadWave
 					// if We can hear it and is it closer then what we previously have stored
 					if (distanceToThreat < _zombieStateMachine.AudioThreat.distance)
 					{
+						//Debug.Log("[AI] AudioThreat.Set(AITargetType.Audio)");
 						// Most dangerous Audio Threat so far
 						_zombieStateMachine.AudioThreat.Set(AITargetType.Audio, other, soundPos, distanceToThreat);
 					}
@@ -163,11 +165,15 @@ namespace DeadWave
 
 			// If thr angle is greater than half our FOV then it is outside the view cone so
 			// return false - no visibility
-			if (angle > _zombieStateMachine.fov * (hitInfo.distance > _zombieStateMachine.sight ? 0.5f : 1.0f) )
-            {
-                //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
-                return false;
+			if (angle > _zombieStateMachine.fov * 0.5f) {
+				return false;
 			}
+				
+			//if (angle > _zombieStateMachine.fov * (hitInfo.distance > _zombieStateMachine.sight ? 0.5f : 1.0f) )
+   //         {
+   //             //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
+   //             return false;
+			//}
 				
 
 			// Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance

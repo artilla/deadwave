@@ -8,21 +8,23 @@ namespace ARFPS
 {
     public abstract class WeaponHandler : MonoBehaviour
     {
-        public ItemID m_WeaponID;
+        public ItemID       m_WeaponID;
 
-        public float force = 500f;
-        public float damage = 50f;
-        public float range = 100f;
+        public float        force = 500f;
+        public float        damage = 50f;
+        public float        range = 100f;
+        public int          soundRadius = 1;
 
-        public EventValue m_Ammo = new EventValue("Ammo", 200);
-        public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
-        public int ClipSize = 20;
+        public EventValue   m_Ammo        = new EventValue("Ammo", 200);
+        public EventValue   m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
+        public int          ClipSize = 20;
 
-        private Dispatcher owner;
+        private Dispatcher  _owner;
+
         public Dispatcher Owner
         {
-            get => owner;
-            set => owner = value;
+            get => _owner;
+            set => _owner = value;
         }
 
         protected abstract void TakeOut();

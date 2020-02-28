@@ -14,40 +14,33 @@ namespace ARFPS
         // Weapons under FPSCamera
         //public GameObject[] FPSWeapons;
         [SerializeField] private AudioClip          m_DeadSound;
+        [SerializeField] private AudioCollection    _damageSounds = null;
         [SerializeField] private AudioCollection    _painSounds         = null;
         [SerializeField] private float              _nextPainSoundTime  = 0.0f;
         [SerializeField] private float              _painSoundOffset    = 0.35f;
         [SerializeField] private float              _tauntRadius        = 10.0f;
         [SerializeField] private GameObject         _meleeZoneTrigger;
+        [SerializeField] private AISoundEmitter     _soundEmitter = null;
+        [SerializeField] private float              _walkRadius = 0.0f;
+        [SerializeField] private float              _bloodRadiusScale = 6.0f;
+        [SerializeField] private CameraBloodEffect  _cameraBloodEffect = null;
+        [SerializeField] private GameObject         _bloodEffect;
+        [SerializeField] int                        _bloodParticlesBurstAmount = 10;
 
-        private ARFPSController     m_FpsController;
-        private PlayerInventory     m_Inventory;
-        private WeaponManager       m_WeaponManager;
-        private AudioSource         m_AudioSource;
-        private Health              m_Health;
+        private ARFPSController                     m_FpsController;
+        private PlayerInventory                     m_Inventory;
+        private WeaponManager                       m_WeaponManager;
+        private AudioSource                         m_AudioSource;
+        private Health                              m_Health;
         // Use this for initialization
-        private KillCam             m_KillCam;
-        private Collider            _collider;
+        private KillCam                             m_KillCam;
+        private Collider                            _collider;
 
-        private LevelManager        _levelManager;
+        private ParticleSystem                      _bloodParticles;
+        private LevelManager                        _levelManager;
 
-        private bool                isDead = false;
-        private float               _changeWeaponTime = 0;
-        private void OnEnable()
-        {
-            MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
-            MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
-            MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
-        }
-
-        private void OnDisable()
-        {
-            MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
-            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
-            MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
-        }
+        private bool                                isDead = false;
+        private float                               _changeWeaponTime = 0;
 
         protected override void Awake()
         {
@@ -71,17 +64,28 @@ namespace ARFPS
         {
             // consumer는 start 에서 
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
-
-            //StartCoroutine(SelectWeapon());
+            GameObject go = Instantiate(_bloodEffect, Vector3.zero, new Quaternion()) as GameObject;
+            _bloodParticles = go.GetComponent<ParticleSystem>();
+            var settings = _bloodParticles.main;
+            settings.playOnAwake = false;
+            // 나머지 초기화는 level 시작 시에(OnLevelChanged) 
         }
 
-        //IEnumerator SelectWeapon()
-        //{
-        //    yield return new WaitForSeconds(1f);
-        //    // inventory update sync?
-        //    // 0가 아니라 primary weapon index로 설정
-        //    m_WeaponManager.SelectAvaiableWeapon();
-        //}
+        private void OnEnable()
+        {
+            MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
+            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
+            MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
+        }
+
+        private void OnDisable()
+        {
+            MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
+            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
+            MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
+        }
 
         // Update is called once per frame
         void Update()
@@ -94,17 +98,19 @@ namespace ARFPS
                 HandleDead();
             }
 
+            // Calculate sound emitter radius
+            if (_soundEmitter != null && Time.frameCount > 50)
+            {
+                float newRadius = Mathf.Max(_walkRadius, (100.0f - m_Health.Value) / _bloodRadiusScale);
+                _soundEmitter.SetRadius(newRadius);
+            }
+
             if (Input.GetButton("Change") && (Time.time - _changeWeaponTime > 0.5f) )
             {
                 m_WeaponManager.SelectNextWeapon();
                 _changeWeaponTime = Time.time;
             }
 
-            if (Input.GetKeyDown("space"))
-            {
-                print("space key was pressed");
-                TakeDamage((10, true, true));
-            }
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 print("Alpah1 was pressed");
@@ -205,24 +211,53 @@ namespace ARFPS
 
         #region Dispatch Methods
 
-        public void TakeDamage((float damage, bool damageSound, bool painSound) o)
+        public void Test()
         {
-            float damage        = o.damage;
-            bool damageSound    = o.damageSound;
-            bool painSound      = o.painSound;
+            this.OnFire(20);
+        }
+
+        public void OnFire(int soundRadius)
+        {
+            Debug.Log("[OnFire] soundRadius: " + soundRadius);
+            // Emit a sound according the weapon propeties
+            _soundEmitter.SetRadius(soundRadius);
+        }
+
+        //public void TakeDamage((Transform trigger, float damage, bool damageSound, bool painSound) o)
+        //{
+        //    Debug.Log("[TakeDamage] o: " + o);
+        //}
+
+        public void TakeDamage(Transform trigger, float damage, bool damageSound, bool painSound)
+        {
             Debug.Log("[TakeDamage] damage: " + damage);
             if (IsAlive())
             {
                 m_Health?.ApplyDeltaDamage(damage);
+                if (_cameraBloodEffect != null)
+                {
+                    _cameraBloodEffect.minBloodAmount = (1.0f - m_Health.Value / 100.0f) * 0.5f;
+                    _cameraBloodEffect.bloodAmount = Mathf.Min(_cameraBloodEffect.minBloodAmount + 0.3f, 1.0f);
+                }
+                if (_bloodParticles)
+                {
+                    _bloodParticles.transform.position = trigger.position;
+                    _bloodParticles.transform.rotation = Camera.main.transform.rotation;
+
+                    var settings = _bloodParticles.main;
+                    settings.simulationSpace = ParticleSystemSimulationSpace.World;
+                    //_bloodParticles.Emit(_bloodParticlesBurstAmount);
+                    _bloodParticles.Play();
+                }
                 // Do Pain / Damage Sounds
                 if (AudioManager.instance)
                 {
-                    //if (doDamage && _damageSounds != null)
-                    //    AudioManager.instance.PlayOneShotSound(_damageSounds.audioGroup,
-                    //                                            _damageSounds.audioClip, transform.position,
-                    //                                            _damageSounds.volume,
-                    //                                            _damageSounds.spatialBlend,
-                    //                                            _damageSounds.priority);
+                    if (damageSound && _damageSounds != null)
+                        AudioManager.instance.PlayOneShotSound(_damageSounds.audioGroup,
+                                                                _damageSounds.audioClip, transform.position,
+                                                                _damageSounds.volume,
+                                                                _damageSounds.spatialBlend,
+                                                                _damageSounds.priority);
 
                     if (painSound && _painSounds != null && _nextPainSoundTime < Time.time)
                     {
@@ -244,27 +279,27 @@ namespace ARFPS
             }
         }
 
-        public void OnPickUp((ItemType itemType, float value, string productId) o)
+        public void OnPickUp(ItemType itemType, float value, string productId)
         {
-            Debug.Log("[OnPickUp] " + o);
-            if ( o.itemType == ItemType.Hp )
+            Debug.Log("[OnPickUp] " + itemType + ", " + value + ", " + productId);
+            if ( itemType == ItemType.Hp )
             {
-                GetHealed(o.value);
-            } else if( o.itemType == ItemType.Gold )
+                GetHealed(value);
+            } else if( itemType == ItemType.Gold )
             {
-                m_Inventory.AddFunds(o.value);
+                m_Inventory.AddFunds(value);
             }
-            else if (o.itemType == ItemType.RandomBullets)
+            else if (itemType == ItemType.RandomBullets)
             {
-                m_Inventory.SetAmmo(o.productId, o.value);
+                m_Inventory.SetAmmo(productId, value);
             }
         }
 
         // ZombileHandler/Dispatch("OnEnemyKilled")
-        public void OnEnemyKilled((int type, int score) o)
+        public void OnEnemyKilled(int type, int score)
         {
-            Debug.Log("[OnEnemyKilled] " + o + ", levelManager: " + _levelManager);
-            _levelManager?.HandlePlayerScore(o.score);
+            Debug.Log("[OnEnemyKilled] " + type + " " +  score + ", levelManager: " + _levelManager);
+            _levelManager?.HandlePlayerScore(score);
         }
 
         #endregion

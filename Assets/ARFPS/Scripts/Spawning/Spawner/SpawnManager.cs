@@ -213,13 +213,6 @@ namespace ARFPS
             } 
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-
-        }
-
         public void OnLevelChanged(IMessage rMessage)
         {
             string cmd = (string)rMessage.Data;

@@ -10,10 +10,10 @@ namespace ARFPS {
 
     public class ZombieHandler : EnemyHandler
     {
-        public GameObject   deadEffect;
-        public GameObject   headshotEffect;
-        public AudioClip    headshotClip;
-        public int          headshotScore = 5;
+        public GameObject           deadEffect;
+        public GameObject           headshotEffect;
+        public AudioClip            headshotClip;
+        public int                  headshotScore = 5;
         
         public SkinnedDecal[]       skinnedDecal;
         private SkinnedDecalSystem  _sds;
@@ -24,8 +24,8 @@ namespace ARFPS {
         [Header("How much force is given to the target")]
         public float forceAmount    = 0f;
 
-        private AIStateMachine _stateMachine;
-        private DismemberManager _dismanager;
+        private AIStateMachine      _stateMachine;
+        private DismemberManager    _dismanager;
         //public ExploderObject exploder = null;
 
         #region Monobehavior
@@ -47,31 +47,31 @@ namespace ARFPS {
         #endregion
 
         #region Dispatcher Methods
-        public override void OnHit((Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
+        public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            Debug.Log("[hit] [OnHit] damage: " + o.damage + ", tag:" + o.hit.transform.tag + ", " + o.hit.collider.tag + ", health: " + _health.Value);
+            Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
             if ( IsDead() ) { 
                 return;
             }
 
-            if (o.hit.rigidbody.CompareTag("Head")) {
-                HandleHeadShot(o.hit, o.origin, o.direction);
+            if (hit.rigidbody.CompareTag("Head")) {
+                HandleHeadShot(hit, origin, direction);
             } else {
-                HitEffect(o.hit, o.origin, o.rot, o.direction);
+                HitEffect(hit, origin, rot, direction);
             }
 
             if (_stateMachine) {
-                _stateMachine.TakeDamage(o.hit.point, o.force, (int)o.damage, o.hit.rigidbody,  this);
+                _stateMachine.TakeDamage(hit.point, force, (int)damage, hit.rigidbody,  this);
             } else {
-                _health.ApplyDamage(o.damage);
+                _health.ApplyDamage(damage);
             }
 
-            if (!_health.IsAlive && state != States.dead)
+            if (!_health.IsAlive)
             {
                 Debug.Log("SetTrigger/Dead");
-                o.dispatcher?.Dispatch("OnEnemyKilled", (object)(this.type, this.score + this.headshotScore));
+                dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
                 HandleDead();
-                PlaySFX(state);
+                PlaySFX(States.dead);
                 StartCoroutine(ExplodeObject(gameObject));
             }
         }
@@ -114,12 +114,10 @@ namespace ARFPS {
             }
         }
 
-        private float lastHitAnimationTime = 0f;
-        private float HitAnimationTimeGap = 0.5f;
         // 3가지 효과:  Blood Splitter / Decal / Dismembering 
         protected override void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
             Debug.Log("hit.transform.tag: " + hit.transform.tag);
-            //PlaySFX(States.hit);
+            //PlaySFX(States.hit); // Hit sound는 animator에서 처리 
             BloodEffect(hit, origin, rot, direction);
             GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
             if (limbScript)
@@ -168,11 +166,6 @@ namespace ARFPS {
             }
         }
 
-        public override void Initialize()
-        {
-
-        }
-
         IEnumerator ExplodeObject(GameObject go)
         {
             yield return new WaitForSeconds(1);
@@ -180,28 +173,6 @@ namespace ARFPS {
             //{
             //    ExploderSingleton.ExploderInstance.ExplodeObject(go);
             //}
-        }
-
-        IEnumerator PlaySoundRandomly()
-        {
-            bool canPlay = true;
-            while (canPlay && _health.IsAlive)
-            {
-                yield return new WaitForSeconds(Random.Range(5f, 10f));
-                Debug.Log("PlaySoundRandomly: !!!!! " + _health.IsAlive);
-                if (gameObject != null && gameObject.activeSelf && _health.IsAlive)
-                {
-                    if (!_audioSource.isPlaying && !_animator.GetCurrentAnimatorStateInfo(0).IsName("attack"))
-                    {
-                        PlaySFX(States.walk);
-                    }
-                }
-                else
-                {
-                    canPlay = false;
-                }
-
-            }
         }
     }
 

@@ -17,7 +17,7 @@ namespace DeadWave
 		// Default Handlers
 		public override void OnEnterState()
 		{
-			// Debug.Log("Entering Attack");
+			Debug.Log("[AI] OnEnterState " + this.GetType());
 
 			base.OnEnterState();
 			if (_zombieStateMachine == null)

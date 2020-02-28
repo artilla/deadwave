@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using System;
 
 namespace DeadWave
 {
@@ -49,7 +50,7 @@ namespace DeadWave
 				_riseLayerIndex = _zombieStateMachine.animator.GetLayerIndex("Cinematic");
 
 			if ( _riseType == RiseType.None ) {
-				_riseType = (RiseType)Random.Range(1, 6);
+				_riseType = (RiseType)UnityEngine.Random.Range(1, Enum.GetNames(typeof(RiseType)).Length);
 
 			}
 			//Debug.Log("[ai] _riseType: " + _riseType);
@@ -77,11 +78,6 @@ namespace DeadWave
 
 		public override AIStateType OnUpdate()
 		{
-   //         if(_zombieStateMachine.animator.GetCurrentAnimatorStateInfo(_riseLayerIndex).normalizedTime > 0f)
-   //         {
-			//	_riseType = RiseType.None;
-			//	_zombieStateMachine.animator.SetInteger(_riseHash, (int)_riseType);
-			//} else
             if (_zombieStateMachine.animator.GetCurrentAnimatorStateInfo(_riseLayerIndex).normalizedTime >= 0.99f)
             {
 				return AIStateType.Idle;

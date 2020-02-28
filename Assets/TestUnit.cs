@@ -8,7 +8,8 @@ using ARZombieShooter;
 
 public class TestUnit : MonoBehaviour
 {
-    public 
+    public PlayerHandler _playerHandler;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,7 +25,12 @@ public class TestUnit : MonoBehaviour
             //TakeDamage(10);
             //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
 
-            Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
+            //Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
+
+            if( _playerHandler )
+            {           
+                _playerHandler.Test();
+            }            
         }
 
         // for test

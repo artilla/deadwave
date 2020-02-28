@@ -85,8 +85,8 @@ namespace ARFPS
                     Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
-                        (shooter, damge: damage, force: _force, hit, pos: transform.position, rot: transform.rotation,
-                            dir: ray.direction));
+                        new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,
+                            ray.direction });
                 } else
                 {
                     if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(500 * fwrd, hit.point);
@@ -184,8 +184,8 @@ namespace ARFPS
                     Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
-                        (shooter, damge: damage, force: _force, hit,  pos: transform.position, rot: transform.rotation,
-                            dir: ray.direction));
+                        new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,
+                            ray.direction });
                 }
                 else
                 {

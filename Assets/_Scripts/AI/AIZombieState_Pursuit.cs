@@ -39,9 +39,9 @@ namespace DeadWave
 			_zombieStateMachine.attackType = 0;
 
 			// Zombies will only pursue for so long before breaking off
+			_speed = 2.5f;// Random.Range(1f, 3f);
 			_timer = 0.0f;
 			_repathTimer = 0.0f;
-
 
 			// Set path
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);

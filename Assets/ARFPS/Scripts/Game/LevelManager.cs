@@ -45,7 +45,6 @@ namespace ARFPS
         
         public int              NumberOfEnemies { get; protected set; }
 
-        private DayAndNightControl _timeController;
         public DayAndNightControl TimeController {
             get { return _timeController; }
         }
@@ -62,11 +61,13 @@ namespace ARFPS
             get { return _levelKilled; }
         }
 
+        private DayAndNightControl _timeController;
         private float   _levelTime;
         private int     _levelScore;
         private int     _levelKilled;
         private float   startTime;
         private float   endTime;
+        private bool    _quickStart = true;
         
         IAgentManager agentManager;
 
@@ -109,16 +110,14 @@ namespace ARFPS
             agentManager.OnDestroyed += DecrementNumberOfEnemies;
 
             // set dynamic spawn data
-            spawnManager.GenerateSpawnData(_gameManager.currentLevel, _gameManager.GameConfig.enemies);
-            spawnManager.InstantiateSpawnSystem();
+            if(spawnManager)
+            {
+                spawnManager.GenerateSpawnData(_gameManager.currentLevel, _gameManager.GameConfig.enemies);
+                spawnManager.InstantiateSpawnSystem();
+            }
+
 
             StartLevel();
-
-            //if (spawnManager != null)
-            //{
-            //    spawnManager.StartSpawn();
-
-            //}
         }
 
         protected override void OnDestroy()
@@ -165,7 +164,9 @@ namespace ARFPS
         /// </summary>
         public void StartLevel()
         {
-            _timeController.currentDay = _gameManager.currentLevel;
+            if(_timeController) {
+                _timeController.currentDay = _gameManager.currentLevel;
+            }
             //KillAllEnemy()
             foreach (Agent agent in _agents) {
                 agent.KillSelf();
@@ -180,15 +181,23 @@ namespace ARFPS
         void HandleLevelStart()
         {
             Debug.Log("[Level] [HandleLevelStart]");
-            string title = "Day " + _gameManager.currentLevel;
-            string desc = "Zombie is comming";
-            GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
+            if( !_quickStart)
+            {
+                string title = "Day " + _gameManager.currentLevel;
+                string desc = "Zombie is comming";
+                GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
+            } else
+            {
+                RoutineLevelStart();
+            }
         }
 
         void RoutineLevelStart()
         {
             Debug.Log("[Level] [RoutineLevelStart]");
-            _timeController.start = true;
+            if( _timeController ) {
+                _timeController.start = true;
+            }
             this.startTime = Time.time;
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", "Start", 0);
         }

@@ -305,6 +305,10 @@ namespace ARFPS
                 StartCoroutine(flashthemuzzle());
                 // weaponfirer.currentmuzzle = muzzle;
                 weaponfirer.fire(this.Owner);
+                if (this.Owner)
+                {
+                    Owner.Dispatch("OnFire", new object[] { soundRadius });
+                }
 
                 fireAudioSource.clip = fireSound;
                 fireAudioSource.pitch = 0.9f + 0.1f * Random.value;

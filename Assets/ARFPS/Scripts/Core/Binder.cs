@@ -35,18 +35,19 @@ public class Binder<T> where T : new()
     public static void Unbind()
     {
         //Debug.Log("Unbind typeof: " + typeof(T));
-        Value value = dic[typeof(T)];
-        //Debug.Log("Unbind value: " + value.obj + ", ref: " + value.reference );
-        if( value != null )
+        Value value;
+        if ( dic.TryGetValue(typeof(T), out value))
         {
-            if( value.reference > 1 )
+            if (value.reference > 1)
             {
                 value.reference--;
-            } else
+            }
+            else
             {
                 //Debug.Log("Bind remove: " + typeof(T));
                 dic.Remove(typeof(T));
             }
         }
+        //Debug.Log("Unbind value: " + value.obj + ", ref: " + value.reference );
     }
 }

@@ -10,7 +10,7 @@ namespace DeadWave
 
 		// Private
 		float _idleTime = 0.0f;
-		float _timer = 0.0f;
+		float _timer    = 0.0f;
 
 		// ------------------------------------------------------------------
 		// Name	:	GetStateType
@@ -35,8 +35,8 @@ namespace DeadWave
 				return;
 
 			// Set Idle Time
-			_idleTime = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
-			_timer = 0.0f;
+			_idleTime   = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
+			_timer      = 0.0f;
 
 			// Configure State Machine
 			_zombieStateMachine.NavAgentControl(true, false);

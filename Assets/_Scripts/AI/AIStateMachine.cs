@@ -24,12 +24,12 @@ namespace DeadWave
 	// Desc		:	Describes a potential target to the AI System
 	// ----------------------------------------------------------------------
 	[System.Serializable]
-	public struct AITarget
+	public class AITarget
 	{
 		private AITargetType _type;         // The type of target
 		private Collider    _collider;     // The collider
 		private Vector3     _position;      // Current position in the world
-		private float       _distance;        // Distance from player
+		private float       _distance = Mathf.Infinity;        // Distance from player
 		private float       _time;            // Time the target was last ping'd
 
 		public AITargetType type        { get { return _type; } }
@@ -257,10 +257,6 @@ namespace DeadWave
 			}
 		}
 
-		// -----------------------------------------------------------------
-		// Name	:	Start
-		// Desc	:	Called by Unity prior to first update to setup the object
-		// -----------------------------------------------------------------
 		protected virtual void Start()
 		{
 			// Set the sensor trigger's parent to this state machine
@@ -272,7 +268,6 @@ namespace DeadWave
 					script.parentStateMachine = this;
 				}
 			}
-
 
 			// Fetch all states on this game object
 			AIState[] states = GetComponents<AIState>();
@@ -411,6 +406,7 @@ namespace DeadWave
 		// -------------------------------------------------------------------
 		public void SetTarget(AITargetType t, Collider c, Vector3 p, float d)
 		{
+			Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
 			// Set the target info
 			_target.Set(t, c, p, d);
 
@@ -432,6 +428,7 @@ namespace DeadWave
 		// --------------------------------------------------------------------
 		public void SetTarget(AITargetType t, Collider c, Vector3 p, float d, float s)
 		{
+			Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
 			// Set the target Data
 			_target.Set(t, c, p, d);
 
@@ -451,6 +448,7 @@ namespace DeadWave
 		// -------------------------------------------------------------------
 		public void SetTarget(AITarget t)
 		{
+			//Debug.Log("[AI] SetTarget type: " + t);
 			// Assign the new target
 			_target = t;
 
@@ -486,19 +484,21 @@ namespace DeadWave
 		// --------------------------------------------------------------------
 		protected virtual void FixedUpdate()
 		{
+			Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
 			VisualThreat.Clear();
 			AudioThreat.Clear();
 
 			if (_target.type != AITargetType.None)
 			{
 				_target.distance = Vector3.Distance(_transform.position, _target.position);
+				Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
 			}
-
-            // todo: review
-            if( _target.distance < 0.2f )
+			// todo: review
+			if ( _target.distance < 1.0f )
             {
 				_isTargetReached = true;
-            } else
+				Debug.Log("[AI] FixedUpdate _isTargetReached: " + _isTargetReached);
+			} else
             {
 				_isTargetReached = false;
 			}
@@ -549,6 +549,7 @@ namespace DeadWave
 		{
 			if (_targetTrigger == null || other != _targetTrigger) return;
 
+			Debug.Log("[AI] OnTriggerEnter _isTargetReached: " + _isTargetReached);
 			_isTargetReached = true;
 
 			// Notify Child State
@@ -619,7 +620,7 @@ namespace DeadWave
                 //    _currentState.OnAnimatorUpdated();
 
                 // prevent force to working at body
-                if (_rigidbody)
+                if (_rigidbody && Time.deltaTime > Mathf.Epsilon)
                 {
                     Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
                     //v.y = _rigidbody.velocity.y;

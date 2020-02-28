@@ -17,10 +17,6 @@ namespace ARFPS {
         public int score;
         public int demage; // demage to Opponent
 
-        public Agent()
-        {
-        }
-
         protected override void Awake()
         {
             base.Awake();

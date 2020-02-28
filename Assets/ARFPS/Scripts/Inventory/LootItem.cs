@@ -88,15 +88,12 @@ public class LootItem : Dispatcher
 
     }
 
-    public void OnHit((Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) o)
+    public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
     {
-        Debug.Log("[OnHit] dispatcher: " + o);
-        if (o.dispatcher.transform.root.CompareTag("Player"))
+        Debug.Log("[OnHit] dispatcher: " +  dispatcher);
+        if (dispatcher.transform.root.CompareTag("Player"))
         {
-            o.dispatcher.Dispatch("OnPickUp", (object)(itemType, itemValue, productId));
-            //shooter.OnDamage();
-            //Player player = GameApp.GetInstance().GetGameScene().GetPlayer();
-            //player.OnPickUp(itemType);           
+            dispatcher.Dispatch("OnPickUp", new object[] { itemType, itemValue, productId });     
             DamangePopupManager.instance.DisplayDamagePopup("+" + (int)itemValue, transform.gameObject.transform, Color.red);
             Destroy(gameObject);
         }

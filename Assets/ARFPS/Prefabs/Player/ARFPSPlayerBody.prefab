@@ -231,6 +231,26 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6759784863688276392}
   m_Enabled: 1
+--- !u!114 &1204349345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6993738423875831357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e75b13435c8b7874988d189b71d5d751, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bloodTexture: {fileID: 2800000, guid: d03cdcafb98214063abee26672eb4c9c, type: 3}
+  _bloodNormalMap: {fileID: 2800000, guid: 7d7a72197e1ec4b0b874e7a1fd399fd6, type: 3}
+  _bloodAmount: 0
+  _minBloodAmount: 0
+  _distortion: 0.21
+  _autoFade: 1
+  _fadeSpeed: 0.1
+  _shader: {fileID: 4800000, guid: e4331cd19de664a549077540d58c8b92, type: 3}
 --- !u!136 &5367307365075092371
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -695,11 +715,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 14687287
+      value: 14687543
       objectReference: {fileID: 0}
     - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 893913769, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -733,7 +753,7 @@ PrefabInstance:
     - target: {fileID: 7299458706789873727, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7299458706789873728, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
@@ -787,6 +807,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 96884dab93a9242ac82b5143d25bb1e1,
         type: 2}
+    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: _damageSounds
+      value: 
+      objectReference: {fileID: 11400000, guid: 79b083f59082d40d69f936166156df4d,
+        type: 2}
+    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: _bloodEffect
+      value: 
+      objectReference: {fileID: 1826278854335632, guid: 013f40a2f9e6c294ebfb06cbf7780362,
+        type: 3}
+    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: _cameraBloodEffect
+      value: 
+      objectReference: {fileID: 1204349345}
     - target: {fileID: 7299458708253425188, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: Weapons.Array.data[4]
@@ -930,15 +967,15 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &306846274855682054 stripped
+--- !u!4 &306846274450569311 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 7299458708272729246, guid: 997d0112f15d84662b52858e6d7ccc0f,
+  m_CorrespondingSourceObject: {fileID: 7299458708404286663, guid: 997d0112f15d84662b52858e6d7ccc0f,
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &306846275790359151 stripped
+--- !u!4 &306846274855682054 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 7299458707068569335, guid: 997d0112f15d84662b52858e6d7ccc0f,
+  m_CorrespondingSourceObject: {fileID: 7299458708272729246, guid: 997d0112f15d84662b52858e6d7ccc0f,
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
@@ -996,6 +1033,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6993738423875831357 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 893913765, guid: 997d0112f15d84662b52858e6d7ccc0f,
+    type: 3}
+  m_PrefabInstance: {fileID: 6993738424600923288}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &306846275538744646 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7299458707286784478, guid: 997d0112f15d84662b52858e6d7ccc0f,
@@ -1014,9 +1057,9 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &306846274450569311 stripped
+--- !u!4 &306846275790359151 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 7299458708404286663, guid: 997d0112f15d84662b52858e6d7ccc0f,
+  m_CorrespondingSourceObject: {fileID: 7299458707068569335, guid: 997d0112f15d84662b52858e6d7ccc0f,
     type: 3}
   m_PrefabInstance: {fileID: 6993738424600923288}
   m_PrefabAsset: {fileID: 0}
