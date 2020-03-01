@@ -15,9 +15,9 @@ public class Dispatcher : MonoBehaviour
 
     public void Dispatch(string method, object[] parameters = null)
     {
-        Debug.Log("[Dispatch] method:" + method + ", o: " + parameters);
+        //Debug.Log("[Dispatch] method:" + method + ", o: " + parameters);
         MethodInfo theMethod = thisType.GetMethod(method);
-        Debug.Log("thisType:" + thisType + " / theMethod:" + theMethod);
+        //Debug.Log("thisType:" + thisType + " / theMethod:" + theMethod);
         theMethod.Invoke(this, parameters);
     }
 }

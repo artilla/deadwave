@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.ARFoundation;
 
 namespace ARFPS {
 
@@ -16,6 +17,7 @@ namespace ARFPS {
         public int type;
         public int score;
         public int demage; // demage to Opponent
+        public ARAnchor anchor;
 
         protected override void Awake()
         {

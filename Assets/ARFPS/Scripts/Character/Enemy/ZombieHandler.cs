@@ -31,7 +31,7 @@ namespace ARFPS {
         #region Monobehavior
         protected override void Awake()
         {
-            Debug.Log("[ZombieHandler] Awake");
+            //Debug.Log("[ZombieHandler] Awake");
             base.Awake();
             _stateMachine   = GetComponent<AIStateMachine>();
             _sds            = GetComponent<SkinnedDecalSystem>();
@@ -41,7 +41,7 @@ namespace ARFPS {
         // Use this for initialization
         protected override void Start()
         {
-            Debug.Log("[ZombieHandler] Start");
+            //Debug.Log("[ZombieHandler] Start");
             base.Start();
         }
         #endregion
@@ -49,7 +49,7 @@ namespace ARFPS {
         #region Dispatcher Methods
         public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
+            //Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
             if ( IsDead() ) { 
                 return;
             }
@@ -68,7 +68,7 @@ namespace ARFPS {
 
             if (!_health.IsAlive)
             {
-                Debug.Log("SetTrigger/Dead");
+                //Debug.Log("SetTrigger/Dead");
                 dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
                 HandleDead();
                 PlaySFX(States.dead);
@@ -77,6 +77,12 @@ namespace ARFPS {
         }
         #endregion
 
+        public override void Initialize()
+        {
+            base.Initialize();
+            _stateMachine.Reset(AIStateType.Idle);
+
+        }
         public void HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
         {
             if (headshotClip != null)
@@ -106,9 +112,9 @@ namespace ARFPS {
                 Destroy(effect, 0.5f);
             }
 
-            Debug.Log("_sds: " + _sds);
             if (_sds)
             {
+                Debug.Log("_sds: " + _sds);
                 _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
                 //Debug.Log("hit: " + hit.transform.tag);
             }
@@ -116,7 +122,7 @@ namespace ARFPS {
 
         // 3가지 효과:  Blood Splitter / Decal / Dismembering 
         protected override void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
-            Debug.Log("hit.transform.tag: " + hit.transform.tag);
+            //Debug.Log("hit.transform.tag: " + hit.transform.tag);
             //PlaySFX(States.hit); // Hit sound는 animator에서 처리 
             BloodEffect(hit, origin, rot, direction);
             GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
@@ -127,7 +133,7 @@ namespace ARFPS {
         }
 
         protected override void BloodEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
-            Debug.Log("[BloodEffect] hit.transform.tag: " + hit.transform.tag);
+            //Debug.Log("[BloodEffect] hit.transform.tag: " + hit.transform.tag);
             GameObject prefab = null;
             if(hit.transform.tag.ToLower().Contains("arm"))
             {
@@ -156,10 +162,9 @@ namespace ARFPS {
                 }
                 Destroy(effect, 1.0f);
 
-
-                Debug.Log("_sds: " + _sds);
                 if (_sds)
                 {
+                    Debug.Log("_sds: " + _sds);
                     _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
                     //Debug.Log("hit: " + hit.transform.tag);
                 }

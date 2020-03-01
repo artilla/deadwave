@@ -25,7 +25,7 @@ GameObject:
   - component: {fileID: 5006151529855398195}
   - component: {fileID: 7588217961689710754}
   - component: {fileID: 7808917903815176521}
-  - component: {fileID: 1177419445}
+  - component: {fileID: 6386622851997520637}
   m_Layer: 12
   m_Name: AIZombieBase
   m_TagString: Untagged
@@ -177,7 +177,7 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   m_Radius: 0.25
-  m_Height: 1.5
+  m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0.18}
 --- !u!95 &572514025202773773
@@ -388,6 +388,7 @@ MonoBehaviour:
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
+  _speed: 0
 --- !u!114 &4239049762500233612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -428,7 +429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxDuration: 10
   _waypointAngleThreshold: 90
-  _threatAngleThreshold: 10
+  _threatAngleThreshold: 90
   _directionChangeTime: 1.5
   _slerpSpeed: 45
 --- !u!114 &7588217961689710754
@@ -466,7 +467,7 @@ MonoBehaviour:
   _repathAudioMinDuration: 0.25
   _repathAudioMaxDuration: 5
   _maxDuration: 40
---- !u!114 &1177419445
+--- !u!114 &6386622851997520637
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -475,16 +476,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2690918125800669760}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7857a346b86a4e4ea2b03e8db88b9b6, type: 3}
+  m_Script: {fileID: 11500000, guid: a153b55b9b7192545acca8b12a773099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canFly: 0
-  stayGrounded: 0
-  groundFollowDistance: 0.1
-  groundCheckMask:
-    serializedVersion: 2
-    m_Bits: 1
-  slopeLimit: 80
+  _turnOnSpotThreshold: 80
+  _slerpSpeed: 5
+  _speed: 1
+  _randomHeadLookChance: 0
+  _randomLookTargeter: {fileID: 0}
 --- !u!1 &5689248681145799687
 GameObject:
   m_ObjectHideFlags: 0
@@ -4040,7 +4039,7 @@ GameObject:
   - component: {fileID: 5168810782256688311}
   m_Layer: 10
   m_Name: Sensor
-  m_TagString: Untagged
+  m_TagString: AI Sensor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

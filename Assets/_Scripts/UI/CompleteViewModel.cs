@@ -5,13 +5,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using Core;
 using ARFPS;
+using TMPro;
 
 public class CompleteViewModel : ViewModel
 {
+    public TextMeshProUGUI  Title;
     public Text             score;
     public Text             time;
     public Text             killed;
-    public Text             Title;
     public GameObject       ButtonContinue;
     public GameObject       ButtonNext;
 

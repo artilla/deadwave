@@ -13,7 +13,7 @@ namespace ARFPS
     {
         [SerializeField] private int    space;
         [SerializeField] private ItemID defaultWeapon;
-        [SerializeField] List<ItemID>   compartments = new List<ItemID>();
+        [SerializeField] List<ItemInfo>   compartments = new List<ItemInfo>();
         public List<ItemID>             Ammos = new List<ItemID>();
         public List<ItemID>             Weapons = new List<ItemID>(); // equipped weapon
 
@@ -26,7 +26,7 @@ namespace ARFPS
         private WeaponManager           weaponManager;
 
         public bool         IsSelect { get; internal set; }
-        public List<ItemID> Compartments
+        public List<ItemInfo> Compartments
         {
             get { return compartments; }
         }
@@ -114,7 +114,7 @@ namespace ARFPS
                 if (ammoID)
                 {
                     // 기존 inventory에 있는지 체크
-                    var temp = compartments.Find(t => t.Id == item.Item1);
+                    var temp = Ammos.Find(t => t.Id == item.Item1);
                     Debug.Log("[IAP] ready in compartments : " + temp);
                     if (temp == null)
                     {
@@ -171,7 +171,7 @@ namespace ARFPS
         {
             if( defaultWeapon )
             {
-                ItemID item = compartments.Find(t => t.Id.Equals(defaultWeapon.Id));
+                ItemID item = Weapons.Find(t => t.Id.Equals(defaultWeapon.Id));
                 if( !item )
                 {
                     compartments.Add(defaultWeapon);
@@ -296,7 +296,7 @@ namespace ARFPS
             Debug.Log("[Inventory] Load");
             try
             {
-                compartments = ES3.Load<List<ItemID>>("PlayerInventory");
+                compartments = ES3.Load<List<ItemInfo>>("PlayerInventory");
                 // Master DB
                 List<ItemID> weaponsInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Weapon);
                 List<ItemID> ammosInDB = _gameManager.GameConfig.GetItemsByType(ItemType.Ammo);

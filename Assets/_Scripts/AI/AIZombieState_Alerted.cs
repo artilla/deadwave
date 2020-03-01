@@ -39,13 +39,14 @@ namespace DeadWave
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
 
-			_timer = _maxDuration;
+			_timer = 5f; // _maxDuration;
 			_directionChangeTimer = 0.0f;
 			_screamChance = _zombieStateMachine.screamChance - Random.value;
 		}
 
 		public override AIStateType OnUpdate()
 		{
+			float angle;
 			// Reduce Timer
 			_timer -= Time.deltaTime;
 			_directionChangeTimer += Time.deltaTime;
@@ -53,11 +54,9 @@ namespace DeadWave
 			// If we have timed out searching for a target then transition set a new target along the waypoint route
 			if (_timer <= 0.0f)
 			{
-                if(_zombieStateMachine.navAgent)
-                {
-					_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
-					_zombieStateMachine.navAgent.isStopped = false;
-				}
+				//_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetRandomWaypointPosition(false));
+				_zombieStateMachine.navAgent.isStopped = false;
 				_timer = _maxDuration;
 			}
 
@@ -65,8 +64,10 @@ namespace DeadWave
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
-
-				if (_screamChance > 0.0f && Time.time > _nextScream)
+				angle = Vector3.Angle(_zombieStateMachine.transform.forward,
+					_zombieStateMachine.targetPosition - _zombieStateMachine.transform.position);
+				Debug.Log("[AI] angle: " + angle);
+				if (_screamChance > 0.0f && Time.time > _nextScream &&  angle < _waypointAngleThreshold)
 				{
 					if (_zombieStateMachine.Scream())
 					{
@@ -75,7 +76,6 @@ namespace DeadWave
 						return AIStateType.Alerted;
 					}
 				}
-
 				return AIStateType.Pursuit;
 			}
 
@@ -98,8 +98,6 @@ namespace DeadWave
 				_zombieStateMachine.SetTarget(_stateMachine.VisualThreat);
 				return AIStateType.Pursuit;
 			}
-
-			float angle;
 
 			if ((_zombieStateMachine.targetType == AITargetType.Audio || _zombieStateMachine.targetType == AITargetType.Visual_Light) && !_zombieStateMachine.isTargetReached)
 			{
@@ -150,8 +148,9 @@ namespace DeadWave
 			}
 
 
-			if (!_zombieStateMachine.useRootRotation) _zombieStateMachine.transform.Rotate(new Vector3(0.0f, _slerpSpeed * _zombieStateMachine.seeking * Time.deltaTime, 0.0f));
-
+			if (!_zombieStateMachine.useRootRotation) {
+                _zombieStateMachine.transform.Rotate(new Vector3(0.0f, _slerpSpeed * _zombieStateMachine.seeking * Time.deltaTime, 0.0f));
+			} 
 			return AIStateType.Alerted;
 		}
 	}

@@ -1,22 +1,31 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityMovementAI;
 
 public class CustomNavAgent : MonoBehaviour
 {
+    [Header("Nav Agent Settings")]
     public bool updatePosition;
     public bool updateRotation;
-    
-    internal Vector3 steeringTarget;
-    internal Vector3 desiredVelocity;
 
-    internal float baseOffset;
-    internal Vector3 velocity;
+    /// <summary>
+    ///  Nav Agent
+    /// </summary>
+    public float inteligence { get; internal set; }
 
-    private Vector3 _destination;
-    private bool _isStopped;
+    internal Vector3    steeringTarget;
+    internal Vector3    _desiredVelocity;
+
+    internal float      baseOffset;
+    internal Vector3    velocity;
+
+    private Vector3     _destination;
+    private bool        _isStopped = true;
+    private GameManager _gameManager;
 
     public bool hasPath
     {
@@ -38,7 +47,7 @@ public class CustomNavAgent : MonoBehaviour
     {
         get
         {
-            return false;
+            return _isStopped;
         }
 
         set
@@ -55,6 +64,14 @@ public class CustomNavAgent : MonoBehaviour
         }
     }
 
+    public Vector3 desiredVelocity
+    {
+        get
+        {
+            return Vector3.zero; // GetSteering();
+        }
+    }
+
     public NavMeshPathStatus pathStatus
     {
         get
@@ -67,21 +84,24 @@ public class CustomNavAgent : MonoBehaviour
         }
     }
 
-    // Start is called before the first frame update
+    public void SetDestination(Vector3 position)
+    {
+        //Debug.Log("[ai] SetDestination: " + position);
+        _destination = position;
+    }
+
     void Start()
     {
-        
+        _gameManager = Store.Get<GameManager>(Store.GameManager);
     }
 
-    // Update is called once per frame
-    void Update()
+    public Vector3 GetRandomWaypointPosition()
     {
-        
-    }
-
-    internal void SetDestination(Vector3 position)
-    {
-        Debug.Log("[SetDestination]");
-        _destination = position;
+        float radius = 4 + 2*(1-inteligence);
+        Vector2 randPos = UnityEngine.Random.insideUnitCircle * radius;
+        Vector3 p = _gameManager.Player.transform.position + _gameManager.Player.transform.forward * (radius/2.0f);
+        Vector3 position = p + new Vector3(randPos.x, 0, randPos.y);
+        //Debug.Log("[ai] GetRandomWaypointPosition: " + position);
+        return position;
     }
 }

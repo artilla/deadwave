@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
   m_Name: AmmoShotgun
   m_EditorClassIdentifier: 
-  id: ammo_shotgun2
+  id: ammo_shotgun
   type: 7
-  usage: 0
+  usage: 48
   refId: shotgun2
   displayName: Ammo
   description: Ammo
   space: 1
   image: {fileID: 0}
-  model: {fileID: 100000, guid: 5a0782bd3f594d5419e6a9ef7f184ce8, type: 3}
+  model: {fileID: 3547085267432811787, guid: dc47ba2748fd0421ca6b3c3a5c2c0beb, type: 3}

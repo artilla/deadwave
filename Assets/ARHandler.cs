@@ -45,8 +45,22 @@ public class ARHandler : TrackedPoseDriver
     {
         if (Store.Get<bool>("IsAR"))
         {
-            m_Camera.transform.localRotation = newRotation;
-            transform.root.localPosition = newPosition;
+            if ((trackingType  == TrackingType.RotationAndPosition ||
+                    trackingType == TrackingType.RotationOnly) &&
+                    (poseFlags & PoseDataFlags.Rotation) > 0)
+            {
+                transform.localRotation = newRotation;
+
+            }
+
+            if ((trackingType == TrackingType.RotationAndPosition ||
+                    trackingType == TrackingType.PositionOnly) &&
+                    (poseFlags & PoseDataFlags.Position) > 0)
+            {
+                //transform.localPosition = newPosition;
+            }
+            //m_Camera.transform.localRotation = newRotation;
+            //transform.root.localPosition = newPosition;
         }
     }
 

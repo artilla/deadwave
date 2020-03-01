@@ -26,7 +26,7 @@ namespace ARFPS
             public SpawnManager.SpawnerType type;
             public List<SpawnField>         spawnFields;
             public List<SwarmInstruction>   instructions;
-
+            public int                      delayToSpawn;
             // Spawner
             // FieldMode : None, Area, Point
             // spawnFields
@@ -82,6 +82,25 @@ namespace ARFPS
             _spawnData.type = SpawnerType.Swarm;
             _spawnData.spawnFields = PickRandomSpawnFields(level, spawnFields);
             _spawnData.instructions = PickRandomInstructions(level, enemies);
+            _spawnData.delayToSpawn = GetDelayToSpawn(level);
+        }
+
+        private int GetDelayToSpawn(int level)
+        {
+            if( level < 5 )
+            {
+                return 5;
+            } else if( level < 10 )
+            {
+                return 4;
+            } else if (level < 20)
+            {
+                return 3;
+            } else if (level < 30)
+            {
+                return 2;
+            }
+            return 1;
         }
 
         public List<SpawnField> PickRandomSpawnFields(int level, List<SpawnField> source)
@@ -158,6 +177,7 @@ namespace ARFPS
                     spawner.FieldMode = SpawnField.Mode.Area;
                     spawner.spawnFields = _spawnData.spawnFields;
                     spawner.swarmInstructions = _spawnData.instructions;
+                    spawner.delayToSpawn = _spawnData.delayToSpawn;
                     spawner._infinite = true;
                     spawners.Add(spawner);
                 }
@@ -215,11 +235,31 @@ namespace ARFPS
 
         public void OnLevelChanged(IMessage rMessage)
         {
-            string cmd = (string)rMessage.Data;
-            if( cmd == "Start" )
+            LevelMessage cmd = (LevelMessage)rMessage.Data;
+            if( cmd == LevelMessage.Start )
             {
                 StartSpawn();
-            } else if( cmd == "End" )
+            } else if( cmd == LevelMessage.Pause )
+            {
+                for (int i = 0; i < spawners.Count; i++)
+                {
+                    spawners[i].SetPaused(true);
+                }
+            } else if (cmd == LevelMessage.Continue)
+            {
+                for (int i = 0; i < spawners.Count; i++)
+                {
+                    spawners[i].SetPaused(false);
+                }
+            }
+            else if (cmd == LevelMessage.StopSpawn)
+            {
+                for (int i = 0; i < spawners.Count; i++)
+                {
+                    spawners[i].StopSpawn();
+                }
+            }
+            else if (cmd == LevelMessage.End)
             {
                 for (int i = 0; i < spawners.Count; i++)
                 {
@@ -227,7 +267,6 @@ namespace ARFPS
                     spawners[i].EndSpawn();
                 }
             }
-           
         }
 
         public void StartSpawn()

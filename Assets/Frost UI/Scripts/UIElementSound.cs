@@ -22,11 +22,10 @@ namespace Michsky.UI.Frost
         private AudioSource ClickSource { get { return GetComponent<AudioSource>(); } }
         private AudioSource NotificationSource { get { return GetComponent<AudioSource>(); } }
 
-        private IGameManager gameManager;
+        private GameManager gameManager;
 
         void Awake()
         {
-            gameManager = Binder<IGameManager>.Bind();
             if ( config )
             {
                 hoverSound = config.hoverSound;
@@ -35,15 +34,15 @@ namespace Michsky.UI.Frost
             }
         }
 
-
         private void OnDestroy()
         {
-            Binder<IGameManager>.Unbind();
+            gameManager = null;
         }
-
 
         void Start()
         {
+            gameManager = Store.Get<GameManager>(Store.GameManager);
+
             AudioSource source = gameObject.AddComponent<AudioSource>();
             
             source.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];

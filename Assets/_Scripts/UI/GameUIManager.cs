@@ -31,16 +31,16 @@ namespace ARZombieShooter
         [SerializeField] private GameObject CompleteView; //HUD Canvas
         [SerializeField] private GameObject FaileView; //HUD Canvas
         [SerializeField] private GameObject MobileInputUI; //HUD Canvas
-        [SerializeField] private bool pauseGame; //Set game pause
-        [SerializeField] private bool isActive = false; //Menu active state
+        [SerializeField] private bool       pauseGame; //Set game pause
+        [SerializeField] private bool       isActive = false; //Menu active state
 
         public State state { get; private set; }
 
-        public event Action<State, State> stateChanged;
+        public event Action<State, State>   stateChanged;
 
-        private LevelManager    _levelManager;
-        private GameManager     _gameManager;
-        private PopupViewModel  _popupManager;
+        private LevelManager                _levelManager;
+        private GameManager                 _gameManager;
+        private PopupViewModel              _popupManager;
 
         #region MonoBehaviour
         /// <summary>
@@ -150,7 +150,7 @@ namespace ARZombieShooter
                 _popupManager.Show("Not enough coins! \n Buy coins at Shop menu");
             } else
             {
-
+                _gameManager.ContinueLevel();
             }
         }
 
@@ -205,8 +205,12 @@ namespace ARZombieShooter
         void OnLevelChanged(IMessage rMessage)
         {
             Debug.Log("[OnLevelChanged] " + rMessage);
-            string cmd = (string)rMessage.Data;
-            if (cmd == "Start")
+            LevelMessage cmd = (LevelMessage)rMessage.Data;
+            if (cmd == LevelMessage.Start)
+            {
+                SetState(State.Normal);
+            }
+            else if (cmd == LevelMessage.Continue)
             {
                 SetState(State.Normal);
             }

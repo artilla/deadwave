@@ -5,19 +5,19 @@ namespace DeadWave
 {
 	public class AIZombieState_Pursuit : AIZombieState
 	{
-		[SerializeField] [Range(0, 10)] private float _speed = 1.0f;
-		[SerializeField] private float _slerpSpeed = 5.0f;
-		[SerializeField] private float _repathDistanceMultiplier = 0.035f;
-		[SerializeField] private float _repathVisualMinDuration = 0.05f;
-		[SerializeField] private float _repathVisualMaxDuration = 5.0f;
-		[SerializeField] private float _repathAudioMinDuration = 0.25f;
-		[SerializeField] private float _repathAudioMaxDuration = 5.0f;
-		[SerializeField] private float _maxDuration = 40.0f;
+		[SerializeField] [Range(0, 10)] private float _speed        = 1.0f;
+		[SerializeField] private float _slerpSpeed                  = 5.0f;
+		[SerializeField] private float _repathDistanceMultiplier    = 0.035f;
+		[SerializeField] private float _repathVisualMinDuration     = 0.05f;
+		[SerializeField] private float _repathVisualMaxDuration     = 5.0f;
+		[SerializeField] private float _repathAudioMinDuration      = 0.25f;
+		[SerializeField] private float _repathAudioMaxDuration      = 5.0f;
+		[SerializeField] private float _maxDuration                 = 40.0f;
 
 
 		// Private Fields
-		private float _timer = 0.0f;
-		private float _repathTimer = 0.0f;
+		private float _timer        = 0.0f;
+		private float _repathTimer  = 0.0f;
 	
 
 		// Mandatory Overrides
@@ -26,11 +26,10 @@ namespace DeadWave
 		// Default Handlers
 		public override void OnEnterState()
 		{
-			base.OnEnterState();
+            Debug.Log("[AI] OnEnterState " + this.GetType());
+            base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
-
-            Debug.Log("[AI] OnEnterState " + this.GetType());
 
             // Configure State Machine
             _zombieStateMachine.NavAgentControl(true, false);
@@ -39,14 +38,14 @@ namespace DeadWave
 			_zombieStateMachine.attackType = 0;
 
 			// Zombies will only pursue for so long before breaking off
-			_speed = 2.5f;// Random.Range(1f, 3f);
+			// todo: test
+			_speed = Random.Range(1f, 3f);
 			_timer = 0.0f;
 			_repathTimer = 0.0f;
 
 			// Set path
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
 			_zombieStateMachine.navAgent.isStopped = false;
-
 		}
 
 		// ---------------------------------------------------------------------
@@ -58,12 +57,23 @@ namespace DeadWave
 			_timer += Time.deltaTime;
 			_repathTimer += Time.deltaTime;
 
-			if (_timer > _maxDuration)
+			if (_timer > _maxDuration) {
 				return AIStateType.Patrol;
+			}
+
+			if (_stateMachine.targetType == AITargetType.None) {
+				if (_timer >  2.5f) {
+					return AIStateType.Idle;
+				} else {
+					Vector3 targetPos = _zombieStateMachine.targetPosition;
+					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
+					_zombieStateMachine.MoveRotation(Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed));
+					return AIStateType.Pursuit;
+                }
+			}
 
 			// IF we are chasing the player and have entered the melee trigger then attack
-			if (_stateMachine.targetType == AITargetType.Visual_Player && _zombieStateMachine.inMeleeRange)
-			{
+			if (_stateMachine.targetType == AITargetType.Visual_Player && _zombieStateMachine.inMeleeRange) {
 				return AIStateType.Attack;
 			}
 
@@ -85,7 +95,6 @@ namespace DeadWave
 				}
 			}
 
-
 			// If for any reason the nav agent has lost its path then call then drop into alerted state
 			// so it will try to re-aquire the target or eventually giveup and resume patrolling
 			//if (_zombieStateMachine.navAgent.isPathStale ||
@@ -99,10 +108,19 @@ namespace DeadWave
 				_zombieStateMachine.speed = 0;
 			else
 			{
-				_zombieStateMachine.speed = _speed;
+				//_zombieStateMachine.speed = _speed;
 
-				// If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
-				if (!_zombieStateMachine.useRootRotation &&
+                if (_zombieStateMachine.TargetDistance > 3f)
+                {
+                    _zombieStateMachine.speed = _speed;
+                }
+                else
+                {
+                    _zombieStateMachine.speed = Mathf.Max(1, _zombieStateMachine.speed * (1.0f/2.0f));
+                }
+				//Debug.Log("[ai] speed: " + _zombieStateMachine.speed);
+                // If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
+                if (!_zombieStateMachine.useRootRotation &&
 					_zombieStateMachine.targetType == AITargetType.Visual_Player &&
 					_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player &&
 					_zombieStateMachine.isTargetReached)
@@ -117,13 +135,17 @@ namespace DeadWave
                 // SLowly update our rotation to match the nav agents desired rotation BUT only if we are not persuing the player and are really close to him
                 if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
 				{
-
 					// Generate a new Quaternion representing the rotation we should have
 					//Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
 					Vector3 targetPos = _zombieStateMachine.targetPosition;
 					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
-					// Smoothly rotate to that new rotation over time
-					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+                    // Smoothly rotate to that new rotation over time
+                    _zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+                } else if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
+                {
+					Vector3 targetPos = _zombieStateMachine.targetPosition;
+					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
+					_zombieStateMachine.MoveRotation(Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed));
 				}
 				else if (_zombieStateMachine.isTargetReached)
 				{
@@ -150,8 +172,6 @@ namespace DeadWave
 						_repathTimer = 0.0f;
 					}
 				}
-
-
 				// Remain in pursuit state
 				return AIStateType.Pursuit;
 			}
@@ -206,7 +226,6 @@ namespace DeadWave
 			else
 			if (_zombieStateMachine.AudioThreat.type == AITargetType.Audio)
 			{
-
 				if (_zombieStateMachine.targetType == AITargetType.Visual_Food)
 				{
 					_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);

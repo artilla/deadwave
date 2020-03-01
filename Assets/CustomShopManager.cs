@@ -29,7 +29,7 @@ public class CustomShopManager : MonoBehaviour
     public GameObject IAPArmory;
     public GameObject IAPItem;
 
-    private IGameManager gameManager;
+    private GameManager gameManager;
 
     private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
@@ -40,18 +40,18 @@ public class CustomShopManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        gameManager = Binder<IGameManager>.Bind();
-    }
-
-    private void OnDestroy()
-    {
-        Binder<IGameManager>.Unbind();
     }
 
     // Start is called before the first frame update
     void Start()
     {
+        gameManager = Store.Get<GameManager>(Store.GameManager);
         //Init();
+    }
+
+    private void OnEnable()
+    {
+        DBManager.updatedDataEvent += Refresh;
     }
 
     void OnDisable()
@@ -59,10 +59,14 @@ public class CustomShopManager : MonoBehaviour
         DBManager.updatedDataEvent -= Refresh;
     }
 
+    private void OnDestroy()
+    {
+        gameManager = null;
+    }
+
     public void Init()
     {
         Debug.Log("[Init]");
-        DBManager.updatedDataEvent += Refresh;
 
         //get list of all shop groups from IAPManager
         List<IAPGroup> list = IAPManager.GetInstance().IAPs;

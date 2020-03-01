@@ -16,14 +16,14 @@ public abstract class ViewModel : MonoBehaviour
         canvasGroup = GetComponent<CanvasGroup>();
         anim = GetComponent<Animation>();
 
-        Debug.Log(this.name + " [Awake] " + "AddListener(GameState)");
+        //Debug.Log(this.name + " [Awake] " + "AddListener(GameState)");
         MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
     }
 
     // SetActive(false)를 할 경우 OnDisable()이 호출되기 때문에 OnDestroy()에서 remove 해주어야 한다.
     protected virtual void OnDestroy()
     {
-        Debug.Log(this.name + " [OnDestroy] " + "RemoveListener(GameState)");
+        //Debug.Log(this.name + " [OnDestroy] " + "RemoveListener(GameState)");
         MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
     }
 
@@ -44,13 +44,13 @@ public abstract class ViewModel : MonoBehaviour
 
     protected void FadeIn()
     {
-        Debug.Log(this.name + "[PauseViewModel] [FadeIn]");
+        //Debug.Log(this.name + "[PauseViewModel] [FadeIn]");
         if (this.canvasGroup && this.canvasGroup.alpha == 0)
         {
             if (anim)
             {
                 anim.Play("CanvasGroupFadeIn");
-                Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + "CanvasGroupFadeIn");
+                //Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + "CanvasGroupFadeIn");
             }
             else
             {
@@ -70,7 +70,7 @@ public abstract class ViewModel : MonoBehaviour
             if (anim)
             {
                 this.anim.Play(animName);
-                Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + animName);
+                //Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + animName);
             }
             else
             {

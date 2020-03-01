@@ -41,6 +41,7 @@ MonoBehaviour:
     - _item_gold
     - _item_ammo_pistol
     - _item_ammo_rifle
+    - _item_ammo_shotgun
     - weapon_bat
     - pistol
     - pistol3
@@ -48,7 +49,7 @@ MonoBehaviour:
     - scar
     - mingun
     - ammo_pistol
-    - ammo_shotgun2
+    - ammo_shotgun
     - ammo_rifle
     _keys:
     - _item_hp
@@ -56,6 +57,7 @@ MonoBehaviour:
     - _item_gold
     - _item_ammo_pistol
     - _item_ammo_rifle
+    - _item_ammo_shotgun
     - weapon_bat
     - pistol
     - pistol3
@@ -63,7 +65,7 @@ MonoBehaviour:
     - scar
     - mingun
     - ammo_pistol
-    - ammo_shotgun2
+    - ammo_shotgun
     - ammo_rifle
     _values:
     - {fileID: 11400000, guid: e5842606dbad94428a353ff022a84fb8, type: 2}
@@ -71,6 +73,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 90a0520b29d4640089f0e93d95470e26, type: 2}
     - {fileID: 11400000, guid: df06833884c004f02981c2389cf283cc, type: 2}
     - {fileID: 11400000, guid: e3a332490dc784e1eb6abd9072baf23a, type: 2}
+    - {fileID: 11400000, guid: b71ef28ab34c846b89d41b254f67d8c0, type: 2}
     - {fileID: 11400000, guid: 7932fe2540a2d46bbbe37702fb738e8c, type: 2}
     - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
     - {fileID: 11400000, guid: 81955740bf0cf4e82910e8e77b36334c, type: 2}

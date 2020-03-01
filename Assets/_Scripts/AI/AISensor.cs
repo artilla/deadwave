@@ -9,11 +9,19 @@ namespace DeadWave
 		private AIStateMachine _parentStateMachine = null;
 		public AIStateMachine parentStateMachine { set { _parentStateMachine = value; } }
 
+
+        // AI Trigger(AI Senor) <--->   Player
+        //                              Video Aggravator
+        //                              Audio Aggravator : Sound Emiiter
+        //                              AI Trigger : LeftHand, RightHand, MouthTrigger 
 		void OnTriggerEnter(Collider col)
 		{
-			//Debug.Log("[AI] OnTriggerEnter root.tag: " + col.transform.root.tag);
-			if (_parentStateMachine != null)
+            //Debug.Log("[AI] OnTriggerEnter root.tag: " + col.transform.root.tag + ", layer: " + col.gameObject.layer + ", name: " + col.gameObject.name);
+            if (_parentStateMachine != null)
+            {
+				// AIZombieState.OnTriggerEvent();
 				_parentStateMachine.OnTriggerEvent(AITriggerEventType.Enter, col);
+			}
 		}
 
 		void OnTriggerStay(Collider col)

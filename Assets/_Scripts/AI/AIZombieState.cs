@@ -114,9 +114,9 @@ namespace DeadWave
 					// if We can hear it and is it closer then what we previously have stored
 					if (distanceToThreat < _zombieStateMachine.AudioThreat.distance)
 					{
-						//Debug.Log("[AI] AudioThreat.Set(AITargetType.Audio)");
-						// Most dangerous Audio Threat so far
-						_zombieStateMachine.AudioThreat.Set(AITargetType.Audio, other, soundPos, distanceToThreat);
+                        //Debug.Log("[AI] AudioThreat.Set(AITargetType.Audio)");
+                        // Most dangerous Audio Threat so far
+                        _zombieStateMachine.AudioThreat.Set(AITargetType.Audio, other, soundPos, distanceToThreat);
 					}
 				}
 				//else
@@ -162,20 +162,21 @@ namespace DeadWave
 			Vector3 direction = other.transform.position - head;
 			float angle = Vector3.Angle(direction, transform.forward);
 
+            // If thr angle is greater than half our FOV then it is outside the view cone so
+            // return false - no visibility
+            //if (angle > _zombieStateMachine.fov * 0.5f) {
+            //	return false;
+            //}
 
-			// If thr angle is greater than half our FOV then it is outside the view cone so
-			// return false - no visibility
-			if (angle > _zombieStateMachine.fov * 0.5f) {
-				return false;
-			}
-				
-			//if (angle > _zombieStateMachine.fov * (hitInfo.distance > _zombieStateMachine.sight ? 0.5f : 1.0f) )
-   //         {
-   //             //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
-   //             return false;
-			//}
-				
+            // sight(0.5) 범위 안일 경우는 angle에 상관 없이 찾을 수 있어야 한다.
+            if (hitInfo.distance > _zombieStateMachine.sight && angle > _zombieStateMachine.fov * 0.5f)
+            {
+                //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
+                return false;
+            }
 
+			// 정면으로 raycasting을 해서 벽 같은 것이 있을 경우에는 보이지 않아야 하기 때문에 가장 가까운 collision이 무엇인지 탐색한다.
+            // AI Sensor의 radius가 21.13이기 때문에 raycast distance가 10이고 이 범위 안에 있는 player만 탐색된다.
 			// Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
 			// of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
 			RaycastHit[] hits = Physics.RaycastAll(head, direction.normalized, _zombieStateMachine.sensorRadius * _zombieStateMachine.sight, layerMask);
@@ -195,6 +196,7 @@ namespace DeadWave
 					// If the hit is on the body part layer
 					if (hit.transform.gameObject.layer == _bodyPartLayer)
 					{
+                        // 다른 Zombie들의 body part일 경우
 						// And assuming it is not our own body part
 						//if (_stateMachine != GameSceneManager.instance.GetAIStateMachine (hit.rigidbody.GetInstanceID ())) 
 						//{
@@ -206,6 +208,7 @@ namespace DeadWave
 					}
 					else
 					{
+                        // Player or Default
 						// Its not a body part so simply store this as the new closest hit we have found
 						closestColliderDistance = hit.distance;
 						closestCollider = hit.collider;

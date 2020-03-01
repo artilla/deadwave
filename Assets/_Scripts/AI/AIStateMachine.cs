@@ -129,6 +129,8 @@ namespace DeadWave
 		public Animator             animator { get { return _animator; } }
 		public CustomNavAgent       navAgent { get { return _navAgent; } }
 		public Collider             TriggerCollider { get { return _collider; } }
+		public float                TargetDistance { get { return _target.distance; } }
+        public Vector3              DesiredVelocity {  get { return _rigidbody.velocity; } }
 		public Vector3              sensorPosition
 		{
 			get
@@ -328,6 +330,45 @@ namespace DeadWave
 			}
 		}
 
+		public void Reset(AIStateType state)
+		{
+			// Set the current state
+			if (_states.ContainsKey(state))
+			{
+				if (_currentState != null)
+					_currentState.OnExitState();
+
+				_currentState = _states[state];
+				_currentStateType = state;
+				_currentState.OnEnterState();
+
+				inMeleeRange = false;
+				VisualThreat.Clear();
+				AudioThreat.Clear();
+			}
+		}
+
+		// todo: refactoring
+		Vector3 _currentWayPoint = Vector3.zero;
+		public Vector3 GetRandomWaypointPosition(bool increment)
+        {
+            if(_currentWaypoint == - 1)
+            {
+				_currentWayPoint = _navAgent.GetRandomWaypointPosition();
+			}
+			_currentWaypoint++;
+			Vector3 waypoint = _currentWayPoint;
+			if ( increment )
+            {
+				waypoint = _navAgent.GetRandomWaypointPosition();
+			}
+			SetTarget(AITargetType.Waypoint,
+			            null,
+			            waypoint,
+			            Vector3.Distance(waypoint, transform.position));
+            _currentWayPoint = waypoint;
+			return _currentWayPoint;
+		}
 		// -----------------------------------------------------------------------------
 		// Name	:	GetWaypointPosition
 		// Desc	:	Fetched the world space position of the state machine's currently
@@ -406,7 +447,7 @@ namespace DeadWave
 		// -------------------------------------------------------------------
 		public void SetTarget(AITargetType t, Collider c, Vector3 p, float d)
 		{
-			Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
+			//Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
 			// Set the target info
 			_target.Set(t, c, p, d);
 
@@ -428,7 +469,7 @@ namespace DeadWave
 		// --------------------------------------------------------------------
 		public void SetTarget(AITargetType t, Collider c, Vector3 p, float d, float s)
 		{
-			Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
+			//Debug.Log("[AI] SetTarget type: " + t + ", p: " + p);
 			// Set the target Data
 			_target.Set(t, c, p, d);
 
@@ -484,22 +525,20 @@ namespace DeadWave
 		// --------------------------------------------------------------------
 		protected virtual void FixedUpdate()
 		{
-			Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
+			//Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
 			VisualThreat.Clear();
 			AudioThreat.Clear();
 
 			if (_target.type != AITargetType.None)
 			{
 				_target.distance = Vector3.Distance(_transform.position, _target.position);
-				Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
+				//Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
 			}
 			// todo: review
-			if ( _target.distance < 1.0f )
-            {
+			if ( _target.distance < 1.0f ) {
 				_isTargetReached = true;
-				Debug.Log("[AI] FixedUpdate _isTargetReached: " + _isTargetReached);
-			} else
-            {
+				//Debug.Log("[AI] FixedUpdate _isTargetReached: " + _isTargetReached);
+			} else {
 				_isTargetReached = false;
 			}
 			//_isTargetReached = false;
@@ -591,6 +630,12 @@ namespace DeadWave
 				_currentState.OnTriggerEvent(type, other);
 		}
 
+
+        public void MoveRotation(Quaternion rot)
+        {
+			_rigidbody.MoveRotation(rot);
+		}
+
         // -----------------------------------------------------------
         // Name	:	OnAnimatorMove
         // Desc	:	Called by Unity after root motion has been
@@ -600,35 +645,35 @@ namespace DeadWave
         // -----------------------------------------------------------
         protected virtual void OnAnimatorMove()
         {
-            //if (_boneControlType == AIBoneControlType.Animated)
-            //{
-            //    //if (useRootPosition)
-            //    //{
-            //    //    transform.position += _animator.deltaPosition;
-            //    //}
-            //    if (useRootRotation)
-            //    {
-            //        transform.rotation *= _animator.deltaRotation;
-            //    }
-            //    Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
-            //    //v.y = _rigidbody.velocity.y;
-            //    _rigidbody.velocity = v;
-            //}
-            //else
-            {
-                //if (_currentState != null)
-                //    _currentState.OnAnimatorUpdated();
-
-                // prevent force to working at body
-                if (_rigidbody && Time.deltaTime > Mathf.Epsilon)
+			//Debug.Log("[ai] targetType: " + targetType);
+			if (_rigidbody)
+			{
+                if(Time.deltaTime > Mathf.Epsilon)
                 {
-                    Vector3 v = (_animator.deltaPosition) / Time.deltaTime;
-                    //v.y = _rigidbody.velocity.y;
-                    _rigidbody.velocity = v;
-                    //_rigidbody.velocity = Vector3.zero;
-                    //_rigidbody.angularVelocity = Vector3.zero;
-                }
+                    //Debug.Log("[ai] [OnAnimatorMove] useRootPosition: " + useRootPosition + ", useRootRotation: " + useRootRotation);
+                    if (useRootPosition)
+					{
+						Vector3 velocity = (_animator.deltaPosition) / Time.deltaTime;
+						velocity.y = 0f;
+						_rigidbody.velocity = velocity;
+					}
+					if (useRootRotation)
+					{
+						_rigidbody.MoveRotation(_rigidbody.rotation * _animator.deltaRotation);
+					}
+				}
+                //Debug.Log("[ai] _rigidbody.position: " + _rigidbody.position + ", velocity: " + _rigidbody.velocity + ", pos: " +_rigidbody.gameObject.transform.position);
+                //Debug.Log("[ai] eulerAngles: " + _rigidbody.rotation.eulerAngles);
+                //_rigidbody.velocity = Vector3.zero;
+                //_rigidbody.angularVelocity = Vector3.zero;
             }
+			else
+			{
+			    if (_currentState != null)
+				    _currentState.OnAnimatorUpdated();
+			}
+			// Allow any external influencers to update the movement
+			AnimatorMoveEvent.Invoke(this, _animator);
 		}
 
 		// ----------------------------------------------------------

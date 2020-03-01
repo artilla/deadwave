@@ -23,10 +23,6 @@ namespace DeadWave
 		//GameSceneManager	_gameSceneManager	= null;
 		private bool _firstContact = false;
 
-		// ------------------------------------------------------------
-		// Name	:	Start
-		// Desc	:	Called on object start-up to initialize the script.
-		// ------------------------------------------------------------
 		void Start()
 		{
 			// Cache state machine and animator references
@@ -37,37 +33,17 @@ namespace DeadWave
 
 			// Generate parameter hash for more efficient parameter lookups from the animator
 			_parameterHash = Animator.StringToHash(_parameter);
-
-			//_gameSceneManager = GameSceneManager.instance;
 		}
 
 		void OnCollisionEnter(Collision col)
         {
 			//Debug.Log("[hit] [OnCollisionEnter]");
-			if (!_animator)
-				return;
-
-			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
-				_firstContact = true;
+			OnTriggerEnter(col.collider);
 		}
 
 		void OnCollisionStay(Collision col)
 		{
-			// If we don't have an animator return
-			if (!_animator)
-				return;
-
-			// If this is the player object and our parameter is set for damage
-			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
-			{
-
-				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
-				if (dispatcher)
-				{
-					dispatcher.Dispatch("TakeDamage", new object[] { transform, _damageAmount, _doDamageSound && _firstContact, _doPainSound });
-				}
-				_firstContact = false;
-			}
+			OnTriggerStay(col.collider);
 		}
 
 		void OnTriggerEnter(Collider col)
@@ -80,42 +56,14 @@ namespace DeadWave
 				_firstContact = true;
 		}
 
-		// -------------------------------------------------------------
-		// Name	:	OnTriggerStay
-		// Desc	:	Called by Unity each fixed update that THIS trigger
-		//			is in contact with another.
-		// -------------------------------------------------------------
 		void OnTriggerStay(Collider col)
 		{
-			// If we don't have an animator return
 			if (!_animator)
 				return;
 
 			// If this is the player object and our parameter is set for damage
 			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
 			{
-				//if (GameSceneManager.instance && GameSceneManager.instance.bloodParticles) 
-				//{
-				//	ParticleSystem system = GameSceneManager.instance.bloodParticles;
-
-				//	// Temporary Code
-				//	system.transform.position = transform.position;
-				//	system.transform.rotation = Camera.main.transform.rotation;
-
-				//	var settings = system.main;
-				//	settings.simulationSpace = ParticleSystemSimulationSpace.World;
-				//	system.Emit (_bloodParticlesBurstAmount);
-				//}
-
-				//if (_gameSceneManager!=null)
-				//{
-				//	PlayerInfo info = _gameSceneManager.GetPlayerInfo( col.GetInstanceID() );
-				//	if (info!=null && info.characterManager!=null)
-				//	{
-				//		info.characterManager.TakeDamage( _damageAmount, _doDamageSound && _firstContact, _doPainSound );
-				//	}
-				//}
-
 				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
                 if( dispatcher )
                 {

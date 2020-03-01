@@ -13,6 +13,7 @@ TagManager:
   - PainFader
   - GameManager
   - AI Sound Emitter
+  - AI Sensor
   layers:
   - Default
   - TransparentFX

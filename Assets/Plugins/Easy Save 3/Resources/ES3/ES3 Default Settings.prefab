@@ -46,8 +46,8 @@ MonoBehaviour:
   settings:
     _location: 0
     path: SaveData.es3
-    encryptionType: 0
-    encryptionPassword: password
+    encryptionType: 1
+    encryptionPassword: kingofbeers
     directory: 0
     format: 0
     bufferSize: 2048
@@ -60,5 +60,5 @@ MonoBehaviour:
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
     showAdvancedSettings: 1
-  addMgrToSceneAutomatically: 1
+  addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

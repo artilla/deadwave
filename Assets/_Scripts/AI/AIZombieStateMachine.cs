@@ -78,7 +78,7 @@ namespace DeadWave
 		private bool    _feeding = false;
 		private bool    _crawling = false;
 		private int     _attackType = 0;
-		private float   _speed = 0.0f;
+		public float    _speed = 0.0f;
 		private float   _speedOverride = -1;
 		private float   _isScreaming = 0.0f;
 		private float   _nextRagdollSoundTime = 0.0f;
@@ -223,6 +223,8 @@ namespace DeadWave
 			}
 
 			UpdateAnimatorDamage();
+
+			navAgent.inteligence = _intelligence;
 		}
 
 		public virtual void StartPlayerTracking()

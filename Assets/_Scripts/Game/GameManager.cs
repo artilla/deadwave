@@ -78,6 +78,11 @@ namespace ARZombieShooter
             get { return _gameConfig; }
         }
 
+        public bool isAR
+        {
+            get { return m_IsAR;  }
+        }
+
         public int currentLevel
         {
             get { return _currentLevel;  }
@@ -232,7 +237,7 @@ namespace ARZombieShooter
 
         protected override void OnDestroy()
         {
-            Debug.Log("GameManager [OnDestroy] " + this.GetHashCode());
+            //Debug.Log("GameManager [OnDestroy] " + this.GetHashCode());
             if (instance == this)
             {
                 Binder<IGameManager>.Unbind();
@@ -386,11 +391,18 @@ namespace ARZombieShooter
         internal void LoadHome()
         {
             SceneLoader.Load("MainMenu");
+            _levelManager.OnMainMenu();
         }
 
         internal void RestartLevel()
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            _levelManager.OnRestartLevel();
+        }
+
+        internal void ContinueLevel()
+        {
+            _levelManager.OnContinueLevel();
         }
 
         internal void LoadNextLevel()

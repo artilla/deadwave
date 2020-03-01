@@ -57,7 +57,7 @@ namespace ARFPS
 
         protected void HandleDead()
         {
-            Debug.Log("[hit] HandleDead");
+            //Debug.Log("[hit] HandleDead");
             Destroy(transform.root.gameObject, 5f);
             _lootManager.OnLoot();
         }
@@ -69,7 +69,7 @@ namespace ARFPS
 
         protected virtual void BloodEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            Debug.Log("[BloodEffect]");
+            //Debug.Log("[BloodEffect]");
             if( hitEffect != null && hitEffect.Length > 0 )
             {
                 GameObject prefab = hitEffect[Random.Range(0, hitEffect.Length)];
@@ -92,7 +92,7 @@ namespace ARFPS
         
         protected void PlaySFX(States soundState)
         {
-            Debug.Log("[PlaySFX] soundState " + soundState);
+            //Debug.Log("[PlaySFX] soundState " + soundState);
             if (sfx)
             {
                 AudioClip clip = null;

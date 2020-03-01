@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.ARFoundation;
 
 namespace ARFPS {
     
@@ -17,22 +18,16 @@ namespace ARFPS {
         public int delayToSpawn         = 1;
         public List<SwarmInstruction>   swarmInstructions;
         public GameObject               target;
-        public bool                     startSpawnOnStart;
+
         public bool                     _infinite;
 
-        private bool _stopSpawn = false;
-
-        void Start()
-        {
-            if (startSpawnOnStart)
-            {
-                StartSpawn();
-            }
-        }
-
+        private bool                    _stopSpawn = false;
+        
         public override void StartSpawn()
         {
             Debug.Log("[SpawnManager/StartSpawn]");
+            _stopSpawn  = false;
+            isPaused    = false;
             StartCoroutine(StartSwarm());
         }
 
@@ -53,9 +48,11 @@ namespace ARFPS {
                 {
                     for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
                     {
-                        GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(), Quaternion.identity) as GameObject;
-                        go.transform.localPosition = GetSpawnPosition();
-                        Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
+                        GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
+                        //go.transform.localPosition = GetSpawnPosition();
+                        //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
+                        //var agentInstance = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                        //agentInstance.Initialize();
                         if (delayToSpawn > 0)
                         {
                             yield return new WaitForSeconds(delayToSpawn);
@@ -64,6 +61,11 @@ namespace ARFPS {
                     if (delayToSpawn > 0)
                     {
                         yield return new WaitForSeconds(delayToSpawn);
+                    }
+
+                    while( isPaused && !_stopSpawn)
+                    {
+                        yield return new WaitForSeconds(2);
                     }
                 }
             } while (_infinite && !_stopSpawn);

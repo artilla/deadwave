@@ -62,6 +62,13 @@ namespace ARFPS
             fpsModel.SetActive(false);
         }
 
+        public void ResetDeadBody()
+        {
+            killCamera.gameObject.SetActive(false);
+            bodyModel.SetActive(false);
+            fpsModel.SetActive(true);
+        }
+
         IEnumerator CoUpdateKillCam()
         {
             // This will wait 1 second like Invoke could do, remove this if you don't need it

@@ -6,6 +6,8 @@ using Core;
 using System;
 using Random = UnityEngine.Random;
 using DeadWave;
+using UnityEngine.XR.ARFoundation;
+using ARZombieShooter;
 
 namespace ARFPS
 {
@@ -38,10 +40,12 @@ namespace ARFPS
 
         private ParticleSystem                      _bloodParticles;
         private LevelManager                        _levelManager;
+        private ARAnchorManager                     _anchorManager;
 
         private bool                                isDead = false;
         private float                               _changeWeaponTime = 0;
-
+        private bool                                _isAR;
+        private ARAnchor                            _anchor;
         protected override void Awake()
         {
             base.Awake();
@@ -64,11 +68,24 @@ namespace ARFPS
         {
             // consumer는 start 에서 
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
-            GameObject go = Instantiate(_bloodEffect, Vector3.zero, new Quaternion()) as GameObject;
-            _bloodParticles = go.GetComponent<ParticleSystem>();
-            var settings = _bloodParticles.main;
-            settings.playOnAwake = false;
+            GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
+            if(gameManager)
+            {
+                _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
+                _isAR = gameManager.isAR;
+                if (_anchorManager && _isAR)
+                {
+                    _anchor = _anchorManager.AddAnchor(new Pose(transform.position, transform.rotation));
+                }
+            }
             // 나머지 초기화는 level 시작 시에(OnLevelChanged) 
+        }
+
+        private void OnDestroy()
+        {
+            if( _anchorManager && _anchor ) {
+                _anchorManager.RemoveAnchor(_anchor);
+            }
         }
 
         private void OnEnable()
@@ -131,8 +148,8 @@ namespace ARFPS
         void OnLevelChanged(IMessage rMessage)
         {
             Debug.Log("[OnLevelChanged] " + rMessage);
-            string cmd = (string)rMessage.Data;
-            if( cmd == "Start" )
+            LevelMessage cmd = (LevelMessage)rMessage.Data;
+            if( cmd == LevelMessage.Start )
             {
                 m_WeaponManager.SelectAvaiableWeapon();
             }
@@ -172,6 +189,7 @@ namespace ARFPS
                 isDead = true;
                 if( _collider ) _collider.enabled = false;
                 _meleeZoneTrigger?.SetActive(false);
+                _soundEmitter.gameObject.SetActive(false);
                 if (m_AudioSource != null && m_DeadSound != null)
                 {
                     m_AudioSource.clip = m_DeadSound;
@@ -182,16 +200,26 @@ namespace ARFPS
             }
         }
 
+        public void Restart()
+        {
+            isDead = false;
+            m_Health.Fill();
+            if (_collider) _collider.enabled = true;
+            _meleeZoneTrigger?.SetActive(true);
+            _soundEmitter.gameObject.SetActive(true);
+            m_KillCam.ResetDeadBody();
+        }
+
         IEnumerator WaitForDeath()
         {
             m_KillCam.StartDeadBody();
             yield return new WaitForSeconds(5);
-            _levelManager?.HandlePlayerDeath();
+            _levelManager?.OnPlayerDeath();
         }
 
         private void OnKillCamComplete()
         {
-            _levelManager?.HandlePlayerDeath();
+            _levelManager?.OnPlayerDeath();
         }
 
         public Transform GetTransform()
@@ -213,12 +241,12 @@ namespace ARFPS
 
         public void Test()
         {
-            this.OnFire(20);
+            m_Health.Value = 0;
         }
 
         public void OnFire(int soundRadius)
         {
-            Debug.Log("[OnFire] soundRadius: " + soundRadius);
+            //Debug.Log("[OnFire] soundRadius: " + soundRadius);
             // Emit a sound according the weapon propeties
             _soundEmitter.SetRadius(soundRadius);
         }
@@ -230,25 +258,27 @@ namespace ARFPS
 
         public void TakeDamage(Transform trigger, float damage, bool damageSound, bool painSound)
         {
-            Debug.Log("[TakeDamage] damage: " + damage);
+            //Debug.Log("[TakeDamage] damage: " + damage);
             if (IsAlive())
             {
+                // todo: test
                 m_Health?.ApplyDeltaDamage(damage);
                 if (_cameraBloodEffect != null)
                 {
                     _cameraBloodEffect.minBloodAmount = (1.0f - m_Health.Value / 100.0f) * 0.5f;
                     _cameraBloodEffect.bloodAmount = Mathf.Min(_cameraBloodEffect.minBloodAmount + 0.3f, 1.0f);
                 }
-                if (_bloodParticles)
+                if(!_bloodParticles)
+                {
+                    GameObject go = Instantiate(_bloodEffect, trigger.position, Camera.main.transform.rotation) as GameObject;
+                    _bloodParticles = go.GetComponent<ParticleSystem>();
+                } else
                 {
                     _bloodParticles.transform.position = trigger.position;
                     _bloodParticles.transform.rotation = Camera.main.transform.rotation;
-
-                    var settings = _bloodParticles.main;
-                    settings.simulationSpace = ParticleSystemSimulationSpace.World;
-                    //_bloodParticles.Emit(_bloodParticlesBurstAmount);
-                    _bloodParticles.Play();
                 }
+                //_bloodParticles.Emit(_bloodParticlesBurstAmount);
+                _bloodParticles.Play();
                 // Do Pain / Damage Sounds
                 if (AudioManager.instance)
                 {
@@ -275,13 +305,12 @@ namespace ARFPS
                         }
                     }
                 }
-                MessageDispatcher.SendMessage(null, "PainFader", 0, 0);
             }
         }
 
         public void OnPickUp(ItemType itemType, float value, string productId)
         {
-            Debug.Log("[OnPickUp] " + itemType + ", " + value + ", " + productId);
+            //Debug.Log("[OnPickUp] " + itemType + ", " + value + ", " + productId);
             if ( itemType == ItemType.Hp )
             {
                 GetHealed(value);
@@ -298,7 +327,7 @@ namespace ARFPS
         // ZombileHandler/Dispatch("OnEnemyKilled")
         public void OnEnemyKilled(int type, int score)
         {
-            Debug.Log("[OnEnemyKilled] " + type + " " +  score + ", levelManager: " + _levelManager);
+            //Debug.Log("[OnEnemyKilled] " + type + " " +  score + ", levelManager: " + _levelManager);
             _levelManager?.HandlePlayerScore(score);
         }
 
@@ -311,7 +340,7 @@ namespace ARFPS
 
         public string GetRandomBulletId()
         {
-            List<ItemID> weapons = m_Inventory.Compartments.FindAll(t => (t.Type == ItemType.Weapon && t.Usage != -1));
+            List<ItemID> weapons = m_Inventory.Weapons.FindAll(t => (t.Usage != -1));
             int rnd = Random.Range(0, weapons.Count);
             ItemID weapon = weapons[rnd];
             if (weapon) {

@@ -26,13 +26,19 @@ public class RagdollHandler : MonoBehaviour
 			var collider = colliders[i];
 			if (collider == mainCollider)
 				continue;
-			if (collider.gameObject.layer == _layerMask)
+			if (IsInLayerMask(collider.gameObject.layer, _layerMask))
 			{
-				Physics.IgnoreCollision(mainCollider, collider, offCollision);
-				collider.isTrigger = !offCollision;
-			}
+				//Debug.Log("collider.gameObject.layer: " + collider.gameObject.layer + ", name: " + collider.name);
+                Physics.IgnoreCollision(mainCollider, collider, offCollision);
+                collider.isTrigger = !offCollision;
+            }
 		}
 
+	}
+
+	public static bool IsInLayerMask(int layer, LayerMask layermask)
+	{
+		return layermask == (layermask | (1 << layer));
 	}
 
 	private void EnableRigids(bool enable)

@@ -10,7 +10,6 @@ namespace ARFPS
     // WaveManagerEditor.cs
     public class WaveSpawner : Spawner
     {
-        public bool startWavesOnStart;
         /// <summary>
         /// The waves to run in order
         /// </summary>
@@ -60,20 +59,12 @@ namespace ARFPS
             }
         }
 
-
-        /// <summary>
-        /// Called when a wave begins
-        /// </summary>
-        //public event Action waveChanged;
-
-        public WaveSpawner()
+        protected virtual void Awake()
         {
             _instance = this;
+            audioSource = GetComponent<AudioSource>();
         }
 
-        /// <summary>
-        /// Starts the waves
-        /// </summary>
         public override void StartSpawn()
         {
             Debug.Log("[StartSpawn]");
@@ -95,22 +86,6 @@ namespace ARFPS
         {
             Wave wave = waves[m_CurrentIndex];
             wave.Stop();
-        }
-
-        /// <summary>
-        /// Inits the first wave
-        /// </summary>
-        protected virtual void Awake()
-        {
-            audioSource = GetComponent<AudioSource>();
-        }
-
-        protected void Start()
-        {
-            if (startWavesOnStart)
-            {
-                StartSpawn();
-            }
         }
 
         /// <summary>

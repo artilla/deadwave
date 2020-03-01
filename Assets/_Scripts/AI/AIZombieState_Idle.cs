@@ -12,21 +12,11 @@ namespace DeadWave
 		float _idleTime = 0.0f;
 		float _timer    = 0.0f;
 
-		// ------------------------------------------------------------------
-		// Name	:	GetStateType
-		// Desc	:	Returns the type of the state
-		// ------------------------------------------------------------------
 		public override AIStateType GetStateType()
 		{
 			return AIStateType.Idle;
 		}
 
-		// ------------------------------------------------------------------
-		// Name	:	OnEnterState
-		// Desc	:	Called by the State Machine when first transitioned into
-		//			this state. It initializes a timer and configures the
-		//			the state machine
-		// ------------------------------------------------------------------
 		public override void OnEnterState()
 		{
             Debug.Log("[AI] OnEnterState " + this.GetType());
@@ -35,7 +25,7 @@ namespace DeadWave
 				return;
 
 			// Set Idle Time
-			_idleTime   = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
+			_idleTime = 5f; // Random.Range(_idleTimeRange.x, _idleTimeRange.y);
 			_timer      = 0.0f;
 
 			// Configure State Machine
@@ -44,8 +34,9 @@ namespace DeadWave
 			_zombieStateMachine.seeking = 0;
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
+            // idle로 오면 이전 추적을 reset한다
 			_zombieStateMachine.ClearTarget();
-			// LHSG
+			// LHSG arise에서 false이기 때문에 
 			_zombieStateMachine.TriggerCollider.enabled = true;
 		}
 
@@ -85,7 +76,7 @@ namespace DeadWave
 			{
 				if (_zombieStateMachine.navAgent)
 				{
-					_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+					_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetRandomWaypointPosition(false));
 					_zombieStateMachine.navAgent.isStopped = true;
 				}
 				return AIStateType.Alerted;

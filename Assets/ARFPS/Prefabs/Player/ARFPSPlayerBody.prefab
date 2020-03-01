@@ -35,6 +35,7 @@ MonoBehaviour:
   force: 150
   damage: 50
   range: 120
+  soundRadius: 1
   m_Ammo:
     m_Name: Ammo
     m_Value: 0
@@ -730,6 +731,11 @@ PrefabInstance:
       propertyPath: mask.m_Bits
       value: 6291456
       objectReference: {fileID: 0}
+    - target: {fileID: 5091469445341441039, guid: 997d0112f15d84662b52858e6d7ccc0f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6517817424973769203, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_Ammo.m_Value
@@ -743,7 +749,7 @@ PrefabInstance:
     - target: {fileID: 6817564222737315213, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7232454374691993322, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
@@ -852,7 +858,7 @@ PrefabInstance:
     - target: {fileID: 7299458708253425192, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
       propertyPath: m_Radius
-      value: 0.4
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7299458708253425193, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}

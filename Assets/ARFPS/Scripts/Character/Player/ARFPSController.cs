@@ -10,32 +10,32 @@ namespace ARFPS
     {
         //[SerializeField] private bool m_UseFovKick;
         //[SerializeField] private FOVKick m_FovKick = new FOVKick();
-        [SerializeField] private MouseLook m_MouseLook;
-        [SerializeField] private bool m_UseHeadBob;
-        [SerializeField] private CurveControlledBob m_HeadBob = new CurveControlledBob();
-        [SerializeField] private LerpControlledBob m_JumpBob = new LerpControlledBob();
-        [SerializeField] private float m_StepInterval;
-        [SerializeField] private AudioClip[] m_FootstepSounds;    // an array of footstep sounds that will be randomly selected from.
+        [SerializeField] private MouseLook              m_MouseLook;
+        [SerializeField] private bool                   m_UseHeadBob;
+        [SerializeField] private CurveControlledBob     m_HeadBob = new CurveControlledBob();
+        [SerializeField] private LerpControlledBob      m_JumpBob = new LerpControlledBob();
+        [SerializeField] private float                  m_StepInterval;
+        [SerializeField] private AudioClip[]            m_FootstepSounds;    // an array of footstep sounds that will be randomly selected from.
 
-        private Camera m_Camera;
-        private Vector3 m_Move;
-        private float m_YRotation;
-        private Vector3 m_OriginalCameraPosition;
-        private float m_StepCycle;
-        private float m_NextStep;
-        private bool m_Jumping;
+        private Camera      m_Camera;
+        private Vector3     m_Move;
+        private float       m_YRotation;
+        private Vector3     m_OriginalCameraPosition;
+        private float       m_StepCycle;
+        private float       m_NextStep;
+        private bool        m_Jumping;
         private AudioSource m_AudioSource;
 
-        float m_CapsuleHeight;
-        Vector3 m_CapsuleCenter;
-        CapsuleCollider m_Capsule;
-        const float k_Half = 0.5f;
-        bool m_Crouching;
+        float               m_CapsuleHeight;
+        Vector3             m_CapsuleCenter;
+        CapsuleCollider     m_Capsule;
+        const float         k_Half = 0.5f;
+        bool                m_Crouching;
 
-        private bool isPaused = false;
-        IGameManager gameManager;
-        private bool isAR;
-        private bool useMobileInput;
+        private bool        isPaused = false;
+        IGameManager        gameManager;
+        private bool        isAR;
+        private bool        useMobileInput;
 
         public bool IsPaused
         {
@@ -93,7 +93,6 @@ namespace ARFPS
         {
             if (!useMobileInput)
             {
-
                 float speed;
                 Vector2 delta;
                 GetInput(out delta, out speed);

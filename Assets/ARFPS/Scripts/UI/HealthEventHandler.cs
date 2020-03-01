@@ -31,7 +31,7 @@ public class HealthEventHandler : MonoBehaviour
 
     void OnHealthUpdated(IMessage rMessage)
     {
-        Debug.Log("OnHealthUpdated" + rMessage.Data);
+        //Debug.Log("OnHealthUpdated" + rMessage.Data);
         float health = (float)rMessage.Data;
         healthText.text = Mathf.FloorToInt(health).ToString(); //  string.Concat(Mathf.FloorToInt(health), "<size=12>/", maxHealth, "</size>");
         float deci = health * 0.01f;
