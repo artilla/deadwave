@@ -685,6 +685,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: dc676762fb2546341b2d58d394f555f2, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc676762fb2546341b2d58d394f555f2, type: 3}
 --- !u!4 &6993738424103904103 stripped
@@ -709,10 +713,6 @@ PrefabInstance:
     - target: {fileID: 893913765, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_Layer
       value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
-      propertyPath: m_ClearFlags
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 893913766, guid: 997d0112f15d84662b52858e6d7ccc0f, type: 3}
       propertyPath: m_CullingMask.m_Bits
@@ -821,12 +821,6 @@ PrefabInstance:
         type: 2}
     - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}
-      propertyPath: _bloodEffect
-      value: 
-      objectReference: {fileID: 1826278854335632, guid: 013f40a2f9e6c294ebfb06cbf7780362,
-        type: 3}
-    - target: {fileID: 7299458708253425187, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
       propertyPath: _cameraBloodEffect
       value: 
       objectReference: {fileID: 1204349345}
@@ -839,16 +833,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_UseGravity
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7299458708253425189, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7299458708253425189, guid: 997d0112f15d84662b52858e6d7ccc0f,
-        type: 3}
-      propertyPath: m_Constraints
-      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 7299458708253425192, guid: 997d0112f15d84662b52858e6d7ccc0f,
         type: 3}

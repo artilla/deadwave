@@ -130,7 +130,7 @@ namespace Ungamed.Dismember {
 		[Tooltip("Called when a upper leg, lower leg or a foot is dismembered")]
 		public UnityEvent OnCripple;
 		
-		new private AudioSource audio;
+		private AudioSource _audio;
 		
 		private Animator animator;
 		private SkinnedMeshRenderer[] renderers;
@@ -200,15 +200,15 @@ namespace Ungamed.Dismember {
 				}
 			}
 			if (isDead) {
-				if (audio) {
-					audio.Stop ();
+				if (_audio) {
+					_audio.Stop ();
 				}
 				return;
 			}
 			
 			if (soundEffect && !dieOnDismember) {
-				if (audio) {
-					audio.PlayOneShot (soundEffect);
+				if (_audio) {
+					_audio.PlayOneShot (soundEffect);
 				} else {
 					AudioSource.PlayClipAtPoint (soundEffect, placement.position);
 				}
@@ -221,7 +221,7 @@ namespace Ungamed.Dismember {
 		
 		void Awake() {
 			// Set up refferences
-			audio = GetComponent<AudioSource> (); // not required but recomendet
+			_audio = GetComponent<AudioSource> (); // not required but recomendet
 			animator = GetComponent<Animator> ();
 			advDismember = GetComponent<AdvancedDismember> ();
 			// We don't start dead
@@ -286,8 +286,8 @@ namespace Ungamed.Dismember {
 
 			customDeathAnimation = false; // reset this for next usage (to support pooling)
 
-			if (audio) {
-				audio.Stop ();
+			if (_audio) {
+				_audio.Stop ();
 			}
 			if (deathSound) {
 				// lets detect if the head is attached to the body otherwise die silently
@@ -308,8 +308,8 @@ namespace Ungamed.Dismember {
 		}
 
 		void PlaySound(AudioClip clip) {
-			if (audio) {
-				audio.PlayOneShot (clip);
+			if (_audio) {
+				_audio.PlayOneShot (clip);
 			} else {
 				AudioSource.PlayClipAtPoint (clip, transform.position);
 			}

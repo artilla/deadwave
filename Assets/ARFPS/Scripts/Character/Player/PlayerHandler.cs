@@ -46,6 +46,7 @@ namespace ARFPS
         private float                               _changeWeaponTime = 0;
         private bool                                _isAR;
         private ARAnchor                            _anchor;
+
         protected override void Awake()
         {
             base.Awake();
@@ -68,17 +69,25 @@ namespace ARFPS
         {
             // consumer는 start 에서 
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
-            GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
-            if(gameManager)
-            {
-                _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
-                _isAR = gameManager.isAR;
-                if (_anchorManager && _isAR)
-                {
-                    _anchor = _anchorManager.AddAnchor(new Pose(transform.position, transform.rotation));
-                }
-            }
             // 나머지 초기화는 level 시작 시에(OnLevelChanged) 
+        }
+
+        void OnARSessionStateChanged(ARSessionStateChangedEventArgs arg)
+        {
+            Debug.Log(this.name + " [OnARSessionStateChanged] state: " + arg.state);
+            //if ( arg.state == ARSessionState.Ready )
+            //{
+            //    GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
+            //    if (gameManager)
+            //    {
+            //        _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
+            //        _isAR = gameManager.isAR;
+            //        if (_anchorManager && _isAR)
+            //        {
+            //            _anchor = _anchorManager.AddAnchor(new Pose(transform.position, transform.rotation));
+            //        }
+            //    }
+            //}
         }
 
         private void OnDestroy()
@@ -94,6 +103,7 @@ namespace ARFPS
             MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
             Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
             MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
+            ARSession.stateChanged += OnARSessionStateChanged;
         }
 
         private void OnDisable()
@@ -102,6 +112,7 @@ namespace ARFPS
             MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
             Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
             MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
+            ARSession.stateChanged -= OnARSessionStateChanged;
         }
 
         // Update is called once per frame

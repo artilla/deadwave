@@ -32,8 +32,7 @@ namespace ARZombieShooter
         [SerializeField] private GameObject FaileView; //HUD Canvas
         [SerializeField] private GameObject MobileInputUI; //HUD Canvas
         [SerializeField] private bool       pauseGame; //Set game pause
-        [SerializeField] private bool       isActive = false; //Menu active state
-
+        
         public State state { get; private set; }
 
         public event Action<State, State>   stateChanged;

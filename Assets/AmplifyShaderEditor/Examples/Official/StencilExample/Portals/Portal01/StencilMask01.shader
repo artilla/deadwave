@@ -4,6 +4,7 @@ Shader "ASESampleShaders/Stencil Example/StencilMask01"
 {
 	Properties
 	{
+        _Stencil ("Stencil ID", Float) = 0
 		[HideInInspector] __dirty( "", Int ) = 1
 	}
 

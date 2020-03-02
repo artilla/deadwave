@@ -76,15 +76,25 @@ namespace Michsky.UI.Frost
             if (newPanel != currentPanelIndex)
             {
                 currentPanel = panels[currentPanelIndex];
+                currentButton = buttons[currentButtonlIndex];
 
                 currentPanelIndex = newPanel;
+                currentButtonlIndex = newPanel;
                 nextPanel = panels[currentPanelIndex];
+                nextButton = buttons[currentButtonlIndex];
 
                 currentPanelAnimator = currentPanel.GetComponent<Animator>();
                 nextPanelAnimator = nextPanel.GetComponent<Animator>();
 
                 currentPanelAnimator.Play(panelFadeOut);
                 nextPanelAnimator.Play(panelFadeIn);
+
+                currentButtonAnimator = currentButton.GetComponent<Animator>();
+                nextButtonAnimator = nextButton.GetComponent<Animator>();
+
+                currentButtonAnimator.Play(buttonFadeOut);
+                nextButtonAnimator.Play(buttonFadeIn);
+                Debug.Log("[PanelAnim] buttonFadeIn:" + buttonFadeIn);
 
                 if (IsInWeapons(currentPanel))
                 {
@@ -93,7 +103,7 @@ namespace Michsky.UI.Frost
                 } else if(IsInWeapons(nextPanel))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
-                    MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.5f);
+                    MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.1f);
                 }
 
                 if (IsInTargetShop(currentPanel, "Items", 1))
@@ -104,19 +114,8 @@ namespace Michsky.UI.Frost
                 else if (IsInTargetShop(nextPanel, "Items", 1))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
-                    MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.5f);
+                    MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.1f);
                 }
-
-                currentButton = buttons[currentButtonlIndex];
-
-                currentButtonlIndex = newPanel;
-                nextButton = buttons[currentButtonlIndex];
-
-                currentButtonAnimator = currentButton.GetComponent<Animator>();
-                nextButtonAnimator = nextButton.GetComponent<Animator>();
-
-                currentButtonAnimator.Play(buttonFadeOut);
-                nextButtonAnimator.Play(buttonFadeIn);
             }
         }
 

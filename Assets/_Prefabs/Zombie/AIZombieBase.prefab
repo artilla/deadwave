@@ -179,7 +179,7 @@ CapsuleCollider:
   m_Radius: 0.25
   m_Height: 1.8
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0.18}
+  m_Center: {x: 0, y: 1, z: 0.06}
 --- !u!95 &572514025202773773
 Animator:
   serializedVersion: 3
@@ -230,6 +230,7 @@ MonoBehaviour:
   type: 0
   score: 0
   demage: 0
+  anchor: {fileID: 0}
   hitEffect:
   - {fileID: 1176165167328636, guid: 6f5c1fefc5a1904479713463a42c8402, type: 3}
   - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
@@ -444,8 +445,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f1cbbe4284b4af496726d749f3dbf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 0
-  _stoppingDistance: 0.5
+  _speed: 0.5
+  _stoppingDistance: 0.9
   _slerpSpeed: 5
 --- !u!114 &7808917903815176521
 MonoBehaviour:

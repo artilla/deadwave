@@ -1,5 +1,13 @@
 ﻿Shader "Custom/Mask" {
+    Properties {
+        _Stencil ("Stencil ID", Float) = 0
+         _StencilOp ("Stencil Operation", Float) = 0
+         _StencilWriteMask ("Stencil Write Mask", Float) = 255
+         _StencilReadMask ("Stencil Read Mask", Float) = 255
+        _StencilComp ("Stencil Comparison", Float) = 8
 
+        _ColorMask ("Color Mask", Float) = 15
+    }
    SubShader {
    //In the Tags section we define different properties for the subshader.
       Tags

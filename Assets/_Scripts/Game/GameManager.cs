@@ -223,6 +223,15 @@ namespace ARZombieShooter
                 _binder.SetVolumes = SetVolumes;
                 _binder.gameMixer = gameMixer;
             }
+            else
+            {
+                Debug.Log("[ar] instance: " + instance.ARSession + ", this: " + this.ARSession);
+                if (!instance.ARSession && this.ARSession)
+                {
+                    instance.ARSession = this.ARSession;
+                    instance.ARSessionOrigin = this.ARSessionOrigin;
+                }
+            }
             if ( m_IsAR )
             {
             } else

@@ -28,8 +28,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 893913765}
-  m_LocalRotation: {x: 0.00000005964829, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.78, z: 0.129}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.7, z: 0.129}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 7299458706789873728}
@@ -46,7 +46,7 @@ Camera:
   m_GameObject: {fileID: 893913765}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
+  m_ClearFlags: 2
   m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -198,7 +198,7 @@ MonoBehaviour:
   m_Device: 0
   m_PoseSource: 6
   m_PoseProviderComponent: {fileID: 0}
-  m_TrackingType: 0
+  m_TrackingType: 1
   m_UpdateType: 0
   m_UseRelativeTransform: 1
 --- !u!1 &9374526711777227
@@ -210689,7 +210689,8 @@ MonoBehaviour:
   _walkRadius: 0
   _bloodRadiusScale: 6
   _cameraBloodEffect: {fileID: 0}
-  _bloodEffect: {fileID: 0}
+  _bloodEffect: {fileID: 1239537118404426, guid: 95f8e85235d81624e80a182d051cc130,
+    type: 3}
   _bloodParticlesBurstAmount: 10
 --- !u!114 &3371912066493737612
 MonoBehaviour:
@@ -210715,17 +210716,17 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7299458708253425194}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b574a8180d1f24114ad3bdff1aec00ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Device: 0
-  m_PoseSource: 2
+  m_PoseSource: 6
   m_PoseProviderComponent: {fileID: 0}
-  m_TrackingType: 0
+  m_TrackingType: 1
   m_UpdateType: 0
-  m_UseRelativeTransform: 0
+  m_UseRelativeTransform: 1
   m_Camera: {fileID: 0}
   m_CameraManager: {fileID: 0}
 --- !u!1 &7299458708253555336

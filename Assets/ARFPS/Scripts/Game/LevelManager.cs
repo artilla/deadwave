@@ -319,9 +319,9 @@ namespace ARFPS
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
-            if (_anchorManager && _isAR) {
-                agent.anchor = _anchorManager.AddAnchor(new Pose(agent.gameObject.transform.position, agent.gameObject.transform.rotation));
-            }
+            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready ) {
+            //    agent.anchor = _anchorManager.AddAnchor(new Pose(agent.gameObject.transform.position, agent.gameObject.transform.rotation));
+            //}
             _agents.Add(agent);
             //Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
         }
@@ -333,9 +333,9 @@ namespace ARFPS
         {
             //HandleScore(agent.score);
             NumberOfEnemies--;
-            if (_anchorManager && _isAR) {
-                _anchorManager.RemoveAnchor(agent.anchor);
-            }
+            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready) {
+            //    _anchorManager.RemoveAnchor(agent.anchor);
+            //}
             _agents.Remove(agent);
             if (NumberOfEnemies < 0)
             {
