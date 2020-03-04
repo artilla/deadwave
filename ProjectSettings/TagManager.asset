@@ -14,6 +14,8 @@ TagManager:
   - GameManager
   - AI Sound Emitter
   - AI Sensor
+  - metal
+  - AI Food
   layers:
   - Default
   - TransparentFX
@@ -28,7 +30,7 @@ TagManager:
   - AI Trigger
   - AI Entity Trigger
   - AI Entity
-  - 
+  - AI Food
   - 
   - 
   - 
@@ -48,6 +50,12 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 4154158081
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Foreground
+    uniqueID: 1884046125
     locked: 0

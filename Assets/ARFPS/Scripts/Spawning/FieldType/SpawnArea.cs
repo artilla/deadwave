@@ -12,41 +12,6 @@ namespace ARFPS
         public float width = 1;
         public float height = 1;
 
-        private void Awake()
-        {
-            Debug.Log("[SpawnArea] Awake name: " + gameObject.name);
-        }
-
-        //    /// <summary>
-        //    /// Called by Unity to render spawn links.
-        //    /// </summary>
-        //    protected virtual void OnDrawGizmos()
-        //    {
-        //        // Get the spawn info
-        //        SpawnInfo info = getSpawnInfo();
-
-        //#if UNITY_EDITOR
-        //        // Force recalualte the cache spawn info
-        //        info = new SpawnInfo(this, transform);
-        //#endif
-
-        //        // Find the center point
-        //        Vector3 center = info.SpawnLocation + new Vector3(0, spawnRadius, 0);
-
-        //#if UNITY_EDITOR
-        //        // Use green for the spawn area
-        //        Gizmos.color = colliderColour;
-        //#endif
-        //        // Draw 3d sphere
-        //        Gizmos.DrawWireSphere(center, spawnRadius);
-
-        //        // Draw the facing direction arrow
-        //#if UNITY_EDITOR
-        //        Gizmos.color = directionColour;
-        //#endif
-        //    Gizmos.DrawRay(center, transform.forward * 2);
-        //}
-
         void OnDrawGizmos()
         {
 #if UNITY_EDITOR
@@ -63,8 +28,8 @@ namespace ARFPS
         {
             //Vector3 position = new Vector3(Random.Range(-spawnRadius/2, spawnRadius/2), 0, Random.Range(-spawnRadius, spawnRadius));
             //Vector3 result = transform.position + new Vector3(Random.Range(-spawnRadius/2, spawnRadius/2), 0, Random.Range(-spawnRadius/2, spawnRadius/2));
-            Vector3 result = transform.position + new Vector3(Random.Range(-width / 2, width / 2), 0, Random.Range(-height / 2, height / 2));
-            //Debug.Log("[SpawnArea] GetPosition position: " + transform.position  + ", result: " + result);
+            Vector3 result = transform.position + new Vector3(Random.Range(-width / 2, width / 2), transform.position.y, Random.Range(-height / 2, height / 2));
+            Debug.Log("[SpawnArea] GetPosition position: " + transform.position + ", result: " + result);
             return result;
         }
     }

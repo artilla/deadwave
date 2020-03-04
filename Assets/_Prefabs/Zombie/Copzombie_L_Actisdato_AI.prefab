@@ -37,6 +37,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Copzombie_L_Actisdato_AI
       objectReference: {fileID: 0}
+    - target: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: _currentStateType
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3416043137856974564, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_Height
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3416043137856974564, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_Center.y
+      value: 0.02
+      objectReference: {fileID: 0}
     - target: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -96,11 +116,6 @@ PrefabInstance:
         type: 3}
       propertyPath: stayGrounded
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4739453222359382540, guid: 6a1d674a2f49c4443a8a89804767a024,
-        type: 3}
-      propertyPath: groundCheckMask.m_Bits
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5251215030796127173, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}

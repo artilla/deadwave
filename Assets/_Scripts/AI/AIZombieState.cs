@@ -51,7 +51,8 @@ namespace DeadWave
                 if (other.CompareTag("Player"))
 				{
 					// Get distance from the sensor origin to the collider
-					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.position);
+                    // player일 경우 특별히 localPosition을 사용한다.
+					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.localPosition);
 
 					// If the currently stored threat is not a player or if this player is closer than a player
 					// previously stored as the visual threat...this could be more important
@@ -62,9 +63,11 @@ namespace DeadWave
 						RaycastHit hitInfo;
 						if (_zombieStateMachine.isTrackingPlayer || ColliderIsVisible(other, out hitInfo, _playerLayerMask))
 						{
-                            //Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
-                            // Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
-                            _zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
+							//Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
+							// Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
+							// player일 경우 특별히 localPosition을 사용한다.
+							Debug.Log("[AI]VisualThreat.Set: name " + other.name + ", other.transform.position: " + other.transform.position + ", other.transform.localPosition: " + other.transform.localPosition);
+							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
 							_zombieStateMachine.StartPlayerTracking();
 						} else
                         {
@@ -119,29 +122,29 @@ namespace DeadWave
                         _zombieStateMachine.AudioThreat.Set(AITargetType.Audio, other, soundPos, distanceToThreat);
 					}
 				}
-				//else
-				// Register the closest visual threat
-				//if (other.CompareTag("AI Food") && curType != AITargetType.Visual_Player && curType != AITargetType.Visual_Light &&
-				//	_zombieStateMachine.satisfaction <= 0.9f && _zombieStateMachine.AudioThreat.type == AITargetType.None)
-				//{
-				//	// How far away is the threat from us
-				//	float distanceToThreat = Vector3.Distance(other.transform.position, _zombieStateMachine.sensorPosition);
+                else
+                // Register the closest visual threat
+                if (other.CompareTag("AI Food") && curType != AITargetType.Visual_Player && curType != AITargetType.Visual_Light &&
+                    _zombieStateMachine.satisfaction <= 1.0f && _zombieStateMachine.AudioThreat.type == AITargetType.None)
+                {
+                    // How far away is the threat from us
+                    float distanceToThreat = Vector3.Distance(other.transform.position, _zombieStateMachine.sensorPosition);
 
-				//	// Is this smaller then anything we have previous stored
-				//	if (distanceToThreat < _zombieStateMachine.VisualThreat.distance)
-				//	{
-				//		// If so then check that it is in our FOV and it is within the range of this
-				//		// AIs sight
-				//		RaycastHit hitInfo;
-				//		if (ColliderIsVisible(other, out hitInfo, _visualLayerMask))
-				//		{
-				//			// Yep this is our most appealing target so far
-				//			_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Food, other, other.transform.position, distanceToThreat);
-				//		}
-				//	}
-				//}
+                    // Is this smaller then anything we have previous stored
+                    if (distanceToThreat < _zombieStateMachine.VisualThreat.distance)
+                    {
+                        // If so then check that it is in our FOV and it is within the range of this
+                        // AIs sight
+                        RaycastHit hitInfo;
+                        if (ColliderIsVisible(other, out hitInfo, _visualLayerMask))
+                        {
+                            // Yep this is our most appealing target so far
+                            _zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Food, other, other.transform.position, distanceToThreat);
+                        }
+                    }
+                }
 
-			} 
+            } 
 		}
 
 		// -------------------------------------------------------------------------------------

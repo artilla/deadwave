@@ -29,7 +29,7 @@ public class TestUnit : MonoBehaviour
 
             if( _playerHandler )
             {           
-                _playerHandler.IncreaseCurrentAmmo();
+                _playerHandler.Test();
             }            
         }
 

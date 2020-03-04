@@ -59,14 +59,26 @@ namespace ARFPS
         {
             killCamera.gameObject.SetActive(true);
             bodyModel.SetActive(true);
-            fpsModel.SetActive(false);
+            //fpsModel.SetActive(false);
+            if( fpsModel )
+            {
+                fpsModel.SetActive(false);
+                //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
+                //fpsModel.GetComponent<Collider>().enabled = false;
+            }
         }
 
         public void ResetDeadBody()
         {
             killCamera.gameObject.SetActive(false);
             bodyModel.SetActive(false);
-            fpsModel.SetActive(true);
+            if(fpsModel)
+            {
+                fpsModel.SetActive(true);
+                //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
+                //fpsModel.GetComponent<Collider>().enabled = false;
+            }
+            
         }
 
         IEnumerator CoUpdateKillCam()

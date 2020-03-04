@@ -17,28 +17,28 @@ public class ARHandler : TrackedPoseDriver
         base.Awake();
     }
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        if( m_CameraManager ) m_CameraManager.frameReceived += OnCameraFrameReceived;
-    }
+    //protected override void OnEnable()
+    //{
+    //    base.OnEnable();
+    //    if( m_CameraManager ) m_CameraManager.frameReceived += OnCameraFrameReceived;
+    //}
 
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-        if (m_CameraManager) m_CameraManager.frameReceived -= OnCameraFrameReceived;
-    }
+    //protected override void OnDisable()
+    //{
+    //    base.OnDisable();
+    //    if (m_CameraManager) m_CameraManager.frameReceived -= OnCameraFrameReceived;
+    //}
 
     protected void Start()
     {
-        if (Store.Get<bool>("IsAR"))
-        {
-            m_Camera.clearFlags = CameraClearFlags.Depth;
-        }
-        else
-        {
-            m_Camera.clearFlags = CameraClearFlags.Skybox;
-        }
+        //if (Store.Get<bool>("IsAR"))
+        //{
+        //    m_Camera.clearFlags = CameraClearFlags.Depth;
+        //}
+        //else
+        //{
+        //    m_Camera.clearFlags = CameraClearFlags.Skybox;
+        //}
     }
 
     protected override void SetLocalTransform(Vector3 newPosition, Quaternion newRotation, PoseDataFlags poseFlags)

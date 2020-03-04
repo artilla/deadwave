@@ -37,8 +37,8 @@ namespace DeadWave
 
 		void OnCollisionEnter(Collision col)
         {
-			//Debug.Log("[hit] [OnCollisionEnter]");
-			OnTriggerEnter(col.collider);
+            Debug.Log("[hit] [OnCollisionEnter]");
+            OnTriggerEnter(col.collider);
 		}
 
 		void OnCollisionStay(Collision col)
@@ -48,8 +48,8 @@ namespace DeadWave
 
 		void OnTriggerEnter(Collider col)
 		{
-			//Debug.Log("[hit] [OnTriggerEnter]");
-			if (!_animator)
+            Debug.Log("[hit] [OnTriggerEnter] name: " + col.name + ", tag " + col.tag);
+            if (!_animator)
 				return;
 
 			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
@@ -61,10 +61,14 @@ namespace DeadWave
 			if (!_animator)
 				return;
 
+			if( _stateMachine.boneControlType != AIBoneControlType.Animated ) {
+				return;
+            }
+
 			// If this is the player object and our parameter is set for damage
 			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
 			{
-				Dispatcher dispatcher = col.transform.root.GetComponent<Dispatcher>();
+				Dispatcher dispatcher = col.gameObject.GetComponent<Dispatcher>();
                 if( dispatcher )
                 {
 					//dispatcher.Dispatch("TakeDamage", (transform, damage : _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));

@@ -116,7 +116,7 @@ namespace ARFPS
         {
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
-            _playerHandler = _gameManager.Player.GetComponent<PlayerHandler>();
+            _playerHandler = _gameManager.Player?.GetComponent<PlayerHandler>();
             _anchorManager = _gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
             _isAR = _gameManager.isAR;
             //Debug.Log("m_AgentManager Bind:" + agentManager);
@@ -319,8 +319,10 @@ namespace ARFPS
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
-            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready ) {
+            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready)
+            //{
             //    agent.anchor = _anchorManager.AddAnchor(new Pose(agent.gameObject.transform.position, agent.gameObject.transform.rotation));
+            //    agent.transform.root.SetParent(agent.anchor.transform);
             //}
             _agents.Add(agent);
             //Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
@@ -333,7 +335,8 @@ namespace ARFPS
         {
             //HandleScore(agent.score);
             NumberOfEnemies--;
-            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready) {
+            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready)
+            //{
             //    _anchorManager.RemoveAnchor(agent.anchor);
             //}
             _agents.Remove(agent);

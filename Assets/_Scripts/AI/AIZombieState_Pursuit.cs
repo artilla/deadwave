@@ -130,6 +130,7 @@ namespace DeadWave
 					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
 					_zombieStateMachine.transform.rotation = newRot;
 
+					Debug.Log("[AI] rotation 1 ");
 				}
                 else
                 // SLowly update our rotation to match the nav agents desired rotation BUT only if we are not persuing the player and are really close to him
@@ -137,15 +138,14 @@ namespace DeadWave
 				{
 					// Generate a new Quaternion representing the rotation we should have
 					//Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
+					// Smoothly rotate to that new rotation over time
+					//_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+
 					Vector3 targetPos = _zombieStateMachine.targetPosition;
-					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
-                    // Smoothly rotate to that new rotation over time
-                    _zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
-                } else if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
-                {
-					Vector3 targetPos = _zombieStateMachine.targetPosition;
+					targetPos.y = _zombieStateMachine.transform.position.y;
 					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
 					_zombieStateMachine.MoveRotation(Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed));
+					//Debug.Log("[AI] rotation 2 targetPos: " + targetPos  + ", newRot: " + newRot.eulerAngles);
 				}
 				else if (_zombieStateMachine.isTargetReached)
 				{

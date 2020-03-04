@@ -118,7 +118,7 @@ namespace DeadWave
 
 		// Component Cache
 		protected Animator          _animator = null;
-		protected CustomNavAgent    _navAgent = null;
+		protected NavMeshAgent      _navAgent = null;
 		protected Rigidbody         _rigidbody = null;
         protected Collider          _collider = null;
 		protected Transform         _transform = null;
@@ -127,7 +127,7 @@ namespace DeadWave
 		public bool                 isTargetReached { get { return _isTargetReached; } }
 		public bool                 inMeleeRange { get; set; }
 		public Animator             animator { get { return _animator; } }
-		public CustomNavAgent       navAgent { get { return _navAgent; } }
+		public NavMeshAgent         navAgent { get { return _navAgent; } }
 		public Collider             TriggerCollider { get { return _collider; } }
 		public float                TargetDistance { get { return _target.distance; } }
         public Vector3              DesiredVelocity {  get { return _rigidbody.velocity; } }
@@ -170,6 +170,7 @@ namespace DeadWave
 					return -1;
 			}
 		}
+        public AIBoneControlType boneControlType {  get { return _boneControlType;  } }
 
 		public void SetLayerActive(string layerName, bool active)
 		{
@@ -218,7 +219,7 @@ namespace DeadWave
 			// Cache all frequently accessed components
 			_transform  = transform;
 			_animator   = GetComponent<Animator>();
-			_navAgent   = GetComponent<CustomNavAgent>();
+			_navAgent   = GetComponent<NavMeshAgent>();
 			_collider   = GetComponent<Collider>();
 			_rigidbody  = GetComponent<Rigidbody>();
 
@@ -631,10 +632,10 @@ namespace DeadWave
 		}
 
 
-        public void MoveRotation(Quaternion rot)
-        {
-			_rigidbody.MoveRotation(rot);
-		}
+  //      public void MoveRotation(Quaternion rot)
+  //      {
+		//	_rigidbody.MoveRotation(rot);
+		//}
 
         // -----------------------------------------------------------
         // Name	:	OnAnimatorMove
@@ -654,7 +655,7 @@ namespace DeadWave
                     if (useRootPosition)
 					{
 						Vector3 velocity = (_animator.deltaPosition) / Time.deltaTime;
-						velocity.y = 0f;
+						//velocity.y = 0f;
 						_rigidbody.velocity = velocity;
 					}
 					if (useRootRotation)
@@ -674,6 +675,8 @@ namespace DeadWave
 			}
 			// Allow any external influencers to update the movement
 			AnimatorMoveEvent.Invoke(this, _animator);
+
+			Debug.Log("[ai] OnAnimatorMove _rigidbody.velocity: " + _rigidbody.velocity);
 		}
 
 		// ----------------------------------------------------------

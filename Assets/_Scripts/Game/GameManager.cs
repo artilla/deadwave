@@ -281,22 +281,6 @@ namespace ARZombieShooter
 			SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-
-        private void Update()
-        {
-            // todo: optimization
-            //if (!player && GameObject.FindGameObjectWithTag("Player"))
-            //{
-            //    player = GameObject.FindGameObjectWithTag("Player");
-            //}
-
-            // todo: optimization
-            //if (!fpsCamera && GameObject.FindGameObjectWithTag("WeaponCamera"))
-            //{
-            //    fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
-            //}
-        }
-
         #endregion
 
         #region Binder Methods
