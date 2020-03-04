@@ -38,7 +38,7 @@ namespace DeadWave
 			_warmupTimer = 0;
 
 			// Set Destination
-			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetRandomWaypointPosition(false));
+			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
 
 			// Make sure NavAgent is switched on
 			_zombieStateMachine.navAgent.isStopped = false;
@@ -55,13 +55,20 @@ namespace DeadWave
 		// ------------------------------------------------------------
 		public override AIStateType OnUpdate()
 		{
-			//if (Time.timeSinceLevelLoad > 5)
-			//{
-			//	return AIStateType.Feeding;
-			//}
-			//// Stay in Patrol State
-			//_zombieStateMachine.speed = _speed;
-			//return AIStateType.Patrol;
+			// No idea why this happens - perhaps a bug in Unity AI or in my code...but sometimes when stopping and restaring an agent
+			// after clearing a target...the agent can be given a path with ZERO corners in it which causes all hell to break loose.
+			// This is the code that traps this and flushes the agents path and recalcs it...seems to fix the problem but more
+			// investigation is needed.
+			if (_zombieStateMachine.navAgent.path.GetCornersNonAlloc(_cornersPreAlloc) < 1)
+			{
+				_zombieStateMachine.navAgent.isStopped = true;
+				_zombieStateMachine.navAgent.ResetPath();
+				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+				_zombieStateMachine.speed = 0;
+				_zombieStateMachine.navAgent.isStopped = false;
+				Debug.Log("[ai] ERROR DETECTION:\n================\nRassigning Zero Length Path");
+				return AIStateType.Alerted;
+			}
 
 			// Do we have a visual threat that is the player
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
@@ -123,27 +130,27 @@ namespace DeadWave
             if (!_zombieStateMachine.useRootRotation)
 			{
                 // Generate a new Quaternion representing the rotation we should have
-                //Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
+                Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
                 // Smoothly rotate to that new rotation over time
-                //_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+                _zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
 
                 //Debug.Log("[ai] _zombieStateMachine.targetType: " + _zombieStateMachine.targetType + ", position: " + _zombieStateMachine.targetPosition);
-                Vector3 targetPos = _zombieStateMachine.targetPosition;
-                Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
-                _zombieStateMachine.MoveRotation(Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed));
+                //Vector3 targetPos = _zombieStateMachine.targetPosition;
+                //Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
+                //_zombieStateMachine.MoveRotation(Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed));
             }
 
-			// If for any reason the nav agent has lost its path then call the NextWaypoint function
-			// so a new waypoint is selected and a new path assigned to the nav agent.
-			//if (_zombieStateMachine.navAgent.isPathStale ||
-			//	!_zombieStateMachine.navAgent.hasPath ||
-			//	_zombieStateMachine.navAgent.pathStatus != UnityEngine.AI.NavMeshPathStatus.PathComplete)
-			//{
-			//	_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(true));
-			//}
+            // If for any reason the nav agent has lost its path then call the NextWaypoint function
+            // so a new waypoint is selected and a new path assigned to the nav agent.
+            if (_zombieStateMachine.navAgent.isPathStale ||
+                !_zombieStateMachine.navAgent.hasPath ||
+                _zombieStateMachine.navAgent.pathStatus != UnityEngine.AI.NavMeshPathStatus.PathComplete)
+            {
+                _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(true));
+            }
 
-			// Stay in Patrol State
-			return AIStateType.Patrol;
+            // Stay in Patrol State
+            return AIStateType.Patrol;
 		}
 
 

@@ -54,20 +54,26 @@ namespace DeadWave
 			// If we have timed out searching for a target then transition set a new target along the waypoint route
 			if (_timer <= 0.0f)
 			{
-				//_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
-				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetRandomWaypointPosition(false));
+                _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
 				_zombieStateMachine.navAgent.isStopped = false;
 				_timer = _maxDuration;
+			}
+
+			// If path is partial or stale move onto next waypoint
+			if (_zombieStateMachine.navAgent.isPathStale ||
+				!_zombieStateMachine.navAgent.hasPath ||
+				_zombieStateMachine.navAgent.pathStatus != UnityEngine.AI.NavMeshPathStatus.PathComplete)
+			{
+				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(true));
+				return AIStateType.Alerted;
 			}
 
 			// Do we have a visual threat that is the player. These take priority over audio threats
 			if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
 			{
 				_zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);
-				angle = Vector3.Angle(_zombieStateMachine.transform.forward,
-					_zombieStateMachine.targetPosition - _zombieStateMachine.transform.position);
-				Debug.Log("[AI] angle: " + angle);
-				if (_screamChance > 0.0f && Time.time > _nextScream &&  angle < _waypointAngleThreshold)
+
+				if (_screamChance > 0.0f && Time.time > _nextScream)
 				{
 					if (_zombieStateMachine.Scream())
 					{
@@ -76,6 +82,7 @@ namespace DeadWave
 						return AIStateType.Alerted;
 					}
 				}
+
 				return AIStateType.Pursuit;
 			}
 
@@ -141,7 +148,6 @@ namespace DeadWave
 			{
 				if (_directionChangeTimer > _directionChangeTime)
 				{
-					//_zombieStateMachine.seeking = 0; // (int)Mathf.Sign (Random.Range (-1.0f, 1.0f));
 					_zombieStateMachine.seeking = (int)Mathf.Sign(Random.Range(-1.0f, 1.0f));
 					_directionChangeTimer = 0.0f;
 				}

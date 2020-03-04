@@ -34,23 +34,13 @@ namespace DeadWave
 			// Get the number of meters the root motion has updated for this update and
 			// divide by deltaTime to get meters per second. We then assign this to
 			// the nav agent's velocity.
-			//if (_stateMachine.useRootPosition)
-			//    _stateMachine.navAgent.velocity = _stateMachine.animator.deltaPosition / Time.deltaTime;
+			if (_stateMachine.useRootPosition && Time.deltaTime > 0.0f)
+				_stateMachine.navAgent.velocity = _stateMachine.animator.deltaPosition / Time.deltaTime;
 
 			// Grab the root rotation from the animator and assign as our transform's rotation.
-			//     if (_stateMachine.useRootRotation)
-			//_stateMachine.transform.rotation = _stateMachine.animator.rootRotation;
-
-			//Debug.Log("Root Motion Position Ref Count " + _stateMachine.useRootPosition);
-
-			if (_stateMachine.useRootPosition)
-            {
-                transform.position += _stateMachine.animator.deltaPosition;
-            }
 			if (_stateMachine.useRootRotation)
-            {
-				transform.rotation *= _stateMachine.animator.deltaRotation;
-			}
+				_stateMachine.transform.rotation = _stateMachine.animator.rootRotation;
+
 		}
 
 		// -----------------------------------------------------------------------------

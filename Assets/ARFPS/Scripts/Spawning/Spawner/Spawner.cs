@@ -19,7 +19,6 @@ public abstract class Spawner : MonoBehaviour
 
     protected void Start()
     {
-        _gameManager = Store.Get<GameManager>(Store.GameManager);
         if( startSpawnOnStart ) {
             StartSpawn();
         }
@@ -27,7 +26,6 @@ public abstract class Spawner : MonoBehaviour
 
     private void OnDestroy()
     {
-        _gameManager = null;
     }
 
     public virtual void StartSpawn()
@@ -65,9 +63,9 @@ public abstract class Spawner : MonoBehaviour
 
     protected Quaternion GetRandomRotation()
     {
-        if(_gameManager )
+        if(GameManager.instanceExists)
         {
-            Vector3 relativePos = _gameManager.Player.transform.position - Vector3.zero;
+            Vector3 relativePos = GameManager.Player.transform.position - Vector3.zero;
             // the second argument, upwards, defaults to Vector3.up
             Quaternion rotation = Quaternion.LookRotation(relativePos, Vector3.up);
             rotation = Quaternion.Euler(0, Random.Range(rotation.eulerAngles.y - 90.0f, rotation.eulerAngles.y + 90.0f), 0);

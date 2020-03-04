@@ -145,7 +145,15 @@ namespace ARZombieShooter
 
         #region Getter/Setter
 
-        public GameObject Player
+        public static GameObject Player
+        {
+            get
+            {
+                return instance._player;
+            }
+        }
+
+        public GameObject player
         {
             get
             {

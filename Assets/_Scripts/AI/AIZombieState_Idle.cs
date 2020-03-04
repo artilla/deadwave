@@ -91,7 +91,7 @@ namespace DeadWave
             {
                 if (_zombieStateMachine.navAgent)
                 {
-                    _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetRandomWaypointPosition(false));
+                    _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
                     _zombieStateMachine.navAgent.isStopped = true;
                 }
                 return AIStateType.Alerted;

@@ -6,10 +6,10 @@ namespace DeadWave
 	public abstract class AIZombieState : AIState
 	{
 		// Private
-		protected int _playerLayerMask = -1;
-		protected int _bodyPartLayer = -1;
-		protected int _visualLayerMask = -1;
-		protected AIZombieStateMachine _zombieStateMachine = null;
+		protected int                       _playerLayerMask        = -1;
+		protected int                       _bodyPartLayer          = -1;
+		protected int                       _visualLayerMask        = -1;
+		protected AIZombieStateMachine      _zombieStateMachine     = null;
 
 		void Awake()
 		{
@@ -21,6 +21,20 @@ namespace DeadWave
 			// Get the layer index of the AI Body Part layer
 			//_bodyPartLayer = LayerMask.NameToLayer("AI Body Part");
 			_bodyPartLayer = LayerMask.NameToLayer("Enemy");
+		}
+
+		public override void OnAnimatorUpdated()
+		{
+
+			// Get the number of meters the root motion has updated for this update and
+			// divide by deltaTime to get meters per second. We then assign this to
+			// the nav agent's velocity.
+			if (_stateMachine.useRootPosition && Time.deltaTime > 0.0f)
+				_stateMachine.navAgent.velocity = (_stateMachine.animator.deltaPosition / Time.deltaTime) * _stateMachine.speedModifier;
+
+			// Grab the root rotation from the animator and assign as our transform's rotation.
+			if (_stateMachine.useRootRotation)
+				_stateMachine.transform.rotation = _stateMachine.animator.rootRotation;
 		}
 
 		public override void SetStateMachine(AIStateMachine stateMachine)
@@ -46,13 +60,12 @@ namespace DeadWave
 				// What is the type of the current visual threat we have stored
 				AITargetType curType = _zombieStateMachine.VisualThreat.type;
 
-                //Debug.Log("[AI] OnTriggerEvent other.tag: " + other.tag + ", name: " + other.name);
-                // Is the collider that has entered our sensor a player
-                if (other.CompareTag("Player"))
+				//Debug.Log("[AI] OnTriggerEvent other.tag: " + other.tag + ", name: " + other.name);
+				// Is the collider that has entered our sensor a player
+				if (other.CompareTag("Player"))
 				{
 					// Get distance from the sensor origin to the collider
-                    // player일 경우 특별히 localPosition을 사용한다.
-					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.localPosition);
+					float distance = Vector3.Distance(_zombieStateMachine.sensorPosition, other.transform.position);
 
 					// If the currently stored threat is not a player or if this player is closer than a player
 					// previously stored as the visual threat...this could be more important
@@ -63,15 +76,9 @@ namespace DeadWave
 						RaycastHit hitInfo;
 						if (_zombieStateMachine.isTrackingPlayer || ColliderIsVisible(other, out hitInfo, _playerLayerMask))
 						{
-							//Debug.Log("[AI] VisualThreat.Set(AITargetType.Visual_Player)");
 							// Yep...it's close and in our FOV and we have line of sight so store as the current most dangerous threat
-							// player일 경우 특별히 localPosition을 사용한다.
-							Debug.Log("[AI]VisualThreat.Set: name " + other.name + ", other.transform.position: " + other.transform.position + ", other.transform.localPosition: " + other.transform.localPosition);
 							_zombieStateMachine.VisualThreat.Set(AITargetType.Visual_Player, other, other.transform.position, distance);
 							_zombieStateMachine.StartPlayerTracking();
-						} else
-                        {
-							//Debug.Log("[AI] Failed !!! VisualThreat.Set(AITargetType.Visual_Player)");
 						}
 					}
 				}
@@ -161,28 +168,30 @@ namespace DeadWave
 			if (_zombieStateMachine == null) return false;
 
 			// Calculate the angle between the sensor origin and the direction of the collider
-			Vector3 head = _stateMachine.sensorPosition;
-			Vector3 direction = other.transform.position - head;
-			float angle = Vector3.Angle(direction, transform.forward);
+			Vector3 head =      _stateMachine.sensorPosition;
+			Vector3 direction   = other.transform.position - head;
+			float angle         = Vector3.Angle(direction, transform.forward);
 
             // If thr angle is greater than half our FOV then it is outside the view cone so
             // return false - no visibility
-            //if (angle > _zombieStateMachine.fov * 0.5f) {
-            //	return false;
-            //}
+    //        if (angle > _zombieStateMachine.fov * 0.5f)
+    //        {
+				//Debug.Log("[ai] out fo angle");
+    //            return false;
+    //        }
 
-            // sight(0.5) 범위 안일 경우는 angle에 상관 없이 찾을 수 있어야 한다.
+            //// sight(0.5) 범위 안일 경우는 angle에 상관 없이 찾을 수 있어야 한다.
             if (hitInfo.distance > _zombieStateMachine.sight && angle > _zombieStateMachine.fov * 0.5f)
             {
                 //Debug.Log("[AI] angle: " + angle + ", _zombieStateMachine.fov * 0.5f: " + (_zombieStateMachine.fov * 0.5f) + ", distance: " +  hitInfo.distance);
                 return false;
             }
 
-			// 정면으로 raycasting을 해서 벽 같은 것이 있을 경우에는 보이지 않아야 하기 때문에 가장 가까운 collision이 무엇인지 탐색한다.
+            // 정면으로 raycasting을 해서 벽 같은 것이 있을 경우에는 보이지 않아야 하기 때문에 가장 가까운 collision이 무엇인지 탐색한다.
             // AI Sensor의 radius가 21.13이기 때문에 raycast distance가 10이고 이 범위 안에 있는 player만 탐색된다.
-			// Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
-			// of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
-			RaycastHit[] hits = Physics.RaycastAll(head, direction.normalized, _zombieStateMachine.sensorRadius * _zombieStateMachine.sight, layerMask);
+            // Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
+            // of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
+            RaycastHit[] hits = Physics.RaycastAll(head, direction.normalized, _zombieStateMachine.sensorRadius * _zombieStateMachine.sight, layerMask);
 
 			// Find the closest collider that is NOT the AIs own body part. If its not the target then the target is obstructed
 			float closestColliderDistance = float.MaxValue;

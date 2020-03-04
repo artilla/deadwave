@@ -418,7 +418,7 @@ public class CustomNavAgent : MonoBehaviour
     {
         float radius = 4 + 2*(1-inteligence);
         Vector2 randPos = UnityEngine.Random.insideUnitCircle * radius;
-        Vector3 p = _gameManager.Player.transform.position + _gameManager.Player.transform.forward * (radius/2.0f);
+        Vector3 p = _gameManager.player.transform.position + _gameManager.player.transform.forward * (radius/2.0f);
         Vector3 position = p + new Vector3(randPos.x, 0, randPos.y);
         //Debug.Log("[ai] GetRandomWaypointPosition: " + position);
         return position;

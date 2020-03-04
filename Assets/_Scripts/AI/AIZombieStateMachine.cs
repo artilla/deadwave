@@ -62,8 +62,8 @@ namespace DeadWave
 		[SerializeField]                    LayerMask   _geometryLayers         = 0;
 
 		[Header("Other Settings")]
-		[SerializeField] AudioCollection    _ragdollCollection = null;
-		[SerializeField] int                _noCrawlingNavAreaIndex = -1;
+		[SerializeField] AudioCollection                _ragdollCollection = null;
+		[SerializeField] int                            _noCrawlingNavAreaIndex = -1;
 
 		// Components
 		private Health          _health;
@@ -222,9 +222,10 @@ namespace DeadWave
 				}
 			}
 
-			UpdateAnimatorDamage();
+			if (isCrawling)
+				_navAgent.areaMask &= ~(1 << _noCrawlingNavAreaIndex);
 
-			navAgent.inteligence = _intelligence;
+			UpdateAnimatorDamage();
 		}
 
 		public virtual void StartPlayerTracking()
@@ -252,7 +253,7 @@ namespace DeadWave
 
 			// Decrease player prediction over time
 			_playerTrackingTimer -= Time.deltaTime;
-
+			Debug.Log("[ai] _playerTrackingTimer: " + _playerTrackingTimer);
 			if (_animator != null)
 			{
 				_animator.SetFloat  (_speedHash,    _speedOverride.Equals(-1.0f) ? _speed : _speedOverride);
@@ -271,12 +272,12 @@ namespace DeadWave
 
 		protected void UpdateAnimatorDamage()
 		{
-			// If we are now crawling update the NavAgent AreaMask so we can't go on
-			// non-crawlable area anymore
-			//if (isCrawling)
-			//	_navAgent.areaMask &= ~(1 << _noCrawlingNavAreaIndex);
+            // If we are now crawling update the NavAgent AreaMask so we can't go on
+            // non-crawlable area anymore
+            if (isCrawling)
+                _navAgent.areaMask &= ~(1 << _noCrawlingNavAreaIndex);
 
-			if (_animator != null)
+            if (_animator != null)
 			{
 				if (_lowerBodyLayer != -1)
 				{
@@ -484,11 +485,7 @@ namespace DeadWave
 				if (_navAgent) _navAgent.enabled = false;
 				if (_animator) _animator.enabled = false;
 				if (_collider) _collider.enabled = false;
-				//if (_rigidbody)
-				//{
-				//	_rigidbody.isKinematic = true;
-				//	_rigidbody.detectCollisions = false;
-				//}
+
 				// Mute Audio While Ragdoll is happening
 				if (_layeredAudioSource != null) {
 					_layeredAudioSource.Mute(true);
@@ -632,20 +629,6 @@ namespace DeadWave
 				this.enabled = false;
 				OnDeath.Invoke(this);
 			}
-
-			// todo: for test
-			//_boneControlType = AIBoneControlType.Animated;
-			//if (_navAgent) _navAgent.enabled = true;
-			//if (_collider) _collider.enabled = true;
-
-			//AIState newState = null;
-			//if (_states.TryGetValue(AIStateType.Alerted, out newState))
-			//{
-			//	if (_currentState != null) _currentState.OnExitState();
-			//	newState.OnEnterState();
-			//	_currentState = newState;
-			//	_currentStateType = AIStateType.Alerted;
-			//}
 		}
 
 		// ---------------------------------------------------------------

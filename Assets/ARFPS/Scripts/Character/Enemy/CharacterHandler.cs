@@ -70,11 +70,10 @@ namespace ARFPS
         protected override void Start()
         {
             base.Start();
-            gameManager =  Store.Get<GameManager>(Store.GameManager);
             if (m_Target == null)
             {
-                if(gameManager.Player) {
-                    m_Target = gameManager.Player;
+                if(GameManager.Player) {
+                    m_Target = GameManager.Player;
                 } else {
                     m_Target = GameObject.FindWithTag("Player");
                 }
@@ -90,7 +89,6 @@ namespace ARFPS
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            gameManager = null;
         }
 
         #endregion

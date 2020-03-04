@@ -116,7 +116,7 @@ namespace ARFPS
         {
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
-            _playerHandler = _gameManager.Player?.GetComponent<PlayerHandler>();
+            _playerHandler = _gameManager.player?.GetComponent<PlayerHandler>();
             _anchorManager = _gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
             _isAR = _gameManager.isAR;
             //Debug.Log("m_AgentManager Bind:" + agentManager);

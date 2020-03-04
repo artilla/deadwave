@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using ARFPS;
 using UnityEngine.Events;
+using ARZombieShooter;
 
 namespace DeadWave
 {
@@ -12,7 +13,6 @@ namespace DeadWave
 	public enum AITargetType { None, Waypoint, Visual_Player, Visual_Light, Visual_Food, Audio }
 	public enum AITriggerEventType { Enter, Stay, Exit }
 	public enum AIBoneAlignmentType { XAxis, YAxis, ZAxis, XAxisInverted, YAxisInverted, ZAxisInverted }
-
 
 	[System.Serializable]
 	public class OnAnimatorIKEvent : UnityEvent<AIStateMachine, int, Animator> { }
@@ -40,19 +40,19 @@ namespace DeadWave
 
 		public void Set(AITargetType t, Collider c, Vector3 p, float d)
 		{
-			// Make sure that target is on the nav mesh otherwise AI will throw a bitch fit
-			//NavMeshHit navMeshHit;
-			//if (NavMesh.SamplePosition(p, out navMeshHit, 5.0f, NavMesh.AllAreas))
-			//{
-			//	_position = navMeshHit.position;
-			//}
-			//else
-			//{
-			//	Clear();
-			//	return;
-			//}
+            // Make sure that target is on the nav mesh otherwise AI will throw a bitch fit
+            NavMeshHit navMeshHit;
+            if (NavMesh.SamplePosition(p, out navMeshHit, 5.0f, NavMesh.AllAreas))
+            {
+                _position = navMeshHit.position;
+            }
+            else
+            {
+                Clear();
+                return;
+            }
 
-			_position = p;
+            _position = p;
 			_type = t;
 			_collider = c;
 			_distance = d;
@@ -349,32 +349,12 @@ namespace DeadWave
 			}
 		}
 
-		// todo: refactoring
-		Vector3 _currentWayPoint = Vector3.zero;
-		public Vector3 GetRandomWaypointPosition(bool increment)
-        {
-            if(_currentWaypoint == - 1)
-            {
-				_currentWayPoint = _navAgent.GetRandomWaypointPosition();
-			}
-			_currentWaypoint++;
-			Vector3 waypoint = _currentWayPoint;
-			if ( increment )
-            {
-				waypoint = _navAgent.GetRandomWaypointPosition();
-			}
-			SetTarget(AITargetType.Waypoint,
-			            null,
-			            waypoint,
-			            Vector3.Distance(waypoint, transform.position));
-            _currentWayPoint = waypoint;
-			return _currentWayPoint;
-		}
 		// -----------------------------------------------------------------------------
 		// Name	:	GetWaypointPosition
 		// Desc	:	Fetched the world space position of the state machine's currently
 		//			set waypoint with optional increment
 		// -----------------------------------------------------------------------------
+		Vector3 _currentWayPoint;
 		public Vector3 GetWaypointPosition(bool increment)
 		{
 			if (_waypointNetwork)
@@ -408,8 +388,36 @@ namespace DeadWave
 
 					return newWaypoint.position;
 				}
+			} else
+            {
+				if (_currentWaypoint == -1)
+				{
+					_currentWayPoint = GetRandomWaypointPosition();
+				}
+				_currentWaypoint++;
+				Vector3 waypoint = _currentWayPoint;
+				if (increment)
+				{
+					waypoint = GetRandomWaypointPosition();
+				}
+				SetTarget(AITargetType.Waypoint,
+							null,
+							waypoint,
+							Vector3.Distance(waypoint, transform.position));
+				_currentWayPoint = waypoint;
+				return _currentWayPoint;
 			}
 			return Vector3.zero;
+		}
+
+        private Vector3 GetRandomWaypointPosition()
+        {
+			float radius = 5;
+			Vector2 randPos = UnityEngine.Random.insideUnitCircle * radius;
+			Vector3 p = GameManager.Player.transform.position + GameManager.Player.transform.forward * (radius / 2.0f);
+			Vector3 position = p + new Vector3(randPos.x, 0, randPos.y);
+			//Debug.Log("[ai] GetRandomWaypointPosition: " + position);
+			return position;
 		}
 
 		// -------------------------------------------------------------------------
@@ -533,16 +541,13 @@ namespace DeadWave
 			if (_target.type != AITargetType.None)
 			{
 				_target.distance = Vector3.Distance(_transform.position, _target.position);
-				//Debug.Log("[AI] FixedUpdate _target.distance: " + _target.distance);
-			}
-			// todo: review
-			if ( _target.distance < 1.0f ) {
-				_isTargetReached = true;
-				//Debug.Log("[AI] FixedUpdate _isTargetReached: " + _isTargetReached);
-			} else {
-				_isTargetReached = false;
-			}
-			//_isTargetReached = false;
+				if (_target.distance < _stoppingDistance)
+				{
+					_isTargetReached = true;
+					return;
+				} 
+			} 
+			_isTargetReached = false;
 		}
 
 		// -------------------------------------------------------------------
@@ -646,37 +651,11 @@ namespace DeadWave
         // -----------------------------------------------------------
         protected virtual void OnAnimatorMove()
         {
-			//Debug.Log("[ai] targetType: " + targetType);
-			if (_rigidbody)
-			{
-                if(Time.deltaTime > Mathf.Epsilon)
-                {
-                    //Debug.Log("[ai] [OnAnimatorMove] useRootPosition: " + useRootPosition + ", useRootRotation: " + useRootRotation);
-                    if (useRootPosition)
-					{
-						Vector3 velocity = (_animator.deltaPosition) / Time.deltaTime;
-						//velocity.y = 0f;
-						_rigidbody.velocity = velocity;
-					}
-					if (useRootRotation)
-					{
-						_rigidbody.MoveRotation(_rigidbody.rotation * _animator.deltaRotation);
-					}
-				}
-                //Debug.Log("[ai] _rigidbody.position: " + _rigidbody.position + ", velocity: " + _rigidbody.velocity + ", pos: " +_rigidbody.gameObject.transform.position);
-                //Debug.Log("[ai] eulerAngles: " + _rigidbody.rotation.eulerAngles);
-                //_rigidbody.velocity = Vector3.zero;
-                //_rigidbody.angularVelocity = Vector3.zero;
-            }
-			else
-			{
-			    if (_currentState != null)
-				    _currentState.OnAnimatorUpdated();
-			}
+			if (_currentState != null)
+				_currentState.OnAnimatorUpdated();
+
 			// Allow any external influencers to update the movement
 			AnimatorMoveEvent.Invoke(this, _animator);
-
-			Debug.Log("[ai] OnAnimatorMove _rigidbody.velocity: " + _rigidbody.velocity);
 		}
 
 		// ----------------------------------------------------------
