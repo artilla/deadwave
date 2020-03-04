@@ -21,7 +21,7 @@ namespace ARFPS {
 
         public bool                     _infinite;
 
-        private bool                    _stopSpawn = false;
+        private bool                    _stopSpawn = true;
         
         public override void StartSpawn()
         {
@@ -51,8 +51,8 @@ namespace ARFPS {
                         GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
                         //go.transform.localPosition = GetSpawnPosition();
                         //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                        //var agentInstance = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                        //agentInstance.Initialize();
+                        var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                        agent.Initialize();
                         if (delayToSpawn > 0)
                         {
                             yield return new WaitForSeconds(delayToSpawn);

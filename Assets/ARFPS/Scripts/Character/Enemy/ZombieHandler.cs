@@ -80,9 +80,14 @@ namespace ARFPS {
         public override void Initialize()
         {
             base.Initialize();
-            _stateMachine.Reset(AIStateType.Idle);
-
         }
+
+        public override void Reset()
+        {
+            base.Reset();
+            _stateMachine.Reset(AIStateType.Idle);
+        }
+
         public void HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
         {
             if (headshotClip != null)

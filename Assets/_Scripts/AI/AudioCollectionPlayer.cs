@@ -8,22 +8,16 @@ namespace DeadWave
 	{
 
 		// Inspector Assigned
-		[SerializeField] ComChannelName _commandChannel = ComChannelName.ComChannel1;
-		[SerializeField] AudioCollection _collection = null;
-		[SerializeField] CustomCurve _customCurve = null;
-		[SerializeField] StringList _layerExclusions = null;
+		[SerializeField] ComChannelName     _commandChannel     = ComChannelName.ComChannel1;
+		[SerializeField] AudioCollection    _collection         = null;
+		[SerializeField] CustomCurve        _customCurve        = null;
+		[SerializeField] StringList         _layerExclusions    = null;
 
 		// Private
-		int _previousCommand = 0;
-		AudioManager _audioManager = null;
-		int _commandChannelHash = 0;
+		int             _previousCommand = 0;
+		AudioManager    _audioManager = null;
+		int             _commandChannelHash = 0;
 
-
-		// --------------------------------------------------------
-		// Name	:	OnStateEnter
-		// Desc	:	Called prior to the first frame the
-		//			animation assigned to this state.
-		// --------------------------------------------------------
 		override public void OnStateEnter(Animator animator, AnimatorStateInfo animStateInfo, int layerIndex)
 		{
 			_audioManager = AudioManager.instance;
@@ -34,13 +28,6 @@ namespace DeadWave
 				_commandChannelHash = Animator.StringToHash(_commandChannel.ToString());
 		}
 
-
-
-		// ---------------------------------------------------------
-		// Name	:	OnStateUpdated
-		// Desc	:	Called by the animation system for each frame  
-		//			update of the animation
-		// ---------------------------------------------------------
 		override public void OnStateUpdate(Animator animator, AnimatorStateInfo animStateInfo, int layerIndex)
 		{
 

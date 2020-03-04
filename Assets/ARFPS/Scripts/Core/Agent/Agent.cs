@@ -16,8 +16,10 @@ namespace ARFPS {
 
         public int type;
         public int score;
-        public int demage; // demage to Opponent
+        public int damage; // demage to Opponent
         public ARAnchor anchor;
+
+        private Vector3 origin;
 
         protected override void Awake()
         {
@@ -45,6 +47,7 @@ namespace ARFPS {
         // Awake 가 Initialize 보다 먼저 호출됨 
         public virtual void Initialize()
         {
+            origin = transform.position;
             //Debug.Log("[Initialize] manager: " + manager);
             //if (manager != null)
             //{
@@ -59,6 +62,18 @@ namespace ARFPS {
         public virtual void Uninitialize()
         {
 
+        }
+
+        public virtual void Set(int level)
+        {
+            this.score = (int)(Math.Floor(Math.Log10(level) + 1) * 10);
+            this.damage = 10 + (int)(Math.Floor(Math.Log10(level) + 1) * 10);
+            Debug.Log("[agent] score: " + score + ", damage: " + damage);
+        }
+
+        public virtual void Reset()
+        {
+            transform.position = origin;
         }
 
         public void KillSelf()

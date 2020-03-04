@@ -47,6 +47,8 @@ namespace ARFPS
         private bool                                _isAR;
         private ARAnchor                            _anchor;
 
+        public PlayerInventory Inventory { get { return m_Inventory; } }
+
         protected override void Awake()
         {
             base.Awake();
@@ -63,6 +65,7 @@ namespace ARFPS
             m_KillCam.OnComplete = this.OnKillCamComplete;
 
             _collider   = GetComponent<Collider>();
+            GameManager.Player = this.gameObject;
         }
 
         private void Start()
@@ -203,8 +206,13 @@ namespace ARFPS
                 _soundEmitter.gameObject.SetActive(false);
                 if (m_AudioSource != null && m_DeadSound != null)
                 {
-                    m_AudioSource.clip = m_DeadSound;
-                    m_AudioSource.Play();
+                    StartCoroutine(AudioManager.instance.PlayOneShotSoundDelayed(_painSounds.audioGroup,
+                                                                                      m_DeadSound,
+                                                                                      transform.position,
+                                                                                      _painSounds.volume,
+                                                                                      _painSounds.spatialBlend,
+                                                                                      _painSoundOffset,
+                                                                                      _painSounds.priority));
                 }
                 StartCoroutine(WaitForDeath());
                 //m_KillCam.StartKillCam();

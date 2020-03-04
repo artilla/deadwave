@@ -166,7 +166,7 @@ namespace ARFPS
                 //Debug.Log("Attack" + " dis: " + distanceFromTarget + " / tolerance: " + tolerance);
                 if (distanceFromTarget <= AttackDistance || tolerance < attackTolerance)
                 {
-                    m_TargetHandler.GetType().InvokeMember("TakeDamage", BindingFlags.InvokeMethod, null, m_TargetHandler, new object [] { transform, demage, true, true});
+                    m_TargetHandler.GetType().InvokeMember("TakeDamage", BindingFlags.InvokeMethod, null, m_TargetHandler, new object [] { transform, damage, true, true});
                 }
             }
         }

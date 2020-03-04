@@ -13,9 +13,11 @@ public class CompleteViewModel : ViewModel
     public Text             score;
     public Text             time;
     public Text             killed;
+    public Text             coins;
+    public TextMeshProUGUI  continueFunds;
     public GameObject       ButtonContinue;
     public GameObject       ButtonNext;
-
+    
     private LevelManager    _levelManager;
     private Animator        _animator;
 
@@ -50,11 +52,13 @@ public class CompleteViewModel : ViewModel
                 if ( state.Sub == GameState.SubState.Complete )
                 {
                     this.Title.text = "Survived!";
+                    coins.text = _levelManager.LevelCoins.ToString();
                     this.ButtonNext.SetActive(true);
                     this.ButtonContinue.SetActive(false);
                 } else
                 {
                     this.Title.text = "Defeat";
+                    coins.text = "0";
                     this.ButtonNext.SetActive(false);
                     this.ButtonContinue.SetActive(true);
                 }
@@ -75,5 +79,6 @@ public class CompleteViewModel : ViewModel
         string seconds = (_levelManager.LevelTime % 60).ToString("00");
         time.text = string.Format("{0}:{1}", minutes, seconds);
         killed.text = _levelManager.LevelKilled.ToString();
+        this.continueFunds.text = _levelManager.ContinueFunds.ToString();
     }
 }

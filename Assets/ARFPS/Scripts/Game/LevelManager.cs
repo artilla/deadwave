@@ -55,8 +55,10 @@ namespace ARFPS
         private bool                _isAR;
         private DayAndNightControl  _timeController;
         private LevelState          oldState;
-        private float               _levelTime;
+        private int                 _currentLevel;
         private int                 _levelScore;
+        private float               _levelTime;
+        private int                 _levelCoins;
         private int                 _levelKilled;
         private float               startTime;
         private float               endTime;
@@ -75,17 +77,31 @@ namespace ARFPS
 
         public int NumberOfEnemies { get; protected set; }
 
-        public float LevelTime
+        public int CurrentLevel
         {
-            get { return _levelTime; }
+            get { return _currentLevel; }
         }
         public int LevelScore
         {
             get { return _levelScore; }
         }
+        public float LevelTime
+        {
+            get { return _levelTime; }
+        }
+        public int LevelCoins
+        {
+            get { return _levelCoins; }
+        }
         public int LevelKilled
         {
             get { return _levelKilled; }
+        }
+
+
+        public int ContinueFunds
+        {
+            get { return _gameManager._gameConfig.ContinueFunds;  }
         }
 
         #region Monobehavior
@@ -177,18 +193,22 @@ namespace ARFPS
         /// </summary>
         public void StartLevel()
         {
-            if (_timeController) {
+            _currentLevel = _gameManager.currentLevel;
+            _levelScore = 0;
+            _levelCoins = (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
+            _levelKilled = 0;
+            _levelTime = 0;
+            if (_timeController)
+            {
                 _timeController.currentDay = _gameManager.currentLevel;
             }
             //KillAllEnemy()
-            foreach (Agent agent in _agents) {
+            foreach (Agent agent in _agents)
+            {
                 agent.KillSelf();
             }
             _agents.Clear();
             NumberOfEnemies = 0;
-            _levelScore = 0;
-            _levelKilled = 0;
-            _levelTime = 0;
             ChangeLevelState(LevelState.Intro);
         }
 
@@ -284,8 +304,7 @@ namespace ARFPS
                 float distance = Vector3.Distance(agent.gameObject.transform.position, position);
                 if (distance < 5)
                 {
-                    agent.gameObject.transform.position = new Vector3(agent.gameObject.transform.position.x + UnityEngine.Random.Range(-1, 1), agent.gameObject.transform.position.y, agent.gameObject.transform.position.z + UnityEngine.Random.Range(5,6));
-                    agent.Initialize();
+                    agent.Reset();
                 }
             }
             _playerHandler.Restart();
@@ -319,11 +338,7 @@ namespace ARFPS
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
-            //if (_anchorManager && _isAR && ARSession.state == ARSessionState.Ready)
-            //{
-            //    agent.anchor = _anchorManager.AddAnchor(new Pose(agent.gameObject.transform.position, agent.gameObject.transform.rotation));
-            //    agent.transform.root.SetParent(agent.anchor.transform);
-            //}
+            agent.Set(_currentLevel);
             _agents.Add(agent);
             //Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
         }

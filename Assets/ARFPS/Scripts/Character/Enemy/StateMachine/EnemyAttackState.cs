@@ -47,7 +47,7 @@ namespace ARFPS {
                         }
                         else
                         {
-                            handler.ChangeState(States.idle);
+                            //handler.ChangeState(States.idle);
                         }
                     }
                 }

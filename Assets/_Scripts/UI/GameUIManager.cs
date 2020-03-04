@@ -104,7 +104,6 @@ namespace ARZombieShooter
         public void OnHomeButton()
         {
             Debug.Log("OnHomeButton");
-            SetState(State.Normal);
             _gameManager.LoadHome();
         }
 

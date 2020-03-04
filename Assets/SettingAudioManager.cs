@@ -12,16 +12,16 @@ public class SettingAudioManager : MonoBehaviour
 
 	public Slider musicSlider;
 
-	private IGameManager gameManager;
+	private GameManager gameManager;
 
 	private void Awake()
 	{
-		gameManager = Binder<IGameManager>.Bind();
+		gameManager = Store.Get<GameManager>(Store.GameManager);
 	}
 
 	private void OnDestroy()
 	{
-		Binder<IGameManager>.Unbind();
+		gameManager = null;
 	}
 
     private void Start()

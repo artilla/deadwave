@@ -58,6 +58,7 @@ namespace ARFPS
         public void Fill()
         {
             m_HealthValue.m_Value = m_HealthValue.m_MaxValue;
+            m_HealthValue.Update();
         }
     }
 }

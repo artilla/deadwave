@@ -63,4 +63,8 @@ public class GameConfig : ScriptableObject {
         var query = items.Where(t => t.Value.Type == type).Select(x => x.Value);
         return query.ToList<ItemID>();
     }
+
+    [Space(6)]
+    [Header("Data Settings")]
+    public int ContinueFunds = 50;
 }

@@ -27,7 +27,7 @@ public class CustomIAPItemDetail : MonoBehaviour
 
     private void OnDestroy()
     {
-        Binder<IGameManager>.Unbind();
+        gameManager = null;
     }
 
     public void SetDetail(string productId, string title, string description, string lockText, string cost,  bool isPurchased, GameObject model)

@@ -11,9 +11,10 @@ namespace ARFPS
 {
     public class PlayerInventory : MonoBehaviour
     {
-        [SerializeField] private int    space;
-        [SerializeField] private ItemID defaultWeapon;
-        [SerializeField] List<ItemInfo>   compartments = new List<ItemInfo>();
+        [SerializeField] private int        space;
+        [SerializeField] private ItemID     defaultWeapon;
+        // 사용자가 실제로 사용하고 있는 량은 compartments만 가지고 있다.
+        [SerializeField] List<ItemInfo>     compartments = new List<ItemInfo>();
         public List<ItemID>             Ammos = new List<ItemID>();
         public List<ItemID>             Weapons = new List<ItemID>(); // equipped weapon
 
@@ -23,7 +24,7 @@ namespace ARFPS
         private int                     selWeaponIndex = -1;
 
         private GameManager             _gameManager;
-        private WeaponManager           weaponManager;
+        private WeaponManager           _weaponManager;
 
         public bool         IsSelect { get; internal set; }
         public List<ItemInfo> Compartments
@@ -34,7 +35,7 @@ namespace ARFPS
         void Awake()
         {
             _gameManager    = Store.Get<GameManager>(Store.GameManager);
-            weaponManager   = GetComponent<WeaponManager>();
+            _weaponManager = GetComponent<WeaponManager>();
             MessageDispatcher.AddListener("OnUpdateInventory", OnUpdateInventory, true);
             // load
             LoadInventory();
@@ -51,6 +52,16 @@ namespace ARFPS
 
         private void OnDestroy()
         {
+            foreach(var weapon in _weaponManager.Weapons)
+            {
+                ItemInfo item = compartments.Find(t => t.Id == weapon.m_WeaponID.RefId );
+                if (item != null)
+                {
+                    item.Usage += (int)weapon.m_CurrentAmmo.m_Value;
+                    Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage + ", weapon.m_CurrentAmmo.m_Value: " + weapon.m_CurrentAmmo.m_Value);
+                }
+            }
+            SaveInventory();
             MessageDispatcher.RemoveListener("OnUpdateInventory", OnUpdateInventory, true);
         }
 
@@ -88,7 +99,7 @@ namespace ARFPS
                     var temp = compartments.Find(t => t.Id == item.id);
                     if (temp == null)
                     {
-                        compartments.Add(weaponID);
+                        compartments.Add(new ItemInfo(weaponID));
                         Weapons.Add(weaponID);
                         added = true;
                     }
@@ -97,7 +108,7 @@ namespace ARFPS
 
             if (added && OnUpdate)
             {
-                weaponManager.UpdateWeapons();
+                _weaponManager.UpdateWeapons();
             }
 
             // 새로 구매한 ammo가 item db에 있는 것인지 cross check를 하고
@@ -114,22 +125,22 @@ namespace ARFPS
                 if (ammoID)
                 {
                     // 기존 inventory에 있는지 체크
-                    var temp = Ammos.Find(t => t.Id == item.Item1);
+                    var temp = compartments.Find(t => t.Id == item.Item1);
                     Debug.Log("[IAP] ready in compartments : " + temp);
                     if (temp == null)
                     {
                         // 기존 inventory에 없을 경우 새로 추가
-                        ammoID.Usage = item.Item2;
-                        compartments.Add(ammoID);
+                        temp = new ItemInfo(ammoID);
+                        temp.Usage = item.Item2;
+                        compartments.Add(temp);
                         Ammos.Add(ammoID);
-                        temp = ammoID;
                     }
                     else
                     {
                         temp.Usage += item.Item2;
                     }
                     if (OnUpdate) {
-                        weaponManager.UpdateWeaponAmmon(temp);
+                        _weaponManager.UpdateWeaponAmmon(temp);
                     }
                     DBManager.RemovePlayerData(item.Item1);
                 }
@@ -174,7 +185,7 @@ namespace ARFPS
                 ItemID item = Weapons.Find(t => t.Id.Equals(defaultWeapon.Id));
                 if( !item )
                 {
-                    compartments.Add(defaultWeapon);
+                    compartments.Add(new ItemInfo(defaultWeapon));
                     Weapons.Add(defaultWeapon);
                 }
             }
@@ -233,45 +244,69 @@ namespace ARFPS
 
         public int GetWeaponAmmo(string weaponRefId)
         {
-            var ammo = Ammos.Find(t => t.Id.Equals(weaponRefId));
+            var ammo = compartments.Find(t => t.Id.Equals(weaponRefId));
             if( ammo ) {
                 return ammo.Usage;
             }
             return 0;
         }
 
+        public void SetWeaponAmmo(string id, float value, bool add = false)
+        {
+            var item = compartments.Find(t => t.Id.Equals(id));
+            if( item )
+            {
+                if (add)
+                {
+                    item.Usage += (int)value;
+                }
+                else
+                {
+                    item.Usage = (int)value;
+                }
+            }
+        }
+
+        // weapons call this when reloading to update ammo 
+        public void UpdateCurrentWeaponAmmo(float value, bool add = false)
+        {
+            string ammoId = GetActiveWeapon().RefId;
+            SetAmmo(ammoId, value, add);
+        }
+
         // ammo id : ammo_xxx
         public void SetAmmo(string productId, float value, bool add = false)
         {
             Debug.Log("[Inventory] [SetAmmo]: " + productId);
-            ItemID ammo = Ammos.Find(t => t.Id.Equals(productId));
-            if( ammo )
+            ItemInfo item = compartments.Find(t => t.Id.Equals(productId));
+            if(item)
             {
                 if( add )
                 {
-                    ammo.Usage += (int)value;
+                    item.Usage += (int)value;
                 } else
                 {
-                    ammo.Usage = (int)value;
+                    item.Usage = (int)value;
                 }
                 
             } else
             {
                 List<ItemID> ammos = _gameManager.GameConfig.GetItemsByType(ItemType.Ammo);
-                ammo = ammos.Find(t => t.Id.Equals(productId));
+                ItemID ammo = ammos.Find(t => t.Id.Equals(productId));
                 Debug.Log("[Inventory] item ammo: " + ammo);
                 if (ammo)
                 {
-                    ammo.Usage = (int)value;
-                    compartments.Add(ammo);
+                    item = new ItemInfo(ammo);
+                    item.Usage = (int)value;
+                    compartments.Add(item);
                     Ammos.Add(ammo);
                 }
             }
 
             // Notify WeaponManager to Update
             //MessageDispatcher.SendMessage(null, "Weapon", , 0);
-            if (ammo) {
-                weaponManager.UpdateWeaponAmmon(ammo);
+            if (item) {
+                _weaponManager.UpdateWeaponAmmon(item);
             }
             // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
             //SaveInventory();
@@ -283,11 +318,10 @@ namespace ARFPS
             DBManager.SetFunds("coins", (int)Funds.m_Value);
         }
 
-        // weapons call this when reloading to update ammo 
-        public void UpdateCurrentWeaponAmmo(float value, bool add = false)
+        internal void SubFunds(float value)
         {
-            string ammoId = GetActiveWeapon().RefId;
-            SetAmmo(ammoId, value, add);
+            Funds -= value;
+            DBManager.SetFunds("coins", (int)Funds.m_Value);
         }
 
         #region Private 
@@ -322,7 +356,7 @@ namespace ARFPS
             }
             catch (Exception e)
             {
-                Debug.Log(e);
+                Debug.LogError(e);
             }
 
             SetDefaultWeapon();
@@ -337,7 +371,7 @@ namespace ARFPS
             {
                 Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
             }
-            ES3.Save<List<ItemID>>("PlayerInventory", compartments);
+            ES3.Save<List<ItemInfo>>("PlayerInventory", compartments);
         }
         #endregion
     }

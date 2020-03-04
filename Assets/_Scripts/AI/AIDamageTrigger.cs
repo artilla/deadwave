@@ -37,7 +37,7 @@ namespace DeadWave
 
 		void OnCollisionEnter(Collision col)
         {
-            Debug.Log("[hit] [OnCollisionEnter]");
+            //Debug.Log("[hit] [OnCollisionEnter]");
             OnTriggerEnter(col.collider);
 		}
 
@@ -48,7 +48,7 @@ namespace DeadWave
 
 		void OnTriggerEnter(Collider col)
 		{
-            Debug.Log("[hit] [OnTriggerEnter] name: " + col.name + ", tag " + col.tag);
+            //Debug.Log("[hit] [OnTriggerEnter] name: " + col.name + ", tag " + col.tag);
             if (!_animator)
 				return;
 

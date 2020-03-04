@@ -253,7 +253,6 @@ namespace DeadWave
 
 			// Decrease player prediction over time
 			_playerTrackingTimer -= Time.deltaTime;
-			Debug.Log("[ai] _playerTrackingTimer: " + _playerTrackingTimer);
 			if (_animator != null)
 			{
 				_animator.SetFloat  (_speedHash,    _speedOverride.Equals(-1.0f) ? _speed : _speedOverride);

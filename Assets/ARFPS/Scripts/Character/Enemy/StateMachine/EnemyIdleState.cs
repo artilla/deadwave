@@ -33,9 +33,9 @@ namespace ARFPS {
                     else
                     {
                         if(handler.SetDestination()) {
-                            handler.ChangeState(States.walk);   
+                            //handler.ChangeState(States.walk);   
                         } else {
-                            handler.ChangeState(States.idle);   
+                            //handler.ChangeState(States.idle);   
                         }
                         //Debug.Log("idle/set walk");
                     }

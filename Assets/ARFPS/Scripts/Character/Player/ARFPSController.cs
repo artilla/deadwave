@@ -33,7 +33,6 @@ namespace ARFPS
         bool                m_Crouching;
 
         private bool        isPaused = false;
-        IGameManager        gameManager;
         private bool        isAR;
         private bool        useMobileInput;
 

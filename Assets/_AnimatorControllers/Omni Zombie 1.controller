@@ -3024,10 +3024,10 @@ AnimatorStateMachine:
     m_Position: {x: 480, y: 60, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 110202974}
-    m_Position: {x: 480, y: -12, z: 0}
+    m_Position: {x: 480, y: -10, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 110248842}
-    m_Position: {x: 480, y: 132, z: 0}
+    m_Position: {x: 480, y: 130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 110243332}
     m_Position: {x: 190, y: 70, z: 0}
@@ -3060,7 +3060,7 @@ AnimatorStateMachine:
     m_Position: {x: 456, y: 384, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1102335225245575436}
-    m_Position: {x: 456, y: 312, z: 0}
+    m_Position: {x: 460, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2890661236212601162}
     m_Position: {x: 130, y: -260, z: 0}
@@ -3069,7 +3069,7 @@ AnimatorStateMachine:
     m_Position: {x: 300, y: -180, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5364444603007587707}
-    m_Position: {x: 335.75, y: -91.124985, z: 0}
+    m_Position: {x: 340, y: -90, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 1101220845136329770}
@@ -3360,7 +3360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: 31dc7c19edbfb0c4f975f004047039f7, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114172850320778402
@@ -3526,7 +3526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: 4b79a71a57c84804e98f03f6c5499e8f, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114230992887171522
@@ -3906,7 +3906,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: 4b79a71a57c84804e98f03f6c5499e8f, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114430531973825660
@@ -4192,7 +4192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: 31dc7c19edbfb0c4f975f004047039f7, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114589293392073942
@@ -4251,7 +4251,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: dd1e112bbcb769845af475f103bedea3, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114600410730323566
@@ -4590,7 +4590,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _collection: {fileID: 11400000, guid: dd1e112bbcb769845af475f103bedea3, type: 2}
   _bank: 0
-  _looping: 1
+  _looping: 0
   _stopOnExit: 0
   _random: 0.3
 --- !u!114 &114735468195025880

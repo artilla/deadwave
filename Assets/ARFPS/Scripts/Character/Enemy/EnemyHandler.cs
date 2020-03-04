@@ -15,19 +15,17 @@ namespace ARFPS
         public GameObject[]         hitEffect;
         public EnemySFX             sfx;
 
-        protected Animator      _animator;
-        protected AudioSource   _audioSource;
-        protected Health        _health;
+        protected Animator          _animator;
+        protected AudioSource       _audioSource;
+        protected Health            _health;
 
-        private LootManager     _lootManager;
+        protected float             AttackDistance = 1.5f;
+        protected float             attackTolerance = 0.5f;
 
-        protected float AttackDistance = 1.5f;
-        protected float attackTolerance = 0.5f;
+        protected PlayerHandler     m_TargetHandler;
 
-        protected PlayerHandler m_TargetHandler;
-
-        protected GameManager gameManager;
-
+        protected GameManager       gameManager;
+        private LootManager         _lootManager;
 
         #region Monobehavior
 
@@ -123,10 +121,6 @@ namespace ARFPS
                 }
                 if( clip != null )
                 {
-                    //_audioSource.Stop();
-                    //_audioSource.clip = clip;
-                    //_audioSource.Play();
-
                     AudioManager.instance.PlayOneShotSound("Zombies",
                         clip,
                         transform.position,

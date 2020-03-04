@@ -11,16 +11,16 @@ public class LootManager : MonoBehaviour
     public ItemType[] itemTables = new ItemType[10];
     public float[] rateTables = new float[10];
 
-    IGameManager gameManager;
+    GameManager gameManager;
 
     private void Awake()
     {
-        gameManager = Binder<IGameManager>.Bind();
+        gameManager = Store.Get<GameManager>(Store.GameManager);
     }
 
     private void OnDestroy()
     {
-        Binder<IGameManager>.Unbind();
+        gameManager = null;
     }
 
     //WeaponConfig BonusEquipment(int wave)
@@ -115,10 +115,9 @@ public class LootManager : MonoBehaviour
             //    item.GetComponent<LootItem>().itemType = itemType;
             //    break;
             case ItemType.RandomBullets:
-                PlayerHandler playerHandler = gameManager.Player.GetComponent<PlayerHandler>();
-                if(playerHandler)
+                if(gameManager.player)
                 {
-                    string ammoId = playerHandler.GetRandomBulletId();
+                    string ammoId = gameManager.player.GetRandomBulletId();
                     if(!string.IsNullOrEmpty(ammoId) )
                     {
                         item = Object.Instantiate(rConf.FindItemByRefId(ammoId, itemType)?.Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;

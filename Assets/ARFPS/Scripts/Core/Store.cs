@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using UnityEngine;
 
 public static class Store

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace ARFPS
 {
@@ -12,6 +13,7 @@ namespace ARFPS
 		/// The static reference to the instance
 		/// </summary>
 		public static T instance { get; protected set; }
+		private Type instanceType;
 
 		/// <summary>
 		/// Gets whether an instance of this singleton exists
@@ -33,6 +35,7 @@ namespace ARFPS
 			else
 			{
 				instance = (T) this;
+				instance.instanceType = this.GetType();
 			}
             //Debug.Log("Awake: " + instance);
 		}
@@ -46,6 +49,11 @@ namespace ARFPS
 			{
 				instance = null;
 			}
+		}
+
+		public static P Get<P>(string propName)
+		{
+			return (P)instance.instanceType.GetProperty(propName).GetValue(instance, null);
 		}
 	}
 }
