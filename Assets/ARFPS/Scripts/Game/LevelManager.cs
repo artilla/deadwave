@@ -107,7 +107,7 @@ namespace ARFPS
         #region Monobehavior
         protected override void Awake()
         {
-            //Debug.Log("[Level] Awake");
+            Debug.Log("[GameManger][Level] Awake");
             base.Awake();
 
             Store.Set<LevelManager>(Store.LevelManager, this);
@@ -130,6 +130,7 @@ namespace ARFPS
 
         void Start()
         {
+            Debug.Log("[GameManger][Level] Start");
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
             _playerHandler = _gameManager.player?.GetComponent<PlayerHandler>();

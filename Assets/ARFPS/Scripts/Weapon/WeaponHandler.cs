@@ -19,7 +19,13 @@ namespace ARFPS
         public EventValue   m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
         public int          ClipSize = 20;
 
+        private bool        _deactivating = false;
         private Dispatcher  _owner;
+
+        public bool deactivating
+        {
+            get { return _deactivating;  }
+        }
 
         public Dispatcher Owner
         {
@@ -45,8 +51,7 @@ namespace ARFPS
 
         public void Deactivate()
         {
-            //TakeIn();
-            //gameObject.SetActive(false);
+            _deactivating = true;
             StartCoroutine(Retract());
         }
 
@@ -55,6 +60,7 @@ namespace ARFPS
             TakeIn();
             yield return new WaitForSeconds(0.5f);
             gameObject.SetActive(false);
+            _deactivating = false;
         }
     }
 

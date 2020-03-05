@@ -76,6 +76,7 @@ public class WeaponManager: MonoBehaviour {
                     {
                         m_WeaponHandler.Deactivate();
                         m_Inventory.SetWeaponAmmo(m_WeaponHandler.m_WeaponID.RefId, m_WeaponHandler.m_CurrentAmmo.m_Value, true);
+                        m_WeaponHandler.m_CurrentAmmo.m_Value = 0;
                     }
                     Debug.Log("handler: " + handler.gameObject);
                     if (handler)
@@ -134,6 +135,11 @@ public class WeaponManager: MonoBehaviour {
         SelectWeapon(m_Inventory.GetNextWeaponIndex(), false);
     }
 
+    //IEnumerator RoutineSelectNextWeapon()
+    //{
+    //    SelectWeapon(m_Inventory.GetNextWeaponIndex(), false);
+    //    yield return null;
+    //}
     //public void UpdateCurrentWeaponAmmo(int v)
     //{
     //    if(m_WeaponHandler.m_Ammo.m_Value != -1 )

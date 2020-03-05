@@ -15,19 +15,19 @@ namespace ARFPS
         [SerializeField] private ItemID     defaultWeapon;
         // 사용자가 실제로 사용하고 있는 량은 compartments만 가지고 있다.
         [SerializeField] List<ItemInfo>     compartments = new List<ItemInfo>();
-        public List<ItemID>             Ammos = new List<ItemID>();
-        public List<ItemID>             Weapons = new List<ItemID>(); // equipped weapon
+        public List<ItemID>                 Ammos = new List<ItemID>();
+        public List<ItemID>                 Weapons = new List<ItemID>(); // equipped weapon
 
-        public EventValue               Funds = new EventValue("PlayerFunds", 0);
-        public Action                   OnWeaponStateChanged;
+        public EventValue                   Funds = new EventValue("PlayerFunds", 0);
+        public Action                       OnWeaponStateChanged;
 
-        private int                     selWeaponIndex = -1;
+        private int                         selWeaponIndex = -1;
 
-        private GameManager             _gameManager;
-        private WeaponManager           _weaponManager;
+        private GameManager                 _gameManager;
+        private WeaponManager               _weaponManager;
 
-        public bool         IsSelect { get; internal set; }
-        public List<ItemInfo> Compartments
+        public bool             IsSelect { get; internal set; }
+        public List<ItemInfo>   Compartments
         {
             get { return compartments; }
         }
@@ -222,18 +222,32 @@ namespace ARFPS
         {
             int index = -1;
             Debug.Log("[Inventory] Player.primaryWeapon: " + _gameManager.PlayerData.primaryWeapon);
+            int maxAmmoCount = 0;
             for (int i = 0; i < Weapons.Count; i++)
             {
                 ItemID weapon = Weapons[i];
                 bool isPrimary = (weapon.Id == _gameManager.PlayerData.primaryWeapon) ? true : false;
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
                 Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
-                if (isPrimary || GetWeaponAmmo(weapon.RefId) > 0 || handler.m_CurrentAmmo.m_Value > 0)
+                int ammoCount = GetWeaponAmmo(weapon.RefId);
+                if (isPrimary || ammoCount > 0 || handler.m_CurrentAmmo.m_Value > 0)
                 {
                     index = i;
                 }
+                if( ammoCount > maxAmmoCount )
+                {
+                    maxAmmoCount = ammoCount;
+                }
             }
-            Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index);
+            Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
+            if( maxAmmoCount == 0 )
+            {
+                ItemInfo item = compartments.Find(t => t.Id == _gameManager.GameConfig.defaultAmmoId);
+                if( item )
+                {
+                    item.Usage = _gameManager.GameConfig.defaultAmmoUsage;
+                }
+            }
             return index;
         }
 

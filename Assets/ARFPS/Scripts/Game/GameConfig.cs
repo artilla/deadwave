@@ -26,18 +26,28 @@ public class GameConfig : ScriptableObject {
     //public GameObject itemMissle;
     [Space(6)]
     [Header("Items")]
-    public ItemDic items;
+    public ItemDic                  items;
+
+    [Space(6)]
+    [Header("Default Setting")]
+    public string                   defaultAmmoId = "ammo_pistol";
+    public int                      defaultAmmoUsage = 10;
 
     [Space(6)]
     [Header("Spawning")]
-    public GameObject[] spawnAreas;
+    public GameObject[]             spawnAreas;
 
-    public GameObject[] enemies;
+    public GameObject[]             enemies;
 
-    public AgentConfiguration[] agentConfigurations;
+    public AgentConfiguration[]     agentConfigurations;
 
     public List<ItemID> weapons;
 
+    [Space(6)]
+    [Header("Data Settings")]
+    public int                      ContinueFunds = 50;
+
+    #region Utilities
     public ItemID FindItemByType(ItemType type)
     {
         Debug.Log("[FindItemByType] type: " + type);
@@ -63,8 +73,5 @@ public class GameConfig : ScriptableObject {
         var query = items.Where(t => t.Value.Type == type).Select(x => x.Value);
         return query.ToList<ItemID>();
     }
-
-    [Space(6)]
-    [Header("Data Settings")]
-    public int ContinueFunds = 50;
+    #endregion
 }

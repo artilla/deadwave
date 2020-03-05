@@ -94,10 +94,7 @@ namespace ARFPS
         {
             Debug.Log("[Start]");
             //clipSize = (int)m_CurrentAmmo.m_Value;
-
-            nextField = normalFOV;
-            weaponnextfield = weaponnormalFOV;
-            onstart();
+            //onstart();
         }
 
         void Update()
@@ -223,7 +220,6 @@ namespace ARFPS
 
         protected override void TakeOut()
         {
-            Debug.Log("[genericShooter/TakeOut]");
             onstart();
         }
 
@@ -234,12 +230,14 @@ namespace ARFPS
 
         void doRetract()
         {
+            Debug.Log("[shooter] [doRetract]");
+            myanimation[hideAnim.name].speed = 1.5f;
             myanimation.Play(hideAnim.name);
         }
 
         void onstart()
         {
-            Debug.Log("[onstart] isreloading: " + isreloading);
+            Debug.Log("[shooter]  [onstart] isreloading: " + isreloading);
             m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
             if (m_CurrentAmmo.m_Value == 0)
             {
@@ -248,6 +246,8 @@ namespace ARFPS
 
                 inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
             }
+            nextField = normalFOV;
+            weaponnextfield = weaponnormalFOV;
 
             myanimation.Stop();
             myAudioSource.Stop();

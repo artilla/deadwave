@@ -28,6 +28,7 @@ namespace ARZombieShooter
     {
         public int Score;
         public string primaryWeapon;
+        public int runCount;
     }
 
   //  public class IGameManager
@@ -134,7 +135,7 @@ namespace ARZombieShooter
         // 
         // Private
         //
-        private LevelManager    _levelManager;
+        public LevelManager    _levelManager;
         private Camera          fpsCamera;
         private bool            isPaused;
         private GameUIManager   gameUIManager;
@@ -213,7 +214,7 @@ namespace ARZombieShooter
 
         protected override void Awake()
         {
-            Debug.Log("GameManager [Awake] " + +this.GetHashCode());
+            Debug.Log("[GameManger] [Awake] " + +this.GetHashCode());
             
             Store.Set<bool>("IsAR",                     m_IsAR);
             Store.Set<bool>("UseMobileInput",           m_UseMobileInput);
@@ -228,29 +229,19 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameManager>(Store.GameManager, this);
+                _levelManager = Store.Get<LevelManager>(Store.LevelManager);
                 _player = GameObject.FindGameObjectWithTag("Player");
-                if( _player ) {
-                    _playerHandler = _player.GetComponent<PlayerHandler>();
-                }
                 _playerData = new PlayerData();
-                //_binder = Binder<IGameManager>.Bind();
-                //_binder.GameConfig = _gameConfig;
-                //_binder.LoadLevel += LoadLevel;
-                //_binder.SaveLevelData += SaveLevelData;
-                //_binder.LoadHome += LoadHome;
-                //_binder.RestartLevel += RestartLevel;
-                //_binder.LoadNextLevel += LoadNextLevel;
-                //_binder.Player = _player;
-                //_binder.SavePlayerData += SavePlayerData;
-                //_binder.playerData = _playerData;
-
-                //_binder.GetVolumes = GetVolumes;
-                //_binder.SetVolumes = SetVolumes;
-                //_binder.gameMixer = gameMixer;
             }
             else
             {
-                Debug.Log("[ar] instance: " + instance.ARSession + ", this: " + this.ARSession);
+                Debug.Log("[GameManger] instance._player: " + instance._player);
+                if (!instance._player)
+                {
+                    instance._player = GameObject.FindGameObjectWithTag("Player");
+                }
+
+                Debug.Log("[ar] instance.ARSession: " + instance.ARSession + ", this: " + this.ARSession);
                 if (!instance.ARSession && this.ARSession)
                 {
                     instance.ARSession = this.ARSession;
@@ -271,7 +262,7 @@ namespace ARZombieShooter
 
         protected override void OnDestroy()
         {
-            //Debug.Log("GameManager [OnDestroy] " + this.GetHashCode());
+            Debug.Log("[GameManger] [OnDestroy] " + this.GetHashCode());
             if (instance == this)
             {
                 //Binder<IGameManager>.Unbind();
@@ -289,18 +280,17 @@ namespace ARZombieShooter
 
         private void OnEnable()
         {
-            Debug.Log("GameManager [OnEnable] " + this.GetHashCode());
+            Debug.Log("[GameManger] [OnEnable] " + this.GetHashCode());
         }
 
         private void OnDisable()
         {
-            Debug.Log("GameManager [OnDisable] " + +this.GetHashCode());
+            Debug.Log("[GameManger] [OnDisable] " + +this.GetHashCode());
         }
 
         private void Start()
         {
-            Debug.Log("GameManager [Start]");
-            _levelManager = Store.Get<LevelManager>(Store.LevelManager);
+            Debug.Log("[GameManger] [Start]");
             LoadData();
 			SetData();
 			SceneManager.sceneLoaded += OnSceneLoaded;
@@ -422,6 +412,7 @@ namespace ARZombieShooter
 
         internal void ContinueLevel()
         {
+            Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
             _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
             _levelManager.OnContinueLevel();
         }
@@ -517,22 +508,18 @@ namespace ARZombieShooter
 
         #region Private Methods
 
-        private void SetGlobalVariables()
-        {
-            //if (GameObject.FindGameObjectWithTag("Player") != null)
-            //    player = GameObject.FindGameObjectWithTag("Player");
-            if (GameObject.FindGameObjectWithTag("WeaponCamera") != null)
-                fpsCamera = GameObject.FindGameObjectWithTag("WeaponCamera").GetComponent<Camera>();
-            if (GameObject.FindGameObjectWithTag("GameUIManager") != null)
-                gameUIManager = GameObject.FindGameObjectWithTag("GameUIManager").GetComponent<GameUIManager>();
-        }
-
         //**************************************************
         // called second
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            Debug.Log("OnSceneLoaded: " + scene.name + ", " + mode);
+            Debug.Log("[GameManger] OnSceneLoaded: " + scene.name + ", " + mode);
+            Debug.Log("[GameManger] _levelManager: " + _levelManager);
+            _levelManager = Store.Get<LevelManager>(Store.LevelManager);
             _player = GameObject.FindGameObjectWithTag("Player");
+            if (_player) {
+                _playerHandler = _player.GetComponent<PlayerHandler>();
+            }
+            Debug.Log("[GameManger] _levelManager: " + _levelManager + ", this: " + this.GetHashCode());
             //_binder.Player = GameObject.FindGameObjectWithTag("Player");
             //if (scene.name != "MainMenu" ) {
             //    PlayerControllPause(false);
@@ -592,9 +579,7 @@ namespace ARZombieShooter
             _completedLevel = m_DataStore.level;
             _currentLevel = m_DataStore.level + 1;
 
-            //_binder.completedLevel = m_DataStore.level;
-            //_binder.currentLevel = m_DataStore.level + 1;
-			Debug.Log("[SetData] Binder.completedLevel: " + m_DataStore.level);
+			Debug.Log("[SetData] _completedLevel: " + m_DataStore.level);
 			for (int i = 0; i < m_DataStore.completedLevels.Count; i++)
             {
 				Debug.Log("m_DataStore.completedLevels[i] score:" + m_DataStore.completedLevels[i].score);
@@ -604,18 +589,14 @@ namespace ARZombieShooter
                 _levelList[i].UnLocked = 1;
 			}
             _levelList[_currentLevel-1].UnLocked = 1;
-            //_binder.LevelList = _levelList;
 
             _playerData.Score = m_DataStore.playerData.Score;
-            //_binder.playerData.Score = m_DataStore.playerData.Score;
             if (m_DataStore.playerData.primaryWeapon != null && !m_DataStore.playerData.primaryWeapon.Equals("") )
             {
                 _playerData.primaryWeapon = m_DataStore.playerData.primaryWeapon;
-                //_binder.playerData.primaryWeapon = m_DataStore.playerData.primaryWeapon;
             } else
             {
                 _playerData.primaryWeapon = "pistol";
-                //_binder.playerData.primaryWeapon = "pistol";
             }
 
             Debug.Log("[SetData] Binder.currentLevel: " + _currentLevel);

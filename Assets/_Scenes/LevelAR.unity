@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571376, b: 0.30692244, a: 1}
+  m_IndirectSpecularColor: {r: 0.1802837, g: 0.22571404, b: 0.30692273, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -121052,6 +121052,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6993738424600933560, guid: c6437f64aa49e4fb383b9107f281e357,
+        type: 3}
+      propertyPath: m_CurrentAmmo.m_Value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993738424600933560, guid: c6437f64aa49e4fb383b9107f281e357,
+        type: 3}
+      propertyPath: ClipSize
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6993738424600933628, guid: c6437f64aa49e4fb383b9107f281e357,
+        type: 3}
+      propertyPath: ClipSize
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 6993738424600934579, guid: c6437f64aa49e4fb383b9107f281e357,
         type: 3}
       propertyPath: m_Radius
@@ -126891,7 +126906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70000df172bd447fbb8bc059c6640316, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  IsDynamic: 0
+  IsDynamic: 1
   startSpawnOnStart: 0
   seriesType: 0
   FieldMode: 1
@@ -132845,7 +132860,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1910076126578532}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -136727,7 +136742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8208552090870455419
 Transform:
   m_ObjectHideFlags: 0
