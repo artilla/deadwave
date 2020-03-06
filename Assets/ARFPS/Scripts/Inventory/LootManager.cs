@@ -35,11 +35,6 @@ public class LootManager : MonoBehaviour
             floorY = hit.point.y;
         }
 
-        string temp = "ammo_pistol";
-        item = Object.Instantiate(rConf.FindItemByRefId(temp, itemType)?.Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
-        item.GetComponent<LootItem>().itemType = itemType;
-        return;
-
         switch (itemType)
         {
             case ItemType.Hp:

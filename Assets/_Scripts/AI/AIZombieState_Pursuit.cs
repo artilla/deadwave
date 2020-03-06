@@ -32,7 +32,7 @@ namespace DeadWave
 				return;
 
             // Configure State Machine
-            _zombieStateMachine.NavAgentControl(true, false);
+            _zombieStateMachine.NavAgentControl(true, true);
 			_zombieStateMachine.seeking = 0;
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;

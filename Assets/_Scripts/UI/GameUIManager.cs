@@ -118,7 +118,7 @@ namespace ARZombieShooter
         public void OnNextButton()
         {
             Debug.Log("OnNextButton");
-            SetState(State.Normal);
+            SetState(State.Intro);
             _gameManager.NextLevel();
         }
 
@@ -203,7 +203,7 @@ namespace ARZombieShooter
         // LevelManager
         void OnLevelChanged(IMessage rMessage)
         {
-            Debug.Log("[OnLevelChanged] " + rMessage);
+            Debug.Log("[OnLevelChanged] " + rMessage.Data);
             LevelMessage cmd = (LevelMessage)rMessage.Data;
             if (cmd == LevelMessage.Start)
             {

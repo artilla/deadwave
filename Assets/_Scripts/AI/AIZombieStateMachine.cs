@@ -308,18 +308,6 @@ namespace DeadWave
 		public override void TakeDamage(Vector3 position, Vector3 force, int damage, Rigidbody bodyPart, EnemyHandler enemyHandler, int hitDirection = 0)
 		{
 			//Debug.Log("[hit] [TakeDamage] bodyPart.tag: " + bodyPart.tag + ", health: " + _health.Value);
-			//if (GameSceneManager.instance!=null && GameSceneManager.instance.bloodParticles!=null)
-			//{
-			//	ParticleSystem sys  = GameSceneManager.instance.bloodParticles;
-
-			//	if (sys)
-			//	{
-			//		sys.transform.position = position;
-			//		var settings = sys.main;
-			//		settings.simulationSpace = ParticleSystemSimulationSpace.World;
-			//		sys.Emit(60);
-			//	}
-			//}
 
 			float hitStrength = force.magnitude;
 			float prevHealth = _health.Value;
@@ -355,6 +343,7 @@ namespace DeadWave
 					}
 
 					if (hitStrength > 1.0f) {
+						Debug.Log("[hit] hitStrength: " + hitStrength + ", force: " + force);
 						bodyPart.AddForce(force, ForceMode.Impulse);
 					}
 						
@@ -373,10 +362,16 @@ namespace DeadWave
 						_lowerBodyDamage += damage;
 					}
 
+
 					UpdateAnimatorDamage();
 
 					// Raise Damage Event
 					OnTakenDamage.Invoke(this);
+
+					if (_upperBodyDamage > _health.Value || _lowerBodyDamage > _health.Value) {
+						_health.Value = 0;
+					}
+
 
 					if (_health.Value > 0)
 					{
@@ -422,6 +417,11 @@ namespace DeadWave
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();
+					shouldRagdoll = true;
+				}
+
+				if (_upperBodyDamage > _health.Value || _lowerBodyDamage > _health.Value) {
+					_health.Value = 0;
 					shouldRagdoll = true;
 				}
 

@@ -55,7 +55,7 @@ namespace ARFPS
 
         protected void HandleDead()
         {
-            //Debug.Log("[hit] HandleDead");
+            Debug.Log("[hit] HandleDead");
             Destroy(transform.root.gameObject, 5f);
             _lootManager.OnLoot();
         }
@@ -116,7 +116,12 @@ namespace ARFPS
                         clip = sfx.GetRandomAudio("Hit");
                         break;
                     case States.dead:
-                        clip = sfx.GetRandomAudio("Dead");
+                        AudioManager.instance.PlayOneShotSound(sfx.Dead.audioGroup,
+                                                                sfx.Dead.audioClip,
+                                                                transform.position,
+                                                                sfx.Dead.volume,
+                                                                sfx.Dead.spatialBlend,
+                                                                sfx.Dead.priority);
                         break;
                 }
                 if( clip != null )

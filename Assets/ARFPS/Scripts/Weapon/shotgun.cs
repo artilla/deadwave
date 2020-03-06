@@ -112,7 +112,7 @@ namespace ARFPS
             float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnextfield, Time.deltaTime * 2);
             weaponcamera.fieldOfView = newfieldweapon;
 			weaponfirer.inaccuracy = inaccuracy;
-			Debug.Log("[fire] canfire: " + canfire);
+
 			if (Input.GetButton("Grenade") && !myanimation.isPlaying && inventory.grenade > 0)
 			{
 				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))

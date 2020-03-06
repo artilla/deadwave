@@ -15,7 +15,7 @@ MonoBehaviour:
   id: shotgun2
   type: 4
   usage: 0
-  refId: 
+  refId: ammo_shotgun
   displayName: shotgun2
   description: shotgun2
   space: 2

@@ -23,23 +23,22 @@ public class TestUnit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if( Time.timeSinceLevelLoad - timer > 5 )
-        {
-            Debug.Log("[ar] fps.FOV: " + fpsCamera.fieldOfView);
-            Debug.Log("[ar]  ar.FOV: " + arCamera.fieldOfView);
-            timer = Time.timeSinceLevelLoad;
-        }
+        //if( Time.timeSinceLevelLoad - timer > 5 )
+        //{
+        //    Debug.Log("[ar] fps.FOV: " + fpsCamera.fieldOfView);
+        //    Debug.Log("[ar]  ar.FOV: " + arCamera.fieldOfView);
+        //    timer = Time.timeSinceLevelLoad;
+        //}
 
         if (Input.GetKeyDown("space"))
         {
             print("space key was pressed");
             //TakeDamage(10);
             //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
-
-            Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
+            //Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
 
             if (_playerHandler)
-            {
+            {         
                 _playerHandler.Test();
             }
         }

@@ -234,7 +234,8 @@ namespace ARFPS
             //Debug.Log("[HandleWinState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
-            StartCoroutine(_RoutineGameOver());
+            RoutineGameOver();
+            //StartCoroutine(_RoutineGameOver());
         }
 
         void HandleLoseState()
@@ -243,7 +244,8 @@ namespace ARFPS
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Pause, 0);
-            StartCoroutine(_RoutineGameOver());
+            RoutineGameOver();
+            //StartCoroutine(_RoutineGameOver());
         }
         #endregion
 
@@ -263,9 +265,9 @@ namespace ARFPS
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.End, 0);
         }
 
-        IEnumerator _RoutineGameOver()
+        void RoutineGameOver()
         {
-            yield return new WaitForSeconds(2);
+            //yield return new WaitForSeconds(2);
             //Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + _levelTime);
             if (_levelState == LevelState.Win)
             {

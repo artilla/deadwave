@@ -222,6 +222,7 @@ namespace ARFPS
         public int GetAvaiableWeaponIndex(List<WeaponHandler> weaponHandlers)
         {
             int index = -1;
+            int primaryIndex = -1;
             Debug.Log("[Inventory] Player.primaryWeapon: " + GameManager.PlayerData.primaryWeapon);
             int maxAmmoCount = 0;
             for (int i = 0; i < Weapons.Count; i++)
@@ -231,11 +232,15 @@ namespace ARFPS
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
                 Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
                 int ammoCount = GetWeaponAmmo(weapon.RefId);
-                if (isPrimary || ammoCount > 0 || handler.m_CurrentAmmo.m_Value > 0) {
-                    index = i;
-                    break;
+                if( isPrimary )
+                {
+                    primaryIndex = i;
                 }
-                if( ammoCount > maxAmmoCount ) {
+                if (ammoCount > 0 || handler.m_CurrentAmmo.m_Value > 0) {
+                    index = i;
+                }
+                if (ammoCount > maxAmmoCount)
+                {
                     maxAmmoCount = ammoCount;
                 }
             }
@@ -246,6 +251,9 @@ namespace ARFPS
                 if( item ) {
                     item.Usage = GameManager.GameConfig.defaultAmmoUsage;
                 }
+            }
+            if( primaryIndex != -1 ) {
+                return primaryIndex;
             }
             return index;
         }

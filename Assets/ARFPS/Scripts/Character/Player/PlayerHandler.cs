@@ -52,7 +52,7 @@ namespace ARFPS
         protected override void Awake()
         {
             base.Awake();
-            bool isAR = Store.Get<bool>("IsAR");
+            bool isAR = GameManager.IsAR;
             if( isAR ) {
                 GetComponent<ARHandler>().enabled = true;
             }
@@ -165,7 +165,10 @@ namespace ARFPS
             LevelMessage cmd = (LevelMessage)rMessage.Data;
             if( cmd == LevelMessage.Start )
             {
-                m_WeaponManager.SelectAvaiableWeapon();
+                // 맨처음 시작할 때만 선택해 준다 
+                if( m_Inventory.GetActiveIndex() == -1 ) {
+                    m_WeaponManager.SelectAvaiableWeapon();
+                }
             }
         }
 
@@ -340,7 +343,7 @@ namespace ARFPS
             }
             else if (itemType == ItemType.RandomBullets)
             {
-                m_Inventory.SetAmmo(productId, value);
+                m_Inventory.SetAmmo(productId, value, true);
             }
         }
 

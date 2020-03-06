@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
-  m_Name: ItemAmmoShotgun
+  m_Name: ItemAmmoMinigun
   m_EditorClassIdentifier: 
-  id: _item_ammo_shotgun
+  id: _item_ammo_minigun
   type: 5
   usage: 0
-  refId: ammo_shotgun
-  displayName: Shotgun Ammo
-  description: Loot Item for Shotgun Ammo
+  refId: ammo_minigun
+  displayName: Minigun Ammo
+  description: Loot Item for Minigun Ammo
   space: 1
   image: {fileID: 0}
-  model: {fileID: 7743097108694285522, guid: f1118d34278ee405ea2053723e29788f, type: 3}
+  model: {fileID: 7743097108694285522, guid: d5ae449e1ff0d4bb182e51f93c3be838, type: 3}

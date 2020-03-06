@@ -293,32 +293,6 @@ namespace ARZombieShooter
 
 		#region Public Methods
 
-		//public void GoToNextLevel() {
-
-		//    LevelItem item = GetLevelForCurrentScene();
-		//    LevelList list = levelList;
-		//    int levelCount = list.Count;
-		//    int index = -1;
-		//    for (int i = 0; i < levelCount; i++)
-		//    {
-		//        if (item == list[i])
-		//        {
-		//            index = i + 1;
-		//            break;
-		//        }
-		//    }
-		//    if (index < 0 || index >= levelCount)
-		//    {
-		//        return;
-		//    }
-		//    LevelItem nextLevel = levelList[index];
-		//    SceneManager.LoadScene(nextLevel.sceneName);          
-		//}
-
-
-		/// <summary>
-		/// Paused player
-		/// </summary>
 		public void PlayerControllPause(bool pause)
         {
             Debug.Log("PlayerControllPause: " + pause);

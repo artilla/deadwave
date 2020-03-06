@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131678a24b48a449ad376455e36237c, type: 3}
+  m_Name: Zombie Death
+  m_EditorClassIdentifier: 
+  _audioGroup: Zombies
+  _volume: 0.332
+  _spatialBlend: 1
+  _priority: 128
+  _audioClipBanks:
+  - Clips:
+    - {fileID: 8300000, guid: 3a11ed6d9e044430c90dbd79ba20b434, type: 3}
+    - {fileID: 8300000, guid: b26308c2f98d5484cbbe04e57c59c322, type: 3}
+    - {fileID: 8300000, guid: 489ce477663ba43dca141599d18561f7, type: 3}
+    - {fileID: 8300000, guid: a3c87211b58d74929a954e3a561bc7ef, type: 3}

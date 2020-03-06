@@ -9,9 +9,12 @@ namespace ARFPS
     {
 
         [SerializeField] private AudioClip[] idle;
+        [Space(4)]
         [SerializeField] private AudioClip[] attack;
+        [Space(4)]
         [SerializeField] private AudioClip[] hit;
-        [SerializeField] private AudioClip[] dead;
+        [Space(4)]
+        [SerializeField] private AudioCollection dead;
 
         public AudioClip[] Idle
         {
@@ -37,7 +40,7 @@ namespace ARFPS
             }
         }
 
-        public AudioClip[] Dead
+        public AudioCollection Dead
         {
             get
             {
@@ -52,11 +55,11 @@ namespace ARFPS
                 case "Idle":
                     return idle[UnityEngine.Random.Range(0, idle.Length)];
                 case "Attack":
-                    return idle[UnityEngine.Random.Range(0, attack.Length)];
+                    return attack[UnityEngine.Random.Range(0, attack.Length)];
                 case "Hit":
-                    return idle[UnityEngine.Random.Range(0, hit.Length)];
+                    return hit[UnityEngine.Random.Range(0, hit.Length)];
                 case "Dead":
-                    return idle[UnityEngine.Random.Range(0, dead.Length)];
+                    return dead.audioClip;
             }
             return null;
         }
