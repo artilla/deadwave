@@ -68,6 +68,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -108,7 +109,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   explosion: {fileID: 4265472903826010, guid: 3ee3f362703fdd04ca3a0a06b79a44e1, type: 3}
   waitTime: 2
-  hitpoints: 5
 --- !u!54 &5495132
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -5,30 +5,26 @@ public class GrenadeThrower : MonoBehaviour
 {
     public float throwforce = 200.0f;
     
-    public AnimationClip grenadethrowAnim;
-    public GameObject projectile;
-    public AudioClip grenadethrowSound;
-    public AudioSource myAudioSource;
-    public GameObject grenadedisable;
-    public GameObject player;
-    weaponselector inventory;
-    Animation myanimation;
+    public AnimationClip    grenadethrowAnim;
+    public GameObject       projectile;
+    public AudioClip        grenadethrowSound;
+    public AudioSource      myAudioSource;
+    public GameObject       grenadedisable;
+    public GameObject       player;
+    Animation               myanimation;
+
     void Awake()
     {
-
-        myanimation = GetComponent<Animation>();
-        
+        myanimation = GetComponent<Animation>();   
     }
-    void throwstuff()
+
+    public void ThrowStuff(Dispatcher dispatcher = null)
     {
+        Debug.Log("[hit] throwstuff");
         grenadedisable.SetActive(true);
-        if (player == null) player = GameObject.Find("playerController");
-        if (inventory == null) inventory = player.GetComponent<weaponselector>();
-        if (!myanimation.isPlaying && inventory.grenade > 0)
+        if (!myanimation.isPlaying)
         {
-            inventory.grenade--;
-            
-            StartCoroutine(throwprojectile());
+            StartCoroutine(throwprojectile(dispatcher));
             myAudioSource.clip = grenadethrowSound;
             myAudioSource.pitch = 0.9f + 0.1f * Random.value;
             myAudioSource.Play();
@@ -37,8 +33,9 @@ public class GrenadeThrower : MonoBehaviour
         }
     }
 
-    IEnumerator throwprojectile()
+    IEnumerator throwprojectile(Dispatcher dispatcher)
     {
+        Debug.Log("[hit] throwprojectile");
         yield return new WaitForSeconds(myanimation[grenadethrowAnim.name].length* 0.72f);
         grenadedisable.SetActive(false);
         GameObject grenadeInstance = Instantiate(projectile, (transform.position + Vector3.forward * 0.4f), transform.rotation) as GameObject;
@@ -46,6 +43,10 @@ public class GrenadeThrower : MonoBehaviour
         grenadeInstance.GetComponent<Rigidbody>().AddRelativeForce(0f, throwforce / 4f, throwforce);
         grenadeInstance.GetComponent<Rigidbody>().AddRelativeTorque(500, 20, 800);
         grenadeInstance.transform.localRotation = transform.localRotation * Quaternion.Euler(0, Random.Range(-90f, 90f), 0);
+        grenade g = grenadeInstance.GetComponent<grenade>();
+        if( g ) {
+            g.Owner = dispatcher;
+        }
     }
 }
 

@@ -2,18 +2,15 @@
 using System.Collections;
 
 public class explosionForce : MonoBehaviour {
-    public float radius = 5.0f;
-    public float power = 200.0f;
-    public float waitTime = 5.0f;
-    public float damage = 150f;
-    private AudioSource myaudio;
-    public AudioClip explodeSound; 
-	
-	
-	
-    void Start () {
+    public float        radius = 5.0f;
+    public float        power = 100.0f;
+    public float        waitTime = 0.1f;
+    public float        damage = 150f;
+    public AudioClip    explodeSound;
+    public Dispatcher   Owner;
 
-		
+    private AudioSource myaudio;
+    void Start () {	
         myaudio = GetComponent<AudioSource>();
 
         Destroy (gameObject, 10f);
@@ -21,23 +18,42 @@ public class explosionForce : MonoBehaviour {
         myaudio.clip = explodeSound;
         myaudio.pitch = 0.8f + 0.2f *Random.value;
         myaudio.PlayOneShot(myaudio.clip);
-        StartCoroutine (explodeforce (waitTime));
-
-	
+        StartCoroutine (Explodeforce(waitTime));
     }
-    IEnumerator explodeforce(float waitTime)
+
+    IEnumerator Explodeforce(float waitTime)
     {
-        yield return new WaitForSeconds (waitTime);
+        Debug.Log("[hit] Explodeforce");
+        yield return new WaitForSeconds(waitTime);
         Vector3 explosionPos = transform.position;
         //Instantiate(debris, transform.position + new Vector3(0f,1f,0f), transform.rotation);
         Collider[] colliders = Physics.OverlapSphere(explosionPos, radius);
-
-
         foreach (Collider hit in colliders) 
         {
-            float proximity = (explosionPos - hit.transform.position).magnitude;
+            Vector3 direction = explosionPos - hit.transform.position;
+            float proximity = direction.magnitude;
             float effect = 1 - (proximity / radius);
-            hit.transform.SendMessageUpwards("Damage",Mathf.Abs(damage * effect), SendMessageOptions.DontRequireReceiver);
+
+            Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
+            Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
+            if (damageHandler)
+            {
+                float finalDamage = Mathf.Abs(damage * effect);
+                Vector3 _force = transform.forward * effect;
+                Debug.Log("[hit]: _force: " + _force + ", finalDamage: " + finalDamage);
+                damageHandler.Dispatch("OnExplosion",
+                    new object[] { Owner, finalDamage, _force,
+                        hit.gameObject.transform,
+                        hit.gameObject.transform.parent,
+                        hit.transform.position, hit.transform.forward, explosionPos,
+                        Quaternion.LookRotation(direction), direction, hit.attachedRigidbody });
+        //public void OnExplosion(Dispatcher dispatcher, float damage, Vector3 force,
+        //                        Transform hitBodyPart, Transform hitParent,
+        //                        Vector3 point, Vector3 hitNormal, Vector3 origin,
+        //                        Quaternion rot, Vector3 direction, Rigidbody rigidbody)
+            }
+            else
+                hit.transform.SendMessageUpwards("Damage",Mathf.Abs(damage * effect), SendMessageOptions.DontRequireReceiver);
             if (hit.GetComponent<Rigidbody>() != null)
             {
                 Rigidbody rb = hit.GetComponent<Rigidbody>();

@@ -1,7 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Core.Utilities;
-using Core.Data;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -31,120 +29,76 @@ namespace ARZombieShooter
         public int runCount;
     }
 
-  //  public class IGameManager
-  //  {
-		//public delegate void d_SetNextLevel();
-		//public delegate void d_LoadLevel(int level);
-		//public delegate void d_SaveLevelData(int level, int score, float time, int killed);
-  //      public delegate void d_SavePlayerData();
-
-  //      public delegate void d_LoadHome();
-  //      public delegate void d_RestartLevel();
-  //      public delegate void d_LoadNextLevel();
-
-  //      public delegate void d_GetVolumes(out float master, out float sfx, out float music);
-  //      public delegate void d_SetVolumes(float master, float sfx, float music, bool save);
-
-		//public d_LoadLevel      LoadLevel;
-		//public d_SaveLevelData  SaveLevelData;
-
-  //      public d_SavePlayerData SavePlayerData;
-
-  //      public d_LoadHome       LoadHome;
-  //      public d_RestartLevel   RestartLevel;
-  //      public d_LoadNextLevel  LoadNextLevel;
-
-  //      public d_GetVolumes     GetVolumes;
-  //      public d_SetVolumes     SetVolumes;
-
-  //      public List<Level>      LevelList; 
-  //      public int              currentLevel; // completedLevel과 혼동하지 않도록한다.
-		//public int              completedLevel;
-
-  //      //
-  //      public GameConfig GameConfig;
-  //      public GameObject Player;
-  //      public PlayerData playerData;
-  //      public AudioMixer gameMixer;
-  //  }
-
     public class GameManager : ARGameManager<GameManager>
     {
-        [SerializeField] private bool m_IsAR;
-        [SerializeField] private bool m_UseMobileInput = false;
-        [SerializeField] private bool _resetDatabase = false;
-
-        public GameConfig GameConfig
-        {
-            get { return _gameConfig; }
-        }
-
-        public bool isAR
-        {
-            get { return m_IsAR;  }
-        }
-
-        public int currentLevel
-        {
-            get { return _currentLevel;  }
-        }
-
-        public int completedLevel
-        {
-            get { return _completedLevel; }
-        }
-
-        public GameConfig   _gameConfig;
-        public List<Level>  _levelList;
-        private int         _currentLevel; // completedLevel과 혼동하지 않도록한다.
-        private int         _completedLevel;
-
-        /// <summary>
-        /// File name of saved game
-        /// </summary>
-        const string        k_SavedGameFile = "save";
+        [SerializeField] private bool   m_IsAR;
+        [SerializeField] private bool   m_UseMobileInput = false;
+        [SerializeField] private bool   _resetDatabase = false;
 
         /// <summary>
         /// Reference to audio mixer for volume changing
         /// </summary>
-        public AudioMixer   gameMixer;
+        public AudioMixer               gameMixer;
 
         /// <summary>
         /// Master volume parameter on the mixer
         /// </summary>
-        public string       masterVolumeParameter;
+        public string                   masterVolumeParameter;
 
         /// <summary>
         /// SFX volume parameter on the mixer
         /// </summary>
-        public string       sfxVolumeParameter;
+        public string                   sfxVolumeParameter;
 
         /// <summary>
         /// Music volume parameter on the mixer
         /// </summary>
-        public string       musicVolumeParameter;
+        public string                   musicVolumeParameter;
 
 
-        protected JsonSaver<GameDataStore> m_DataSaver;
-
-        /// <summary>
-        /// The object used for persistence
-        /// </summary>
-        protected GameDataStore m_DataStore;
+        protected GameDataStore         m_DataStore;
 
         // 
         // Private
         //
-        public LevelManager    _levelManager;
-        private Camera          fpsCamera;
-        private bool            isPaused;
-        private GameUIManager   gameUIManager;
+        public GameConfig               _gameConfig;
+        public List<Level>              _levelList;
+        private int                     _currentLevel; // completedLevel과 혼동하지 않도록한다.
+        private int                     _completedLevel;
 
-        private GameObject      _player;
-        private PlayerHandler   _playerHandler;
-        private PlayerData      _playerData;
+        private LevelManager            _levelManager;
+        private bool                    isPaused;
+
+        private GameObject              _player;
+        private PlayerHandler           _playerHandler;
+        private PlayerData              _playerData;
 
         #region Getter/Setter
+
+        public static GameConfig GameConfig
+        {
+            get { return instance._gameConfig; }
+        }
+
+        public static bool IsAR
+        {
+            get { return instance.m_IsAR; }
+        }
+
+        public static bool UseMobileInput
+        {
+            get { return instance.m_UseMobileInput; }
+        }
+
+        public int CurrentLevel
+        {
+            get { return _currentLevel; }
+        }
+
+        public int CompletedLevel
+        {
+            get { return _completedLevel; }
+        }
 
         public static GameObject Player
         {
@@ -158,6 +112,15 @@ namespace ARZombieShooter
                 instance.SetPlayer(value);
             }
         }
+
+        public static PlayerHandler PlayerHandler
+        {
+            get
+            {
+                return instance._playerHandler;
+            }
+        }
+
 
         private void SetPlayer(GameObject value)
         {
@@ -176,36 +139,25 @@ namespace ARZombieShooter
             }
         }
 
-        public PlayerData PlayerData
+        public static PlayerData PlayerData
         {
             get
             {
-                return _playerData;
+                return instance._playerData;
             }
         }
 
-        public Camera FPSCamera
+        public static bool IsPaused
         {
             get
             {
-                return fpsCamera;
+                return instance.isPaused;
             }
         }
 
-        public GameUIManager GameUIManager
+        public static void SavePlayerData()
         {
-            get
-            {
-                return gameUIManager;
-            }
-        }
-
-        public bool IsPaused
-        {
-            get
-            {
-                return isPaused;
-            }
+            instance.CommitPlayerData();
         }
 
         #endregion
@@ -229,7 +181,6 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameManager>(Store.GameManager, this);
-                _levelManager = Store.Get<LevelManager>(Store.LevelManager);
                 _player = GameObject.FindGameObjectWithTag("Player");
                 _playerData = new PlayerData();
             }
@@ -263,20 +214,8 @@ namespace ARZombieShooter
         protected override void OnDestroy()
         {
             Debug.Log("[GameManger] [OnDestroy] " + this.GetHashCode());
-            if (instance == this)
-            {
-                //Binder<IGameManager>.Unbind();
-                //_binder.LoadLevel -= LoadLevel;
-                //_binder.SaveLevelData -= SaveLevelData;
-                //_binder.LoadHome -= LoadHome;
-                //_binder.RestartLevel -= RestartLevel;
-                //_binder.LoadNextLevel -= LoadNextLevel;
-
-                //_binder.GetVolumes -= GetVolumes;
-                //_binder.SetVolumes -= SetVolumes;
-                base.OnDestroy();
-            }
-		}
+            base.OnDestroy();
+        }
 
         private void OnEnable()
         {
@@ -291,6 +230,9 @@ namespace ARZombieShooter
         private void Start()
         {
             Debug.Log("[GameManger] [Start]");
+#if UNITY_EDITOR
+            _levelManager = Store.Get<LevelManager>(Store.LevelManager);
+#endif
             LoadData();
 			SetData();
 			SceneManager.sceneLoaded += OnSceneLoaded;
@@ -306,24 +248,11 @@ namespace ARZombieShooter
             //_binder.playerData.primaryWeapon = id;
         }
 
-        public void NextLevel()
-        {
-            _completedLevel++;
-            _currentLevel++;
-            //_binder.currentLevel++;
-            Debug.Log("NextLevel level: " + _currentLevel);
-            _levelManager.StartLevel();
-        }
-
 		public void LoadLevel(int level)
         {
+            Debug.Log("[LoadLevel] level: " + level);
+            _currentLevel = level;
             LoadingScreenPro.LoadScene("LevelAR");
-            //         Debug.Log("[LoadLevel] level: " + level);
-            //         Binder.currentLevel = level;
-            //         Level levelItem = LevelList[Binder.currentLevel - 1];
-            //         Debug.Log("[LoadLevel] LevelList[Binder.currentLevel].SceneName: " + levelItem.SceneName);
-            //         LoadingSceneLoader.instance?.LoadLevel(levelItem.SceneName, levelItem.LevelName);
-            //Debug.Log("[LoadLevel] Binder.currentLevel: " + Binder.currentLevel);
         }
 
 		public void SaveLevelData(int level, int score, float time, int killed)
@@ -343,19 +272,17 @@ namespace ARZombieShooter
 			} else
 			{
 				m_DataStore.completedLevels.Add(new LevelSaveData(level, _levelList[level - 1].score, _levelList[level - 1].time, _levelList[level - 1].killed));
-                //_binder.completedLevel = level;
                 _completedLevel = level;
             }
 			m_DataStore.level = _completedLevel;
 
             _playerData.Score += score;
-            //_binder.playerData.Score += score;
             m_DataStore.playerData.Score = _playerData.Score;
 
             SaveData();
 		}
 
-        public void SavePlayerData()
+        private void CommitPlayerData()
         {
             m_DataStore.playerData.Score = _playerData.Score;
             m_DataStore.playerData.primaryWeapon = _playerData.primaryWeapon;
@@ -415,6 +342,15 @@ namespace ARZombieShooter
             Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
             _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
             _levelManager.OnContinueLevel();
+        }
+
+        public void NextLevel()
+        {
+            _completedLevel++;
+            _currentLevel++;
+            //_binder.currentLevel++;
+            Debug.Log("NextLevel level: " + _currentLevel);
+            _levelManager.OnNextLevel();
         }
 
         internal void LoadNextLevel()
@@ -542,20 +478,10 @@ namespace ARZombieShooter
         /// </summary>
         protected void LoadData()
         {
-            // If it is in Unity Editor use the standard JSON (human readable for debugging) otherwise encrypt it for deployed version
-#if UNITY_EDITOR
-            m_DataSaver = new JsonSaver<GameDataStore>(k_SavedGameFile);
-#else
-            m_DataSaver = new EncryptedJsonSaver<GameDataStore>(k_SavedGameFile);
-#endif
-
             try
             {
-                if (!m_DataSaver.Load(out m_DataStore))
-                {
-                    m_DataStore = new GameDataStore();
-                    SaveData();
-                }
+                m_DataStore = ES3.Load<GameDataStore>("GameData");
+                SaveData();
             }
             catch (Exception)
             {
@@ -570,7 +496,7 @@ namespace ARZombieShooter
         /// </summary>
         protected virtual void SaveData()
         {
-			m_DataSaver.Save(m_DataStore);
+            ES3.Save<GameDataStore>("GameData", m_DataStore);
         }
 
         void SetData()

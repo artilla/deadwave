@@ -60,12 +60,12 @@ namespace ARFPS
             _lootManager.OnLoot();
         }
 
-        protected virtual void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
+        protected virtual void HitEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            BloodEffect(hit, origin, rot, direction);
+            BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction);
         }
 
-        protected virtual void BloodEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
+        protected virtual void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction)
         {
             //Debug.Log("[BloodEffect]");
             if( hitEffect != null && hitEffect.Length > 0 )
@@ -73,9 +73,9 @@ namespace ARFPS
                 GameObject prefab = hitEffect[Random.Range(0, hitEffect.Length)];
                 if (prefab != null)
                 {
-                    GameObject effect = Instantiate(prefab, hit.point, new Quaternion()) as GameObject;
-                    effect.transform.rotation = Quaternion.LookRotation(hit.normal);
-                    effect.transform.parent = hit.transform.parent;
+                    GameObject effect = Instantiate(prefab, hitPoint, new Quaternion()) as GameObject;
+                    effect.transform.rotation = Quaternion.LookRotation(hitNormal);
+                    effect.transform.parent = hitParent;
                     //effect.transform.Rotate(0, -90, 0);
                     var childs = effect.GetComponentsInChildren<Transform>();
                     foreach (var child in childs)

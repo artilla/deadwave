@@ -47,9 +47,38 @@ namespace ARFPS {
         #endregion
 
         #region Dispatcher Methods
+        public void OnExplosion(Dispatcher dispatcher, float damage, Vector3 force,
+                                Transform hitBodyPart, Transform hitParent,
+                                Vector3 point, Vector3 hitNormal, Vector3 origin,
+                                Quaternion rot, Vector3 direction, Rigidbody rigidbody)
+        {
+            Debug.Log("[hit] [OnHit] damage: " + damage + ", health: " + _health.Value + ", dispatcher: " + dispatcher);
+            if (IsDead())
+            {
+                return;
+            }
+
+            HitEffect(hitBodyPart, hitParent, point, hitNormal, origin, rot, direction);
+
+            if (_stateMachine) {
+                _stateMachine.TakeDamage(point, force, (int)damage, rigidbody, this);
+            } else {
+                _health.ApplyDamage(damage);
+            }
+
+            if (!_health.IsAlive)
+            {
+                //Debug.Log("SetTrigger/Dead");
+                dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
+                HandleDead();
+                PlaySFX(States.dead);
+                StartCoroutine(ExplodeObject(gameObject));
+            }
+        }
+
         public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            //Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
+            Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
             if ( IsDead() ) { 
                 return;
             }
@@ -57,7 +86,7 @@ namespace ARFPS {
             if (hit.rigidbody.CompareTag("Head")) {
                 HandleHeadShot(hit, origin, direction);
             } else {
-                HitEffect(hit, origin, rot, direction);
+                HitEffect(hit.transform, hit.transform.parent, hit.point, hit.normal, origin, rot, direction);
             }
 
             if (_stateMachine) {
@@ -126,25 +155,25 @@ namespace ARFPS {
         }
 
         // 3가지 효과:  Blood Splitter / Decal / Dismembering 
-        protected override void HitEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
+        protected override void HitEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction) {
             //Debug.Log("hit.transform.tag: " + hit.transform.tag);
             //PlaySFX(States.hit); // Hit sound는 animator에서 처리 
-            BloodEffect(hit, origin, rot, direction);
-            GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
+            BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction);
+            GenericDismembering limbScript = hitBodyPart.GetComponent<GenericDismembering>();
             if (limbScript)
             {
                 limbScript.Damage(damageAmount, direction * forceAmount, canDismember);
             }
         }
 
-        protected override void BloodEffect(RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction) {
+        protected override void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction) {
             //Debug.Log("[BloodEffect] hit.transform.tag: " + hit.transform.tag);
             GameObject prefab = null;
-            if(hit.transform.tag.ToLower().Contains("arm"))
+            if(hitBodyPart.tag.ToLower().Contains("arm"))
             {
                 prefab = hitEffect[0];
             }
-            else if (hit.transform.CompareTag("Body"))
+            else if (hitBodyPart.CompareTag("Body"))
             {
                 prefab = hitEffect[2];
             }
@@ -155,9 +184,9 @@ namespace ARFPS {
 
             if (prefab != null)
             {
-                GameObject effect = Instantiate(prefab, hit.point, new Quaternion()) as GameObject;
-                effect.transform.rotation = Quaternion.LookRotation(hit.normal);
-                effect.transform.parent = hit.transform.parent;
+                GameObject effect = Instantiate(prefab, hitPoint, new Quaternion()) as GameObject;
+                effect.transform.rotation = Quaternion.LookRotation(hitNormal);
+                effect.transform.parent = hitParent;
                 //effect.transform.Rotate(0, -90, 0);
                 var childs = effect.GetComponentsInChildren<Transform>();
                 foreach (var child in childs)
@@ -170,7 +199,7 @@ namespace ARFPS {
                 if (_sds)
                 {
                     Debug.Log("_sds: " + _sds);
-                    _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
+                    _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hitNormal);
                     //Debug.Log("hit: " + hit.transform.tag);
                 }
             }

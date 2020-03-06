@@ -18,18 +18,6 @@ public class CustomIAPItemDetail : MonoBehaviour
     [HideInInspector]
     public string       productId;
 
-    private GameManager gameManager;
-
-    void Awake()
-    {
-        gameManager = Store.Get<GameManager>(Store.GameManager);
-    }
-
-    private void OnDestroy()
-    {
-        gameManager = null;
-    }
-
     public void SetDetail(string productId, string title, string description, string lockText, string cost,  bool isPurchased, GameObject model)
     {
         this.productId = productId;
@@ -47,7 +35,7 @@ public class CustomIAPItemDetail : MonoBehaviour
                 price.text = cost;
             }
         }
-        bool isPrimary = (productId == gameManager.PlayerData.primaryWeapon) ? true : false;
+        bool isPrimary = (productId == GameManager.PlayerData.primaryWeapon) ? true : false;
         this.SetPurchased(isPurchased);
         this.SetPrimary(isPrimary);
         this.SetModel(model);
@@ -117,8 +105,8 @@ public class CustomIAPItemDetail : MonoBehaviour
     public void OnSetPrimaryClicked()
     {
         Debug.Log("[OnSetPrimaryClicked]");
-        gameManager.PlayerData.primaryWeapon = this.productId;
-        gameManager.SavePlayerData();
+        GameManager.PlayerData.primaryWeapon = this.productId;
+        GameManager.SavePlayerData();
         this.SetPrimary(true);
     }
 }

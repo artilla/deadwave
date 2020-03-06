@@ -35,10 +35,10 @@ namespace ARFPS
 
     public class LevelManager : Singleton<LevelManager>
     {
-        public delegate void d_OnScoreChanged(float score, int killed);
-        public delegate void d_OnLevelFailed();
-        public delegate void d_OnLevelCompleted();
-        public delegate void d_OnPlayerDied();
+        public delegate void        d_OnScoreChanged(float score, int killed);
+        public delegate void        d_OnLevelFailed();
+        public delegate void        d_OnLevelCompleted();
+        public delegate void        d_OnPlayerDied();
 
         // publish (outbound)
         public d_OnScoreChanged     OnScoreChanged;
@@ -135,7 +135,7 @@ namespace ARFPS
             _gameManager = Store.Get<GameManager>(Store.GameManager);
             _playerHandler = _gameManager.player?.GetComponent<PlayerHandler>();
             _anchorManager = _gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
-            _isAR = _gameManager.isAR;
+            _isAR = GameManager.IsAR;
             //Debug.Log("m_AgentManager Bind:" + agentManager);
 
             agentManager.OnCreated += IncrementNumberOfEnemies;
@@ -144,7 +144,7 @@ namespace ARFPS
             // set dynamic spawn data
             if (spawnManager)
             {
-                spawnManager.GenerateSpawnData(_gameManager.currentLevel, _gameManager.GameConfig.enemies);
+                spawnManager.GenerateSpawnData(_gameManager.CurrentLevel, GameManager.GameConfig.enemies);
                 spawnManager.InstantiateSpawnSystem();
             }
 
@@ -194,14 +194,14 @@ namespace ARFPS
         /// </summary>
         public void StartLevel()
         {
-            _currentLevel = _gameManager.currentLevel;
+            _currentLevel = _gameManager.CurrentLevel;
             _levelScore = 0;
             _levelCoins = (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
             _levelKilled = 0;
             _levelTime = 0;
             if (_timeController)
             {
-                _timeController.currentDay = _gameManager.currentLevel;
+                _timeController.currentDay = _gameManager.CurrentLevel;
             }
             //KillAllEnemy()
             foreach (Agent agent in _agents)
@@ -219,7 +219,7 @@ namespace ARFPS
             //Debug.Log("[Level] [HandleIntroState]");
             if (!_debug_quickStart)
             {
-                string title = "Day " + _gameManager.currentLevel;
+                string title = "Day " + _gameManager.CurrentLevel;
                 string desc = "Zombie is comming";
                 GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
             } else
@@ -269,7 +269,7 @@ namespace ARFPS
             //Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + _levelTime);
             if (_levelState == LevelState.Win)
             {
-                _gameManager.SaveLevelData(_gameManager.currentLevel, _levelScore, _levelTime, _levelKilled);
+                _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
                 OnLevelCompleted?.Invoke(); // GameUIManager.OnLevelCompleted
             }
             else
@@ -311,6 +311,12 @@ namespace ARFPS
             _playerHandler.Restart();
             ChangeLevelState(oldState);
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Continue, 0);
+        }
+
+        public void OnNextLevel()
+        {
+            _levelState = LevelState.None;
+            StartLevel();
         }
         #endregion
 

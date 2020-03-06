@@ -29,8 +29,6 @@ public class CustomShopManager : MonoBehaviour
     public GameObject IAPArmory;
     public GameObject IAPItem;
 
-    private GameManager gameManager;
-
     private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
     {
@@ -42,13 +40,6 @@ public class CustomShopManager : MonoBehaviour
         instance = this;
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        gameManager = Store.Get<GameManager>(Store.GameManager);
-        //Init();
-    }
-
     private void OnEnable()
     {
         DBManager.updatedDataEvent += Refresh;
@@ -57,11 +48,6 @@ public class CustomShopManager : MonoBehaviour
     void OnDisable()
     {
         DBManager.updatedDataEvent -= Refresh;
-    }
-
-    private void OnDestroy()
-    {
-        gameManager = null;
     }
 
     public void Init()
@@ -158,7 +144,7 @@ public class CustomShopManager : MonoBehaviour
                 item.Init(obj);
                 item._group = group.name;
                 ItemID itemModel;
-                gameManager.GameConfig.items.TryGetValue(item.productId, out itemModel);
+                GameManager.GameConfig.items.TryGetValue(item.productId, out itemModel);
                 // armory일 경우 icon item일 경우 model
                 if( itemModel != null && item.model != null )
                 {
@@ -271,7 +257,7 @@ public class CustomShopManager : MonoBehaviour
         {
             bool isPurchased = DBManager.GetPurchase(item.productId) > 0;
             ItemID weapon;
-            gameManager.GameConfig.items.TryGetValue(item.productId, out weapon);
+            GameManager.GameConfig.items.TryGetValue(item.productId, out weapon);
             detailView.SetDetail(item.productId, item._name, item._desc, item._locText, item._price, isPurchased, weapon?.Model);
         }
     }

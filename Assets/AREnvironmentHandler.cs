@@ -39,7 +39,7 @@ public class AREnvironmentHandler : MonoBehaviour
             if (gameManager)
             {
                 _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
-                _isAR = gameManager.isAR;
+                _isAR = GameManager.IsAR;
                 if (_anchorManager && _isAR)
                 {
                     ARAnchor anchor = _anchorManager.AddAnchor(new Pose(Vector3.zero, Quaternion.identity));

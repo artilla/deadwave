@@ -107,6 +107,11 @@ namespace ARFPS
                 //Debug.Log("[GetButton] Change, " + mobileInputs.changeButton.OnRelease());
                 return Change();
             }
+            else if (v == "Grenade")
+            {
+                //Debug.Log("[GetButton] Grenade, " + mobileInputs.grenadeButton.OnRelease());
+                return Grenade();
+            }
             return false;
         }
 
@@ -153,6 +158,11 @@ namespace ARFPS
         public bool Change()
         {
             return mobileInputs.changeButton != null ? mobileInputs.changeButton.OnRelease() : false;
+        }
+
+        public bool Grenade()
+        {
+            return mobileInputs.grenadeButton != null ? mobileInputs.grenadeButton.OnRelease() : false;
         }
     }
 

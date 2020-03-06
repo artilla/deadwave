@@ -11,64 +11,6 @@ public class LootManager : MonoBehaviour
     public ItemType[] itemTables = new ItemType[10];
     public float[] rateTables = new float[10];
 
-    GameManager gameManager;
-
-    private void Awake()
-    {
-        gameManager = Store.Get<GameManager>(Store.GameManager);
-    }
-
-    private void OnDestroy()
-    {
-        gameManager = null;
-    }
-
-    //WeaponConfig BonusEquipment(int wave)
-    //{
-
-    //    WeaponConfig wConf = null;
-    //    GameScene gameScene = GameApp.GetInstance().GetGameScene();
-
-    //    if (gameScene.BonusWeapon == null)
-    //    {
-    //        GameConfig gConfig = GameApp.GetInstance().GetGameConfig();
-    //        List<WeaponConfig> wConfList = gConfig.GetPossibleLootWeapons(wave);
-    //        int count = wConfList.Count;
-    //        float[] bonusEquipRateTable = new float[count];
-    //        for (int i = 0; i < count; i++)
-    //        {
-    //            float increaseRate = wConfList[i].lootConf.increaseRate * (wave - wConfList[i].lootConf.fromWave);
-
-    //            bonusEquipRateTable[i] = wConfList[i].lootConf.rate + increaseRate;
-
-    //            if (GameApp.GetInstance().GetGameState().Avatar == AvatarType.Nerd)
-    //            {
-    //                bonusEquipRateTable[i] *= Constant.NERD_MORE_LOOT_RATE;
-    //            }
-    //        }
-
-
-    //        float rnd = Random.value;
-    //        float totalRnd = 0;
-    //        for (int i = 0; i < bonusEquipRateTable.Length; i++)
-    //        {
-    //            if (bonusEquipRateTable[i] > 0 && rnd <= totalRnd + bonusEquipRateTable[i])
-    //            {
-    //                wConf = wConfList[i];
-
-    //                break;
-
-    //            }
-    //            totalRnd += bonusEquipRateTable[i];
-    //        }
-
-    //    }
-
-    //    return wConf;
-
-    //}
-
-
     void SpawnItem(ItemType itemType)
     {
         /*
@@ -80,7 +22,7 @@ public class LootManager : MonoBehaviour
         GameApp.GetInstance().GetItems().Add(item);
           */
 
-        GameConfig rConf = gameManager.GameConfig; // GameApp.GetInstance().GetResourceConfig();
+        GameConfig rConf = GameManager.GameConfig; // GameApp.GetInstance().GetResourceConfig();
 
         if(rConf == null )
         {
@@ -115,9 +57,9 @@ public class LootManager : MonoBehaviour
             //    item.GetComponent<LootItem>().itemType = itemType;
             //    break;
             case ItemType.RandomBullets:
-                if(gameManager.player)
+                if(GameManager.Player)
                 {
-                    string ammoId = gameManager.player.GetRandomBulletId();
+                    string ammoId = GameManager.PlayerHandler.GetRandomBulletId();
                     if(!string.IsNullOrEmpty(ammoId) )
                     {
                         item = Object.Instantiate(rConf.FindItemByRefId(ammoId, itemType)?.Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
@@ -230,4 +172,49 @@ public class LootManager : MonoBehaviour
         }
 
     }
+
+    //WeaponConfig BonusEquipment(int wave)
+    //{
+
+    //    WeaponConfig wConf = null;
+    //    GameScene gameScene = GameApp.GetInstance().GetGameScene();
+
+    //    if (gameScene.BonusWeapon == null)
+    //    {
+    //        GameConfig gConfig = GameApp.GetInstance().GetGameConfig();
+    //        List<WeaponConfig> wConfList = gConfig.GetPossibleLootWeapons(wave);
+    //        int count = wConfList.Count;
+    //        float[] bonusEquipRateTable = new float[count];
+    //        for (int i = 0; i < count; i++)
+    //        {
+    //            float increaseRate = wConfList[i].lootConf.increaseRate * (wave - wConfList[i].lootConf.fromWave);
+
+    //            bonusEquipRateTable[i] = wConfList[i].lootConf.rate + increaseRate;
+
+    //            if (GameApp.GetInstance().GetGameState().Avatar == AvatarType.Nerd)
+    //            {
+    //                bonusEquipRateTable[i] *= Constant.NERD_MORE_LOOT_RATE;
+    //            }
+    //        }
+
+
+    //        float rnd = Random.value;
+    //        float totalRnd = 0;
+    //        for (int i = 0; i < bonusEquipRateTable.Length; i++)
+    //        {
+    //            if (bonusEquipRateTable[i] > 0 && rnd <= totalRnd + bonusEquipRateTable[i])
+    //            {
+    //                wConf = wConfList[i];
+
+    //                break;
+
+    //            }
+    //            totalRnd += bonusEquipRateTable[i];
+    //        }
+
+    //    }
+
+    //    return wConf;
+
+    //}
 }

@@ -14,13 +14,13 @@ namespace ARZombieShooter
 {
     public class IGameUIManager
     {
-        public delegate void d_OnPause();
-        public delegate void d_OnHome();
-        public delegate void d_OnResume();
+        public delegate void    d_OnPause();
+        public delegate void    d_OnHome();
+        public delegate void    d_OnResume();
 
-        public d_OnPause    OnPause;
-        public d_OnHome     OnHome;
-        public d_OnResume   OnResume;
+        public d_OnPause        OnPause;
+        public d_OnHome         OnHome;
+        public d_OnResume       OnResume;
     }
   
     public class GameUIManager : Singleton<GameUIManager>
