@@ -87,6 +87,7 @@ namespace ARFPS
 		PlayerInventory             inventory;
 		camerarotate                cameracontroller;
 		Animation                   myanimation;
+		GrenadeThrower              _grenadeThrower;
 
 		void Awake()
 		{
@@ -94,6 +95,9 @@ namespace ARFPS
 			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
 			cameracontroller = recoilCamera.GetComponent<camerarotate>();
+			if (grenadethrower) {
+				_grenadeThrower = grenadethrower.GetComponent<GrenadeThrower>();
+			}
 		}
 
 		void Update()
@@ -121,14 +125,15 @@ namespace ARFPS
 
 			//inventory.currentammo = currentammo;
 			//inventory.totalammo = ammo;
-			//if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
-			//{
-			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-			//	{
-			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
-			//		StartCoroutine(setThrowGrenade());
-			//	}
-			//}
+			if (Input.GetButton("Grenade") && !myanimation.isPlaying && inventory.grenade > 0)
+			{
+				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+				{
+					inventory.lastGrenade = Time.timeSinceLevelLoad;
+					StartCoroutine(setThrowGrenade());
+					inventory.ModifyGrenade(-1);
+				}
+			}
 
 			if (Input.GetButton("Melee") && !myanimation.isPlaying && canfire)
 			{
@@ -242,7 +247,6 @@ namespace ARFPS
 
 			nextField = normalFOV;
 			weaponnextfield = weaponnormalFOV;
-
 			myanimation.Stop();
 			myAudioSource.Stop();
 			fireAudioSource1.Stop();
@@ -291,13 +295,10 @@ namespace ARFPS
 				if (!fireleft)
 				{
 					float randomZ = Random.Range(-0.05f, -0.01f);
-
-
 					transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y,
 						transform.localPosition.z + randomZ);
 
 					cameracontroller.dorecoil(recoil);
-
 					StartCoroutine(flashthemuzzle1());
 					// weaponfirer.currentmuzzle = muzzle1;
 					weaponfirer.fire(this.Owner);
@@ -438,7 +439,11 @@ namespace ARFPS
 			canfire = false;
 			retract = true;
 			grenadethrower.gameObject.SetActive(true);
-			grenadethrower.gameObject.BroadcastMessage("throwstuff");
+			if (_grenadeThrower) {
+				_grenadeThrower.ThrowStuff(this.Owner);
+			} else {
+				grenadethrower.gameObject.BroadcastMessage("ThrowStuff");
+			}
 			Animation throwerAnimation = grenadethrower.GetComponent<Animation>();
 
 			yield return new WaitForSeconds(throwerAnimation.clip.length);

@@ -35,11 +35,7 @@ namespace ARFPS
             {
                 mobileInput.lookPad.gameObject.SetActive(true);
                 //mobileInput.moveJoystick.gameObject.SetActive(true);
-            } else
-            {
-
             }
-            //UseMobileInput = useMobileInput;
         }
 
         public float GetAxisRaw(string v)

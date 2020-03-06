@@ -54,12 +54,6 @@ namespace DeadWave
             if (_zombieStateMachine == null)
                 return AIStateType.Idle;
 
-            //if (gameObject.name.Contains("(1)"))
-            //{
-            //_zombieStateMachine.speed = 0.1f;
-            //return AIStateType.Idle;
-            //}
-
             if (_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player)
             {
                 _zombieStateMachine.SetTarget(_zombieStateMachine.VisualThreat);

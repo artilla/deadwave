@@ -9,6 +9,10 @@ using ARZombieShooter;
 public class TestUnit : MonoBehaviour
 {
     public PlayerHandler _playerHandler;
+    public Camera fpsCamera;
+    public Camera arCamera;
+
+    private float timer;
 
     // Start is called before the first frame update
     void Start()
@@ -19,6 +23,13 @@ public class TestUnit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if( Time.timeSinceLevelLoad - timer > 5 )
+        {
+            Debug.Log("[ar] fps.FOV: " + fpsCamera.fieldOfView);
+            Debug.Log("[ar]  ar.FOV: " + arCamera.fieldOfView);
+            timer = Time.timeSinceLevelLoad;
+        }
+
         if (Input.GetKeyDown("space"))
         {
             print("space key was pressed");
@@ -27,10 +38,10 @@ public class TestUnit : MonoBehaviour
 
             Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
 
-            //if( _playerHandler )
-            //{           
-            //    _playerHandler.Test();
-            //}            
+            if (_playerHandler)
+            {
+                _playerHandler.Test();
+            }
         }
 
         // for test

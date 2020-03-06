@@ -104,6 +104,7 @@ namespace ARZombieShooter
         public void OnHomeButton()
         {
             Debug.Log("OnHomeButton");
+            Time.timeScale = 1f;
             _gameManager.LoadHome();
         }
 

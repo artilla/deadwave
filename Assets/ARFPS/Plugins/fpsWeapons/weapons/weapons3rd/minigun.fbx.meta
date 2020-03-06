@@ -6,7 +6,12 @@ ModelImporter:
   - first:
       74: -135952331956449747
     second: Main
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bfg
+    second: {fileID: 2100000, guid: 2f3541ea7397f864ba1f5cc1011fad8c, type: 2}
   materials:
     importMaterials: 1
     materialName: 0

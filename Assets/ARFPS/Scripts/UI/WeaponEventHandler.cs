@@ -7,21 +7,32 @@ using UnityEngine.UI.Extensions;
 using ARFPS;
 using System;
 using DanielLochner.Assets.SimpleScrollSnap;
+using TMPro;
 
 public class WeaponEventHandler : MonoBehaviour
 {
-    [SerializeField] private Text weaponName;
-    [SerializeField] private Sprite weaponImage;
-    [SerializeField] private Image  _weaponUIImage;
-    [SerializeField] private SimpleScrollSnap weaponScrollSnap;
-    [SerializeField] private List<GameObject> weaponScrollItems;
-    [SerializeField] private GameObject UIItem;
+    [Header("Weapon")]
+    [SerializeField] private Text               weaponName;
+    [SerializeField] private Sprite             weaponImage;
+    [SerializeField] private Image              _weaponUIImage;
+    [SerializeField] private SimpleScrollSnap   weaponScrollSnap;
+    [SerializeField] private List<GameObject>   weaponScrollItems;
+    [SerializeField] private GameObject         UIItem;
 
+    [Space(4)]
+    [Header("Ammo")]
+    [SerializeField] private TextMeshProUGUI    bulletCount;
+    [SerializeField] private TextMeshProUGUI    ammoCount;
+
+    [Space(4)]
+    [Header("Genade")]
+    [SerializeField] private TextMeshProUGUI grenadeCount;
+    
     #region Cache
-    private int lastHealth;
-    private int lastWeapon;
-    private List<ItemID> _weapons;
-    private int _weaponIndex;
+    private int             lastHealth;
+    private int             lastWeapon;
+    private List<ItemID>    _weapons;
+    private int             _weaponIndex;
     #endregion
 
     //private PlayerInventory inventory;
@@ -31,11 +42,17 @@ public class WeaponEventHandler : MonoBehaviour
     private void OnEnable()
     {
         MessageDispatcher.AddListener("Weapon", OnWeaponChanged, true);
+        MessageDispatcher.AddListener("Ammo", OnAmmoUpdated, true);
+        MessageDispatcher.AddListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
+        MessageDispatcher.AddListener("Grenade", OnGrenadeUpdated, true);
     }
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener("Weapon", OnWeaponChanged, true);
+        MessageDispatcher.RemoveListener("Ammo", OnAmmoUpdated, true);
+        MessageDispatcher.RemoveListener("CurrentAmmo", OnCurrentAmmoUpdated, true);
+        MessageDispatcher.RemoveListener("Grenade", OnGrenadeUpdated, true);
     }
 
     // Start is called before the first frame update
@@ -57,21 +74,40 @@ public class WeaponEventHandler : MonoBehaviour
 
     #endregion
 
-    #region ScrollSnap
-    // ScrollSnap calls multiple times
-    void OnWeaponPageChanged()
+    #region Message Handler
+
+    void OnAmmoUpdated(IMessage rMessage)
     {
-        int page = weaponScrollSnap.CurrentPanel;
-        Debug.Log("[snap] [OnWeaponPageChanged] page: " + page);
-        if (lastWeapon != page)
+        //Debug.Log("OnAmmoUpdated" + rMessage.Data);
+        float data = (float)rMessage.Data;
+        if ((int)data == -1)
         {
-            //inventory.SelectWeapon(page);
-            Debug.Log("SendMessages: " + page);
-            MessageDispatcher.SendMessage(null, "WeaponSelect", "Player", page, 0);
-            lastWeapon = page;
+            ammoCount.text = "0";
+            bulletCount.text = "0";
         }
+        else
+        {
+            string clip = rMessage.Data.ToString();
+            ammoCount.text = clip;
+        }
+        //bulletCount.text = (string)rMessage.Data.bulletCount;
+        //clipCount.text = (string)rMessage.Data.clipCount;
     }
-    #endregion
+
+    void OnCurrentAmmoUpdated(IMessage rMessage)
+    {
+        //Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
+        bulletCount.text = rMessage.Data.ToString();
+        //clipCount.text = (string)rMessage.Data.clipCount;
+    }
+
+    void OnGrenadeUpdated(IMessage rMessage)
+    {
+        //Debug.Log("[OnCurrentAmmoUpdated] count: " + rMessage.Data);
+        grenadeCount.text = rMessage.Data.ToString();
+        //clipCount.text = (string)rMessage.Data.clipCount;
+    }
+
 
     private void OnWeaponChanged(IMessage rMessage)
     {
@@ -109,6 +145,7 @@ public class WeaponEventHandler : MonoBehaviour
         //weaponScrollSnap.UpdateListItemsSize();
         //weaponScrollSnap.ChangePage(data.Item2);
     }
+    #endregion
 
     /// <summary>
     /// Ensure that <see cref="LevelManager" /> events are unsubscribed from when necessary
@@ -129,4 +166,20 @@ public class WeaponEventHandler : MonoBehaviour
         //inventory.OnWeaponStateChanged -= OnWeaponStateChanged;
         weaponScrollSnap.onPanelChanged.RemoveListener(OnWeaponPageChanged);
     }
+
+    #region ScrollSnap
+    // ScrollSnap calls multiple times
+    void OnWeaponPageChanged()
+    {
+        int page = weaponScrollSnap.CurrentPanel;
+        Debug.Log("[snap] [OnWeaponPageChanged] page: " + page);
+        if (lastWeapon != page)
+        {
+            //inventory.SelectWeapon(page);
+            Debug.Log("SendMessages: " + page);
+            MessageDispatcher.SendMessage(null, "WeaponSelect", "Player", page, 0);
+            lastWeapon = page;
+        }
+    }
+    #endregion
 }

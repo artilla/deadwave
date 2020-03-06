@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
-  m_Name: weapon_mingun
+  m_Name: AmmoGrenade
   m_EditorClassIdentifier: 
-  id: minigun
-  type: 4
-  displayName: Minigun
-  description: Minigun
-  space: 4
-  image: {fileID: 21300028, guid: 127e8c8b27650ef43a28cb3466ddcab2, type: 3}
-  drop: {fileID: 0}
+  id: ammo_pistol
+  type: 7
+  usage: 0
+  refId: pistol
+  displayName: Ammo
+  description: Ammo
+  space: 1
+  image: {fileID: 0}
+  model: {fileID: 3547085267432811787, guid: 0aa8692cf45f245ff9d5e09020c3cc1c, type: 3}

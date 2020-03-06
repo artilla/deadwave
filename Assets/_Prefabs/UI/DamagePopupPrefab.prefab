@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4417805063000879383}
   - component: {fileID: 289740930430909552}
   - component: {fileID: 1702423374188440739}
-  m_Layer: 8
+  m_Layer: 5
   m_Name: DamagePopupPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}

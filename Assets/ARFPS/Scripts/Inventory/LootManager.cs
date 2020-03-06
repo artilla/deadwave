@@ -23,22 +23,22 @@ public class LootManager : MonoBehaviour
           */
 
         GameConfig rConf = GameManager.GameConfig; // GameApp.GetInstance().GetResourceConfig();
-
-        if(rConf == null )
-        {
+        if(rConf == null ) {
             return;
         }
 
         GameObject item = null;
-
         Ray ray = new Ray(transform.position + Vector3.up * 1.0f, Vector3.down);
         RaycastHit hit;
         float floorY = Constant.FLOORHEIGHT;
-        if (Physics.Raycast(ray, out hit, 100))
-        {
+        if (Physics.Raycast(ray, out hit, 100)) {
             floorY = hit.point.y;
         }
 
+        string temp = "ammo_pistol";
+        item = Object.Instantiate(rConf.FindItemByRefId(temp, itemType)?.Model, new Vector3(transform.position.x, floorY + Constant.ITEM_LOWPOINT, transform.position.z), Quaternion.identity) as GameObject;
+        item.GetComponent<LootItem>().itemType = itemType;
+        return;
 
         switch (itemType)
         {

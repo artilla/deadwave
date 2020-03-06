@@ -69,6 +69,7 @@ MonoBehaviour:
   title: {fileID: 2489892956951496069}
   icon: {fileID: 2991796736925162483}
   desc: {fileID: 4997298935704155925}
+  usage: {fileID: 0}
   locText: {fileID: 5141906335318763}
   price: {fileID: 4811939757758132263}
   sold: {fileID: 0}
@@ -79,6 +80,7 @@ MonoBehaviour:
   productId: 
   _name: 
   _desc: 
+  _usage: 
   _locText: 
   _price: 
   _group: 
@@ -324,8 +326,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 10, y: 0}
-  m_SizeDelta: {x: 1774, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &457017217083572347
 CanvasRenderer:
@@ -557,9 +559,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13de0d36e495743a8863b09b780b786a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3aa64a499352744f28dcacb6d7b0b8e5, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

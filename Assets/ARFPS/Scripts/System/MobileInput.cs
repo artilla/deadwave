@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using UnityEngine;
 
 namespace ARFPS
@@ -18,7 +19,7 @@ namespace ARFPS
         private void Awake()
         {
             Debug.Log("[MobileInput/Awake]");
-            InputImpl.UseMobileInput = Store.Get<bool>("UseMobileInput");
+            InputImpl.UseMobileInput = !GameManager.UseMouseInput;
             InputImpl.SetMobileInput(mobileInputs);
         }
 

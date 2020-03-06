@@ -34,7 +34,7 @@ namespace ARFPS
 
         private bool        isPaused = false;
         private bool        isAR;
-        private bool        useMobileInput;
+        private bool        useMouseInput;
 
         public bool IsPaused
         {
@@ -52,8 +52,8 @@ namespace ARFPS
         private void Awake()
         {
             isAR = GameManager.IsAR;
-            useMobileInput = GameManager.UseMobileInput;
-            Debug.Log("lockCursor: isAR: " + isAR + ", useMobieInput: " + useMobileInput);
+            useMouseInput = GameManager.UseMouseInput;
+            Debug.Log("lockCursor: isAR: " + isAR + ", useMouseInput: " + useMouseInput);
             // MobileInput.InputImpl.UseMobileInput = useMobieInput;
         }
 
@@ -74,7 +74,7 @@ namespace ARFPS
             //m_CapsuleCenter = m_Capsule.center;
 
             m_MouseLook.Init(transform, m_Camera.transform);
-            m_MouseLook.SetCursorLock(useMobileInput);
+            m_MouseLook.SetCursorLock(useMouseInput);
         }
 
 
@@ -90,7 +90,7 @@ namespace ARFPS
         // Fixed update is called in sync with physics
         private void FixedUpdate()
         {
-            if (!useMobileInput)
+            if (useMouseInput)
             {
                 float speed;
                 Vector2 delta;
@@ -166,9 +166,7 @@ namespace ARFPS
 
         private void RotateView()
         {
-            if( isAR ) {
-                // Camara의 TrackedPoseDriver에서 처리
-            } else {
+            if(useMouseInput) {
                 // call UpdateCursorLock() internally
                 //m_MouseLook.LookRotationByInput(transform, m_Camera.transform);
                 m_MouseLook.LookRotation(transform, m_Camera.transform);                     

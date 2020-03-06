@@ -6,48 +6,50 @@ namespace ARFPS
 
 	public class baseballbat : WeaponHandler
 	{
-		public Vector3 normalposition;
-		public float speed = 2f;
+		public Vector3          normalposition;
+		public float            speed = 2f;
 
-		public AudioSource myAudioSource;
-		public AudioSource fireAudioSource;
-		public AudioClip[] fireSounds;
-		public AudioClip readySound;
-		public AnimationClip[] fireAnimsA;
+		public AudioSource      myAudioSource;
+		public AudioSource      fireAudioSource;
+		public AudioClip[]      fireSounds;
+		public AudioClip        readySound;
+		public AnimationClip[]  fireAnimsA;
 
-		public float normalFOV = 65f;
-		public float weaponnormalFOV = 32f;
+		public float            normalFOV = 65f;
+		public float            weaponnormalFOV = 32f;
 
-		public float fireAnimSpeed = 1.1f;
-		public float inaccuracy = 0.02f;
+		public float            fireAnimSpeed = 1.1f;
+		public float            inaccuracy = 0.02f;
 
-		public AnimationClip readyAnim;
-		public AnimationClip hideAnim;
+		public AnimationClip    readyAnim;
+		public AnimationClip    hideAnim;
 
-		public Vector3 retractPos;
+		public Vector3          retractPos;
 
-		private bool retract = false;
-		private bool canfire = true;
-		public Transform rayfirer;
-		public Transform grenadethrower;
-		public float runXrotation = 20f;
-		public float runYrotation = 0f;
-		public Vector3 runposition = Vector3.zero;
+		private bool            retract = false;
+		private bool            canfire = true;
+		public Transform        rayfirer;
+		public Transform        grenadethrower;
+		public float            runXrotation = 20f;
+		public float            runYrotation = 0f;
+		public Vector3          runposition = Vector3.zero;
 
-		private Vector3 wantedrotation;
-		public Camera weaponcamera;
-		public Transform player;
-		raycastfire weaponfirer;
-		PlayerInventory inventory;
-		//playercontroller playercontrol;
-		Animation myanimation;
+		private Vector3         wantedrotation;
+		public Camera           weaponcamera;
+		public Transform        player;
+		raycastfire             weaponfirer;
+		PlayerInventory         inventory;
+		Animation               myanimation;
+		GrenadeThrower          _grenadeThrower;
 
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
-			//playercontrol = player.GetComponent<playercontroller>();
 			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
+			if (grenadethrower) {
+				_grenadeThrower = grenadethrower.GetComponent<GrenadeThrower>();
+			}
 		}
 
 		void Start()
@@ -59,8 +61,6 @@ namespace ARFPS
 		void Update()
 		{
 			float step = speed * Time.deltaTime;
-
-			//inventory.currentammo = 0;
 
 			float newField = Mathf.Lerp(Camera.main.fieldOfView, normalFOV, Time.deltaTime * 2);
 			float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnormalFOV, Time.deltaTime * 2);
@@ -86,30 +86,26 @@ namespace ARFPS
 				canfire = true;
 				wantedrotation = Vector3.zero;
 				transform.localPosition = Vector3.MoveTowards(transform.localPosition, normalposition, step);
-
-
 			}
 
 			transform.localRotation =
 				Quaternion.Lerp(transform.localRotation, Quaternion.Euler(wantedrotation), step * 3f);
 
-			//if (Input.GetButton("ThrowGrenade") && !GetComponent<Animation>().isPlaying && inventory.grenade > 0)
-			//{
-			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-			//	{
-			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
-			//		StartCoroutine(setThrowGrenade());
-			//	}
-			//}
-
+			if (Input.GetButton("Grenade") && !myanimation.isPlaying && inventory.grenade > 0)
+			{
+				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+				{
+					inventory.lastGrenade = Time.timeSinceLevelLoad;
+					StartCoroutine(setThrowGrenade());
+					inventory.ModifyGrenade(-1);
+				}
+			}
 
 			if (Input.GetButton("Fire1") && canfire || Input.GetAxis("Fire1") > 0.1 && canfire)
 			{
 				fire();
 			}
 		}
-
-
 
 		void onstart()
 		{
@@ -183,8 +179,13 @@ namespace ARFPS
 		{
 			retract = true;
 			grenadethrower.gameObject.SetActive(true);
-			grenadethrower.gameObject.BroadcastMessage("throwstuff");
-			yield return new WaitForSeconds(grenadethrower.GetComponent<Animation>()["throwAnim"].length);
+			if (_grenadeThrower) {
+				_grenadeThrower.ThrowStuff(this.Owner);
+			} else {
+				grenadethrower.gameObject.BroadcastMessage("ThrowStuff");
+			}
+			Animation throwerAnimation = grenadethrower.GetComponent<Animation>();
+			yield return new WaitForSeconds(throwerAnimation.clip.length);
 			retract = false;
 
 			grenadethrower.gameObject.SetActive(false);

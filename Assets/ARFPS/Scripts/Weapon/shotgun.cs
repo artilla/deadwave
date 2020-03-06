@@ -8,85 +8,82 @@ namespace ARFPS
 	public class shotgun : WeaponHandler
 	{
 
-		public Vector3 normalposition;
-		public Vector3 aimposition;
-		public Vector3 retractPos;
+		public Vector3          normalposition;
+		public Vector3          aimposition;
+		public Vector3          retractPos;
 
-		public float aimFOV = 45f;
-		public float normalFOV = 65f;
-		public float weaponnormalFOV = 32f;
-		public float weaponaimFOV = 20f;
-		public float speed = 1f;
+		public float            aimFOV = 45f;
+		public float            normalFOV = 65f;
+		public float            weaponnormalFOV = 32f;
+		public float            weaponaimFOV = 20f;
+		public float            speed = 1f;
 
-		public AudioSource myAudioSource;
-		public AudioSource fireAudioSource;
+		public AudioSource      myAudioSource;
+		public AudioSource      fireAudioSource;
 
 		//public int ammoToReload = 20;
-		public Transform handshell;
+		public Transform        handshell;
 
+		public AudioClip        emptySound;
+		public AudioClip        fireSound;
+		public AudioClip        pumpSound;
+		public AudioClip        readySound;
+		public AudioClip        reloadonceSound;
+		public AudioClip        reloadlastSound;
 
-		public AudioClip emptySound;
-		public AudioClip fireSound;
-		public AudioClip pumpSound;
-		public AudioClip readySound;
-		public AudioClip reloadonceSound;
-		public AudioClip reloadlastSound;
+		public int              projectilecount = 1;
+		private float           inaccuracy = 0.02f;
+		public float            spreadNormal = 0.08f;
+		public float            spreadAim = 0.02f;
 
-		public int projectilecount = 1;
-		private float inaccuracy = 0.02f;
-		public float spreadNormal = 0.08f;
-		public float spreadAim = 0.02f;
+		public float            recoil = 5f;
 
-		public float recoil = 5f;
+		public AnimationClip    fireAnim;
 
+		public AnimationClip    toreloadAnim;
+		public AnimationClip    reloadonceAnim;
+		public AnimationClip    reloadlastAnim;
+		public AnimationClip    readyAnim;
+		public AnimationClip    pumpAnim;
+		public AnimationClip    hideAnim;
+		public GameObject       shell;
 
-		public AnimationClip fireAnim;
+		public Transform        shellPos;
 
-
-		public AnimationClip toreloadAnim;
-		public AnimationClip reloadonceAnim;
-		public AnimationClip reloadlastAnim;
-		public AnimationClip readyAnim;
-		public AnimationClip pumpAnim;
-		public AnimationClip hideAnim;
-		public GameObject shell;
-
-		public Transform shellPos;
-
-		public float shellejectdelay = 0;
+		public float            shellejectdelay = 0;
 		//public int ammo = 200;
 		//public int currentammo = 20;
 		//public EventValue m_Ammo = new EventValue("Ammo", 200);
 		//public EventValue m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
 		//public int clipSize = 20;
 
-		public Transform muzzle;
-		public Transform muzzlesmoke;
-		public Camera weaponcamera;
-		public Transform recoilCamera;
-		public float runXrotation = 20f;
-		public float runYrotation = 0f;
-		public Vector3 runposition = Vector3.zero;
-		private float nextField;
-		private float weaponnextfield;
+		public Transform        muzzle;
+		public Transform        muzzlesmoke;
+		public Camera           weaponcamera;
+		public Transform        recoilCamera;
+		public float            runXrotation = 20f;
+		public float            runYrotation = 0f;
+		public Vector3          runposition = Vector3.zero;
+		private float           nextField;
+		private float           weaponnextfield;
 
+		private Vector3         wantedrotation;
+		private bool            canaim = true;
 
-		private Vector3 wantedrotation;
-		private bool canaim = true;
+		private bool            canfire = true;
+		private bool            canreload = true;
+		private bool            retract = false;
+		private bool            isreloading = false;
+		public Transform        grenadethrower;
+		public Transform        rayfirer;
+		public Transform        player;
 
-		private bool canfire = true;
-		private bool canreload = true;
-		private bool retract = false;
-		private bool isreloading = false;
-		public Transform grenadethrower;
-		public Transform rayfirer;
-		public Transform player;
-
-		raycastfire weaponfirer;
-		PlayerInventory inventory;
-		camerarotate cameracontroller;
-		Animation myanimation;
-		public Transform meleeweapon;
+		raycastfire             weaponfirer;
+		PlayerInventory         inventory;
+		camerarotate            cameracontroller;
+		Animation               myanimation;
+		public Transform        meleeweapon;
+		GrenadeThrower          _grenadeThrower;
 
 		void Awake()
 		{
@@ -94,31 +91,17 @@ namespace ARFPS
 			inventory = player.GetComponent<PlayerInventory>();
 			myanimation = GetComponent<Animation>();
 			cameracontroller = recoilCamera.GetComponent<camerarotate>();
-		}
-		void Start()
-		{
-			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
-			if (m_CurrentAmmo.m_Value == 0)
-			{
-				m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
-				m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
-
-				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			if (grenadethrower) {
+				_grenadeThrower = grenadethrower.GetComponent<GrenadeThrower>();
 			}
-
-			nextField = normalFOV;
-			weaponnextfield = weaponnormalFOV;
-			myanimation.Stop();
-			onstart();
-
 		}
+
 		void Update()
 		{
 			if (Input.GetButton("Reload"))
 			{
 				//Debug.Log("RELOAD");
-				if (m_CurrentAmmo.m_Value != ClipSize && m_Ammo.m_Value > 0)
-				{
+				if (m_CurrentAmmo.m_Value != ClipSize && m_Ammo.m_Value > 0) {
 					reload();
 				}
 			}
@@ -128,28 +111,29 @@ namespace ARFPS
             //Camera.main.fieldOfView = newField;
             float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnextfield, Time.deltaTime * 2);
             weaponcamera.fieldOfView = newfieldweapon;
-
 			weaponfirer.inaccuracy = inaccuracy;
-			//if (Input.GetButton("ThrowGrenade") && !myanimation.isPlaying && inventory.grenade > 0 && canfire)
-			//{
-			//	if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
-			//	{
-			//		inventory.lastGrenade = Time.timeSinceLevelLoad;
-			//		StartCoroutine(setThrowGrenade());
-			//	}
-			//}
+			Debug.Log("[fire] canfire: " + canfire);
+			if (Input.GetButton("Grenade") && !myanimation.isPlaying && inventory.grenade > 0)
+			{
+				if (Time.timeSinceLevelLoad > (inventory.lastGrenade + 1))
+				{
+					inventory.lastGrenade = Time.timeSinceLevelLoad;
+					StartCoroutine(setThrowGrenade());
+					inventory.ModifyGrenade(-1);
+				}
+			}
 			if (Input.GetButton("Melee") && !myanimation.isPlaying && canfire)
 			{
 				StartCoroutine(setMelee());
 			}
-			if (retract)
-			{
-				canfire = false;
-				canaim = false;
-				transform.localPosition = Vector3.MoveTowards(transform.localPosition, retractPos, step * 2f);
-				weaponnextfield = weaponnormalFOV;
-				nextField = normalFOV;
-			}
+			//if (retract)
+			//{
+			//	canfire = false;
+			//	canaim = false;
+			//	transform.localPosition = Vector3.MoveTowards(transform.localPosition, retractPos, step * 2f);
+			//	weaponnextfield = weaponnormalFOV;
+			//	nextField = normalFOV;
+			//}
 			//inventory.currentammo = currentammo;
 			//inventory.totalammo = ammo;
 			if (retract)
@@ -209,12 +193,10 @@ namespace ARFPS
 						canreload = true;
 					}
 				}
-				else
-				{
+				else {
 					reload();
 				}
 			}
-
 
 			if (!isreloading && canfire)
 			{
@@ -226,9 +208,7 @@ namespace ARFPS
 				{
 					fire();
 				}
-			}
-			else
-			{
+			} else {
 				//inventory.showAIM(false);
 			}
 		}
@@ -250,6 +230,18 @@ namespace ARFPS
 		}
 		void onstart()
 		{
+			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
+			if (m_CurrentAmmo.m_Value == 0)
+			{
+				m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
+				m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
+
+				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			}
+
+			nextField = normalFOV;
+			weaponnextfield = weaponnormalFOV;
+			myanimation.Stop();
 			myAudioSource.Stop();
 			fireAudioSource.Stop();
 			handshell.gameObject.SetActive(false);
@@ -270,8 +262,7 @@ namespace ARFPS
 			//inventory.showAIM(false);
 
 			myanimation.Stop();
-			if (isreloading)
-			{
+			if (isreloading) {
 				reload();
 			}
 			else
@@ -302,8 +293,7 @@ namespace ARFPS
 				cameracontroller.dorecoil(recoil);
 				StartCoroutine(setfire());
 
-				if (m_CurrentAmmo.m_Value <= 0)
-				{
+				if (m_CurrentAmmo.m_Value <= 0) {
 					reload();
 				}
 			}
@@ -311,8 +301,7 @@ namespace ARFPS
 
 		void reload()
 		{
-			if (!myanimation.isPlaying && canreload && !isreloading)
-			{
+			if (!myanimation.isPlaying && canreload && !isreloading) {
 				StartCoroutine(setreload());
 			}
 		}
@@ -407,13 +396,10 @@ namespace ARFPS
 
 				StartCoroutine(ejectshell(shellejectdelay));
 				yield return new WaitForSeconds(myanimation[pumpAnim.name].length);
-
-
 			}
 			else if (m_CurrentAmmo.m_Value <= 1)
 			{
-				if (m_CurrentAmmo.m_Value <= 0)
-				{
+				if (m_CurrentAmmo.m_Value <= 0) {
 					reload();
 				}
 				StartCoroutine(flashthemuzzle());
@@ -429,9 +415,8 @@ namespace ARFPS
 				m_CurrentAmmo -= 1;
 				yield return new WaitForSeconds(myanimation[fireAnim.name].length);
 			}
-
-
 		}
+
 		IEnumerator flashthemuzzle()
 		{
 			ParticleSystem smoke = muzzlesmoke.GetComponent<ParticleSystem>();
@@ -447,7 +432,11 @@ namespace ARFPS
 			canfire = false;
 			retract = true;
 			grenadethrower.gameObject.SetActive(true);
-			grenadethrower.gameObject.BroadcastMessage("throwstuff");
+			if (_grenadeThrower) {
+				_grenadeThrower.ThrowStuff(this.Owner);
+			} else {
+				grenadethrower.gameObject.BroadcastMessage("ThrowStuff");
+			}
 			Animation throwerAnimation = grenadethrower.GetComponent<Animation>();
 
 			yield return new WaitForSeconds(throwerAnimation.clip.length);

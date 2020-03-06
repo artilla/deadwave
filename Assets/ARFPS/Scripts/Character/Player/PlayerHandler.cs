@@ -260,7 +260,8 @@ namespace ARFPS
 
         public void Test()
         {
-            m_Health.Value = 0;
+            //m_Health.Value = 0;
+            m_WeaponManager.SelectNextWeapon();
         }
 
         public void OnFire(int soundRadius)

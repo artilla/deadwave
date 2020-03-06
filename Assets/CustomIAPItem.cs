@@ -10,6 +10,7 @@ public class CustomIAPItem : MonoBehaviour
     public Text         title;
     public Image        icon;
     public Text         desc;
+    public Text         usage;
     public Text         locText;
     public Text         price;
     public GameObject   sold;
@@ -26,6 +27,8 @@ public class CustomIAPItem : MonoBehaviour
     public string _name;
     [HideInInspector]
     public string _desc;
+    [HideInInspector]
+    public string _usage;
     [HideInInspector]
     public string _locText;
     [HideInInspector]
@@ -52,6 +55,7 @@ public class CustomIAPItem : MonoBehaviour
         //Debug.Log("[Init] obj.title: " + obj.title + ", gameObject.name: " + gameObject.name);
         //cache
         _name = obj.title;
+        _usage = obj.usageCount.ToString();
         _desc = obj.description.Replace("\\n", "\n");
         _locText = obj.req.labelText;
 
@@ -85,7 +89,10 @@ public class CustomIAPItem : MonoBehaviour
 
         if (title) title.text = _name;
         if (desc) desc.text = _desc;
-
+        if (usage && obj.editorType == IAPType.Virtual ) {
+            usage.text = "X" + _usage;
+        } 
+        
         if (obj.editorType != IAPType.Virtual)
         {
             //purchases for real money have only one price value,

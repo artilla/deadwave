@@ -21,6 +21,13 @@ namespace ARFPS
 
         private bool        _deactivating = false;
         private Dispatcher  _owner;
+        private int         _remainBullets;
+
+        public int Bullets
+        {
+            get { return _remainBullets;  }
+            set { _remainBullets = value; }
+        }
 
         public bool deactivating
         {
@@ -31,6 +38,29 @@ namespace ARFPS
         {
             get => _owner;
             set => _owner = value;
+        }
+
+        public void ReserveClip(PlayerInventory inventory)
+        {
+            inventory.SetWeaponAmmo(m_WeaponID.RefId, m_CurrentAmmo.m_Value, true);
+            _remainBullets = (int)m_CurrentAmmo.m_Value;
+            m_CurrentAmmo.m_Value = 0;
+        }
+
+        public void RestoreClip(PlayerInventory inventory)
+        {
+            m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
+            if (m_CurrentAmmo.m_Value == 0)
+            {
+                int clip = _remainBullets;
+                if (_remainBullets == 0) {
+                    clip = ClipSize;
+                }
+                m_CurrentAmmo.Set(0 + (Mathf.Clamp(clip, clip, m_Ammo.m_Value)));
+                m_Ammo -= Mathf.Clamp(clip, clip, m_Ammo.m_Value);
+
+                inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+            }
         }
 
         protected abstract void TakeOut();

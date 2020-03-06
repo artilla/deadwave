@@ -80,8 +80,13 @@ namespace DeadWave
 				_zombieStateMachine.transform.rotation = newRot;
 			}
 
-			// Stay in Patrol State
-			return AIStateType.Alerted;
+            if( Random.value > 0.5f ) {
+				return AIStateType.Alerted;
+			} else {
+				return AIStateType.Idle;
+			}
+			//// Stay in Patrol State
+			//return AIStateType.Alerted;
 		}
 	}
 }

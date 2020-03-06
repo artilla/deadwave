@@ -24,13 +24,18 @@ namespace ARFPS
         private int                         selWeaponIndex = -1;
 
         private WeaponManager               _weaponManager;
-        public int                          grenade = 10;
+        public  EventValue                  _grenade = new EventValue("Grenade", 10);
         public float                        lastGrenade;
 
         public bool             IsSelect { get; internal set; }
         public List<ItemInfo>   Compartments
         {
             get { return compartments; }
+        }
+
+        public int grenade
+        {
+            get { return (int)_grenade.m_Value;  }
         }
 
         void Awake()
@@ -48,6 +53,7 @@ namespace ARFPS
         void Start()
         {
             Funds.Update();
+            _grenade.Update();
         }
 
         private void OnDestroy()
@@ -134,9 +140,7 @@ namespace ARFPS
                         temp.Usage = item.Item2;
                         compartments.Add(temp);
                         Ammos.Add(ammoID);
-                    }
-                    else
-                    {
+                    } else {
                         temp.Usage += item.Item2;
                     }
                     if (OnUpdate) {
@@ -161,19 +165,16 @@ namespace ARFPS
                 {
                     ItemID item2 = Weapons[j];
                     WeaponHandler handler2 = weaponHandlers.Find(t => t.m_WeaponID.Id == item2.Id);
-                    if (handler2.damage > handler1.damage)
-                    {
+                    if (handler2.damage > handler1.damage) {
                         Weapons[j + 1] = item2;
-                    } else
-                    {
+                    } else {
                         break;
                     }
                 }
                 Weapons[j + 1] = item1;
             }
             Debug.Log("[Inventory] sort : " + Weapons);
-            foreach (var item in Weapons)
-            {
+            foreach (var item in Weapons) {
                 Debug.Log("[Inventory] item : " + item);
             }
         }
@@ -230,12 +231,11 @@ namespace ARFPS
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
                 Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
                 int ammoCount = GetWeaponAmmo(weapon.RefId);
-                if (isPrimary || ammoCount > 0 || handler.m_CurrentAmmo.m_Value > 0)
-                {
+                if (isPrimary || ammoCount > 0 || handler.m_CurrentAmmo.m_Value > 0) {
                     index = i;
+                    break;
                 }
-                if( ammoCount > maxAmmoCount )
-                {
+                if( ammoCount > maxAmmoCount ) {
                     maxAmmoCount = ammoCount;
                 }
             }
@@ -243,8 +243,7 @@ namespace ARFPS
             if( maxAmmoCount == 0 )
             {
                 ItemInfo item = compartments.Find(t => t.Id == GameManager.GameConfig.defaultAmmoId);
-                if( item )
-                {
+                if( item ) {
                     item.Usage = GameManager.GameConfig.defaultAmmoUsage;
                 }
             }
@@ -270,12 +269,9 @@ namespace ARFPS
             var item = compartments.Find(t => t.Id.Equals(id));
             if( item )
             {
-                if (add)
-                {
+                if (add) {
                     item.Usage += (int)value;
-                }
-                else
-                {
+                } else {
                     item.Usage = (int)value;
                 }
             }
@@ -295,14 +291,11 @@ namespace ARFPS
             ItemInfo item = compartments.Find(t => t.Id.Equals(productId));
             if(item)
             {
-                if( add )
-                {
+                if( add ) {
                     item.Usage += (int)value;
-                } else
-                {
+                } else {
                     item.Usage = (int)value;
                 }
-                
             } else
             {
                 List<ItemID> ammos = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
@@ -324,6 +317,11 @@ namespace ARFPS
             }
             // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
             //SaveInventory();
+        }
+
+        public void ModifyGrenade(int count)
+        {
+            _grenade += count;
         }
 
         internal void AddFunds(float value)

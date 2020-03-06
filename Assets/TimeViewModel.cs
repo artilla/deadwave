@@ -12,7 +12,7 @@ public class TimeViewModel : MonoBehaviour
 
     private LevelManager        _levelManager;
     private DayAndNightControl  _timeController;
-
+    private int                 _currentDay;
     private void Start()
     {
         _levelManager = Store.Get<LevelManager>(Store.LevelManager);
@@ -24,6 +24,11 @@ public class TimeViewModel : MonoBehaviour
     {
         if(_timeController && timeText)
         {
+            if( _currentDay != _timeController.currentDay && dayText)
+            {
+                dayText.text = "Day " + _timeController.currentDay.ToString();
+                _currentDay = _timeController.currentDay;
+            }
             timeText.text = _timeController.TimeOfDay(); //.ToString();
         }
     }

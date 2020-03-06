@@ -32,7 +32,7 @@ namespace ARZombieShooter
     public class GameManager : ARGameManager<GameManager>
     {
         [SerializeField] private bool   m_IsAR;
-        [SerializeField] private bool   m_UseMobileInput = false;
+        [SerializeField] private bool   m_UseMouseInput = false;
         [SerializeField] private bool   _resetDatabase = false;
 
         /// <summary>
@@ -85,9 +85,9 @@ namespace ARZombieShooter
             get { return instance.m_IsAR; }
         }
 
-        public static bool UseMobileInput
+        public static bool UseMouseInput
         {
-            get { return instance.m_UseMobileInput; }
+            get { return instance.m_UseMouseInput; }
         }
 
         public int CurrentLevel
@@ -169,7 +169,7 @@ namespace ARZombieShooter
             Debug.Log("[GameManger] [Awake] " + +this.GetHashCode());
             
             Store.Set<bool>("IsAR",                     m_IsAR);
-            Store.Set<bool>("UseMobileInput",           m_UseMobileInput);
+            Store.Set<bool>("UseMouseInput",            m_UseMouseInput);
 
             base.Awake();
 
