@@ -76,13 +76,13 @@ public class WeaponManager: MonoBehaviour {
                     {
                         m_WeaponHandler.Deactivate();
                         m_WeaponHandler.ReserveClip(m_Inventory);
+                        handler.RestoreClip(m_Inventory);
                     }
                     Debug.Log("handler: " + handler.gameObject);
                     if (handler)
                     {
                         m_WeaponHandler = handler;
                         // set ammo, weapon 각자가 onStart에서
-                        m_WeaponHandler.RestoreClip(m_Inventory);
                         m_WeaponHandler.ActivateTakeOut();
                         m_WeaponHandler.Owner = m_PlayerHandler;
                     }

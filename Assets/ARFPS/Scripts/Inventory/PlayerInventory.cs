@@ -247,10 +247,20 @@ namespace ARFPS
             Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
             if( maxAmmoCount == 0 )
             {
-                ItemInfo item = compartments.Find(t => t.Id == GameManager.GameConfig.defaultAmmoId);
-                if( item ) {
-                    item.Usage = GameManager.GameConfig.defaultAmmoUsage;
-                }
+                SetAmmo(GameManager.GameConfig.defaultAmmoId, GameManager.GameConfig.defaultAmmoUsage, true);
+                //ItemInfo item = compartments.Find(t => t.Id == GameManager.GameConfig.defaultAmmoId);
+                //if( item != null ) {
+                //    item.Usage = GameManager.GameConfig.defaultAmmoUsage;
+                //} else
+                //{
+                //    List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                //    ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(GameManager.GameConfig.defaultAmmoId));
+                //    if (ammoID)
+                //    {
+
+                //        Ammos.Add(ammoID);
+                //    }
+                //}
             }
             if( primaryIndex != -1 ) {
                 return primaryIndex;
@@ -266,7 +276,7 @@ namespace ARFPS
         public int GetWeaponAmmo(string weaponRefId)
         {
             var ammo = compartments.Find(t => t.Id.Equals(weaponRefId));
-            if( ammo ) {
+            if( ammo != null ) {
                 return ammo.Usage;
             }
             return 0;
@@ -275,7 +285,7 @@ namespace ARFPS
         public void SetWeaponAmmo(string id, float value, bool add = false)
         {
             var item = compartments.Find(t => t.Id.Equals(id));
-            if( item )
+            if( item != null )
             {
                 if (add) {
                     item.Usage += (int)value;
@@ -297,7 +307,7 @@ namespace ARFPS
         {
             Debug.Log("[Inventory] [SetAmmo]: " + productId);
             ItemInfo item = compartments.Find(t => t.Id.Equals(productId));
-            if(item)
+            if(item != null)
             {
                 if( add ) {
                     item.Usage += (int)value;
@@ -320,7 +330,7 @@ namespace ARFPS
 
             // Notify WeaponManager to Update
             //MessageDispatcher.SendMessage(null, "Weapon", , 0);
-            if (item) {
+            if (item != null) {
                 _weaponManager.UpdateWeaponAmmon(item);
             }
             // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
@@ -352,11 +362,24 @@ namespace ARFPS
             {
                 compartments = ES3.Load<List<ItemInfo>>("PlayerInventory");
                 // Master DB
+                setConfig();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(e);
+                compartments = new List<ItemInfo>();
+                setConfig();
+            }
+
+            SetDefaultWeapon();
+
+            void setConfig()
+            {
                 List<ItemID> weaponsInDB = GameManager.GameConfig.GetItemsByType(ItemType.Weapon);
                 List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
                 foreach (var item in compartments)
                 {
-                    Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage);
+                    Debug.Log("[Inventory] item: " + item);
                     // if inventory item is weapon, put weapon list
                     // else ammo, put ammo list for quick search
                     ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.Id));
@@ -373,14 +396,7 @@ namespace ARFPS
                         }
                     }
                 }
-            }
-            catch (Exception e)
-            {
-                Debug.LogError(e);
-            }
-
-            SetDefaultWeapon();
-
+            };
             Debug.Log("[Inventory] compartments: " + compartments.Count + ", Weapons: " + Weapons.Count + ", Ammos: " + Ammos.Count);
         }
 

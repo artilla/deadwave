@@ -3,13 +3,17 @@ using UnityEngine;
 
 namespace ARFPS
 {
-    public class ItemInfo : ScriptableObject
+    public class ItemInfo
     {
 
         [SerializeField] private string         id;
         [SerializeField] private string         refId;
         [SerializeField] private int            usage; // if -1 no Ammo
-       
+
+        public ItemInfo()
+        {
+        }
+
         public ItemInfo(ItemID item)
         {
             this.id     = item.Id;
