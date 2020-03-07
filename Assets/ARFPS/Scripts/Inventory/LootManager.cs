@@ -161,11 +161,7 @@ public class LootManager : MonoBehaviour
                 }
                 totalRnd += rateTables[i];
             }
-
-
-
         }
-
     }
 
     //WeaponConfig BonusEquipment(int wave)

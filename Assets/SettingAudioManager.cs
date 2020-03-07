@@ -21,6 +21,7 @@ public class SettingAudioManager : MonoBehaviour
 
 	private void OnDestroy()
 	{
+		UpdateVolumes(true);
 		gameManager = null;
 	}
 
@@ -28,7 +29,8 @@ public class SettingAudioManager : MonoBehaviour
     {
 		float master, sfx, music;
 		gameManager.GetVolumes(out master, out sfx, out music);
-        if (masterSlider != null)
+		Debug.Log("masterVolume: " + master + ", sfxVolume: " + sfx + ", musicVolume: " + music);
+		if (masterSlider != null)
         {
             masterSlider.value = master;
         }
@@ -45,13 +47,13 @@ public class SettingAudioManager : MonoBehaviour
 	/// <summary>
 	/// Event fired when sliders change
 	/// </summary>
-	public void UpdateVolumes()
+	public void UpdateVolumes(bool save=false)
 	{
 		float masterVolume, sfxVolume, musicVolume;
 		GetSliderVolumes(out masterVolume, out sfxVolume, out musicVolume);
 
 		Debug.Log("masterVolume: " + masterVolume + ", sfxVolume: " + sfxVolume + ", musicVolume: " + musicVolume);
-        gameManager.SetVolumes(masterVolume, sfxVolume, musicVolume, false);
+        gameManager.SetVolumes(masterVolume, sfxVolume, musicVolume, save);
     }
 
 	/// <summary>

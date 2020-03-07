@@ -10,6 +10,7 @@ namespace ARFPS {
     {
         public int count = 5;
         public GameObject prefab;
+        public ZombieCollection zombieCollection;
     }
 
     public class SwarmSpawner : Spawner
@@ -48,7 +49,8 @@ namespace ARFPS {
                 {
                     for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
                     {
-                        GameObject go = Instantiate(swarmInstructions[i].prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
+                        GameObject prefab = swarmInstructions[i].prefab ? swarmInstructions[i].prefab : swarmInstructions[i].zombieCollection.GetRandom();
+                        GameObject go = Instantiate(prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
                         //go.transform.localPosition = GetSpawnPosition();
                         //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();

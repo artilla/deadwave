@@ -18,7 +18,7 @@ namespace DeadWave
 		// Private Fields
 		private float _timer        = 0.0f;
 		private float _repathTimer  = 0.0f;
-	
+		private float[] rateTable = { 0.5f, 0.3f, 0.2f };
 
 		// Mandatory Overrides
 		public override AIStateType GetStateType() { return AIStateType.Pursuit; }
@@ -40,12 +40,25 @@ namespace DeadWave
 			// Zombies will only pursue for so long before breaking off
 			// todo: test
 			//_speed = Random.Range(1f, 3f);
+			float totalRnd = 0;
+			float rnd = Random.value;
+			for (int i = 0; i < rateTable.Length; i++)
+			{
+				if (rateTable[i] > 0 && rnd <= totalRnd + rateTable[i])
+				{
+					_speed = i + 1;
+					break;
+				}
+				totalRnd += rateTable[i];
+			}
 			_timer = 0.0f;
 			_repathTimer = 0.0f;
 
 			// Set path
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
 			_zombieStateMachine.navAgent.isStopped = false;
+
+			Debug.Log("[AI] _speed: " + _speed  + "distance: " + _zombieStateMachine.TargetDistance);
 		}
 
 		// ---------------------------------------------------------------------

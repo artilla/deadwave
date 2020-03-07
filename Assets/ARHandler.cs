@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using ARZombieShooter;
 using UnityEngine;
 using UnityEngine.SpatialTracking;
 using UnityEngine.XR.ARFoundation;
@@ -12,10 +13,10 @@ public class ARHandler : TrackedPoseDriver
     public ARCameraManager m_CameraManager;
 
 
-    protected override void Awake()
-    {
-        base.Awake();
-    }
+    //protected override void Awake()
+    //{
+    //    base.Awake();
+    //}
 
     //protected override void OnEnable()
     //{
@@ -29,21 +30,21 @@ public class ARHandler : TrackedPoseDriver
     //    if (m_CameraManager) m_CameraManager.frameReceived -= OnCameraFrameReceived;
     //}
 
-    protected void Start()
-    {
-        //if (Store.Get<bool>("IsAR"))
-        //{
-        //    m_Camera.clearFlags = CameraClearFlags.Depth;
-        //}
-        //else
-        //{
-        //    m_Camera.clearFlags = CameraClearFlags.Skybox;
-        //}
-    }
+    //protected void Start()
+    //{
+    //    if (Store.Get<bool>("IsAR"))
+    //    {
+    //        m_Camera.clearFlags = CameraClearFlags.Depth;
+    //    }
+    //    else
+    //    {
+    //        m_Camera.clearFlags = CameraClearFlags.Skybox;
+    //    }
+    //}
 
     protected override void SetLocalTransform(Vector3 newPosition, Quaternion newRotation, PoseDataFlags poseFlags)
     {
-        if (Store.Get<bool>("IsAR"))
+        if (GameManager.IsAR)
         {
             if ((trackingType  == TrackingType.RotationAndPosition ||
                     trackingType == TrackingType.RotationOnly) &&
@@ -66,7 +67,7 @@ public class ARHandler : TrackedPoseDriver
 
     void OnCameraFrameReceived(ARCameraFrameEventArgs eventArgs)
     {
-        if( Store.Get<bool>("IsAR") )
+        if( GameManager.IsAR )
         {
             if (eventArgs.projectionMatrix.HasValue)
             {

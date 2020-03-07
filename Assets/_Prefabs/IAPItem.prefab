@@ -153,11 +153,11 @@ MonoBehaviour:
   hideOnUnlock:
   - {fileID: 3558717238937140714}
   - {fileID: 2700982439434659765}
-  - {fileID: 315846319890435881}
   showOnUnlock:
   - {fileID: 5413875349039495731}
   - {fileID: 8074523147616136359}
   - {fileID: 6209558436871878850}
+  - {fileID: 315846319890435881}
   productId: 
   _name: 
   _desc: 

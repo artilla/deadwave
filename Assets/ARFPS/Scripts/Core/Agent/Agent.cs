@@ -14,9 +14,9 @@ namespace ARFPS {
     {
         protected IAgentManager m_Manager;
 
-        public int type;
-        public int score;
-        public int damage; // demage to Opponent
+        public int      type;
+        public int      score;
+        public int      damage; // demage to Opponent
         public ARAnchor anchor;
 
         private Vector3 origin;

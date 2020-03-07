@@ -37,11 +37,12 @@ public class GameConfig : ScriptableObject {
     [Header("Spawning")]
     public GameObject[]             spawnAreas;
 
-    public GameObject[]             enemies;
+    public List<ItemID>             weapons;
 
-    public AgentConfiguration[]     agentConfigurations;
-
-    public List<ItemID> weapons;
+    [Space(6)]
+    [Header("Zombie Settings")]
+    public ZombieCollection         ZombieCollection;    
+    public AnimatorControllers      ZombieAnimators;
 
     [Space(6)]
     [Header("Data Settings")]

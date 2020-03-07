@@ -19,7 +19,7 @@ MonoBehaviour:
       draggable: 1
       expandable: 1
       multipleSelection: 1
-      isExpanded: 1
+      isExpanded: 0
       label:
         m_Text: Keys
         m_Image: {fileID: 0}
@@ -34,7 +34,7 @@ MonoBehaviour:
       elementNameOverride: 
       elementIcon: {fileID: 0}
     reqReferences: {fileID: 0}
-    isExpanded: 1
+    isExpanded: 0
     _keyValues:
     - _item_hp
     - _item_power
@@ -98,12 +98,10 @@ MonoBehaviour:
   - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}
   - {fileID: 5264574647244265647, guid: 9d58bad5a5d81439589f2bcc1cc7f3ec, type: 3}
-  enemies:
-  - {fileID: 3882796863062827918, guid: c2ec0413b88f04e7fa0388dd1fe53eef, type: 3}
-  agentConfigurations:
-  - {fileID: 11400000, guid: 3bd4405619deb456b97886af9dd1c822, type: 2}
   weapons:
   - {fileID: 11400000, guid: f5746a4db2ffb4ccf8097d423d40e275, type: 2}
   - {fileID: 11400000, guid: 80c81b2639b45417ca3f23248586c257, type: 2}
   - {fileID: 11400000, guid: c9c3053a82d8248cc81d3d53c5e613bf, type: 2}
+  ZombieCollection: {fileID: 11400000, guid: 7f7d85bcebbd149009a484551f0d0fe9, type: 2}
+  ZombieAnimators: {fileID: 11400000, guid: 681f30ec114c34133b1c607760d3fa2d, type: 2}
   ContinueFunds: 50

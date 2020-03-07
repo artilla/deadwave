@@ -65,7 +65,7 @@ namespace ARFPS
         /// </summary>
         //
 
-        public void GenerateSpawnData(int level, GameObject[] enemies)
+        public void GenerateSpawnData(int level, ZombieCollection zombieCollection)
         {
             Debug.Log("[GenerateSpawnData] level: " + level);
             //var Dummy = new
@@ -81,7 +81,7 @@ namespace ARFPS
             _spawnData = new SpawnData();
             _spawnData.type = SpawnerType.Swarm;
             _spawnData.spawnFields = PickRandomSpawnFields(level, spawnFields);
-            _spawnData.instructions = PickRandomInstructions(level, enemies);
+            _spawnData.instructions = PickRandomInstructions(level, zombieCollection);
             _spawnData.delayToSpawn = GetDelayToSpawn(level);
         }
 
@@ -133,13 +133,14 @@ namespace ARFPS
             return list;
         }
 
-        public List<SwarmInstruction> PickRandomInstructions(int level, GameObject[] enemies)
+        public List<SwarmInstruction> PickRandomInstructions(int level, ZombieCollection zombieCollection)
         {
             float val = ((float)level)/100.0f;
             System.Random rnd = new System.Random();
             List<SwarmInstruction> list = new List<SwarmInstruction>();
             SwarmInstruction instruction = new SwarmInstruction();
-            instruction.prefab = enemies[rnd.Next(enemies.Length)];
+            //instruction.prefab = enemies[rnd.Next(enemies.Length)];
+            instruction.zombieCollection = zombieCollection;
             Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
             instruction.count = 10; // (int)(100 * _ratio.Evaluate(val));
             list.Add(instruction);

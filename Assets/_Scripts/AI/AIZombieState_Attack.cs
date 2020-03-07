@@ -42,7 +42,7 @@ namespace DeadWave
 			Vector3 targetPos;
 			Quaternion newRot;
 
-			if (Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) < _stoppingDistance)
+			if (Mathf.Abs(Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) - _stoppingDistance) < 0.1f)
 				_zombieStateMachine.speed = 0;
 			else
 				_zombieStateMachine.speed = _speed;

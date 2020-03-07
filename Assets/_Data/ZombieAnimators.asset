@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: ZombieAnimators
   m_EditorClassIdentifier: 
   controllers:
-  - {fileID: 9100000, guid: 93369d458d8374f5ca562f64c1f8428d, type: 2}
-  - {fileID: 9100000, guid: 555d692fb665f47d990ac12586449b55, type: 2}
+  - {fileID: 9100000, guid: 47636a14a94ed164fa7e438afd6553ba, type: 2}
+  - {fileID: 9100000, guid: ee96ddd037143254db55ab7e67e8beb8, type: 2}
+  - {fileID: 9100000, guid: 990ce03c872c7574193e2164093e86c1, type: 2}
+  - {fileID: 9100000, guid: 64140af4586c14941b2a86f84c10920f, type: 2}

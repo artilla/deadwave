@@ -144,7 +144,7 @@ namespace ARFPS
             // set dynamic spawn data
             if (spawnManager)
             {
-                spawnManager.GenerateSpawnData(_gameManager.CurrentLevel, GameManager.GameConfig.enemies);
+                spawnManager.GenerateSpawnData(_gameManager.CurrentLevel, GameManager.GameConfig.ZombieCollection);
                 spawnManager.InstantiateSpawnSystem();
             }
 
@@ -326,8 +326,8 @@ namespace ARFPS
         public void OnDayPassed(int currentDay)
         {
             //Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
-            RoutineLevelEnd();
-            //ChangeLevelState(LevelState.Win);
+            // todo: test
+            //RoutineLevelEnd();
         }
 
         public void OnPlayerDeath()

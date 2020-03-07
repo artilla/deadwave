@@ -33,7 +33,6 @@ namespace ARZombieShooter
     {
         [SerializeField] private bool   m_IsAR;
         [SerializeField] private bool   m_UseMouseInput = false;
-        [SerializeField] private bool   _resetDatabase = false;
 
         /// <summary>
         /// Reference to audio mixer for volume changing
@@ -168,15 +167,7 @@ namespace ARZombieShooter
         {
             Debug.Log("[GameManger] [Awake] " + +this.GetHashCode());
             
-            Store.Set<bool>("IsAR",                     m_IsAR);
-            Store.Set<bool>("UseMouseInput",            m_UseMouseInput);
-
             base.Awake();
-
-            if( _resetDatabase )
-            {
-                ES3.DeleteKey("PlayerInventory");
-            }
 
             if (instance == this)
             {
@@ -371,9 +362,10 @@ namespace ARZombieShooter
         /// </summary>
         public virtual void GetVolumes(out float master, out float sfx, out float music)
         {
-            master = m_DataStore.masterVolume;
-            sfx = m_DataStore.sfxVolume;
-            music = m_DataStore.musicVolume;
+            Debug.Log("[Volumes] GetVolumes: " + m_DataStore.masterVolume + ", " + m_DataStore.sfxVolume + ", " + m_DataStore.musicVolume);
+            master  = m_DataStore.masterVolume;
+            sfx     = m_DataStore.sfxVolume;
+            music   = m_DataStore.musicVolume;
         }
 
         /// <summary>
@@ -381,33 +373,32 @@ namespace ARZombieShooter
         /// </summary>
         public virtual void SetVolumes(float master, float sfx, float music, bool save)
         {
-            Debug.Log("SetVolumes: " + master + ", " + sfx + ", " + save);
-            // Early out if no mixer set
-            if (gameMixer == null)
-            {
+            Debug.Log("[Volumes] SetVolumes: " + master + ", " + sfx + ", " + save);
+            
+            if (gameMixer == null) {
                 return;
             }
 
             // Transform 0-1 into logarithmic -80-0
             if (masterVolumeParameter != null)
             {
-                gameMixer.SetFloat(masterVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(master)));
+                gameMixer.SetFloat(masterVolumeParameter,   LogarithmicDbTransform(Mathf.Clamp01(master)));
             }
             if (sfxVolumeParameter != null)
             {
-                gameMixer.SetFloat(sfxVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(sfx)));
+                gameMixer.SetFloat(sfxVolumeParameter,      LogarithmicDbTransform(Mathf.Clamp01(sfx)));
             }
             if (musicVolumeParameter != null)
             {
-                gameMixer.SetFloat(musicVolumeParameter, LogarithmicDbTransform(Mathf.Clamp01(music)));
+                gameMixer.SetFloat(musicVolumeParameter,    LogarithmicDbTransform(Mathf.Clamp01(music)));
             }
 
             if (save)
             {
                 // Apply to save data too
-                m_DataStore.masterVolume = master;
-                m_DataStore.sfxVolume = sfx;
-                m_DataStore.musicVolume = music;
+                m_DataStore.masterVolume    = master;
+                m_DataStore.sfxVolume       = sfx;
+                m_DataStore.musicVolume     = music;
                 SaveData();
             }
         }
@@ -508,9 +499,6 @@ namespace ARZombieShooter
 
         #region Utilities
 
-        /// <summary>
-        /// Transform volume from linear to logarithmic
-        /// </summary>
         protected static float LogarithmicDbTransform(float volume)
         {
             volume = (Mathf.Log(89 * volume + 1) / Mathf.Log(90)) * 80;

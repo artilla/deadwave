@@ -5,6 +5,7 @@ using SkinnedDecals;
 using com.ootii.Messages;
 using DeadWave;
 using Ungamed.Dismember;
+using ARZombieShooter;
 
 namespace ARFPS {
 
@@ -36,6 +37,8 @@ namespace ARFPS {
             _stateMachine   = GetComponent<AIStateMachine>();
             _sds            = GetComponent<SkinnedDecalSystem>();
             _dismanager     = GetComponent<DismemberManager>();
+            //Animator animator = GetComponent<Animator>();
+            //animator.runtimeAnimatorController = GameManager.GameConfig.ZombieAnimators.GetRandomController();
         }
 
         // Use this for initialization

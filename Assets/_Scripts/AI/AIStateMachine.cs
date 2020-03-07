@@ -241,7 +241,6 @@ namespace DeadWave
 			if (_rootBone != null)
 			{
 				Rigidbody[] bodies = _rootBone.GetComponentsInChildren<Rigidbody>();
-
 				foreach (Rigidbody bodyPart in bodies)
 				{
 					if (bodyPart != null && bodyPart.gameObject.layer == _aiBodyPartLayer)

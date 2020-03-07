@@ -29,7 +29,7 @@ namespace ARFPS
             //Vector3 position = new Vector3(Random.Range(-spawnRadius/2, spawnRadius/2), 0, Random.Range(-spawnRadius, spawnRadius));
             //Vector3 result = transform.position + new Vector3(Random.Range(-spawnRadius/2, spawnRadius/2), 0, Random.Range(-spawnRadius/2, spawnRadius/2));
             Vector3 result = transform.position + new Vector3(Random.Range(-width / 2, width / 2), transform.position.y, Random.Range(-height / 2, height / 2));
-            Debug.Log("[SpawnArea] GetPosition position: " + transform.position + ", result: " + result);
+            //Debug.Log("[SpawnArea] GetPosition position: " + transform.position + ", result: " + result);
             return result;
         }
     }

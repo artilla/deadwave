@@ -245,22 +245,8 @@ namespace ARFPS
                 }
             }
             Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
-            if( maxAmmoCount == 0 )
-            {
+            if( maxAmmoCount == 0 ) {
                 SetAmmo(GameManager.GameConfig.defaultAmmoId, GameManager.GameConfig.defaultAmmoUsage, true);
-                //ItemInfo item = compartments.Find(t => t.Id == GameManager.GameConfig.defaultAmmoId);
-                //if( item != null ) {
-                //    item.Usage = GameManager.GameConfig.defaultAmmoUsage;
-                //} else
-                //{
-                //    List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
-                //    ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(GameManager.GameConfig.defaultAmmoId));
-                //    if (ammoID)
-                //    {
-
-                //        Ammos.Add(ammoID);
-                //    }
-                //}
             }
             if( primaryIndex != -1 ) {
                 return primaryIndex;
@@ -303,7 +289,7 @@ namespace ARFPS
         }
 
         // ammo id : ammo_xxx
-        public void SetAmmo(string productId, float value, bool add = false)
+        public ItemInfo SetAmmo(string productId, float value, bool add = false)
         {
             Debug.Log("[Inventory] [SetAmmo]: " + productId);
             ItemInfo item = compartments.Find(t => t.Id.Equals(productId));
@@ -328,9 +314,20 @@ namespace ARFPS
                 }
             }
 
+            return item;
+            // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...
+            //SaveInventory();
+        }
+
+        public void UpdateAmmo(string productId, float value)
+        {
+            Debug.Log("[Inventory] [UpdateAmmo]: " + productId);
+            ItemInfo item = SetAmmo(productId, value, true);
+
             // Notify WeaponManager to Update
             //MessageDispatcher.SendMessage(null, "Weapon", , 0);
-            if (item != null) {
+            if (item != null)
+            {
                 _weaponManager.UpdateWeaponAmmon(item);
             }
             // performance에 영향이 있을 것 같음. level 완료 후에 저장하는 것으로...

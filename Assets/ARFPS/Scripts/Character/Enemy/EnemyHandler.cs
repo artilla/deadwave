@@ -12,20 +12,20 @@ namespace ARFPS
 {
     public class EnemyHandler : Agent
     {
-        public GameObject[]         hitEffect;
-        public EnemySFX             sfx;
+        public      GameObject[]    hitEffect;
+        public      EnemySFX        sfx;
 
-        protected Animator          _animator;
-        protected AudioSource       _audioSource;
-        protected Health            _health;
+        protected   Animator        _animator;
+        protected   AudioSource     _audioSource;
+        protected   Health          _health;
 
-        protected float             AttackDistance = 1.5f;
-        protected float             attackTolerance = 0.5f;
+        protected   float           AttackDistance = 1.5f;
+        protected   float           attackTolerance = 0.5f;
 
-        protected PlayerHandler     m_TargetHandler;
+        protected   PlayerHandler   m_TargetHandler;
 
-        protected GameManager       gameManager;
-        private LootManager         _lootManager;
+        protected   GameManager     gameManager;
+        private     LootManager     _lootManager;
 
         #region Monobehavior
 

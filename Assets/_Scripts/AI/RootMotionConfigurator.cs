@@ -26,15 +26,12 @@ namespace DeadWave
 		// --------------------------------------------------------
 		override public void OnStateEnter(Animator animator, AnimatorStateInfo animStateInfo, int layerIndex)
 		{
-
-
 			// Request the enabling/disabling of root motion for this animation state 
 			if (_stateMachine)
 			{
 				_stateMachine.AddRootMotionRequest(_rootPosition, _rootRotation, true);
 				_rootMotionProcessed = true;
 			}
-
 		}
 
 		// --------------------------------------------------------
@@ -44,8 +41,6 @@ namespace DeadWave
 		// --------------------------------------------------------
 		override public void OnStateExit(Animator animator, AnimatorStateInfo animStateInfo, int layerIndex)
 		{
-
-
 			// Inform the AI State Machine that we wish to relinquish our root motion request.
 			if (_stateMachine && _rootMotionProcessed)
 			{

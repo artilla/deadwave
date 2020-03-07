@@ -2272,7 +2272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _parameter: Mouth
-  _bloodParticlesBurstAmount: 30
+  _bloodParticlesBurstAmount: 10
   _damageAmount: 10
   _doDamageSound: 0
   _doPainSound: 1

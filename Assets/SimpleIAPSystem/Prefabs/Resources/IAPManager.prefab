@@ -153,6 +153,26 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
+    - id: minigun
+      storeIDs: []
+      type: 1
+      refId: ammo_minigun
+      title: Minigun
+      description: powerful machinegun
+      realPrice: 
+      fetch: 0
+      icon: {fileID: 21300000, guid: 3aa64a499352744f28dcacb6d7b0b8e5, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 2000
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 2
+      platformFoldout: 0
     foldout: 1
   - id: 1580719953.55338604
     name: Items
@@ -211,13 +231,13 @@ MonoBehaviour:
       - name: coins
         amount: 20
       req:
-        entry: 
-        target: 0
-        labelText: 
+        entry: scar
+        target: 1
+        labelText: Buy Rifle
         nextId: 
       editorType: 2
       platformFoldout: 0
-    - id: ammo_mingun
+    - id: ammo_minigun
       storeIDs: []
       type: 0
       refId: 
@@ -225,15 +245,15 @@ MonoBehaviour:
       description: bullet for Minigun
       realPrice: 
       fetch: 0
-      icon: {fileID: 21300000, guid: 6481ae68eade16e4cad66a4f45762d27, type: 3}
-      usageCount: 40
+      icon: {fileID: 0}
+      usageCount: 100
       virtualPrice:
       - name: coins
-        amount: 30
+        amount: 40
       req:
-        entry: 
-        target: 0
-        labelText: 
+        entry: minigun
+        target: 1
+        labelText: Buy Minigun
         nextId: 
       editorType: 2
       platformFoldout: 0
