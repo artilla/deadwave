@@ -98,6 +98,7 @@ namespace SIS
     	    //to the targeted value to avoid rounding issues or inconsistency
             curValue = target;
             label.text = curValue + "";
+            Debug.Log("[iap] coins: " + target);
         }
     }
 }

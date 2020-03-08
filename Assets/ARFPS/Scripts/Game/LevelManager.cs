@@ -23,6 +23,7 @@ namespace ARFPS
     {
         Story,
         TimeAttack,
+        // Campain, Ranking
     }
 
     public enum LevelMessage {

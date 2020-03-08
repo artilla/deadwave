@@ -51,24 +51,28 @@ MonoBehaviour:
   - id: 1580928792.4631859
     name: IAP
     items:
-    - id: com.lhsg.DeadWave.coins
-      storeIDs: []
+    - id: coins_1000
+      storeIDs:
+      - store: AppleAppStore
+        id: com.lhsg.DeadWave.coin100
       type: 0
       refId: 
       title: Coins
-      description: 1000 coins to unlock items.
-      realPrice: 1.99
+      description: 1000 coins to unlock items
+      realPrice: $1.99
       fetch: 1
-      icon: {fileID: 21300000, guid: be156e93a0da3cd4689f5fcd8c6badea, type: 3}
+      icon: {fileID: 21300000, guid: d84fc91eaef14d14a8f21f8984c43d38, type: 3}
       usageCount: 1
-      virtualPrice: []
+      virtualPrice:
+      - name: coins
+        amount: 1000
       req:
         entry: 
         target: 0
         labelText: 
         nextId: 
       editorType: 1
-      platformFoldout: 0
+      platformFoldout: 1
     foldout: 1
   - id: 1449149780.29395162
     name: Armory

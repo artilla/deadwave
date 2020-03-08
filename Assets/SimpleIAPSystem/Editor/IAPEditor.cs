@@ -47,7 +47,7 @@ namespace SIS
         //inspector scrollbar for currencies
         Vector2 scrollPosCurrency;
 
-        string[] headerNames = new string[] { "Identifier", "Icon", "Type", "refId", "Title", "Description", "Price", "Cost/Earnings", "Usage", "Fetch" };
+        string[] headerNames = new string[] { "Identifier", "Icon", "Type", "Title", "Description", "Price", "Cost/Earnings", "Usage", "Fetch" };
         string[] productTypes = new string[] { "Create Product:", "In App Purchase", "Virtual Currency", "Virtual Economy" };
 
         //possible criteria for ordering product ids
@@ -490,8 +490,6 @@ namespace SIS
                     obj.type = (ProductType)EditorGUILayout.EnumPopup(obj.type, GUILayout.MaxWidth(110));
                     EditorGUI.EndDisabledGroup();
 
-                    obj.refId = EditorGUILayout.TextField(obj.refId, GUILayout.MaxWidth(150));
-
                     obj.title = EditorGUILayout.TextField(obj.title, GUILayout.MaxWidth(180));
                     obj.description = EditorGUILayout.TextField(obj.description);
 
@@ -623,24 +621,21 @@ namespace SIS
 			List<Rect> temp = new List<Rect>();
 			EditorGUILayout.BeginHorizontal();
 
-			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.Width(15)); // identifier
+			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.Width(15));
 
-			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(150)); // icon
+			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(150));
 			temp.Add(GUILayoutUtility.GetLastRect());
 
-			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(65)); // type
+			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(65));
 			temp.Add(GUILayoutUtility.GetLastRect());
 
-            EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(105), GUILayout.MaxWidth(185)); // refId
-            temp.Add(GUILayoutUtility.GetLastRect());
-
-            EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(105), GUILayout.MaxWidth(155)); // consumable
+			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(105), GUILayout.MaxWidth(185));
 			temp.Add(GUILayoutUtility.GetLastRect());
 
-			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(180)); // title
+			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(180));
 			temp.Add(GUILayoutUtility.GetLastRect());
 
-            EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50)); // desc
+            EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50));
 			temp.Add(GUILayoutUtility.GetLastRect());
 
 			EditorGUILayout.TextField("", GUILayout.MaxHeight(1), GUILayout.MinWidth(50), GUILayout.MaxWidth(55));

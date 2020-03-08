@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Combat_Knife
+  m_Shader: {fileID: 4800000, guid: 9ce9e2f5b7829479da2e45f26d610165, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 3258d55ab616f4b24918232b13953505, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpTex:
+        m_Texture: {fileID: 2800000, guid: 3258d55ab616f4b24918232b13953505, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 8900000, guid: a4351161c1c6f491390678c1e60e5eea, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlossMap:
+        m_Texture: {fileID: 2800000, guid: 6d99b48cbee644d46bb18d40883b1a7b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 696a7c59248c941008cb1182f0e2ccf8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecMap:
+        m_Texture: {fileID: 2800000, guid: a13cb0875f3ed4bdc8a1fb31ac2b1883, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecTex:
+        m_Texture: {fileID: 2800000, guid: a13cb0875f3ed4bdc8a1fb31ac2b1883, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Spec_Gloss_Reflec_Masks:
+        m_Texture: {fileID: 2800000, guid: 6d99b48cbee644d46bb18d40883b1a7b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _EdgeAlpha: 0
+    - _FrezFalloff: 10
+    - _FrezPow: 0.34615383
+    - _Gloss: 0.3653846
+    - _Glossiness: 0.4300518
+    - _Metalics: 1
+    - _Reflection: 0.3846154
+    - _RimPower: 1.707772
+    - _Shininess: 0.12939456
+    - _Shinyness: 0.8415614
+    - _SpecPower: 0.77324915
+    m_Colors:
+    - _Color: {r: 0.7238806, g: 0.7238806, b: 0.7238806, a: 1}
+    - _DiffuseColor: {r: 1, g: 0, b: 0, a: 1}
+    - _ReflectColor: {r: 0.6940298, g: 0.6940298, b: 0.6940298, a: 0.5019608}
+    - _RimColor: {r: 0, g: 0.1188812, b: 1, a: 1}
+    - _SpecColor: {r: 0.9029851, g: 0.9029851, b: 0.9029851, a: 1}
+    - _SpecularColor: {r: 0.3006994, g: 1, b: 0, a: 1}
