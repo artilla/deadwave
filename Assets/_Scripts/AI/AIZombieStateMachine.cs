@@ -347,21 +347,16 @@ namespace DeadWave
 						bodyPart.AddForce(force, ForceMode.Impulse);
 					}
 						
-					if (bodyPart.CompareTag("Head"))
-					{
+					if (bodyPart.CompareTag("Head")) {
 						_health.Value = (Mathf.Max(_health.Value - damage, 0));
-					}
-					else
-					if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") || 
+					} else
+                    if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") || 
 					{
 						_upperBodyDamage += damage;
-					}
-					else
-					if (bodyPart.CompareTag("Leg"))
-					{
+					} else
+                    if (bodyPart.CompareTag("Leg")) {
 						_lowerBodyDamage += damage;
 					}
-
 
 					UpdateAnimatorDamage();
 
@@ -372,7 +367,6 @@ namespace DeadWave
 						_health.Value = 0;
 					}
 
-
 					if (_health.Value > 0)
 					{
 						if (_reanimationCoroutine != null) {
@@ -380,8 +374,7 @@ namespace DeadWave
 						}
 						_reanimationCoroutine = Reanimate();
 						StartCoroutine(_reanimationCoroutine);
-					}
-					else
+					} else
 					{
 						// If we were alive but now we are not then die :)
 						if (prevHealth > 0) {
@@ -405,15 +398,13 @@ namespace DeadWave
 				{
                     _health.Value = Mathf.Max(_health.Value - damage, 0);
                     if (_health.Value == 0) shouldRagdoll = true;
-				}
-				else
-				if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") ||
+				} else
+                if (bodyPart.CompareTag("Body")) // bodyPart.CompareTag("Arm") ||
 				{
 					_upperBodyDamage += damage;
 					UpdateAnimatorDamage();
-				}
-				else
-				if (bodyPart.CompareTag("Leg"))
+				} else
+                if (bodyPart.CompareTag("Leg"))
 				{
 					_lowerBodyDamage += damage;
 					UpdateAnimatorDamage();

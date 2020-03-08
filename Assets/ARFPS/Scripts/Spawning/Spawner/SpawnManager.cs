@@ -67,7 +67,7 @@ namespace ARFPS
 
         public void GenerateSpawnData(int level, ZombieCollection zombieCollection)
         {
-            Debug.Log("[GenerateSpawnData] level: " + level);
+            Debug.Log("[level] [GenerateSpawnData] level: " + level);
             //var Dummy = new
             //{
             //    type = 2,
@@ -208,6 +208,16 @@ namespace ARFPS
                 //    spawners.Add(spawner);
                 //}
             }
+        }
+
+        public void InstantiateInfiniteSpawn()
+        {
+            GameObject spawnSystem = new GameObject();
+            spawnSystem.transform.parent = spawnerContainer.transform;
+            InfiniteSpawner spawner = spawnSystem.AddComponent<InfiniteSpawner>();
+            spawner.FieldMode       = SpawnField.Mode.Area;
+            spawner.spawnFields     = spawnFields;
+            spawners.Add(spawner);
         }
 
         private void OnEnable()

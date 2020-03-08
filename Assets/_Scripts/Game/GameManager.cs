@@ -24,16 +24,23 @@ namespace ARZombieShooter
     [System.Serializable]
     public class PlayerData
     {
-        public int Score;
-        public string primaryWeapon;
-        public int runCount;
+        public int      Score;
+        public string   primaryWeapon;
+        public int      runCount;
+    }
+
+    public enum GamePlayMode
+    {
+        Story,
+        Survival,
+        // Campain, Ranking
     }
 
     public class GameManager : ARGameManager<GameManager>
     {
         [SerializeField] private bool   m_IsAR;
         [SerializeField] private bool   m_UseMouseInput = false;
-
+        public GamePlayMode _playMode;
         /// <summary>
         /// Reference to audio mixer for volume changing
         /// </summary>
@@ -81,7 +88,7 @@ namespace ARZombieShooter
 
         public static bool IsAR
         {
-            get { return instance.m_IsAR; }
+            get { return instance ? instance.m_IsAR : false; }
         }
 
         public static bool UseMouseInput
@@ -97,6 +104,14 @@ namespace ARZombieShooter
         public int CompletedLevel
         {
             get { return _completedLevel; }
+        }
+
+        public static GamePlayMode PlayMode
+        {
+            get
+            {
+                return instance._playMode;
+            }
         }
 
         public static GameObject Player
@@ -239,7 +254,14 @@ namespace ARZombieShooter
             //_binder.playerData.primaryWeapon = id;
         }
 
-		public void LoadLevel(int level)
+        public void PlayGame(int playMode)
+        {
+            Debug.Log("[level] [PlayGame] playMode: " + playMode);
+            instance._playMode = (GamePlayMode)playMode;
+            LoadingScreenPro.LoadScene("LevelAR");
+        }
+
+        public void LoadLevel(int level)
         {
             Debug.Log("[LoadLevel] level: " + level);
             _currentLevel = level;

@@ -51,10 +51,8 @@ MonoBehaviour:
   - id: 1580928792.4631859
     name: IAP
     items:
-    - id: coin100
-      storeIDs:
-      - store: AppleAppStore
-        id: com.lhsg.DeadWave.coin100
+    - id: deadwave_coins_100
+      storeIDs: []
       type: 0
       refId: 
       title: Coins
@@ -72,7 +70,7 @@ MonoBehaviour:
         labelText: 
         nextId: 
       editorType: 1
-      platformFoldout: 1
+      platformFoldout: 0
     foldout: 1
   - id: 1449149780.29395162
     name: Armory

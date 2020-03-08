@@ -37,15 +37,8 @@ namespace ARFPS {
             _stateMachine   = GetComponent<AIStateMachine>();
             _sds            = GetComponent<SkinnedDecalSystem>();
             _dismanager     = GetComponent<DismemberManager>();
-            //Animator animator = GetComponent<Animator>();
-            //animator.runtimeAnimatorController = GameManager.GameConfig.ZombieAnimators.GetRandomController();
-        }
-
-        // Use this for initialization
-        protected override void Start()
-        {
-            //Debug.Log("[ZombieHandler] Start");
-            base.Start();
+            Animator animator = GetComponent<Animator>();
+            animator.runtimeAnimatorController = GameManager.GameConfig.ZombieAnimators.GetRandomController();
         }
         #endregion
 
@@ -56,7 +49,7 @@ namespace ARFPS {
                                 Quaternion rot, Vector3 direction, Rigidbody rigidbody)
         {
             Debug.Log("[hit] [OnHit] damage: " + damage + ", health: " + _health.Value + ", dispatcher: " + dispatcher);
-            if (IsDead())
+            if (!_health.IsAlive && _deathHandled )
             {
                 return;
             }
@@ -82,7 +75,7 @@ namespace ARFPS {
         public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
             Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
-            if ( IsDead() ) { 
+            if (!_health.IsAlive && _deathHandled) { 
                 return;
             }
 

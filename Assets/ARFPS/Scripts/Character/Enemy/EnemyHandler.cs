@@ -21,14 +21,13 @@ namespace ARFPS
 
         protected   float           AttackDistance = 1.5f;
         protected   float           attackTolerance = 0.5f;
+        protected   bool            _deathHandled = false;
 
         protected   PlayerHandler   m_TargetHandler;
-
         protected   GameManager     gameManager;
         private     LootManager     _lootManager;
 
         #region Monobehavior
-
         protected override void Awake()
         {
             base.Awake();
@@ -37,25 +36,12 @@ namespace ARFPS
             _health         = GetComponent<Health>();
             _lootManager    = GetComponent<LootManager>();
         }
-
-        // Use this for initialization
-        protected override void Start()
-        {
-            base.Start();
-            gameManager =  Store.Get<GameManager>(Store.GameManager);
-        }
-
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            gameManager = null;
-        }
-
         #endregion
 
         protected void HandleDead()
         {
             Debug.Log("[hit] HandleDead");
+            _deathHandled = true;
             Destroy(transform.root.gameObject, 5f);
             _lootManager.OnLoot();
         }
@@ -134,15 +120,6 @@ namespace ARFPS
                         128);
                 }
             }
-        }
-
-        protected bool IsDead()
-        {
-            if (!_health.IsAlive)
-            {
-                return true;
-            }
-            return false;
         }
     }
 }

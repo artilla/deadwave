@@ -19,13 +19,6 @@ namespace ARFPS
         Win
     }
 
-    public enum LevelMode
-    {
-        Story,
-        TimeAttack,
-        // Campain, Ranking
-    }
-
     public enum LevelMessage {
         Start = 1,
         End,
@@ -47,7 +40,6 @@ namespace ARFPS
         public d_OnLevelCompleted   OnLevelCompleted;
 
         public string               LevelName = "Level";
-        public LevelMode            _levelMode = LevelMode.Story;
         public LevelState           _levelState;
 
         public string               spawnerName;
@@ -131,7 +123,7 @@ namespace ARFPS
 
         void Start()
         {
-            Debug.Log("[GameManger][Level] Start");
+            Debug.Log("[Level] [GameManger]Start PlayMode: " + GameManager.PlayMode);
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
             _playerHandler = _gameManager.player?.GetComponent<PlayerHandler>();
@@ -145,10 +137,16 @@ namespace ARFPS
             // set dynamic spawn data
             if (spawnManager)
             {
-                spawnManager.GenerateSpawnData(_gameManager.CurrentLevel, GameManager.GameConfig.ZombieCollection);
-                spawnManager.InstantiateSpawnSystem();
+                if( GameManager.PlayMode == GamePlayMode.Story )
+                {
+                    spawnManager.IsDynamic = true;
+                    spawnManager.GenerateSpawnData(_gameManager.CurrentLevel, GameManager.GameConfig.ZombieCollection);
+                    spawnManager.InstantiateSpawnSystem();
+                } else
+                {
+                    spawnManager.InstantiateInfiniteSpawn();
+                }
             }
-
 
             StartLevel();
         }
@@ -202,7 +200,13 @@ namespace ARFPS
             _levelTime = 0;
             if (_timeController)
             {
-                _timeController.currentDay = _gameManager.CurrentLevel;
+                if(GameManager.PlayMode == GamePlayMode.Story )
+                {
+                    _timeController.currentDay = _gameManager.CurrentLevel;
+                } else
+                {
+                    _timeController.currentDay = 1;
+                }
             }
             //KillAllEnemy()
             foreach (Agent agent in _agents)
@@ -222,6 +226,10 @@ namespace ARFPS
             {
                 string title = "Day " + _gameManager.CurrentLevel;
                 string desc = "Zombie is comming";
+                if (GameManager.PlayMode == GamePlayMode.Survival)
+                {
+                    title = "Survival!";
+                }
                 GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
             } else
             {
@@ -327,8 +335,14 @@ namespace ARFPS
         public void OnDayPassed(int currentDay)
         {
             //Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
-            // todo: test
-            //RoutineLevelEnd();
+
+            if( GameManager.PlayMode == GamePlayMode.Story )
+            {
+                RoutineLevelEnd();
+            } else
+            {
+                _timeController.start = true;
+            }
         }
 
         public void OnPlayerDeath()

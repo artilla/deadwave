@@ -285,7 +285,7 @@ namespace ARFPS
             if (IsAlive())
             {
                 // todo: test
-                //m_Health?.ApplyDeltaDamage(damage);
+                m_Health?.ApplyDeltaDamage(damage);
                 if (_cameraBloodEffect != null)
                 {
                     _cameraBloodEffect.minBloodAmount = (1.0f - m_Health.Value / 100.0f) * 0.5f;
