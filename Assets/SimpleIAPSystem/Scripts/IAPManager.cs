@@ -167,7 +167,7 @@ namespace SIS
 #else
                 builder = ConfigurationBuilder.Instance(new SISPurchasingModule(), StandardPurchasingModule.Instance());
  
-                builder.Configure<IGooglePlayConfiguration>().SetPublicKey(storeKeys.googleKey);
+                //builder.Configure<IGooglePlayConfiguration>().SetPublicKey(storeKeys.googleKey);
                 //builder.Configure<IMoolahConfiguration>().appKey = storeKeys.moolahKey;
                 //builder.Configure<IMoolahConfiguration>().hashKey = storeKeys.moolahHash;
 

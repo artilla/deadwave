@@ -51,21 +51,21 @@ MonoBehaviour:
   - id: 1580928792.4631859
     name: IAP
     items:
-    - id: coins_1000
+    - id: coin100
       storeIDs:
       - store: AppleAppStore
         id: com.lhsg.DeadWave.coin100
       type: 0
       refId: 
       title: Coins
-      description: 1000 coins to unlock items
+      description: 100 coins to unlock items
       realPrice: $1.99
       fetch: 1
       icon: {fileID: 21300000, guid: d84fc91eaef14d14a8f21f8984c43d38, type: 3}
       usageCount: 1
       virtualPrice:
       - name: coins
-        amount: 1000
+        amount: 100
       req:
         entry: 
         target: 0
@@ -261,6 +261,10 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
+    foldout: 1
+  - id: 1583669115.59877787
+    name: Grp 1583669115.59877787
+    items: []
     foldout: 1
   currencies:
   - name: coins
