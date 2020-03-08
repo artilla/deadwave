@@ -74,18 +74,18 @@ namespace DeadWave
 		public ZombieGenericEvent OnDeath       = new ZombieGenericEvent();
 
 		// Private
-		private int     _seeking = 0;
-		private bool    _feeding = false;
-		private bool    _crawling = false;
-		private int     _attackType = 0;
-		public float    _speed = 0.0f;
-		private float   _speedOverride = -1;
-		private float   _isScreaming = 0.0f;
-		private float   _nextRagdollSoundTime = 0.0f;
-		private float   _currentLookAtWeight = 0.0f;
-		private Vector3 _currentLookAtPosition = Vector3.zero;
-		private float   _playerTrackingTimer = 0.0f;
-		private int     _dontReanimateOverride = 0;
+		private int         _seeking = 0;
+		private bool        _feeding = false;
+		private bool        _crawling = false;
+		private int         _attackType = 0;
+		public float        _speed = 0.0f;
+		private float       _speedOverride = -1;
+		private float       _isScreaming = 0.0f;
+		private float           _nextRagdollSoundTime = 0.0f;
+		private float       _currentLookAtWeight = 0.0f;
+		private Vector3     _currentLookAtPosition = Vector3.zero;
+		private float       _playerTrackingTimer = 0.0f;
+		private int         _dontReanimateOverride = 0;
 
 		// Ragdoll Stuff
 		//private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
@@ -98,38 +98,38 @@ namespace DeadWave
 		private float       _mecanimTransitionTime = 0.1f;
 
 		// Hashes
-		private int _speedHash              = Animator.StringToHash("Speed");
-		private int _seekingHash            = Animator.StringToHash("Seeking");
-		private int _feedingHash            = Animator.StringToHash("Feeding");
-		private int _attackHash             = Animator.StringToHash("Attack");
-		private int _crawlingHash           = Animator.StringToHash("Crawling");
-		private int _screamingHash          = Animator.StringToHash("Screaming");
-		private int _screamHash             = Animator.StringToHash("Scream");
-		private int _hitTriggerHash         = Animator.StringToHash("Hit");
-		private int _hitTypeHash            = Animator.StringToHash("HitType");
-		private int _lowerBodyDamageHash    = Animator.StringToHash("Lower Body Damage");
-		private int _upperBodyDamageHash    = Animator.StringToHash("Upper Body Damage");
-		private int _lowerBodyDamagedHash   = Animator.StringToHash("Lower Body Damaged");
-		private int _reanimateFromBackHash  = Animator.StringToHash("Reanimate From Back");
-		private int _reanimateFromFrontHash = Animator.StringToHash("Reanimate From Front");
+		private int         _speedHash              = Animator.StringToHash("Speed");
+		private int         _seekingHash            = Animator.StringToHash("Seeking");
+		private int         _feedingHash            = Animator.StringToHash("Feeding");
+		private int         _attackHash             = Animator.StringToHash("Attack");
+		private int         _crawlingHash           = Animator.StringToHash("Crawling");
+		private int         _screamingHash          = Animator.StringToHash("Screaming");
+		private int         _screamHash             = Animator.StringToHash("Scream");
+		private int         _hitTriggerHash         = Animator.StringToHash("Hit");
+		private int         _hitTypeHash            = Animator.StringToHash("HitType");
+		private int         _lowerBodyDamageHash    = Animator.StringToHash("Lower Body Damage");
+		private int         _upperBodyDamageHash    = Animator.StringToHash("Upper Body Damage");
+		private int         _lowerBodyDamagedHash   = Animator.StringToHash("Lower Body Damaged");
+		private int         _reanimateFromBackHash  = Animator.StringToHash("Reanimate From Back");
+		private int         _reanimateFromFrontHash = Animator.StringToHash("Reanimate From Front");
 
 		// Footstep Maker Hashes
-		private int _stateHash      = Animator.StringToHash("State");
-		private int _upperBodyLayer = -1;
-		private int _lowerBodyLayer = -1;
-
+		private int         _stateHash      = Animator.StringToHash("State");
+		private int         _upperBodyLayer = -1;
+		private int         _lowerBodyLayer = -1;
+                
 		// Public Properties
-		public float    replenishRate   { get { return _replenishRate; } }
-		public float    fov             { get { return _fov; } }
-		public float    hearing         { get { return _hearing; } }
-		public float    sight           { get { return _sight; } }
-		public bool     crawling        { get { return _crawling; } }
-		public float    intelligence    { get { return _intelligence; } }
-		public float    satisfaction    { get { return _satisfaction; } set { _satisfaction = value; } }
-		public float    aggression      { get { return _aggression; } set { _aggression = value; } }
-		public int      attackType      { get { return _attackType; } set { _attackType = value; } }
-		public bool     feeding         { get { return _feeding; } set { _feeding = value; } }
-		public int      seeking         { get { return _seeking; } set { _seeking = value; } }
+		public float        replenishRate   { get { return _replenishRate; } }
+		public float        fov             { get { return _fov; } }
+		public float        hearing         { get { return _hearing; } }
+		public float        sight           { get { return _sight; } }
+		public bool         crawling        { get { return _crawling; } }
+		public float        intelligence    { get { return _intelligence; } }
+		public float        satisfaction    { get { return _satisfaction; } set { _satisfaction = value; } }
+		public float        aggression      { get { return _aggression; } set { _aggression = value; } }
+		public int          attackType      { get { return _attackType; } set { _attackType = value; } }
+		public bool         feeding         { get { return _feeding; } set { _feeding = value; } }
+		public int          seeking         { get { return _seeking; } set { _seeking = value; } }
 
 		public float speed
 		{
