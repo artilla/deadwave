@@ -58,7 +58,7 @@ namespace DeadWave
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
 			_zombieStateMachine.navAgent.isStopped = false;
 
-			Debug.Log("[AI] _speed: " + _speed  + "distance: " + _zombieStateMachine.TargetDistance);
+			//Debug.Log("[AI] _speed: " + _speed  + "distance: " + _zombieStateMachine.TargetDistance);
 		}
 
 		// ---------------------------------------------------------------------

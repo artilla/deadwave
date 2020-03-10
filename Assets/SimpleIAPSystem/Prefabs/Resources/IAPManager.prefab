@@ -55,15 +55,95 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: Coins
+      title: 100 Coins
       description: 100 coins to unlock items
+      realPrice: $0.99
+      fetch: 1
+      icon: {fileID: 21300000, guid: be156e93a0da3cd4689f5fcd8c6badea, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 100
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 1
+      platformFoldout: 0
+    - id: deadwave_coins_200
+      storeIDs: []
+      type: 0
+      refId: 
+      title: 210 Coins
+      description: 200 coins to unlock items((5% bonus)
       realPrice: $1.99
       fetch: 1
       icon: {fileID: 21300000, guid: d84fc91eaef14d14a8f21f8984c43d38, type: 3}
       usageCount: 1
       virtualPrice:
       - name: coins
-        amount: 100
+        amount: 210
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 1
+      platformFoldout: 0
+    - id: deadwave_coins_500
+      storeIDs: []
+      type: 0
+      refId: 
+      title: 550 Coins
+      description: 550 coins to unlock items(10% bonus)
+      realPrice: $4.99
+      fetch: 1
+      icon: {fileID: 21300000, guid: 6cfb1fdb188e1194fb01c6463cc715ba, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 550
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 1
+      platformFoldout: 0
+    - id: deadwave_coins_1000
+      storeIDs: []
+      type: 0
+      refId: 
+      title: 1200 Coins
+      description: 1200 coins to unlock items(20% bonus)
+      realPrice: $9.99
+      fetch: 1
+      icon: {fileID: 21300000, guid: 6cfb1fdb188e1194fb01c6463cc715ba, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 1200
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 1
+      platformFoldout: 0
+    - id: deadwave_coins_5000
+      storeIDs: []
+      type: 0
+      refId: 
+      title: 7500 Coins
+      description: 7500 coins to unlock items(50% bonus)
+      realPrice: $49.99
+      fetch: 1
+      icon: {fileID: 21300000, guid: 3755fa2481534024fbe5dec0d651bd43, type: 3}
+      usageCount: 1
+      virtualPrice:
+      - name: coins
+        amount: 7500
       req:
         entry: 
         target: 0

@@ -41,7 +41,7 @@ namespace DeadWave
             {
                 MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
                 MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.5f);
-            } else if (IsInTargetShop(currentPanel, "Item", 1))
+            } else if (IsInTargetShop(currentPanel, "Item", 1) || IsInTargetShop(currentPanel, "Coins", 2))
             {
                 MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
                 MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.5f);
@@ -73,12 +73,12 @@ namespace DeadWave
                     MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.5f);
                 }
 
-                if (IsInTargetShop(currentPanel, "Items", 1))
+                if (IsInTargetShop(currentPanel, "Items", 1) || IsInTargetShop(currentPanel, "Coins", 2))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
                     MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", false, 0f);
                 }
-                else if (IsInTargetShop(nextPanel, "Items", 1))
+                else if (IsInTargetShop(nextPanel, "Items", 1) || IsInTargetShop(currentPanel, "Coins", 2))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
                     MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", true, 0.5f);

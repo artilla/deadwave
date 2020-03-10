@@ -24,7 +24,9 @@ namespace ARFPS
         End,
         Pause,
         Continue,
-        StopSpawn
+        StopSpawn,
+        Complete,
+        Failed
     }
 
     public class LevelManager : Singleton<LevelManager>
@@ -262,7 +264,7 @@ namespace ARFPS
         {
             //Debug.Log("[Level] [RoutineLevelStart]");
             if (_timeController) {
-                _timeController.start = true;
+                _timeController.StartDay();
             }
             this.startTime = Time.time;
             MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Start, 0);
@@ -282,6 +284,7 @@ namespace ARFPS
             {
                 _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
                 OnLevelCompleted?.Invoke(); // GameUIManager.OnLevelCompleted
+                MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.End, 0);
             }
             else
             {
@@ -334,14 +337,13 @@ namespace ARFPS
         // 하루가 지나면 spawning을 멈춘다.
         public void OnDayPassed(int currentDay)
         {
-            //Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay);
-
+            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay + ", PlayMode: " + GameManager.PlayMode);
             if( GameManager.PlayMode == GamePlayMode.Story )
             {
                 RoutineLevelEnd();
             } else
             {
-                _timeController.start = true;
+                _timeController.StartDay();
             }
         }
 

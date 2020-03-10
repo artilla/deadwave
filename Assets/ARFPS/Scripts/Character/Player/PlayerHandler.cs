@@ -207,7 +207,7 @@ namespace ARFPS
                 if( _collider ) _collider.enabled = false;
                 _meleeZoneTrigger?.SetActive(false);
                 _soundEmitter.gameObject.SetActive(false);
-                if (m_AudioSource != null && m_DeadSound != null)
+                if (m_DeadSound != null)
                 {
                     StartCoroutine(AudioManager.instance.PlayOneShotSoundDelayed(_painSounds.audioGroup,
                                                                                       m_DeadSound,
@@ -234,6 +234,7 @@ namespace ARFPS
 
         IEnumerator WaitForDeath()
         {
+            // send message to GameUIManager
             m_KillCam.StartDeadBody();
             yield return new WaitForSeconds(5);
             _levelManager?.OnPlayerDeath();

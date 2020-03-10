@@ -84,7 +84,7 @@ namespace SIS
         /// </summary>
         public void Init()
         {
-            Debug.Log("gameData: Init");
+            //Debug.Log("gameData: Init");
             instance = this;
             InitDB();
         }
@@ -101,10 +101,10 @@ namespace SIS
             {
                 //read existing data string into memory
                 string data = Read();
-                if(!string.IsNullOrEmpty(data))
+                if(!string.IsNullOrEmpty(data)) {
                     gameData = JSON.Parse(data);
+                }
             }
-            Debug.Log("gameData: " + gameData);
             //delete legacy entries which were
             //removed in the IAP Settings editor
             if (!keepLegacy)

@@ -4756,7 +4756,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101127447921842496
 AnimatorStateTransition:
   m_ObjectHideFlags: 3
@@ -5568,7 +5568,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101451911029643088
 AnimatorStateTransition:
   m_ObjectHideFlags: 3
@@ -5902,7 +5902,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101601273782637906
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -6261,7 +6261,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101730397504694578
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -6342,7 +6342,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101741542904046700
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -6392,7 +6392,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 0
+  m_CanTransitionToSelf: 1
 --- !u!1101 &1101749008995137424
 AnimatorStateTransition:
   m_ObjectHideFlags: 1

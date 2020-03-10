@@ -15,19 +15,17 @@ public class CustomShopManager : MonoBehaviour
     /// <summary>
     /// Instantiated shop items, ordered by their ID.
     /// </summary>
-    public Dictionary<string, CustomIAPItem> IAPItems = new Dictionary<string, CustomIAPItem>();
-    public List<CustomIAPItem> ItemList = new List<CustomIAPItem>();
+    public Dictionary<string, CustomIAPItem>    IAPItems = new Dictionary<string, CustomIAPItem>();
+    public List<CustomIAPItem>                  ItemList = new List<CustomIAPItem>();
+    
+    public GameObject                           weaponScrollView;
+    public CustomIAPItemDetail                  detailView; // WeaponShopManager 참조
+    public GameObject                           itemScrollView;
+    public GameObject                           coinScrollView;
+    public Text                                 fundsView;
 
-    public GameObject weaponScrollView;
-    // WeaponShopManager 참조
-    public CustomIAPItemDetail detailView;
-
-    public GameObject itemScrollView;
-
-    public Text fundsView;
-
-    public GameObject IAPArmory;
-    public GameObject IAPItem;
+    public GameObject                           IAPArmory;
+    public GameObject                           IAPItem;
 
     private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
@@ -57,11 +55,15 @@ public class CustomShopManager : MonoBehaviour
         //get list of all shop groups from IAPManager
         List<IAPGroup> list = IAPManager.GetInstance().IAPs;
         int index = 0;
+        foreach (Transform child in weaponScrollView.transform)
+        {
+            Destroy(child.gameObject);
+        }
         foreach (Transform child in itemScrollView.transform)
         {
             Destroy(child.gameObject);
         }
-        foreach (Transform child in weaponScrollView.transform)
+        foreach (Transform child in coinScrollView.transform)
         {
             Destroy(child.gameObject);
         }
@@ -90,8 +92,7 @@ public class CustomShopManager : MonoBehaviour
                 Debug.Log("obj: " + obj.id + " , " + obj.title + " , " + obj.icon + " , " + obj.description + " , " + obj.req.labelText);
                 //the item has already been placed in the scene manually
                 //dont instantiate it in a container then
-                if (IAPItems.ContainsKey(obj.id))
-                {
+                if (IAPItems.ContainsKey(obj.id)) {
                     continue;
                 }
 
@@ -107,10 +108,10 @@ public class CustomShopManager : MonoBehaviour
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(itemScrollView.transform, false);
                     cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
-                } else
+                } else if (group.name.Equals("IAP"))
                 {
                     cell = Instantiate(IAPItem);
-                    cell.transform.SetParent(itemScrollView.transform, false);
+                    cell.transform.SetParent(coinScrollView.transform, false);
                     cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 }
                 cell.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
@@ -169,7 +170,7 @@ public class CustomShopManager : MonoBehaviour
 
     public void RefreshAll()
     {
-        RefreshFunds();
+        //RefreshFunds();
 
         foreach (string key in IAPItems.Keys)
             RefreshItem(key);
@@ -200,7 +201,7 @@ public class CustomShopManager : MonoBehaviour
         //so if we don't have a DBManager instance don't continue
         if (!DBManager.GetInstance()) return;
 
-        RefreshFunds();
+        //RefreshFunds();
 
         RefreshItem(id);
 

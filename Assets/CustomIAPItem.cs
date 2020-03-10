@@ -30,6 +30,8 @@ public class CustomIAPItem : MonoBehaviour
     [HideInInspector]
     public string _usage;
     [HideInInspector]
+    public string _earnings;
+    [HideInInspector]
     public string _locText;
     [HideInInspector]
     public string _price;
@@ -64,7 +66,7 @@ public class CustomIAPItem : MonoBehaviour
         //store the item id for later purposes
         productId = obj.id;
 
-        Debug.Log("icon: ", icon);
+        Debug.Log("[iap] id: " + obj.id + ", editortype: " + obj.editorType + ", virtualPrice: " + obj.virtualPrice[0].amount);
 
 
         if (icon)
@@ -89,10 +91,13 @@ public class CustomIAPItem : MonoBehaviour
 
         if (title) title.text = _name;
         if (desc) desc.text = _desc;
-        if (usage && obj.editorType == IAPType.Virtual ) {
+        if (obj.editorType == IAPType.Virtual && usage) {
             usage.text = "X" + _usage;
-        } 
-        
+        } else if (obj.editorType == IAPType.Currency && usage)
+        {
+            // unlock에서 설정하기 때문에 inactive로 만들 수 없다.
+            usage.text = null;
+        }
         if (obj.editorType != IAPType.Virtual)
         {
             //purchases for real money have only one price value,

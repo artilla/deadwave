@@ -9,7 +9,7 @@ public class CustomIAPItemDetail : MonoBehaviour
 {
     public GameObject   modelView;
     public Text         desc;
-    public Text         price;
+    public Text         _price;
     public GameObject[] showInCanBuy;
     public GameObject[] hideInCanBuy;
     public GameObject   primaryButton;
@@ -18,21 +18,21 @@ public class CustomIAPItemDetail : MonoBehaviour
     [HideInInspector]
     public string       productId;
 
-    public void SetDetail(string productId, string title, string description, string lockText, string cost,  bool isPurchased, GameObject model)
+    public void SetDetail(string productId, string title, string description, string lockText, string price,  bool isPurchased, GameObject model)
     {
         this.productId = productId;
 
         if (desc) {
             desc.text = description;
         }
-        if (price)
+        if (_price)
         {
-            if( cost.Equals("0") )
+            if(price.Equals("0") )
             {
-                price.text = "Free";
+                _price.text = "Free";
             } else
             {
-                price.text = cost;
+                _price.text = price;
             }
         }
         bool isPrimary = (productId == GameManager.PlayerData.primaryWeapon) ? true : false;

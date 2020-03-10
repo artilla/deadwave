@@ -40,7 +40,7 @@ namespace ARFPS
         {
             float normalizedDistance = Mathf.Clamp(distance / range, 0.0f, 1.0f);
 
-            Debug.Log("[hit] distance: " + distance + ", range: " + range + ", normalizedDistance: " + normalizedDistance);
+            //Debug.Log("[hit] distance: " + distance + ", range: " + range + ", normalizedDistance: " + normalizedDistance);
 
             if (bodyPart.Equals("Head"))
                 return (int)(_damageAttenuation.Evaluate(normalizedDistance) * (damage * headShotMultiplier));
@@ -77,12 +77,12 @@ namespace ARFPS
             if (Physics.Raycast(ray, out hit, 3f, mask))
             {
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
-                Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
+                //Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
                 if (damageHandler)
                 {
                     float damage = GetAttentuatedDamage(hit.transform.tag, hit.distance);
                     Vector3 _force = ray.direction * GetAttentuatedForce(hit.distance);
-                    Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
+                    //Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
                         new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,
@@ -166,7 +166,7 @@ namespace ARFPS
             RaycastHit hit;
             if (Physics.Raycast(ray, out hit, range, mask))
             {
-                Debug.Log("[hit] !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
+                //Debug.Log("[hit] !!! name: " + hit.transform.name + ", tag: " + hit.transform.tag);
 
                 // GameObject line;
                 // line = Instantiate(lineprefab, transform.position, transform.rotation) as GameObject;
@@ -176,12 +176,12 @@ namespace ARFPS
 
                 //if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(force * fwrd, hit.point);
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
-                Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
+                //Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform.: " + hit.transform);
                 if (damageHandler)
                 {
                     float damage = GetAttentuatedDamage(hit.transform.tag, hit.distance);
                     Vector3 _force  = ray.direction * GetAttentuatedForce(hit.distance);
-                    Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
+                    //Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
                     damageHandler.Dispatch("OnHit",
                         new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,

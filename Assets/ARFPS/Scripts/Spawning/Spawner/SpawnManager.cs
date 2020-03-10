@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using com.ootii.Messages;
+using System;
 
 namespace ARFPS
 {
@@ -78,9 +79,9 @@ namespace ARFPS
             //        new [] {0, 10, 99999},
             //    }
             //};
-            _spawnData = new SpawnData();
-            _spawnData.type = SpawnerType.Swarm;
-            _spawnData.spawnFields = PickRandomSpawnFields(level, spawnFields);
+            _spawnData              = new SpawnData();
+            _spawnData.type         = SpawnerType.Swarm;
+            _spawnData.spawnFields  = PickRandomSpawnFields(level, spawnFields);
             _spawnData.instructions = PickRandomInstructions(level, zombieCollection);
             _spawnData.delayToSpawn = GetDelayToSpawn(level);
         }
@@ -136,13 +137,13 @@ namespace ARFPS
         public List<SwarmInstruction> PickRandomInstructions(int level, ZombieCollection zombieCollection)
         {
             float val = ((float)level)/100.0f;
-            System.Random rnd = new System.Random();
-            List<SwarmInstruction> list = new List<SwarmInstruction>();
-            SwarmInstruction instruction = new SwarmInstruction();
+            System.Random rnd               = new System.Random();
+            List<SwarmInstruction> list     = new List<SwarmInstruction>();
+            SwarmInstruction instruction    = new SwarmInstruction();
             //instruction.prefab = enemies[rnd.Next(enemies.Length)];
-            instruction.zombieCollection = zombieCollection;
+            instruction.zombieCollection    = zombieCollection;
             Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
-            instruction.count = 10; // (int)(100 * _ratio.Evaluate(val));
+            instruction.count = 5 * level + (int)(Math.Floor(Math.Log10(level)) * 10); // (int)(100 * _ratio.Evaluate(val));
             list.Add(instruction);
             //if (level < 4)
             //{
@@ -172,14 +173,14 @@ namespace ARFPS
                 spawners = new List<Spawner>();
                 if (_spawnData.type == SpawnManager.SpawnerType.Swarm)
                 {
-                    GameObject spawnSystem = new GameObject();
-                    spawnSystem.transform.parent = spawnerContainer.transform;
-                    SwarmSpawner spawner = spawnSystem.AddComponent<SwarmSpawner>();
-                    spawner.FieldMode = SpawnField.Mode.Area;
-                    spawner.spawnFields = _spawnData.spawnFields;
-                    spawner.swarmInstructions = _spawnData.instructions;
-                    spawner.delayToSpawn = _spawnData.delayToSpawn;
-                    spawner._infinite = true;
+                    GameObject spawnSystem          = new GameObject();
+                    spawnSystem.transform.parent    = spawnerContainer.transform;
+                    SwarmSpawner spawner            = spawnSystem.AddComponent<SwarmSpawner>();
+                    spawner.FieldMode               = SpawnField.Mode.Area;
+                    spawner.spawnFields             = _spawnData.spawnFields;
+                    spawner.swarmInstructions       = _spawnData.instructions;
+                    spawner.delayToSpawn            = _spawnData.delayToSpawn;
+                    //spawner._infinite               = true;
                     spawners.Add(spawner);
                 }
                 //else if (spawnData.type == SpawnManager.SpawnerType.Wave)
@@ -212,11 +213,11 @@ namespace ARFPS
 
         public void InstantiateInfiniteSpawn()
         {
-            GameObject spawnSystem = new GameObject();
-            spawnSystem.transform.parent = spawnerContainer.transform;
-            InfiniteSpawner spawner = spawnSystem.AddComponent<InfiniteSpawner>();
-            spawner.FieldMode       = SpawnField.Mode.Area;
-            spawner.spawnFields     = spawnFields;
+            GameObject spawnSystem          = new GameObject();
+            spawnSystem.transform.parent    = spawnerContainer.transform;
+            InfiniteSpawner spawner         = spawnSystem.AddComponent<InfiniteSpawner>();
+            spawner.FieldMode               = SpawnField.Mode.Area;
+            spawner.spawnFields             = spawnFields;
             spawners.Add(spawner);
         }
 
@@ -272,6 +273,7 @@ namespace ARFPS
             }
             else if (cmd == LevelMessage.End)
             {
+                Debug.Log("[SpawnManager/StopSpawn]");
                 for (int i = 0; i < spawners.Count; i++)
                 {
                     spawners[i].StopSpawn();

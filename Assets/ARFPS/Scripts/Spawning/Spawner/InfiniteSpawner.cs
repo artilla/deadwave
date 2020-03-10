@@ -36,7 +36,7 @@ namespace ARFPS {
                 if(LevelManager.instance.NumberOfEnemies < 50 )
                 {
                     int day = LevelManager.instance.TimeController.currentDay;
-                    Debug.Log("[spawn] day: " + day);
+                    //Debug.Log("[spawn] day: " + day);
                     for (int i = 0; i < day; i++)
                     {
                         GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();

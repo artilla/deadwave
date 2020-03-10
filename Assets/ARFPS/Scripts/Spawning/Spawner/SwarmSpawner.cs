@@ -71,6 +71,10 @@ namespace ARFPS {
                     }
                 }
             } while (_infinite && !_stopSpawn);
+            if( !_infinite && !_stopSpawn )
+            {
+                EndSpawn();
+            }
         }
     }    
 }

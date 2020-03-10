@@ -3,7 +3,7 @@ using System.Collections;
 using ARFPS;
 
 public class DayAndNightControl : MonoBehaviour {
-	public bool StartDay; //start game as day time
+	public bool _startDay; //start game as day time
 	public int currentDay = 1; //day 8287... still stuck in this grass prison... no esacape... no freedom...
 	public float SecondsInAFullDay = 360f; // 120f; //in realtime, this is about two minutes by default. (every 1 minute/60 seconds is day in game)
 	[Range(0,1)]
@@ -18,11 +18,10 @@ public class DayAndNightControl : MonoBehaviour {
     public bool start
     {
         get { return _start;  }
-        set { _start = value; }
     }
 	// Use this for initialization
 	void Start () {
-		if (StartDay) {
+		if (_startDay) {
 			currentTime = 0.3f; //start at morning
 		}
 	}
@@ -36,15 +35,18 @@ public class DayAndNightControl : MonoBehaviour {
 			if (currentTime >= 1)
 			{
 				currentTime = 0;//once we hit "midnight"; any time after that sunrise will begin.
-				currentDay++; //make the day counter go up
 				_start = false;
                 if(levelManager)
                 {
 					levelManager.OnDayPassed(currentDay);
                 }
-
 			}
 		}
+	}
+
+    public void StartDay()
+    {
+		_start = true;
 	}
 
     public override string ToString()

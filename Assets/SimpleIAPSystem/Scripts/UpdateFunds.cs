@@ -86,7 +86,7 @@ namespace SIS
     	
     	    //over the duration defined, lerp value from start to target value
     	    //and set the UILabel text to this value
-            for (float timer = 0; timer < duration; timer += Time.deltaTime)
+            for (float timer = 0; timer < duration; timer += Time.unscaledDeltaTime)
             {
                 float progress = timer / duration;
                 curValue = (int)Mathf.Lerp(start, target, progress);
@@ -98,7 +98,6 @@ namespace SIS
     	    //to the targeted value to avoid rounding issues or inconsistency
             curValue = target;
             label.text = curValue + "";
-            Debug.Log("[iap] coins: " + target);
         }
     }
 }
