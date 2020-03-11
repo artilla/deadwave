@@ -307,6 +307,7 @@ namespace SIS
         /// </summary>
         public void OnInitialized(IStoreController ctrl, IExtensionProvider ext)
         {
+            Debug.Log("[iap] OnInitialized");
             initializeTime = Time.unscaledTime;
             controller = ctrl;
             extensions = ext;
@@ -317,7 +318,7 @@ namespace SIS
             if (ShopManager.GetInstance())
                 ShopManager.OverwriteWithFetch(controller.products.all);
         }
-		#endif
+        #endif
 
 
         /*
@@ -339,7 +340,7 @@ namespace SIS
         }
         */
 
-			
+
         /// <summary>
         /// Purchase product based on its product id. If the productId matches "restore", we restore transactions instead.
         /// Our delegates then fire the appropriate succeeded/fail/restore event.
@@ -591,7 +592,8 @@ namespace SIS
         /// </summary>
         public void OnInitializeFailed(InitializationFailureReason error)
 		{
-			switch (error)
+            Debug.Log("[iap] OnInitializeFailed" + error);
+            switch (error)
 			{
 				case InitializationFailureReason.AppNotKnown:
 					Debug.LogError("Is your App correctly uploaded on the relevant publisher console?");
@@ -613,6 +615,7 @@ namespace SIS
 		/// </summary>
 		public void OnPurchaseFailed(Product item, PurchaseFailureReason reason)
 		{
+            Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
             if (isDebug) Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
             purchaseFailedEvent(reason.ToString());
 		}

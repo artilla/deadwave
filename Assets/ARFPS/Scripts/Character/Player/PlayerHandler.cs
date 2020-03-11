@@ -167,10 +167,11 @@ namespace ARFPS
                 // 맨처음 시작할 때만 선택해 준다 
                 if( m_Inventory.GetActiveIndex() == -1 ) {
                     m_WeaponManager.SelectAvaiableWeapon();
-                } else
-                {
-                    m_WeaponManager.ReselectWeapon();
                 }
+                //else
+                //{
+                //    m_WeaponManager.ReselectWeapon();
+                //}
             }
         }
 

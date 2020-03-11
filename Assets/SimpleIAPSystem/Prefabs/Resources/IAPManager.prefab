@@ -339,6 +339,26 @@ MonoBehaviour:
         nextId: 
       editorType: 2
       platformFoldout: 0
+    - id: ammo_grenade
+      storeIDs: []
+      type: 0
+      refId: 
+      title: Grenade
+      description: Grenade
+      realPrice: 
+      fetch: 0
+      icon: {fileID: 0}
+      usageCount: 10
+      virtualPrice:
+      - name: coins
+        amount: 20
+      req:
+        entry: 
+        target: 0
+        labelText: 
+        nextId: 
+      editorType: 2
+      platformFoldout: 0
     foldout: 1
   - id: 1583669115.59877787
     name: Grp 1583669115.59877787

@@ -1,10 +1,10 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using ARZombieShooter;
+using DarkTonic.PoolBoss;
 using UnityEngine;
-using UnityEngine.XR.ARFoundation;
 
-namespace ARFPS {
+namespace ARFPS
+{
     public class InfiniteSpawner : Spawner
     {
         public int delayToStart         = 3;
@@ -41,11 +41,15 @@ namespace ARFPS {
                     {
                         GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();
                         Vector3 position = GetSpawnPosition();
-                        GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
-                        //go.transform.localPosition = GetSpawnPosition();
-                        //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                        var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                        agent.Initialize();
+                        //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
+                        Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
+                        if( go )
+                        {
+                            //go.transform.localPosition = GetSpawnPosition();
+                            //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
+                            var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                            agent.Initialize();
+                        }
                     }
 
                     if (day < 10)

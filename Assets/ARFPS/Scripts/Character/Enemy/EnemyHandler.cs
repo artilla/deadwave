@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Reflection;
-using ARFPS;
+﻿using DarkTonic.PoolBoss;
 using ARZombieShooter;
 using DeadWave;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using System.Collections;
 
 namespace ARFPS
 {
@@ -42,8 +39,16 @@ namespace ARFPS
         {
             //Debug.Log("[hit] HandleDead");
             _deathHandled = true;
-            Destroy(transform.root.gameObject, 5f);
+            //Destroy(transform.root.gameObject, 5f);
+            StartCoroutine(RoutineDespawn());
             _lootManager.OnLoot();
+        }
+
+        IEnumerator RoutineDespawn()
+        {
+            yield return new WaitForSeconds(3f);
+            Uninitialize();
+            PoolBoss.Despawn(transform.root);
         }
 
         protected virtual void HitEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction)

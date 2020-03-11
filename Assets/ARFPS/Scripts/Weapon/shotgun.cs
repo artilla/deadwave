@@ -291,6 +291,7 @@ namespace ARFPS
 				transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y, transform.localPosition.z + randomZ);
 
 				cameracontroller.dorecoil(recoil);
+				TriggerMediumImpact();
 				StartCoroutine(setfire());
 
 				if (m_CurrentAmmo.m_Value <= 0) {

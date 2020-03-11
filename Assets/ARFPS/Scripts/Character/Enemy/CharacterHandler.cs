@@ -67,9 +67,8 @@ namespace ARFPS
         }
 
         // Use this for initialization
-        protected override void Start()
+        protected void Start()
         {
-            base.Start();
             if (m_Target == null)
             {
                 if(GameManager.Player) {

@@ -1470,7 +1470,7 @@ Transform:
   - {fileID: 665463917255109474}
   - {fileID: 665463917255109294}
   - {fileID: 665463917255109288}
-  m_Father: {fileID: 152312455358038863}
+  m_Father: {fileID: 152312455358038752}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3547677587750650828
@@ -2264,7 +2264,7 @@ Transform:
   m_Children:
   - {fileID: 665463917255109412}
   - {fileID: 665463917255109486}
-  m_Father: {fileID: 152312455358038863}
+  m_Father: {fileID: 152312455358038752}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &665463917255014222
@@ -3503,6 +3503,19 @@ Transform:
   m_Father: {fileID: 665463917255109404}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1832553294500724667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 152312455358040142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Derrick_AI
 --- !u!1001 &152312455358042047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3597,9 +3610,15 @@ PrefabInstance:
       objectReference: {fileID: 3547677587750650828}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
---- !u!4 &152312455358038863 stripped
+--- !u!4 &152312455358038752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
+    type: 3}
+  m_PrefabInstance: {fileID: 152312455358042047}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &152312455358040142 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 152312455358042047}
   m_PrefabAsset: {fileID: 0}

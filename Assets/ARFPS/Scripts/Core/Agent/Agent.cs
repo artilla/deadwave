@@ -28,19 +28,17 @@ namespace ARFPS {
             //Debug.Log("m_Manager Bind:" + m_Manager);
         }
 
-        protected virtual void Start()
-        {
-            // Awake 가 Initialize 보다 먼저 호출됨 
-            //Debug.Log("[Start] m_Manager: " + m_Manager);
-            m_Manager?.OnCreated?.Invoke(this);
-            //Store.Get("Agent").dispatch("OnCreat3ed");
-            //AgentStore.dispatch("OnCreat3ed");
-        }
-
+        //protected virtual void Start()
+        //{
+        //    // Awake 가 Initialize 보다 먼저 호출됨 
+        //    //Debug.Log("[Start] m_Manager: " + m_Manager);
+        //    //m_Manager?.OnCreated?.Invoke(this);
+        //    //Store.Get("Agent").dispatch("OnCreat3ed");
+        //    //AgentStore.dispatch("OnCreat3ed");
+        //}
 
         protected virtual void OnDestroy()
         {
-            m_Manager?.OnDestroyed?.Invoke(this);
             Binder<IAgentManager>.Unbind();
         }
 
@@ -48,6 +46,7 @@ namespace ARFPS {
         public virtual void Initialize()
         {
             origin = transform.position;
+            m_Manager?.OnCreated?.Invoke(this);
             //Debug.Log("[Initialize] manager: " + manager);
             //if (manager != null)
             //{
@@ -61,7 +60,8 @@ namespace ARFPS {
 
         public virtual void Uninitialize()
         {
-
+            // Pool을 사용하면 OnDestroy가 호출되지 않는다
+            m_Manager?.OnDestroyed?.Invoke(this);
         }
 
         public virtual void Set(int level)

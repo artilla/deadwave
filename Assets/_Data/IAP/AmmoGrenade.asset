@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebdf6b2bc59814730b2a42344d36a069, type: 3}
   m_Name: AmmoGrenade
   m_EditorClassIdentifier: 
-  id: ammo_pistol
+  id: ammo_grenade
   type: 7
   usage: 0
-  refId: pistol
-  displayName: Ammo
-  description: Ammo
+  refId: 
+  displayName: Grenade
+  description: Grenade
   space: 1
   image: {fileID: 0}
   model: {fileID: 3547085267432811787, guid: 0aa8692cf45f245ff9d5e09020c3cc1c, type: 3}

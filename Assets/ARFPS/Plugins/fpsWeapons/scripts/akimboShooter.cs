@@ -301,6 +301,8 @@ namespace ARFPS
 					cameracontroller.dorecoil(recoil);
 					StartCoroutine(flashthemuzzle1());
 					// weaponfirer.currentmuzzle = muzzle1;
+					TriggerLightImpact();
+
 					weaponfirer.fire(this.Owner);
 
 					fireAudioSource1.clip = fireSound;

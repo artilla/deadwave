@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
+using DarkTonic.PoolBoss;
 
 namespace ARFPS {
     
@@ -60,11 +61,15 @@ namespace ARFPS {
                     {
                         GameObject prefab = swarmInstructions[i].prefab ? swarmInstructions[i].prefab : swarmInstructions[i].zombieCollection.GetRandom();
                         Vector3 position = GetSpawnPosition();
-                        GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
-                        //go.transform.localPosition = GetSpawnPosition();
-                        //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                        var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                        agent.Initialize();
+                        //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
+                        Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
+                        if (go)
+                        {
+                            //go.transform.localPosition = GetSpawnPosition();
+                            //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
+                            var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                            agent.Initialize();
+                        }
                         if (delayToSpawn > 0)
                         {
                             yield return new WaitForSeconds(delayToSpawn);

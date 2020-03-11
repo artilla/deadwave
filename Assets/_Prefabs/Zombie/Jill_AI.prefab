@@ -526,7 +526,7 @@ Transform:
   - {fileID: 6039640041748325893}
   - {fileID: 6039640041748325899}
   - {fileID: 6039640041748325903}
-  m_Father: {fileID: 5591679599465789190}
+  m_Father: {fileID: 5591679599465789097}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6039640041748560427
@@ -1020,7 +1020,7 @@ Transform:
   - {fileID: 6039640041748325993}
   - {fileID: 6039640041748326389}
   - {fileID: 6039640041748326393}
-  m_Father: {fileID: 5591679599465789190}
+  m_Father: {fileID: 5591679599465789097}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1456664050137934151
@@ -5503,6 +5503,19 @@ Transform:
   m_Father: {fileID: 6039640041748326305}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &557476716595968797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5591679599465790471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Jill_AI
 --- !u!1001 &5591679599465790454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5597,9 +5610,15 @@ PrefabInstance:
       objectReference: {fileID: 1456664050137934151}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
---- !u!4 &5591679599465789190 stripped
+--- !u!4 &5591679599465789097 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
+    type: 3}
+  m_PrefabInstance: {fileID: 5591679599465790454}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5591679599465790471 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 5591679599465790454}
   m_PrefabAsset: {fileID: 0}
