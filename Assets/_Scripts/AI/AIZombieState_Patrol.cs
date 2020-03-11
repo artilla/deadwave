@@ -117,8 +117,6 @@ namespace DeadWave
 
 			// Calculate angle we need to turn through to be facing our target
 			float angle = Vector3.Angle(_zombieStateMachine.transform.forward, (_zombieStateMachine.navAgent.steeringTarget - _zombieStateMachine.transform.position));
-
-            // todo: temporally block
             // If its too big then drop out of Patrol and into Altered
             if (angle > _turnOnSpotThreshold)
             {

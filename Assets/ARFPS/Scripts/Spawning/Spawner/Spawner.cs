@@ -17,6 +17,8 @@ public abstract class Spawner : MonoBehaviour
     public bool             isPaused = false;
     private GameManager     _gameManager;
 
+    public abstract void StopSpawn();
+
     protected void Start()
     {
         if( startSpawnOnStart ) {
@@ -38,7 +40,10 @@ public abstract class Spawner : MonoBehaviour
         MessageDispatcher.SendMessage("Spawner", "OnSpawnCompleted"); // EnumMessageDelay.NEXT_UPDATE);
     }
 
-    public abstract void StopSpawn();
+    public virtual void SetSpawnCount(int count)
+    {
+
+    }
 
     public void SetPaused(bool flag)
     {
@@ -61,13 +66,13 @@ public abstract class Spawner : MonoBehaviour
         return spawnFields[Random.Range(0, spawnFields.Count)].GetPosition();
     }
 
-    protected Quaternion GetRandomRotation()
+    protected Quaternion GetRandomRotation(Vector3 position)
     {
         if(GameManager.instanceExists)
         {
-            Vector3 relativePos = GameManager.Player.transform.position - Vector3.zero;
+            Vector3 direction = (GameManager.Player.transform.position - position).normalized;
             // the second argument, upwards, defaults to Vector3.up
-            Quaternion rotation = Quaternion.LookRotation(relativePos, Vector3.up);
+            Quaternion rotation = Quaternion.LookRotation(direction);
             rotation = Quaternion.Euler(0, Random.Range(rotation.eulerAngles.y - 90.0f, rotation.eulerAngles.y + 90.0f), 0);
             return rotation;
         }

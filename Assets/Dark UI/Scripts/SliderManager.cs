@@ -13,6 +13,7 @@ namespace Michsky.UI.Dark
         public bool usePercent = false;
         public bool showValue = true;
         public bool useRoundValue = false;
+        public int  multipler = 1;
 
         private Slider mainSlider;
 
@@ -32,7 +33,7 @@ namespace Michsky.UI.Dark
                     valueText.text = Mathf.Round(mainSlider.value * 1.0f).ToString() + "%";
 
                 else
-                    valueText.text = Mathf.Round(mainSlider.value * 1.0f).ToString();
+                    valueText.text = Mathf.Round(mainSlider.value * 1.0f * multipler).ToString();
             }
 
             else
@@ -41,7 +42,7 @@ namespace Michsky.UI.Dark
                     valueText.text = mainSlider.value.ToString("F1") + "%";
 
                 else
-                    valueText.text = mainSlider.value.ToString("F1");
+                    valueText.text = (mainSlider.value * multipler).ToString("F1");
             }
         }
     }

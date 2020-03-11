@@ -60,6 +60,16 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
+    public void ReselectWeapon()
+    {
+        for (int i = 0; i < Weapons.Count; i++)
+        {
+            Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
+            Weapons[i].gameObject.SetActive(false);
+        }
+        m_WeaponHandler.gameObject.SetActive(true);
+    }
+
     public void SelectWeapon(int index, bool refreshWeapons = false)
     {
         if (m_Inventory.GetActiveIndex() != index)

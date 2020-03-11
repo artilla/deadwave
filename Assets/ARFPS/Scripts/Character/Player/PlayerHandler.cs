@@ -102,20 +102,20 @@ namespace ARFPS
 
         private void OnEnable()
         {
-            MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
-            MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
-            MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
+            LevelManager.EventLevelStateChanged += OnLevelStateChanged;
             ARSession.stateChanged += OnARSessionStateChanged;
+            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
+            MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
         }
 
         private void OnDisable()
         {
-            MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
-            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
-            MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
+            LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
             ARSession.stateChanged -= OnARSessionStateChanged;
+            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
+            MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
+            MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
         }
 
         // Update is called once per frame
@@ -159,15 +159,17 @@ namespace ARFPS
             }
         }
 
-        void OnLevelChanged(IMessage rMessage)
+        void OnLevelStateChanged(LevelMessage message)
         {
-            Debug.Log("[OnLevelChanged] " + rMessage);
-            LevelMessage cmd = (LevelMessage)rMessage.Data;
-            if( cmd == LevelMessage.Start )
+            Debug.Log("[OnLevelStateChanged] " + message);
+            if( message == LevelMessage.Start )
             {
                 // 맨처음 시작할 때만 선택해 준다 
                 if( m_Inventory.GetActiveIndex() == -1 ) {
                     m_WeaponManager.SelectAvaiableWeapon();
+                } else
+                {
+                    m_WeaponManager.ReselectWeapon();
                 }
             }
         }
@@ -176,7 +178,9 @@ namespace ARFPS
         void OnSelectWeapon(IMessage rMessage)
         {
             Debug.Log("[OnSelectWeapon] " + rMessage);
-            m_WeaponManager.SelectWeapon((int)rMessage.Data);
+            if(!isDead) { // WaitForKilCam 동안 change 버튼 click할 경우 버그 발생
+                m_WeaponManager.SelectWeapon((int)rMessage.Data);
+            }
         }
 
         protected void OnGameStateChanged(IMessage rMessage)
@@ -222,6 +226,14 @@ namespace ARFPS
             }
         }
 
+        IEnumerator WaitForDeath()
+        {
+            // send message to GameUIManager
+            m_KillCam.StartDeadBody();
+            yield return new WaitForSeconds(3);
+            _levelManager?.OnPlayerDeath();
+        }
+
         public void Restart()
         {
             isDead = false;
@@ -230,14 +242,6 @@ namespace ARFPS
             _meleeZoneTrigger?.SetActive(true);
             _soundEmitter.gameObject.SetActive(true);
             m_KillCam.ResetDeadBody();
-        }
-
-        IEnumerator WaitForDeath()
-        {
-            // send message to GameUIManager
-            m_KillCam.StartDeadBody();
-            yield return new WaitForSeconds(5);
-            _levelManager?.OnPlayerDeath();
         }
 
         private void OnKillCamComplete()

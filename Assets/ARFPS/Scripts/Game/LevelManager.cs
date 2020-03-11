@@ -5,6 +5,9 @@ using UnityEngine;
 using com.ootii.Messages;
 using ARZombieShooter;
 using UnityEngine.XR.ARFoundation;
+using MoreMountains.NiceVibrations;
+using UnityEngine.Events;
+using SIS;
 
 namespace ARFPS
 {
@@ -21,78 +24,81 @@ namespace ARFPS
 
     public enum LevelMessage {
         Start = 1,
-        End,
         Pause,
         Continue,
         StopSpawn,
+        End,  
         Complete,
         Failed
     }
 
     public class LevelManager : Singleton<LevelManager>
     {
-        public delegate void        d_OnScoreChanged(float score, int killed);
-        public delegate void        d_OnLevelFailed();
-        public delegate void        d_OnLevelCompleted();
-        public delegate void        d_OnPlayerDied();
-
         // publish (outbound)
-        public d_OnScoreChanged     OnScoreChanged;
-        public d_OnLevelFailed      OnLevelFailed;
-        public d_OnLevelCompleted   OnLevelCompleted;
+        public static event UnityAction<LevelMessage>   EventLevelStateChanged;
+        public static event UnityAction<float, int>     OnScoreChanged; //(float score, int killed)
 
-        public string               LevelName = "Level";
-        public LevelState           _levelState;
+        public string                   LevelName = "Level";
+        public LevelState               _levelState;
 
-        public string               spawnerName;
-        public SpawnManager         spawnManager;
+        public string                   spawnerName;
+        public SpawnManager             spawnManager;
 
-        private bool                _isAR;
-        private DayAndNightControl  _timeController;
-        private LevelState          oldState;
-        private int                 _currentLevel;
-        private int                 _levelScore;
-        private float               _levelTime;
-        private int                 _levelCoins;
-        private int                 _levelKilled;
-        private float               startTime;
-        private float               endTime;
-        private bool                _debug_quickStart = false;
+        private bool                    _isAR;
+        private DayAndNightControl      _timeController;
+        private LevelState              oldState;
+        private int                     _currentLevel;
+        private int                     _levelScore;
+        private float                   _levelTime;
+        private int                     _levelCoins;
+        private int                     _levelKilled;
+        private float                   startTime;
+        private float                   endTime;
+        private bool                    _debug_quickStart = false;
 
-        private IAgentManager       agentManager;
-        private GameManager         _gameManager;
-        private PlayerHandler       _playerHandler;
-        private ARAnchorManager     _anchorManager;
-        private List<Agent>         _agents = new List<Agent>();
+        private IAgentManager           agentManager;
+        private GameManager             _gameManager;
+        private PlayerHandler           _playerHandler;
+        private ARAnchorManager         _anchorManager;
+        private List<Agent>             _agents = new List<Agent>();
+
+        public int                      _NumberOfEnemies;
 
         public DayAndNightControl TimeController
         {
             get { return _timeController; }
         }
 
-        public int NumberOfEnemies { get; protected set; }
+        
+        public int NumberOfEnemies { 
+            get { return _NumberOfEnemies; }
+            set { _NumberOfEnemies = value; }
+        }
 
         public int CurrentLevel
         {
             get { return _currentLevel; }
         }
+
         public int LevelScore
         {
             get { return _levelScore; }
         }
+
         public float LevelTime
         {
             get { return _levelTime; }
         }
+
         public int LevelCoins
         {
             get { return _levelCoins; }
         }
+
         public int LevelKilled
         {
             get { return _levelKilled; }
         }
-
 
         public int ContinueFunds
         {
@@ -109,10 +115,12 @@ namespace ARFPS
             agentManager = Binder<IAgentManager>.Bind();
 
             _timeController = GetComponent<DayAndNightControl>();
+            MMVibrationManager.iOSInitializeHaptics();
         }
 
         private void OnEnable()
         {
+            // 불특정 Component에게 보낼 때는 Message가 좋다
             MessageDispatcher.AddListener(spawnerName, "OnSpawnStarted", OnSpawnStart, true);
             MessageDispatcher.AddListener(spawnerName, "OnSpawnCompleted", OnSpawnComplete, true);
         }
@@ -163,15 +171,12 @@ namespace ARFPS
                 Binder<IAgentManager>.Unbind();
             }
 
+            MMVibrationManager.iOSReleaseHaptics();
             base.OnDestroy();
         }
         #endregion
 
         #region MessageDispatcher
-
-        void OnSpawnUpdated(IMessage rMessage)
-        {
-        }
 
         void OnSpawnStart(IMessage rMessage)
         {
@@ -179,11 +184,14 @@ namespace ARFPS
             ChangeLevelState(LevelState.SpawningEnemies);
         }
 
-
         void OnSpawnComplete(IMessage rMessage)
         {
             Debug.Log("[Level] OnSpawnComplete");
             ChangeLevelState(LevelState.AllEnemiesSpawned);
+        }
+
+        void OnSpawnUpdated(IMessage rMessage)
+        {
         }
 
         #endregion
@@ -197,22 +205,19 @@ namespace ARFPS
         {
             _currentLevel = _gameManager.CurrentLevel;
             _levelScore = 0;
-            _levelCoins = (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
+            _levelCoins = 10 + (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
             _levelKilled = 0;
             _levelTime = 0;
             if (_timeController)
             {
-                if(GameManager.PlayMode == GamePlayMode.Story )
-                {
+                if(GameManager.PlayMode == GamePlayMode.Story ) {
                     _timeController.currentDay = _gameManager.CurrentLevel;
-                } else
-                {
+                } else {
                     _timeController.currentDay = 1;
                 }
             }
             //KillAllEnemy()
-            foreach (Agent agent in _agents)
-            {
+            foreach (Agent agent in _agents) {
                 agent.KillSelf();
             }
             _agents.Clear();
@@ -228,13 +233,11 @@ namespace ARFPS
             {
                 string title = "Day " + _gameManager.CurrentLevel;
                 string desc = "Zombie is comming";
-                if (GameManager.PlayMode == GamePlayMode.Survival)
-                {
+                if (GameManager.PlayMode == GamePlayMode.Survival) {
                     title = "Survival!";
                 }
                 GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
-            } else
-            {
+            } else {
                 RoutineLevelStart();
             }
         }
@@ -254,7 +257,7 @@ namespace ARFPS
             //Debug.Log("[HandleLoseState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
-            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Pause, 0);
+            EventLevelStateChanged?.Invoke(LevelMessage.Pause);
             RoutineGameOver();
             //StartCoroutine(_RoutineGameOver());
         }
@@ -267,13 +270,18 @@ namespace ARFPS
                 _timeController.StartDay();
             }
             this.startTime = Time.time;
-            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Start, 0);
+            if (GameManager.PlayMode == GamePlayMode.Story)
+            {
+                int spawnCount = 5 * _currentLevel + (int)(Math.Floor(Math.Log10(_currentLevel)) * 10);
+                spawnManager.SetSpawnCount(spawnCount);
+            }
+            EventLevelStateChanged?.Invoke(LevelMessage.Start);
         }
 
         void RoutineLevelEnd()
         {
             //Debug.Log("[Level] [RoutineLevelEnd]");
-            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.End, 0);
+            EventLevelStateChanged?.Invoke(LevelMessage.End);
         }
 
         void RoutineGameOver()
@@ -283,12 +291,12 @@ namespace ARFPS
             if (_levelState == LevelState.Win)
             {
                 _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
-                OnLevelCompleted?.Invoke(); // GameUIManager.OnLevelCompleted
-                MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.End, 0);
+                DBManager.IncreaseFunds("coins", (int)_levelCoins);
+                EventLevelStateChanged?.Invoke(LevelMessage.Complete);
             }
             else
             {
-                OnLevelFailed?.Invoke(); // GameUIManager.OnLevelFailed
+                EventLevelStateChanged?.Invoke(LevelMessage.Failed); // GameUIManager.OnLevelStateChanged
             }
         }
 
@@ -299,7 +307,7 @@ namespace ARFPS
         public void OnMainMenu()
         {
             Debug.Log("[Level] [OnMainMenu]");
-            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.StopSpawn, 0);
+            EventLevelStateChanged?.Invoke(LevelMessage.StopSpawn);
         }
 
         public void OnRestartLevel()
@@ -324,7 +332,7 @@ namespace ARFPS
             }
             _playerHandler.Restart();
             ChangeLevelState(oldState);
-            MessageDispatcher.SendMessage(null, "OnLevelChanged", "LevelManager", LevelMessage.Continue, 0);
+            EventLevelStateChanged?.Invoke(LevelMessage.Continue);
         }
 
         public void OnNextLevel()
@@ -338,12 +346,13 @@ namespace ARFPS
         public void OnDayPassed(int currentDay)
         {
             Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay + ", PlayMode: " + GameManager.PlayMode);
-            if( GameManager.PlayMode == GamePlayMode.Story )
-            {
-                RoutineLevelEnd();
-            } else
-            {
-                _timeController.StartDay();
+            // survival 모드에서 GameManager의 level를 변경하지 않도록 주의한다.
+            if( GameManager.PlayMode == GamePlayMode.Survival ) {
+                if (_timeController)
+                {
+                    _timeController.currentDay++;
+                    _timeController.StartDay();
+                }
             }
         }
 

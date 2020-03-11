@@ -7,12 +7,12 @@ namespace ARFPS
 {
     public class KillCam : MonoBehaviour
     {
-        [SerializeField] private Transform killCamera;
-        [SerializeField] private float radius;
-        [SerializeField] private float minDistance;
+        [SerializeField] private Transform  killCamera;
+        [SerializeField] private float      radius;
+        [SerializeField] private float      minDistance;
         [SerializeField] private GameObject bodyModel;
         [SerializeField] private GameObject fpsModel;
-        [SerializeField] private Transform lookAt;
+        [SerializeField] private Transform  lookAt;
 
         public Transform Camera { get { return killCamera; } set { killCamera = value; } }
 

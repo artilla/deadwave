@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TestAR.unity
     guid: e79b76b3261094e2cbe300e49dc5b3ef
+  - enabled: 0
+    path: Assets/_Scenes/MainMenu 1.unity
+    guid: 439e1f154b0604e14b78eac7b06b451b
   m_configObjects: {}

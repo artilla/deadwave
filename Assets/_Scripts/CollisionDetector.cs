@@ -1,8 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine;
-using System.Collections;
+﻿using UnityEngine;
 
 public class CollisionDetector : MonoBehaviour
 {
@@ -15,19 +11,18 @@ public class CollisionDetector : MonoBehaviour
     float LengthOfRay, DistanceBetweenRays, DirectionFactor;
     float margin = 0.015f;
     Ray ray;
-    Collider collider;
 
     void Start()
     {
         //Length of the Ray is distance from center to edge
-        LengthOfRay = collider.bounds.extents.y;
+        LengthOfRay = GetComponent<Collider>().bounds.extents.y;
         //Initialize DirectionFactor for upward direction
         DirectionFactor = Mathf.Sign(Vector3.up.y);
     }
     void Update()
     {
         // First ray origin point for this frame
-        StartPoint = new Vector3(collider.bounds.min.x + margin, transform.position.y, transform.position.z);
+        StartPoint = new Vector3(GetComponent<Collider>().bounds.min.x + margin, transform.position.y, transform.position.z);
         if (!IsCollidingVertically())
         {
             transform.Translate(Vector3.up * MovingForce * Time.deltaTime * DirectionFactor);
@@ -37,7 +32,7 @@ public class CollisionDetector : MonoBehaviour
     bool IsCollidingVertically()
     {
         Origin = StartPoint;
-        DistanceBetweenRays = (collider.bounds.size.x - 2 * margin) / (NoOfRays - 1);
+        DistanceBetweenRays = (GetComponent<Collider>().bounds.size.x - 2 * margin) / (NoOfRays - 1);
         for (i = 0; i < NoOfRays; i++)
         {
             // Ray to be casted.

@@ -5,14 +5,11 @@ namespace ARZombieShooter
 {
     public sealed class GameDataStore
 	{
-        public float                masterVolume = 1;
+        public float                masterVolume    = 1;
+        public float                sfxVolume       = 1;
+        public float                musicVolume     = 1;
 
-        public float                sfxVolume = 1;
-
-        public float                musicVolume = 1;
-
-        public int                  level = 0;
-
+        public int                  level           = 0;
         public List<LevelSaveData>  completedLevels = new List<LevelSaveData>();
 
 		public PlayerData           playerData = new PlayerData();

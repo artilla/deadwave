@@ -45,9 +45,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ARSession: {fileID: 0}
   ARSessionOrigin: {fileID: 0}
-  m_IsAR: 1
-  m_UseMobileInput: 1
-  _resetDatabase: 0
+  m_IsAR: 0
+  m_UseMouseInput: 1
+  _playMode: 1
+  gameMixer: {fileID: 24100000, guid: 385467c29c58044688defc0522688c10, type: 2}
+  masterVolumeParameter: MasterVolume
+  sfxVolumeParameter: SFXVolume
+  musicVolumeParameter: MusicVolume
   _gameConfig: {fileID: 11400000, guid: e0a27a8f358ef49a9bc696313e0e8717, type: 2}
   _levelList:
   - SceneName: LevelAR
@@ -650,7 +654,3 @@ MonoBehaviour:
     score: 0
     time: 0
     killed: 0
-  gameMixer: {fileID: 24100000, guid: 385467c29c58044688defc0522688c10, type: 2}
-  masterVolumeParameter: MasterVolume
-  sfxVolumeParameter: SFXVolume
-  musicVolumeParameter: MusicVolume

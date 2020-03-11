@@ -5,6 +5,8 @@ using com.ootii.Messages;
 using ARFPS;
 using Input = UnityEngine.Input;
 using ARZombieShooter;
+using Core;
+using UnityEngine.SceneManagement;
 
 public class TestUnit : MonoBehaviour
 {
@@ -17,7 +19,22 @@ public class TestUnit : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
+    }
+
+    public void LoadHome()
+    {
+        SceneManager.LoadScene("Start");
+    }
+
+    public void LoadMainHome()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void LoadLevel()
+    {
+        SceneManager.LoadScene("New Scene");
     }
 
     // Update is called once per frame
@@ -38,7 +55,7 @@ public class TestUnit : MonoBehaviour
             //Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
 
             if (_playerHandler)
-            {         
+            {
                 _playerHandler.Test();
             }
         }
@@ -51,7 +68,7 @@ public class TestUnit : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.C))
         {
-            Store.Get<GameUIManager>(Store.GameUIManager).OnLevelCompleted();
+            Store.Get<GameUIManager>(Store.GameUIManager).OnLevelStateChanged(LevelMessage.Complete);
         }
 
     }

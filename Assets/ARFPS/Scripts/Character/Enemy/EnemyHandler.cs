@@ -40,7 +40,7 @@ namespace ARFPS
 
         protected void HandleDead()
         {
-            Debug.Log("[hit] HandleDead");
+            //Debug.Log("[hit] HandleDead");
             _deathHandled = true;
             Destroy(transform.root.gameObject, 5f);
             _lootManager.OnLoot();

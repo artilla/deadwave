@@ -144,17 +144,17 @@ public class LootManager : MonoBehaviour
         //{
         //    drop *= Constant.NERD_MORE_LOOT_RATE;
         //}
-        Debug.Log("OnLoot.." + rnd);
+        //Debug.Log("OnLoot.." + rnd);
         if (rnd < drop)
         {
             rnd = Random.value;
-            Debug.Log("OnLoot..DropRate" + rnd);
+            //Debug.Log("OnLoot..DropRate" + rnd);
             float totalRnd = 0;
             for (int i = 0; i < itemTables.Length; i++)
             {
                 if (rateTables[i] > 0 && rnd <= totalRnd + rateTables[i])
                 {
-                    Debug.Log("Spawn " + itemTables[i]);
+                    //Debug.Log("Spawn " + itemTables[i]);
                     SpawnItem(itemTables[i]);
                     return;
 

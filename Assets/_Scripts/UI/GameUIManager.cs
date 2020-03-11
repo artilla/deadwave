@@ -37,7 +37,6 @@ namespace ARZombieShooter
 
         public event Action<State, State>   stateChanged;
 
-        private LevelManager                _levelManager;
         private GameManager                 _gameManager;
         private PopupViewModel              _popupManager;
 
@@ -63,15 +62,9 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 _gameManager = Store.Get<GameManager>(Store.GameManager);
-                _levelManager = Store.Get<LevelManager>(Store.LevelManager);
                 _popupManager = GetComponentInChildren<PopupViewModel>();
-
-                MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-                _levelManager.OnLevelCompleted += OnLevelCompleted;
-                _levelManager.OnLevelFailed += OnLevelFailed;
+                LevelManager.EventLevelStateChanged += OnLevelStateChanged;
             }
-            Debug.Log("GameUIManager [Start] levelManager: " + _levelManager);
-
             SetState(State.Intro);
         }
 
@@ -83,9 +76,7 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameUIManager>(Store.GameUIManager, null);
-                MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
-                _levelManager.OnLevelCompleted -= OnLevelCompleted;
-                _levelManager.OnLevelFailed -= OnLevelFailed;
+                LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
             }
         }
         #endregion
@@ -201,31 +192,33 @@ namespace ARZombieShooter
 
         #region Event Handler Methods
         // LevelManager
-        void OnLevelChanged(IMessage rMessage)
+        public void OnLevelStateChanged(LevelMessage message)
         {
-            Debug.Log("[OnLevelChanged] " + rMessage.Data);
-            LevelMessage cmd = (LevelMessage)rMessage.Data;
-            if (cmd == LevelMessage.Start)
+            Debug.Log("[OnLevelChanged] " + message);
+            if (message == LevelMessage.Start)
             {
                 SetState(State.Normal);
             }
-            else if (cmd == LevelMessage.Continue)
+            else if (message == LevelMessage.Continue)
             {
                 SetState(State.Normal);
+            } else if (message == LevelMessage.Complete)
+            {
+                Debug.Log("OnLevelCompleted");
+                GameOver(SubState.Complete);
+            } else if (message == LevelMessage.Failed)
+            {
+                Debug.Log("OnLevelFailed");
+                GameOver(SubState.Fail);
             }
         }
 
-        public void OnLevelFailed()
-        {
-            Debug.Log("OnLevelFailed");
-            GameOver(SubState.Fail);
-        }
-
-        public void OnLevelCompleted()
-        {
-            Debug.Log("OnLevelCompleted");
-            GameOver(SubState.Complete);
-        }
+        //void OnLevelChanged(IMessage rMessage)
+        //{
+        //    Debug.Log("[OnLevelChanged] " + rMessage.Data);
+        //    LevelMessage cmd = (LevelMessage)rMessage.Data;
+        //    OnLevelStateChanged(cmd);
+        //}
         #endregion
 
         #region Privates 

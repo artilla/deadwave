@@ -17,7 +17,7 @@ namespace NatCorder.Examples {
 		public Image button, countdown;
 		public UnityEvent onTouchDown, onTouchUp;
 		private bool pressed;
-		private const float MaxRecordingTime = 20f; // seconds
+		private const float MaxRecordingTime = 60f; // seconds
 
 		private void Start () {
 			Reset();

@@ -26,13 +26,13 @@ namespace DeadWave
 		// Default Handlers
 		public override void OnEnterState()
 		{
-            Debug.Log("[AI] OnEnterState " + this.GetType());
+            //Debug.Log("[AI] OnEnterState " + this.GetType());
             base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
 
             // Configure State Machine
-            _zombieStateMachine.NavAgentControl(true, true);
+            _zombieStateMachine.NavAgentControl(true, false);
 			_zombieStateMachine.seeking = 0;
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
@@ -58,8 +58,8 @@ namespace DeadWave
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
 			_zombieStateMachine.navAgent.isStopped = false;
 
-			//Debug.Log("[AI] _speed: " + _speed  + "distance: " + _zombieStateMachine.TargetDistance);
-		}
+            //Debug.Log("[AI] _speed: " + _speed + ", targetPosition: " + _zombieStateMachine.targetPosition);
+        }
 
 		// ---------------------------------------------------------------------
 		// Name	:	OnUpdateAI
@@ -112,7 +112,6 @@ namespace DeadWave
 			{
                 _zombieStateMachine.speed = _speed;
 
-				//Debug.Log("[ai] speed: " + _zombieStateMachine.speed);
                 // If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
                 if (!_zombieStateMachine.useRootRotation &&
 					_zombieStateMachine.targetType == AITargetType.Visual_Player &&
@@ -129,9 +128,15 @@ namespace DeadWave
                 if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
 				{
                     // Generate a new Quaternion representing the rotation we should have
-                    Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
-                    // Smoothly rotate to that new rotation over time
-                    _zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+     //               Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
+					//Debug.Log("[ai] navAgent.desiredVelocity: " + _zombieStateMachine.navAgent.desiredVelocity);
+
+					Vector3 targetPos = _zombieStateMachine.targetPosition;
+					targetPos.y = _zombieStateMachine.transform.position.y;
+					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
+					_zombieStateMachine.transform.rotation = newRot;
+					// Smoothly rotate to that new rotation over time
+					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
 				}
 				else if (_zombieStateMachine.isTargetReached)
 				{
@@ -160,6 +165,21 @@ namespace DeadWave
 				}
 				// Remain in pursuit state
 				return AIStateType.Pursuit;
+			}
+
+
+			// pursuit 상태에서 멀리 가버리는 버그 때문에 방어 코드 삽입 
+			if (_zombieStateMachine.navAgent.pathStatus == UnityEngine.AI.NavMeshPathStatus.PathComplete)
+			{
+				Debug.Log("[ai] PathComplete / TargetDistance: " + _zombieStateMachine.TargetDistance);
+				if (_zombieStateMachine.TargetDistance < _zombieStateMachine.stoppingDistance)
+				{
+					return AIStateType.Alerted;
+				}
+				else
+				{
+					_zombieStateMachine.navAgent.ResetPath();
+				}
 			}
 
 			// If our target is the last sighting of a player then remain

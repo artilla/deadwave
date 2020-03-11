@@ -143,7 +143,7 @@ namespace ARFPS
             //instruction.prefab = enemies[rnd.Next(enemies.Length)];
             instruction.zombieCollection    = zombieCollection;
             Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
-            instruction.count = 5 * level + (int)(Math.Floor(Math.Log10(level)) * 10); // (int)(100 * _ratio.Evaluate(val));
+            instruction.count = 0; // (int)(100 * _ratio.Evaluate(val));
             list.Add(instruction);
             //if (level < 4)
             //{
@@ -223,15 +223,16 @@ namespace ARFPS
 
         private void OnEnable()
         {
-            if (!startSpawnOnStart)
-            {
-                MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
+            if (!startSpawnOnStart) {
+                LevelManager.EventLevelStateChanged += OnLevelStateChanged;
             }
         }
 
         private void OnDisable()
         {
-            MessageDispatcher.RemoveListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
+            if (!startSpawnOnStart) {
+                LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
+            }
         }
 
         // Start is called before the first frame update
@@ -245,33 +246,33 @@ namespace ARFPS
             } 
         }
 
-        public void OnLevelChanged(IMessage rMessage)
+        public void OnLevelStateChanged(LevelMessage message)
         {
-            LevelMessage cmd = (LevelMessage)rMessage.Data;
-            if( cmd == LevelMessage.Start )
+            Debug.Log("[level] message: " + message);
+            if (message == LevelMessage.Start )
             {
                 StartSpawn();
-            } else if( cmd == LevelMessage.Pause )
+            } else if(message == LevelMessage.Pause )
             {
                 for (int i = 0; i < spawners.Count; i++)
                 {
                     spawners[i].SetPaused(true);
                 }
-            } else if (cmd == LevelMessage.Continue)
+            } else if (message == LevelMessage.Continue)
             {
                 for (int i = 0; i < spawners.Count; i++)
                 {
                     spawners[i].SetPaused(false);
                 }
             }
-            else if (cmd == LevelMessage.StopSpawn)
+            else if (message == LevelMessage.StopSpawn)
             {
                 for (int i = 0; i < spawners.Count; i++)
                 {
                     spawners[i].StopSpawn();
                 }
             }
-            else if (cmd == LevelMessage.End)
+            else if (message == LevelMessage.End)
             {
                 Debug.Log("[SpawnManager/StopSpawn]");
                 for (int i = 0; i < spawners.Count; i++)
@@ -279,6 +280,14 @@ namespace ARFPS
                     spawners[i].StopSpawn();
                     spawners[i].EndSpawn();
                 }
+            }
+        }
+
+        public void SetSpawnCount(int count)
+        {
+            Debug.Log("[SpawnManager/StartSpawn]");
+            for (int i = 0; i < spawners.Count; i++) {
+                spawners[i].SetSpawnCount(count);
             }
         }
 

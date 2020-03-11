@@ -156,8 +156,8 @@ namespace DeadWave
 			}
 		}
 
-		public bool         useRootPosition     { get { return _rootPositionRefCount > 0; } }
-		public bool         useRootRotation     { get { return _rootRotationRefCount > 0; } }
+		public bool         useRootPosition     { get { return _rootPositionRefCount > 0; } } // { get { return _animatiorRootMotion.Count > 0 && _animatiorRootMotion[0].Item1 > 0; } }
+		public bool         useRootRotation     { get { return _rootRotationRefCount > 0; } } // { get { return _animatiorRootMotion.Count > 0 && _animatiorRootMotion[0].Item2 > 0; } }
 		public AITargetType targetType          { get { return _target.type; } }
 		public Vector3      targetPosition      { get { return _target.position; } }
 		public int          targetColliderID
@@ -170,6 +170,7 @@ namespace DeadWave
 					return -1;
 			}
 		}
+        public float        stoppingDistance {  get { return _stoppingDistance;  } }
         public AIBoneControlType boneControlType {  get { return _boneControlType;  } }
 
 		public void SetLayerActive(string layerName, bool active)
@@ -411,12 +412,12 @@ namespace DeadWave
 
         private Vector3 GetRandomWaypointPosition()
         {
-			float radius = 5;
+			float radius = 2;
 			Vector2 randPos = UnityEngine.Random.insideUnitCircle * radius;
 			Vector3 p = GameManager.Player.transform.position + GameManager.Player.transform.forward * (radius / 2.0f);
 			Vector3 position = p + new Vector3(randPos.x, 0, randPos.y);
-			//Debug.Log("[ai] GetRandomWaypointPosition: " + position);
-			return position;
+            //Debug.Log("[ai] GetRandomWaypointPosition: " + position);
+            return position;
 		}
 
 		// -------------------------------------------------------------------------
@@ -563,7 +564,7 @@ namespace DeadWave
 			AIStateType newStateType = _currentState.OnUpdate();
 			if (newStateType != _currentStateType)
 			{
-				AIState newState = null;
+				AIState newState;
 				if (_states.TryGetValue(newStateType, out newState))
 				{
 					_currentState.OnExitState();
@@ -593,7 +594,7 @@ namespace DeadWave
 		{
 			if (_targetTrigger == null || other != _targetTrigger) return;
 
-			Debug.Log("[AI] OnTriggerEnter _isTargetReached: " + _isTargetReached);
+			//Debug.Log("[AI] OnTriggerEnter _isTargetReached: " + _isTargetReached);
 			_isTargetReached = true;
 
 			// Notify Child State
@@ -663,11 +664,11 @@ namespace DeadWave
 		//		  updated giving us a chance to setup up IK Targets
 		//		  and weights.
 		// ----------------------------------------------------------
-		protected virtual void OnAnimatorIK(int layerIndex)
-		{
-			if (_currentState != null)
-				_currentState.OnAnimatorIKUpdated();
-		}
+		//protected virtual void OnAnimatorIK(int layerIndex)
+		//{
+		//	if (_currentState != null)
+		//		_currentState.OnAnimatorIKUpdated();
+		//}
 
 		// ----------------------------------------------------------
 		// Name	:	NavAgentControl
@@ -695,13 +696,14 @@ namespace DeadWave
 
             if( add )
             {
-				_animatiorRootMotion.Add((rootPosition, rootRotation));
+				_animatiorRootMotion.Insert(0, (rootPosition, rootRotation));
 			} else
             {
-				_animatiorRootMotion.RemoveAt(_animatiorRootMotion.Count - 1);
+				_animatiorRootMotion.RemoveAt(0);
 			}
 
-			//Debug.Log("Adding Root Motion Request "+rootPosition+"   and    "+rootRotation);
+			//Debug.Log("[ai] Adding Root Motion Request  "+rootPosition+"   and    "+rootRotation);
+			//Debug.Log("[ai] Adding Root Motion Request: " + _rootPositionRefCount + "   and    " + _rootRotationRefCount);
 		}
 
 

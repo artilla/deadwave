@@ -17,27 +17,33 @@ namespace NatCorder.Examples {
         public int videoWidth = 1280;
         public int videoHeight = 720;
         public bool recordMicrophone;
+        public Camera[] _cameras;
 
-        private IMediaRecorder videoRecorder;
-        private CameraInput cameraInput;
-        private AudioInput audioInput;
-        private AudioSource microphoneSource;
+        private CameraInput     _cameraInput;
+        private AudioInput      _audioInput;
+        private AudioSource     _microphoneSource;
+        private IMediaRecorder  _videoRecorder;        
 
         private IEnumerator Start () {
-            // Start microphone
-            microphoneSource = gameObject.AddComponent<AudioSource>();
-            microphoneSource.mute =
-            microphoneSource.loop = true;
-            microphoneSource.bypassEffects =
-            microphoneSource.bypassListenerEffects = false;
-            microphoneSource.clip = Microphone.Start(null, true, 10, AudioSettings.outputSampleRate);
-            yield return new WaitUntil(() => Microphone.GetPosition(null) > 0);
-            microphoneSource.Play();
+            if(recordMicrophone)
+            {
+                // Start microphone
+                _microphoneSource = gameObject.AddComponent<AudioSource>();
+                _microphoneSource.mute =
+                _microphoneSource.loop = true;
+                _microphoneSource.bypassEffects =
+                _microphoneSource.bypassListenerEffects = false;
+                _microphoneSource.clip = Microphone.Start(null, true, 10, AudioSettings.outputSampleRate);
+                yield return new WaitUntil(() => Microphone.GetPosition(null) > 0);
+                _microphoneSource.Play();
+            }
         }
 
         private void OnDestroy () {
             // Stop microphone
-            microphoneSource.Stop();
+            if(_microphoneSource) {
+                _microphoneSource.Stop();
+            }
             Microphone.End(null);
         }
 
@@ -52,7 +58,7 @@ namespace NatCorder.Examples {
             var sampleRate = recordMicrophone ? AudioSettings.outputSampleRate : 0;
             var channelCount = recordMicrophone ? (int)AudioSettings.speakerMode : 0;
             var recordingClock = new RealtimeClock();
-            videoRecorder = new MP4Recorder(
+            _videoRecorder = new MP4Recorder(
                 videoWidth,
                 videoHeight,
                 frameRate,
@@ -66,26 +72,32 @@ namespace NatCorder.Examples {
                     //Debug.Log($"Saved recording to: {recordingPath}" + ", _payload: " + _payload);
                     //_payload.AddMedia(recordingPath);
                     //_payload.Commit();
-                    var payload = new SavePayload("NatShare");
-                    payload.AddMedia($"{prefix}{recordingPath}");
-                    var success = await payload.Commit();
+                    SavePayload _payload = new SavePayload("NatShare");
+                    _payload.AddMedia(recordingPath);
+                    var success = await _payload.Commit();
                     Debug.Log($"Successfully shared items: {success}");
                 }
             );
             // Create recording inputs
-            cameraInput = new CameraInput(videoRecorder, recordingClock, Camera.main);
-            audioInput = recordMicrophone ? new AudioInput(videoRecorder, recordingClock, microphoneSource, true) : null;
+            _cameraInput = new CameraInput(_videoRecorder, recordingClock, _cameras);
+            _audioInput = recordMicrophone ? new AudioInput(_videoRecorder, recordingClock, _microphoneSource, true) : null;
             // Unmute microphone
-            microphoneSource.mute = audioInput == null;
+            if(recordMicrophone)
+            {
+                _microphoneSource.mute = _audioInput == null;
+            }
         }
 
         public void StopRecording () {
             // Stop recording
-            audioInput?.Dispose();
-            cameraInput.Dispose();
-            videoRecorder.Dispose();
-            // Mute microphone
-            microphoneSource.mute = true;
+            _audioInput?.Dispose();
+            _cameraInput.Dispose();
+            _videoRecorder.Dispose();
+            if (recordMicrophone)
+            {
+                // Mute microphone
+                _microphoneSource.mute = true;
+            }
         }
     }
 }

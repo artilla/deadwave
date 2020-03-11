@@ -192,8 +192,7 @@ namespace ARZombieShooter
             else
             {
                 Debug.Log("[GameManger] instance._player: " + instance._player);
-                if (!instance._player)
-                {
+                if (!instance._player) {
                     instance._player = GameObject.FindGameObjectWithTag("Player");
                 }
 
@@ -216,21 +215,21 @@ namespace ARZombieShooter
             }
 		}
 
-        protected override void OnDestroy()
-        {
-            Debug.Log("[GameManger] [OnDestroy] " + this.GetHashCode());
-            base.OnDestroy();
-        }
+        //protected override void OnDestroy()
+        //{
+        //    Debug.Log("[GameManger] [OnDestroy] " + this.GetHashCode());
+        //    base.OnDestroy();
+        //}
 
-        private void OnEnable()
-        {
-            Debug.Log("[GameManger] [OnEnable] " + this.GetHashCode());
-        }
+        //private void OnEnable()
+        //{
+        //    Debug.Log("[GameManger] [OnEnable] " + this.GetHashCode());
+        //}
 
-        private void OnDisable()
-        {
-            Debug.Log("[GameManger] [OnDisable] " + +this.GetHashCode());
-        }
+        //private void OnDisable()
+        //{
+        //    Debug.Log("[GameManger] [OnDisable] " + +this.GetHashCode());
+        //}
 
         private void Start()
         {
@@ -240,7 +239,8 @@ namespace ARZombieShooter
 #endif
             LoadData();
 			SetData();
-			SceneManager.sceneLoaded += OnSceneLoaded;
+            SetVolumes(m_DataStore.masterVolume, m_DataStore.sfxVolume, m_DataStore.musicVolume, false);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         #endregion
@@ -258,6 +258,7 @@ namespace ARZombieShooter
             Debug.Log("[level] [PlayGame] playMode: " + playMode);
             instance._playMode = (GamePlayMode)playMode;
             LoadingScreenPro.LoadScene("LevelAR");
+            //LoadingScreenPro.LoadScene("New Scene");
         }
 
         public void LoadLevel(int level)
@@ -311,7 +312,7 @@ namespace ARZombieShooter
             isPaused = pause;
         }
 
-        internal void LoadHome()
+        public void LoadHome()
         {
             SceneLoader.Load("MainMenu");
             _levelManager.OnMainMenu();
@@ -344,43 +345,6 @@ namespace ARZombieShooter
             LoadLevel(_currentLevel + 1);
         }
 
-        //**************************************************
-        // Level Management
-        //
-
-        /// <summary>
-        /// Gets the id for the current level for UI display
-        /// </summary>
-        //public LevelItem GetLevelForCurrentScene()
-        //{
-        //    string sceneName = SceneManager.GetActiveScene().name;
-
-        //    return levelList.GetLevelByScene(sceneName);
-        //}
-
-        /// <summary>
-        /// Method used for completing the level
-        /// </summary>
-        /// <param name="">The levelId to mark as complete</param>
-        /// <param name=""></param>
-        //public void CompleteLevel(string levelId, int starsEarned)
-        //{
-        //    if (!levelList.ContainsKey(levelId))
-        //    {
-        //        Debug.LogWarningFormat("[GAME] Cannot complete level with id = {0}. Not in level list", levelId);
-        //        return;
-        //    }
-
-        //    m_DataStore.CompleteLevel(levelId, starsEarned);
-        //    SaveData();
-        //}
-
-        //**************************************************
-        // Music & FX
-        //
-        /// <summary>
-        /// Retrieve volumes from data store
-        /// </summary>
         public virtual void GetVolumes(out float master, out float sfx, out float music)
         {
             Debug.Log("[Volumes] GetVolumes: " + m_DataStore.masterVolume + ", " + m_DataStore.sfxVolume + ", " + m_DataStore.musicVolume);
@@ -423,8 +387,6 @@ namespace ARZombieShooter
                 SaveData();
             }
         }
-
-
         #endregion
 
 
@@ -454,14 +416,6 @@ namespace ARZombieShooter
             //} 
         }
 
-
-        //**************************************************
-        // Load & Save
-        //
-
-        /// <summary>
-        /// Set up persistence
-        /// </summary>
         protected void LoadData()
         {
             try

@@ -68,7 +68,7 @@ namespace ARFPS {
         {
             this.score = (int)(Math.Floor(Math.Log10(level) + 1) * 10);
             this.damage = 10 + (int)(Math.Floor(Math.Log10(level) + 1) * 10);
-            Debug.Log("[agent] score: " + score + ", damage: " + damage);
+            //Debug.Log("[agent] score: " + score + ", damage: " + damage);
         }
 
         public virtual void Reset()

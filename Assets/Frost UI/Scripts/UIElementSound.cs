@@ -17,6 +17,7 @@ namespace Michsky.UI.Frost
         public bool enableHoverSound = true;
         public bool enableClickSound = true;
         public bool isNotification = false;
+        public bool ignoreListenerPause = false;
 
         private AudioSource HoverSource { get { return GetComponent<AudioSource>(); } }
         private AudioSource ClickSource { get { return GetComponent<AudioSource>(); } }
@@ -46,6 +47,7 @@ namespace Michsky.UI.Frost
             AudioSource source = gameObject.AddComponent<AudioSource>();
             
             source.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];
+            source.ignoreListenerPause = ignoreListenerPause;
             HoverSource.clip = hoverSound;
             ClickSource.clip = clickSound;
 
@@ -57,6 +59,7 @@ namespace Michsky.UI.Frost
         {
             if (enableHoverSound == true)
             {
+                HoverSource.ignoreListenerPause = ignoreListenerPause;
                 HoverSource.PlayOneShot(hoverSound);
             }
         }
@@ -65,6 +68,7 @@ namespace Michsky.UI.Frost
         {
             if (enableClickSound == true)
             {
+                ClickSource.ignoreListenerPause = ignoreListenerPause;
                 ClickSource.PlayOneShot(clickSound);
             }
         }
@@ -73,6 +77,7 @@ namespace Michsky.UI.Frost
         {
             if (isNotification == true)
             {
+                NotificationSource.ignoreListenerPause = ignoreListenerPause;
                 NotificationSource.PlayOneShot(notificationSound);
             }
         }

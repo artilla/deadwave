@@ -14,6 +14,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using UnityEngine.Networking;
 
 #pragma warning disable 0162, 0414
 namespace SIS
@@ -81,7 +82,7 @@ namespace SIS
         private static IAPManager instance;
 
         //object for downloading hosted configs
-        private WWW request;
+        private UnityWebRequest request;
 
         //array of real money IAP ids
         private string[] realIDs = null;

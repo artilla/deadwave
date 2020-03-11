@@ -38,6 +38,14 @@ namespace ARFPS {
             StopAllCoroutines();
         }
 
+        public override void SetSpawnCount(int count)
+        {
+            for (int i = 0; i < swarmInstructions.Count; i++)
+            {
+                swarmInstructions[i].count = count;
+            }
+        }
+
         IEnumerator StartSwarm()
         {
             // Time.timeScale = 0.1f;
@@ -47,10 +55,12 @@ namespace ARFPS {
             {
                 for (int i = 0; i < swarmInstructions.Count && !_stopSpawn; i++)
                 {
+                    Debug.Log("[spawn] cout: " + swarmInstructions[i].count);
                     for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
                     {
                         GameObject prefab = swarmInstructions[i].prefab ? swarmInstructions[i].prefab : swarmInstructions[i].zombieCollection.GetRandom();
-                        GameObject go = Instantiate(prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
+                        Vector3 position = GetSpawnPosition();
+                        GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
                         //go.transform.localPosition = GetSpawnPosition();
                         //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();

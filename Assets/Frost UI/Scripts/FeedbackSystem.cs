@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEditor;
+using UnityEngine.Networking;
 
 namespace Michsky.UI.Frost
 {
@@ -25,7 +26,7 @@ namespace Michsky.UI.Frost
 
         string MyEscapeURL(string url)
         {
-            return WWW.EscapeURL(url).Replace("+", "%20");
+            return UnityWebRequest.EscapeURL(url).Replace("+", "%20");
         }
     }
 }

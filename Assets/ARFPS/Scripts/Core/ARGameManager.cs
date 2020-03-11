@@ -7,6 +7,4 @@ public class ARGameManager<T> : PersistentSingleton<T> where T : ARGameManager<T
 {
     public GameObject ARSession;
     public GameObject ARSessionOrigin;
-
-
 }

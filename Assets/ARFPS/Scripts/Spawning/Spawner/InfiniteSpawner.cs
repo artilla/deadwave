@@ -8,8 +8,8 @@ namespace ARFPS {
     public class InfiniteSpawner : Spawner
     {
         public int delayToStart         = 3;
-        public int delayToSpawn         = 1;
-        
+        public int delayToSpawn         = 3;
+        public int delayToCooling       = 5;
         private bool                    _stopSpawn = true;
         
         public override void StartSpawn()
@@ -33,23 +33,47 @@ namespace ARFPS {
             yield return new WaitForSeconds(delayToStart);
             do
             {
-                if(LevelManager.instance.NumberOfEnemies < 50 )
+                int day = LevelManager.instance.TimeController.currentDay;
+                if (LevelManager.instance.NumberOfEnemies < 30 )
                 {
-                    int day = LevelManager.instance.TimeController.currentDay;
                     //Debug.Log("[spawn] day: " + day);
                     for (int i = 0; i < day; i++)
                     {
                         GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();
-                        GameObject go = Instantiate(prefab, GetSpawnPosition(), GetRandomRotation()) as GameObject;
+                        Vector3 position = GetSpawnPosition();
+                        GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
                         //go.transform.localPosition = GetSpawnPosition();
                         //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
                     }
-                }
-                if (delayToSpawn > 0)
-                {
+
+                    if (day < 10)
+                    {
+                        delayToSpawn = 3;
+                    } if( day < 50 )
+                    {
+                        delayToSpawn = 2;
+                    } else
+                    {
+                        delayToSpawn = 1;
+                    }
                     yield return new WaitForSeconds(delayToSpawn);
+                }  else
+                {
+                    if (delayToCooling < 10)
+                    {
+                        delayToCooling = 5;
+                    }
+                    if (day < 50)
+                    {
+                        delayToCooling = 4;
+                    }
+                    else
+                    {
+                        delayToCooling = 3;
+                    }
+                    yield return new WaitForSeconds(delayToCooling);
                 }
             } while (!_stopSpawn);
         }

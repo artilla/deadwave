@@ -8,21 +8,19 @@ using UnityEngine.UI;
 
 public class TimeViewModel : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI dayText;
-    [SerializeField] private TextMeshProUGUI timeText;
+    [SerializeField] private TextMeshProUGUI    dayText;
+    [SerializeField] private TextMeshProUGUI    timeText;
 
-    private LevelManager        _levelManager;
-    private DayAndNightControl  _timeController;
-    private int                 _currentDay;
+    private LevelManager                        _levelManager;
+    private DayAndNightControl                  _timeController;
+    private int                                 _currentDay;
 
     //private void OnEnable()
     //{
-    //    MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
     //}
 
     //private void OnDisable()
     //{
-    //    MessageDispatcher.AddListener("LevelManager", "OnLevelChanged", OnLevelChanged, true);
     //}
 
     private void Start()

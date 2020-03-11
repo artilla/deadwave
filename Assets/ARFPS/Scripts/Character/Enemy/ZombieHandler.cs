@@ -37,8 +37,8 @@ namespace ARFPS {
             _stateMachine   = GetComponent<AIStateMachine>();
             _sds            = GetComponent<SkinnedDecalSystem>();
             _dismanager     = GetComponent<DismemberManager>();
-            Animator animator = GetComponent<Animator>();
-            animator.runtimeAnimatorController = GameManager.GameConfig.ZombieAnimators.GetRandomController();
+            //Animator animator = GetComponent<Animator>();
+            //animator.runtimeAnimatorController = GameManager.GameConfig.ZombieAnimators.GetRandomController();
         }
         #endregion
 
@@ -48,7 +48,7 @@ namespace ARFPS {
                                 Vector3 point, Vector3 hitNormal, Vector3 origin,
                                 Quaternion rot, Vector3 direction, Rigidbody rigidbody)
         {
-            Debug.Log("[hit] [OnHit] damage: " + damage + ", health: " + _health.Value + ", dispatcher: " + dispatcher);
+            //Debug.Log("[hit] [OnHit] damage: " + damage + ", health: " + _health.Value + ", dispatcher: " + dispatcher);
             if (!_health.IsAlive && _deathHandled )
             {
                 return;
@@ -74,7 +74,7 @@ namespace ARFPS {
 
         public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
+            //Debug.Log("[hit] [OnHit] damage: " + damage + ", tag:" + hit.transform.tag + ", " + hit.collider.tag + ", health: " + _health.Value);
             if (!_health.IsAlive && _deathHandled) { 
                 return;
             }
@@ -194,7 +194,7 @@ namespace ARFPS {
 
                 if (_sds)
                 {
-                    Debug.Log("_sds: " + _sds);
+                    //Debug.Log("_sds: " + _sds);
                     _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hitNormal);
                     //Debug.Log("hit: " + hit.transform.tag);
                 }

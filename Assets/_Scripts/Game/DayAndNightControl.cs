@@ -21,6 +21,9 @@ public class DayAndNightControl : MonoBehaviour {
     }
 	// Use this for initialization
 	void Start () {
+#if UNITY_EDITOR
+		SecondsInAFullDay = 120f;
+#endif
 		if (_startDay) {
 			currentTime = 0.3f; //start at morning
 		}

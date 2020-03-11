@@ -81,7 +81,7 @@ namespace DeadWave
 		public float        _speed = 0.0f;
 		private float       _speedOverride = -1;
 		private float       _isScreaming = 0.0f;
-		private float           _nextRagdollSoundTime = 0.0f;
+		private float       _nextRagdollSoundTime = 0.0f;
 		private float       _currentLookAtWeight = 0.0f;
 		private Vector3     _currentLookAtPosition = Vector3.zero;
 		private float       _playerTrackingTimer = 0.0f;
@@ -117,7 +117,7 @@ namespace DeadWave
 		private int         _stateHash      = Animator.StringToHash("State");
 		private int         _upperBodyLayer = -1;
 		private int         _lowerBodyLayer = -1;
-                
+
 		// Public Properties
 		public float        replenishRate   { get { return _replenishRate; } }
 		public float        fov             { get { return _fov; } }
@@ -247,6 +247,7 @@ namespace DeadWave
 			get { return _playerTrackingTimer > 0.0f; }
 		}
 
+		float timeEllapsed;
 		protected override void Update()
 		{
 			base.Update();
@@ -266,6 +267,15 @@ namespace DeadWave
 			}
 
 			_satisfaction = Mathf.Max(0, _satisfaction - ((_depletionRate * Time.deltaTime) / 100.0f) * Mathf.Pow(_speed, 3.0f));
+
+   //         if( Time.timeSinceLevelLoad - timeEllapsed > 5 )
+   //         {
+			//	timeEllapsed = Time.timeSinceLevelLoad;
+			//	Debug.Log("[Mav] destination: " + _navAgent.destination);
+			//	Debug.Log("[Mav] EndPosition: " + _navAgent.pathEndPosition);
+			//	Debug.Log("[Mav] distance   : " + _navAgent.remainingDistance);
+			//	Debug.Log("[Mav] pathStatus : " + _navAgent.pathStatus);
+			//}
 		}
 		#endregion
 
@@ -343,7 +353,7 @@ namespace DeadWave
 					}
 
 					if (hitStrength > 1.0f) {
-						Debug.Log("[hit] hitStrength: " + hitStrength + ", force: " + force);
+						//Debug.Log("[hit] hitStrength: " + hitStrength + ", force: " + force);
 						bodyPart.AddForce(force, ForceMode.Impulse);
 					}
 						

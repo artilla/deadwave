@@ -27,10 +27,10 @@ public class SettingAudioManager : MonoBehaviour
 
     private void Start()
     {
-		float master, sfx, music;
-		gameManager.GetVolumes(out master, out sfx, out music);
-		Debug.Log("masterVolume: " + master + ", sfxVolume: " + sfx + ", musicVolume: " + music);
-		if (masterSlider != null)
+        float master, sfx, music;
+        gameManager.GetVolumes(out master, out sfx, out music);
+        Debug.Log("masterVolume: " + master + ", sfxVolume: " + sfx + ", musicVolume: " + music);
+        if (masterSlider != null)
         {
             masterSlider.value = master;
         }

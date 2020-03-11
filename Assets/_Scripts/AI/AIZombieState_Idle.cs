@@ -6,7 +6,7 @@ namespace DeadWave
 	public class AIZombieState_Idle : AIZombieState
 	{
 		// Inspector Assigned 
-		[SerializeField] Vector2 _idleTimeRange = new Vector2(10.0f, 60.0f);
+		[SerializeField] Vector2 _idleTimeRange = new Vector2(10.0f, 30.0f);
 
 		// Private
 		float _idleTime = 0.0f;
@@ -19,14 +19,14 @@ namespace DeadWave
 
 		public override void OnEnterState()
 		{
-            Debug.Log("[AI] OnEnterState " + this.GetType());
+            //Debug.Log("[AI] OnEnterState " + this.GetType());
             base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
 
 			// Set Idle Time
             // todo: test
-			_idleTime = 5f; // Random.Range(_idleTimeRange.x, _idleTimeRange.y);
+			_idleTime = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
 			_timer      = 0.0f;
 
 			// Configure State Machine

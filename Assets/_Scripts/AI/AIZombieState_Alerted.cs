@@ -27,7 +27,7 @@ namespace DeadWave
 
 		public override void OnEnterState()
 		{
-            Debug.Log("[AI] OnEnterState " + this.GetType());
+            //Debug.Log("[AI] OnEnterState " + this.GetType());
             base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
@@ -39,7 +39,9 @@ namespace DeadWave
 			_zombieStateMachine.feeding = false;
 			_zombieStateMachine.attackType = 0;
 
-			_timer = 5f; // _maxDuration;
+            // todo: test
+			_maxDuration = Random.Range(1f, 60f);
+			_timer = _maxDuration;
 			_directionChangeTimer = 0.0f;
 			_screamChance = _zombieStateMachine.screamChance - Random.value;
 		}

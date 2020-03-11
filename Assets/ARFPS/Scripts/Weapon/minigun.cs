@@ -319,13 +319,12 @@ namespace ARFPS
             {
                 float randomZ = Random.Range(-0.05f, -0.01f);
                 //float randomY = Random.Range (-0.1f,0.1f);
-
                 transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y, transform.localPosition.z + randomZ);
-
                 cameracontroller.dorecoil(recoil);
-
                 StartCoroutine(flashthemuzzle());
                 // weaponfirer.currentmuzzle = muzzle;
+                TriggerHeavyImpact();
+
                 weaponfirer.fire(this.Owner);
 
                 fireAudioSource.clip = fireSound;

@@ -18,7 +18,6 @@ namespace DeadWave
 		public override void OnEnterState()
 		{
             //Debug.Log("[AI] OnEnterState " + this.GetType());
-
             base.OnEnterState();
 			if (_zombieStateMachine == null)
 				return;
@@ -27,9 +26,8 @@ namespace DeadWave
 			_zombieStateMachine.NavAgentControl(true, false);
 			_zombieStateMachine.seeking     = 0;
 			_zombieStateMachine.feeding     = false;
-			_zombieStateMachine.attackType  = Random.Range(1, 100); ;
+			_zombieStateMachine.attackType = Random.Range(1, 100); ;
 			_zombieStateMachine.speed       = _speed;
-
 		}
 
 		public override void OnExitState()
@@ -42,7 +40,8 @@ namespace DeadWave
 			Vector3 targetPos;
 			Quaternion newRot;
 
-			if (Mathf.Abs(Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) - _stoppingDistance) < 0.1f)
+			if ((Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) < _stoppingDistance) ||
+                Mathf.Abs(Vector3.Distance(_zombieStateMachine.transform.position, _zombieStateMachine.targetPosition) - _stoppingDistance) < 0.1f)
 				_zombieStateMachine.speed = 0;
 			else
 				_zombieStateMachine.speed = _speed;

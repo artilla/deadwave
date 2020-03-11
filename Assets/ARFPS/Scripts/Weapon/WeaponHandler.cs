@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using LHGame.Core;
+using MoreMountains.NiceVibrations;
 using UnityEngine;
 
 namespace ARFPS
@@ -91,6 +92,21 @@ namespace ARFPS
             yield return new WaitForSeconds(0.5f);
             gameObject.SetActive(false);
             _deactivating = false;
+        }
+
+        public virtual void TriggerLightImpact()
+        {
+            MMVibrationManager.Haptic(HapticTypes.LightImpact);
+        }
+
+        public virtual void TriggerMediumImpact()
+        {
+            MMVibrationManager.Haptic(HapticTypes.MediumImpact);
+        }
+
+        public virtual void TriggerHeavyImpact()
+        {
+            MMVibrationManager.Haptic(HapticTypes.HeavyImpact);
         }
     }
 
