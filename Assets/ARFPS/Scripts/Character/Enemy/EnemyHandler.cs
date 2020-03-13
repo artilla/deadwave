@@ -35,19 +35,21 @@ namespace ARFPS
         }
         #endregion
 
-        protected void HandleDead()
+        public void HandleDead(bool destory = true)
         {
             //Debug.Log("[hit] HandleDead");
             _deathHandled = true;
-            //Destroy(transform.root.gameObject, 5f);
-            StartCoroutine(RoutineDespawn());
+            Uninitialize();
             _lootManager.OnLoot();
+            //Destroy(transform.root.gameObject, 5f);
+            if( destory ) {
+                StartCoroutine(RoutineDespawn());
+            }
         }
 
         IEnumerator RoutineDespawn()
         {
             yield return new WaitForSeconds(3f);
-            Uninitialize();
             PoolBoss.Despawn(transform.root);
         }
 

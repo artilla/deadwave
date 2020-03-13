@@ -15,9 +15,10 @@ namespace ARFPS
     {
         None = 0,
         Intro,
-        Building,
+        Start,
         SpawningEnemies,
         AllEnemiesSpawned,
+        Stop,
         Lose,
         Win
     }
@@ -25,9 +26,9 @@ namespace ARFPS
     public enum LevelMessage {
         Start = 1,
         Pause,
-        Continue,
         StopSpawn,
-        End,  
+        End,
+        Continue,
         Complete,
         Failed
     }
@@ -78,6 +79,11 @@ namespace ARFPS
         public int CurrentLevel
         {
             get { return _currentLevel; }
+        }
+
+        internal string GetLevelDate()
+        {
+            return "Day " + _timeController.currentDay + " " +  _timeController.TimeOfDay();
         }
 
         public int LevelScore
@@ -225,7 +231,37 @@ namespace ARFPS
             ChangeLevelState(LevelState.Intro);
         }
 
+        // 하루가 지나면 spawning을 멈춘다.
+        public void OnDayPassed(int currentDay)
+        {
+            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay + ", PlayMode: " + GameManager.PlayMode);
+            // survival 모드에서 GameManager의 level를 변경하지 않도록 주의한다.
+            if (GameManager.PlayMode == GamePlayMode.Survival)
+            {
+                if (_timeController)
+                {
+                    _timeController.currentDay++;
+                    _timeController.StartDay();
+                }
+            }
+        }
+
+        public void OnPlayerDeath()
+        {
+            //Debug.Log("[OnPlayerDeath]");
+            ChangeLevelState(LevelState.Lose);
+        }
+
+        public void HandlePlayerScore(int score)
+        {
+            _levelScore += score;
+            _levelKilled++;
+            OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
+            //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
+        }
+
         #region State Handler
+
         void HandleIntroState()
         {
             //Debug.Log("[Level] [HandleIntroState]");
@@ -248,6 +284,7 @@ namespace ARFPS
             //Debug.Log("[HandleWinState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
+            _timeController.StopDay();
             RoutineGameOver();
             //StartCoroutine(_RoutineGameOver());
         }
@@ -257,10 +294,16 @@ namespace ARFPS
             //Debug.Log("[HandleLoseState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
+            if (_timeController)
+            {
+                _timeController.StopDay();
+            }
+            // continue 선택의 경우를 위해서 일단 pause 상태로
             EventLevelStateChanged?.Invoke(LevelMessage.Pause);
             RoutineGameOver();
             //StartCoroutine(_RoutineGameOver());
         }
+
         #endregion
 
         void RoutineLevelStart()
@@ -272,22 +315,29 @@ namespace ARFPS
             this.startTime = Time.time;
             if (GameManager.PlayMode == GamePlayMode.Story)
             {
+                // 5, 15, ..., 
                 int spawnCount = 5 * _currentLevel + (int)(Math.Floor(Math.Log10(_currentLevel)) * 10);
                 spawnManager.SetSpawnCount(spawnCount);
             }
             EventLevelStateChanged?.Invoke(LevelMessage.Start);
         }
 
-        void RoutineLevelEnd()
-        {
-            //Debug.Log("[Level] [RoutineLevelEnd]");
-            EventLevelStateChanged?.Invoke(LevelMessage.End);
-        }
-
         void RoutineGameOver()
         {
             //yield return new WaitForSeconds(2);
             //Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + _levelTime);
+            if (GameManager.PlayMode == GamePlayMode.Survival)
+            {
+                if(_timeController.currentDay >= GameManager.PlayerData.survivalDay && _levelKilled > GameManager.PlayerData.survivalKilled )
+                {
+                    GameManager.PlayerData.survivalDay = _timeController.currentDay;
+                    GameManager.PlayerData.survivalKilled = _levelKilled;
+                }
+            } else
+            {
+                GameManager.PlayerData.storyDay = _timeController.currentDay;
+                GameManager.PlayerData.storyKilled += _levelKilled;
+            }
             if (_levelState == LevelState.Win)
             {
                 _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
@@ -296,10 +346,18 @@ namespace ARFPS
             }
             else
             {
+                GameManager.PlayerData.score += _levelScore;
                 EventLevelStateChanged?.Invoke(LevelMessage.Failed); // GameUIManager.OnLevelStateChanged
             }
+            GameManager.SavePlayerData();
         }
 
+
+        //void RoutineLevelEnd()
+        //{
+        //    //Debug.Log("[Level] [RoutineLevelEnd]");
+        //    EventLevelStateChanged?.Invoke(LevelMessage.End);
+        //}
         /***********************************************************************
          *
          * ********************************************************************/
@@ -342,34 +400,6 @@ namespace ARFPS
         }
         #endregion
 
-        // 하루가 지나면 spawning을 멈춘다.
-        public void OnDayPassed(int currentDay)
-        {
-            Debug.Log("[Level] [OnDayPassed] currentDay: " + currentDay + ", PlayMode: " + GameManager.PlayMode);
-            // survival 모드에서 GameManager의 level를 변경하지 않도록 주의한다.
-            if( GameManager.PlayMode == GamePlayMode.Survival ) {
-                if (_timeController)
-                {
-                    _timeController.currentDay++;
-                    _timeController.StartDay();
-                }
-            }
-        }
-
-        public void OnPlayerDeath()
-        {
-            //Debug.Log("[OnPlayerDeath]");
-            ChangeLevelState(LevelState.Lose);
-        }
-
-        public void HandlePlayerScore(int score)
-        {
-            _levelScore += score;
-            _levelKilled++;
-            OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
-            //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
-        }
-
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
@@ -398,8 +428,14 @@ namespace ARFPS
             //Debug.Log("DecrementNumberOfEnemies: " + NumberOfEnemies);
             if (_levelState == LevelState.AllEnemiesSpawned && NumberOfEnemies == 0)
             {
-                ChangeLevelState(LevelState.Win);
+                StartCoroutine(WaitForWrapUp());
             }
+        }
+
+        IEnumerator WaitForWrapUp()
+        {
+            yield return new WaitForSeconds(1.5f);
+            ChangeLevelState(LevelState.Win);
         }
 
         protected virtual void ChangeLevelState(LevelState newState)

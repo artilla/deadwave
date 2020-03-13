@@ -55,7 +55,7 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: 100 Coins
+      title: Coins 100
       description: 100 coins to unlock items
       realPrice: $0.99
       fetch: 1
@@ -75,8 +75,8 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: 210 Coins
-      description: 200 coins to unlock items((5% bonus)
+      title: Coins 210
+      description: 210 coins to unlock items((5% bonus)
       realPrice: $1.99
       fetch: 1
       icon: {fileID: 21300000, guid: d84fc91eaef14d14a8f21f8984c43d38, type: 3}
@@ -95,7 +95,7 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: 550 Coins
+      title: 'Coins 550 '
       description: 550 coins to unlock items(10% bonus)
       realPrice: $4.99
       fetch: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: 1200 Coins
+      title: 'Coins 1200 '
       description: 1200 coins to unlock items(20% bonus)
       realPrice: $9.99
       fetch: 1
@@ -135,7 +135,7 @@ MonoBehaviour:
       storeIDs: []
       type: 0
       refId: 
-      title: 7500 Coins
+      title: 'Coins 7500 '
       description: 7500 coins to unlock items(50% bonus)
       realPrice: $49.99
       fetch: 1
@@ -268,7 +268,7 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 40
+      usageCount: 50
       virtualPrice:
       - name: coins
         amount: 10
@@ -288,7 +288,7 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 40
+      usageCount: 80
       virtualPrice:
       - name: coins
         amount: 20
@@ -308,7 +308,7 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 40
+      usageCount: 70
       virtualPrice:
       - name: coins
         amount: 20
@@ -328,10 +328,10 @@ MonoBehaviour:
       realPrice: 
       fetch: 0
       icon: {fileID: 0}
-      usageCount: 100
+      usageCount: 250
       virtualPrice:
       - name: coins
-        amount: 40
+        amount: 50
       req:
         entry: minigun
         target: 1
@@ -351,7 +351,7 @@ MonoBehaviour:
       usageCount: 10
       virtualPrice:
       - name: coins
-        amount: 20
+        amount: 10
       req:
         entry: 
         target: 0

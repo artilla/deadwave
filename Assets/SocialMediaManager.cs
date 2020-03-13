@@ -8,4 +8,9 @@ public class SocialMediaManager : MonoBehaviour
     {
         Application.OpenURL("https://www.facebook.com/DeadWave-100813174870655");
     }
+
+    public void OpenYoutube()
+    {
+        Application.OpenURL("https://www.youtube.com/playlist?list=PLQFpCO9Mnq9hq58gpoRDUGkhNWrc1rGtG");
+    }
 }

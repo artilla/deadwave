@@ -187,55 +187,56 @@ namespace DeadWave
                 return false;
             }
 
-            // 정면으로 raycasting을 해서 벽 같은 것이 있을 경우에는 보이지 않아야 하기 때문에 가장 가까운 collision이 무엇인지 탐색한다.
-            // AI Sensor의 radius가 21.13이기 때문에 raycast distance가 10이고 이 범위 안에 있는 player만 탐색된다.
-            // Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
-            // of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
-            RaycastHit[] hits = Physics.RaycastAll(head, direction.normalized, _zombieStateMachine.sensorRadius * _zombieStateMachine.sight, layerMask);
+			return true;
+   //         // 정면으로 raycasting을 해서 벽 같은 것이 있을 경우에는 보이지 않아야 하기 때문에 가장 가까운 collision이 무엇인지 탐색한다.
+   //         // AI Sensor의 radius가 21.13이기 때문에 raycast distance가 10이고 이 범위 안에 있는 player만 탐색된다.
+   //         // Now we need to test line of sight. Perform a ray cast from our sensor origin in the direction of the collider for distance
+   //         // of our sensor radius scaled by the zombie's sight ability. This will return ALL hits.
+   //         RaycastHit[] hits = Physics.RaycastAll(head, direction.normalized, _zombieStateMachine.sensorRadius * _zombieStateMachine.sight, layerMask);
 
-			// Find the closest collider that is NOT the AIs own body part. If its not the target then the target is obstructed
-			float closestColliderDistance = float.MaxValue;
-			Collider closestCollider = null;
+			//// Find the closest collider that is NOT the AIs own body part. If its not the target then the target is obstructed
+			//float closestColliderDistance = float.MaxValue;
+			//Collider closestCollider = null;
 
-			// Examine each hit
-			for (int i = 0; i < hits.Length; i++)
-			{
-				RaycastHit hit = hits[i];
+			//// Examine each hit
+			//for (int i = 0; i < hits.Length; i++)
+			//{
+			//	RaycastHit hit = hits[i];
 
-				// Is this hit closer than any we previously have found and stored
-				if (hit.distance < closestColliderDistance)
-				{
-					// If the hit is on the body part layer
-					if (hit.transform.gameObject.layer == _bodyPartLayer)
-					{
-                        // 다른 Zombie들의 body part일 경우
-						// And assuming it is not our own body part
-						//if (_stateMachine != GameSceneManager.instance.GetAIStateMachine (hit.rigidbody.GetInstanceID ())) 
-						//{
-						//	// Store the collider, distance and hit info.
-						//	closestColliderDistance = hit.distance;
-						//	closestCollider = hit.collider;
-						//	hitInfo = hit;
-						//}
-					}
-					else
-					{
-                        // Player or Default
-						// Its not a body part so simply store this as the new closest hit we have found
-						closestColliderDistance = hit.distance;
-						closestCollider = hit.collider;
-						hitInfo = hit;
-					}
-				}
-			}
+			//	// Is this hit closer than any we previously have found and stored
+			//	if (hit.distance < closestColliderDistance)
+			//	{
+			//		// If the hit is on the body part layer
+			//		if (hit.transform.gameObject.layer == _bodyPartLayer)
+			//		{
+   //                     // 다른 Zombie들의 body part일 경우
+			//			// And assuming it is not our own body part
+			//			//if (_stateMachine != GameSceneManager.instance.GetAIStateMachine (hit.rigidbody.GetInstanceID ())) 
+			//			//{
+			//			//	// Store the collider, distance and hit info.
+			//			//	closestColliderDistance = hit.distance;
+			//			//	closestCollider = hit.collider;
+			//			//	hitInfo = hit;
+			//			//}
+			//		}
+			//		else
+			//		{
+   //                     // Player or Default
+			//			// Its not a body part so simply store this as the new closest hit we have found
+			//			closestColliderDistance = hit.distance;
+			//			closestCollider = hit.collider;
+			//			hitInfo = hit;
+			//		}
+			//	}
+			//}
 
-			// If the closest hit is the collider we are testing against, it means we have line-of-sight
-			// so return true.
-			//Debug.Log("[AI] closestCollider.gameObject: " + (closestCollider.gameObject == other.gameObject));
-			if (closestCollider && closestCollider.gameObject == other.gameObject) return true;
+			//// If the closest hit is the collider we are testing against, it means we have line-of-sight
+			//// so return true.
+			////Debug.Log("[AI] closestCollider.gameObject: " + (closestCollider.gameObject == other.gameObject));
+			//if (closestCollider && closestCollider.gameObject == other.gameObject) return true;
 
-			// otherwise, something else is closer to us than the collider so line-of-sight is blocked
-			return false;
+			//// otherwise, something else is closer to us than the collider so line-of-sight is blocked
+			//return false;
 		}
 
 		public override void OnAnimatorIKUpdated()

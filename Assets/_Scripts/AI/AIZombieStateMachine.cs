@@ -627,6 +627,7 @@ namespace DeadWave
 				_health.Value = 0;
 				if (_navAgent) _navAgent.enabled = false;
 				this.enabled = false;
+				_zombieHandler.HandleDead(false);
 				OnDeath.Invoke(this);
 			}
 		}

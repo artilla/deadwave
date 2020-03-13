@@ -10,8 +10,7 @@ namespace DeadWave
 		{
             AIStateMachine machine = col.transform.root.GetComponent<AIStateMachine>();
             //Debug.Log("[ai] [OnTriggerEnter] " + col.transform.root.name);
-            if (machine)
-            {
+            if (machine) {
                 machine.inMeleeRange = true;
             }
         }
@@ -20,8 +19,7 @@ namespace DeadWave
 		{
             //Debug.Log("[ai] [OnTriggerExit] " + col.transform.root.name);
             AIStateMachine machine = col.transform.root.GetComponent<AIStateMachine>();
-            if (machine)
-            {
+            if (machine) {
                 machine.inMeleeRange = false;
             }
         }

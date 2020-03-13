@@ -8,6 +8,8 @@ namespace DeadWave
 {
     public class TopPanelHandler : MonoBehaviour
     {
+        public bool _initOnStart = true;
+
         [Header("PANEL LIST")]
         public List<GameObject> panels = new List<GameObject>();
 
@@ -25,16 +27,21 @@ namespace DeadWave
 
         void Start()
         {
-            //Debug.Log("[Start]" + this.gameObject.name);
-
-            //currentPanel = panels[currentPanelIndex];
-            //SetCurrentPanel(currentPanel);
+            Debug.Log("[Start]" + this.gameObject.name);
+            if(_initOnStart) {
+                Init();
+            }
         }
 
         public void Init()
         {
             Debug.Log("[Init]" + this.gameObject.name);
 
+            foreach(var panel in panels)
+            {
+                Animator animator = panel.GetComponent<Animator>();
+                animator.Play(panelFadeOut);
+            }
             currentPanel = panels[currentPanelIndex];
             SetCurrentPanel(currentPanel);
             if (IsInTargetShop(currentPanel, "Weapons", 0))

@@ -6,6 +6,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using ARZombieShooter;
 
 namespace SIS
 {
@@ -29,11 +30,25 @@ namespace SIS
         /// Time for animating the current start to end value.
         /// </summary>
         public float duration = 2;
-    
+
+        public AudioClip audioClip;
+
         //cache current currency value for accessing it later
         private int curValue;
-    
-    
+        private AudioSource audioSource;
+
+        private void Start()
+        {
+            if( audioClip )
+            {
+                GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
+                audioSource = gameObject.AddComponent<AudioSource>();
+                audioSource.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];
+                audioSource.playOnAwake = false;
+                audioSource.clip = audioClip;
+            }
+        }
+
         void OnEnable()
         {
     	    //subscribe to successful purchase/update event,
@@ -66,15 +81,20 @@ namespace SIS
         //starts a coroutine with the desired target value
         void UpdateValue(string s)
         {
-    	    //stop existing text animation routines,
-    	    //we don't want to have two running at the same time
+            if (audioClip && audioSource) {
+                audioSource.Stop();
+            }
+            //stop existing text animation routines,
+            //we don't want to have two running at the same time
             StopCoroutine("CountTo");
     
     	    //if this gameobject is active and visible in our GUI,
     	    //start text animation to the current currency value
     	    //(if it isn't active, the value will be updated in OnEnable())
             if(gameObject.activeInHierarchy)
+            {
                 StartCoroutine("CountTo", DBManager.GetFunds(currency));
+            }
         }
     
     
@@ -83,9 +103,12 @@ namespace SIS
         {
     	    //remember current value as starting position
             int start = curValue;
-    	
-    	    //over the duration defined, lerp value from start to target value
-    	    //and set the UILabel text to this value
+
+            //over the duration defined, lerp value from start to target value
+            //and set the UILabel text to this value
+            if (audioClip && audioSource) {
+                audioSource.Play();
+            }
             for (float timer = 0; timer < duration; timer += Time.unscaledDeltaTime)
             {
                 float progress = timer / duration;
@@ -93,9 +116,11 @@ namespace SIS
                 label.text = curValue + "";
                 yield return null;
             }
-    
-    	    //once the duration is over, directly set the value and text
-    	    //to the targeted value to avoid rounding issues or inconsistency
+            if (audioClip && audioSource) {
+                audioSource.Stop();
+            }
+            //once the duration is over, directly set the value and text
+            //to the targeted value to avoid rounding issues or inconsistency
             curValue = target;
             label.text = curValue + "";
         }

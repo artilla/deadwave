@@ -6,9 +6,10 @@ namespace ARFPS
     [CreateAssetMenu(fileName = "ZombieCollection.asset", menuName = "ARFPS/ZombieCollection", order = 3)]
     [Serializable]
     public class ZombieCollection : ScriptableObject
-    {
-        
+    { 
         [SerializeField] private GameObject[] collection;
+
+        private int _lastIndex = -1;
 
         public GameObject[] Collection
         {
@@ -20,7 +21,12 @@ namespace ARFPS
 
         public GameObject GetRandom()
         {
-            return collection[UnityEngine.Random.Range(0, collection.Length)];
+            int index;
+            do {
+                index = UnityEngine.Random.Range(0, collection.Length);
+            } while (index == _lastIndex);
+            _lastIndex = index;
+            return collection[index];
         }
     }
 

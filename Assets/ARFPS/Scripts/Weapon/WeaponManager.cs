@@ -60,14 +60,14 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
-    public void ReselectWeapon()
+    public void TakeInWeapon()
     {
-        for (int i = 0; i < Weapons.Count; i++)
-        {
-            Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
-            Weapons[i].gameObject.SetActive(false);
-        }
-        m_WeaponHandler.gameObject.SetActive(true);
+        m_WeaponHandler.Deactivate();
+    }
+
+    public void TakeOutWeapon()
+    {
+        m_WeaponHandler.ActivateTakeOut();
     }
 
     public void SelectWeapon(int index, bool refreshWeapons = false)

@@ -125,7 +125,7 @@ Transform:
   - {fileID: 5063483879811651728}
   - {fileID: 257621597926379104}
   - {fileID: 683536230207387922}
-  m_Father: {fileID: 1205408803367824529}
+  m_Father: {fileID: 3264968695269628343}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &6308364044711981656
@@ -561,6 +561,19 @@ Transform:
   m_Father: {fileID: 1281879678403772164}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5394847512661530949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3882796863062827918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Copzombie_L_Actisdato_AI
 --- !u!1 &1260818061412243101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,19 +1424,6 @@ Transform:
   m_Father: {fileID: 1852848564738396693}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5394847512661530949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1205408803367822911}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  poolItemName: Copzombie_L_Actisdato_AI
 --- !u!1 &3920901040771863394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1635,7 +1635,7 @@ GameObject:
   - component: {fileID: 4962877399858750001}
   - component: {fileID: 3509510732500970209}
   - component: {fileID: 5838578251756776034}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2029,7 +2029,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 8.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1205408803367824529}
+  m_Father: {fileID: 3264968695269628343}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &1670020369400102153
@@ -2251,7 +2251,7 @@ GameObject:
   - component: {fileID: 5098420526215059597}
   - component: {fileID: 1938968304914168062}
   - component: {fileID: 4214241926863787718}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: Mouth Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2916,7 +2916,7 @@ GameObject:
   - component: {fileID: 236026903358250724}
   - component: {fileID: 8976195837656258226}
   - component: {fileID: 8342975875485171425}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3140,7 +3140,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 8.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1205408803367824529}
+  m_Father: {fileID: 3264968695269628343}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &664524304461355463
@@ -3225,7 +3225,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 8.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1205408803367824529}
+  m_Father: {fileID: 3264968695269628343}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &6677027740666235892
@@ -3462,7 +3462,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 8.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1205408803367824529}
+  m_Father: {fileID: 3264968695269628343}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &5192147090665507558
@@ -3743,13 +3743,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
---- !u!4 &1205408803367824529 stripped
+--- !u!4 &3264968695269628343 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 1205408803367821774}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1205408803367822911 stripped
+--- !u!1 &3882796863062827918 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}

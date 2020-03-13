@@ -98,6 +98,11 @@ namespace ARFPS
 
 		void Update()
 		{
+			if (Time.timeScale == 0)
+			{
+				return;
+			}
+
 			if (Input.GetButton("Reload"))
 			{
 				//Debug.Log("RELOAD");
@@ -291,7 +296,6 @@ namespace ARFPS
 				transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y, transform.localPosition.z + randomZ);
 
 				cameracontroller.dorecoil(recoil);
-				TriggerMediumImpact();
 				StartCoroutine(setfire());
 
 				if (m_CurrentAmmo.m_Value <= 0) {
@@ -380,6 +384,7 @@ namespace ARFPS
 			{
 				StartCoroutine(flashthemuzzle());
 				//weaponfirer.currentmuzzle = muzzle;
+				TriggerMediumImpact();
 				weaponfirer.fire(this.Owner);
 
 				fireAudioSource.clip = fireSound;
@@ -400,11 +405,13 @@ namespace ARFPS
 			}
 			else if (m_CurrentAmmo.m_Value <= 1)
 			{
-				if (m_CurrentAmmo.m_Value <= 0) {
+				if (m_CurrentAmmo.m_Value <= 0)
+				{
 					reload();
 				}
 				StartCoroutine(flashthemuzzle());
 				//weaponfirer.currentmuzzle = muzzle;
+				TriggerMediumImpact();
 				weaponfirer.fire(this.Owner);
 
 				fireAudioSource.clip = fireSound;
@@ -451,6 +458,7 @@ namespace ARFPS
 		{
 			m_Ammo.m_Value = inventoryAmmo;
 		}
+
 		IEnumerator setMelee()
 		{
 			if (!meleeweapon.gameObject.activeInHierarchy)

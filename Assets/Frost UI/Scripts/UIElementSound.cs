@@ -23,26 +23,16 @@ namespace Michsky.UI.Frost
         private AudioSource ClickSource { get { return GetComponent<AudioSource>(); } }
         private AudioSource NotificationSource { get { return GetComponent<AudioSource>(); } }
 
-        private GameManager gameManager;
-
-        void Awake()
+        void Start()
         {
-            if ( config )
+            if (config)
             {
                 hoverSound = config.hoverSound;
                 clickSound = config.clickSound;
                 notificationSound = config.notificationSound;
             }
-        }
 
-        private void OnDestroy()
-        {
-            gameManager = null;
-        }
-
-        void Start()
-        {
-            gameManager = Store.Get<GameManager>(Store.GameManager);
+            GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
 
             AudioSource source = gameObject.AddComponent<AudioSource>();
             

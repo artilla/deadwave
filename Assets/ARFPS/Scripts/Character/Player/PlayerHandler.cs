@@ -142,6 +142,8 @@ namespace ARFPS
                 _changeWeaponTime = Time.time;
             }
 
+#if UNITY_EDITOR
+
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 print("Alpah1 was pressed");
@@ -157,6 +159,7 @@ namespace ARFPS
                 print("Alpah3 was pressed");
                 m_WeaponManager.SelectWeapon(2);
             }
+#endif
         }
 
         void OnLevelStateChanged(LevelMessage message)
@@ -212,15 +215,15 @@ namespace ARFPS
                 if( _collider ) _collider.enabled = false;
                 _meleeZoneTrigger?.SetActive(false);
                 _soundEmitter.gameObject.SetActive(false);
+                m_WeaponManager.TakeInWeapon();
                 if (m_DeadSound != null)
                 {
-                    StartCoroutine(AudioManager.instance.PlayOneShotSoundDelayed(_painSounds.audioGroup,
-                                                                                      m_DeadSound,
-                                                                                      transform.position,
-                                                                                      _painSounds.volume,
-                                                                                      _painSounds.spatialBlend,
-                                                                                      _painSoundOffset,
-                                                                                      _painSounds.priority));
+                    AudioManager.instance.PlayOneShotSound(_damageSounds.audioGroup,
+                                                            m_DeadSound, transform.position,
+                                                            _damageSounds.volume,
+                                                            _damageSounds.spatialBlend,
+                                                            _damageSounds.priority);
+
                 }
                 StartCoroutine(WaitForDeath());
                 //m_KillCam.StartKillCam();
@@ -235,6 +238,7 @@ namespace ARFPS
             _levelManager?.OnPlayerDeath();
         }
 
+        // Restart level or Continue level
         public void Restart()
         {
             isDead = false;
@@ -242,6 +246,7 @@ namespace ARFPS
             if (_collider) _collider.enabled = true;
             _meleeZoneTrigger?.SetActive(true);
             _soundEmitter.gameObject.SetActive(true);
+            m_WeaponManager.TakeOutWeapon();
             m_KillCam.ResetDeadBody();
         }
 
@@ -257,8 +262,7 @@ namespace ARFPS
 
         public bool IsAlive()
         {
-            if( m_Health )
-            {
+            if( m_Health ) {
                 return m_Health.IsAlive;
             }
             return false;
@@ -269,8 +273,8 @@ namespace ARFPS
 
         public void Test()
         {
-            //m_Health.Value = 0;
-            m_WeaponManager.SelectNextWeapon();
+            m_Health.Value = 0;
+            //m_WeaponManager.SelectNextWeapon();
         }
 
         public void OnFire(int soundRadius)

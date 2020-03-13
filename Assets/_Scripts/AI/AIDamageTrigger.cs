@@ -35,16 +35,16 @@ namespace DeadWave
 			_parameterHash = Animator.StringToHash(_parameter);
 		}
 
-		void OnCollisionEnter(Collision col)
-        {
-            //Debug.Log("[hit] [OnCollisionEnter]");
-            OnTriggerEnter(col.collider);
-		}
+		//void OnCollisionEnter(Collision col)
+  //      {
+  //          //Debug.Log("[hit] [OnCollisionEnter]");
+  //          OnTriggerEnter(col.collider);
+		//}
 
-		void OnCollisionStay(Collision col)
-		{
-			OnTriggerStay(col.collider);
-		}
+		//void OnCollisionStay(Collision col)
+		//{
+		//	OnTriggerStay(col.collider);
+		//}
 
 		void OnTriggerEnter(Collider col)
 		{

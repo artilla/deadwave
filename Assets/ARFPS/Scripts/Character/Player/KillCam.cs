@@ -7,6 +7,7 @@ namespace ARFPS
 {
     public class KillCam : MonoBehaviour
     {
+        [SerializeField] private Camera     fpsCamera;
         [SerializeField] private Transform  killCamera;
         [SerializeField] private float      radius;
         [SerializeField] private float      minDistance;
@@ -24,30 +25,32 @@ namespace ARFPS
 
         public UnityAction OnComplete;
 
-        private void Update()
-        {
-            //if (_health.IsAlive)
-            //{
+        private Vector3 _origin;
 
-            //}
-            //else
-            //{
-            //    if (!isKillStarting)
-            //    {
-            //        StartKillCam();
-            //        isKillStarting = true;
-            //        StartCoroutine(CoUpdateKillCam());
-            //    }
-            //}
-            //if( Input.GetKeyDown(KeyCode.A) ) {
-            //    if (!isKillStarting)
-            //    {
-            //        StartKillCam();
-            //        isKillStarting = true;
-            //        StartCoroutine(CoUpdateKillCam());
-            //    }
-            //}
-        }
+        //private void Update()
+        //{
+        //    //if (_health.IsAlive)
+        //    //{
+
+        //    //}
+        //    //else
+        //    //{
+        //    //    if (!isKillStarting)
+        //    //    {
+        //    //        StartKillCam();
+        //    //        isKillStarting = true;
+        //    //        StartCoroutine(CoUpdateKillCam());
+        //    //    }
+        //    //}
+        //    //if( Input.GetKeyDown(KeyCode.A) ) {
+        //    //    if (!isKillStarting)
+        //    //    {
+        //    //        StartKillCam();
+        //    //        isKillStarting = true;
+        //    //        StartCoroutine(CoUpdateKillCam());
+        //    //    }
+        //    //}
+        //}
 
         public void StartKillCam()
         {
@@ -57,12 +60,14 @@ namespace ARFPS
 
         public void StartDeadBody()
         {
+            fpsCamera.enabled = false;
             killCamera.gameObject.SetActive(true);
+            _origin = bodyModel.transform.position;
             bodyModel.SetActive(true);
             //fpsModel.SetActive(false);
             if( fpsModel )
             {
-                fpsModel.SetActive(false);
+                //fpsModel.SetActive(false);
                 //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
                 //fpsModel.GetComponent<Collider>().enabled = false;
             }
@@ -72,9 +77,11 @@ namespace ARFPS
         {
             killCamera.gameObject.SetActive(false);
             bodyModel.SetActive(false);
-            if(fpsModel)
+            bodyModel.transform.position = _origin;
+            fpsCamera.enabled = true;
+            if (fpsModel)
             {
-                fpsModel.SetActive(true);
+                //fpsModel.SetActive(true);
                 //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
                 //fpsModel.GetComponent<Collider>().enabled = false;
             }

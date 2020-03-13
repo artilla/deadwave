@@ -11,6 +11,13 @@ public class ProfileViewModel : MonoBehaviour
     public TextMeshProUGUI score;
     public TextMeshProUGUI coinValue;
 
+    [Header("Campain")]
+    public TextMeshProUGUI campainDay;
+    public TextMeshProUGUI campainKilled;
+    [Header("Survival")]
+    public TextMeshProUGUI survivalDay;
+    public TextMeshProUGUI survivalKilled;
+
     void OnEnable()
     {
         DBManager.updatedDataEvent += UpdateValue;
@@ -33,5 +40,11 @@ public class ProfileViewModel : MonoBehaviour
         int funds = DBManager.GetFunds("coins");
         coinValue.text = funds.ToString();
         score.text = GameManager.PlayerData.score.ToString();
+
+        campainDay.text = Util.DayString(GameManager.PlayerData.storyDay);
+        campainKilled.text = GameManager.PlayerData.storyKilled.ToString();
+
+        survivalDay.text = Util.DayString(GameManager.PlayerData.survivalDay);
+        survivalKilled.text = GameManager.PlayerData.survivalKilled.ToString();
     }
 }

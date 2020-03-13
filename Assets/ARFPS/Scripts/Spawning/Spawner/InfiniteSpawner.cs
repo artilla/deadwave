@@ -10,6 +10,8 @@ namespace ARFPS
         public int delayToStart         = 3;
         public int delayToSpawn         = 3;
         public int delayToCooling       = 5;
+        public int maxSpawn             = 20;
+
         private bool                    _stopSpawn = true;
         
         public override void StartSpawn()
@@ -34,7 +36,7 @@ namespace ARFPS
             do
             {
                 int day = LevelManager.instance.TimeController.currentDay;
-                if (LevelManager.instance.NumberOfEnemies < 30 )
+                if (!isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
                     //Debug.Log("[spawn] day: " + day);
                     for (int i = 0; i < day; i++)
@@ -65,7 +67,7 @@ namespace ARFPS
                     yield return new WaitForSeconds(delayToSpawn);
                 }  else
                 {
-                    if (delayToCooling < 10)
+                    if (day < 10)
                     {
                         delayToCooling = 5;
                     }

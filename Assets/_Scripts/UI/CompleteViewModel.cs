@@ -10,10 +10,10 @@ using TMPro;
 public class CompleteViewModel : ViewModel
 {
     public TextMeshProUGUI  Title;
-    public Text             score;
-    public Text             time;
-    public Text             killed;
-    public Text             coins;
+    public TextMeshProUGUI  score;
+    public TextMeshProUGUI  time;
+    public TextMeshProUGUI  killed;
+    public TextMeshProUGUI  coins;
     public TextMeshProUGUI  continueFunds;
     public GameObject       ButtonContinue;
     public GameObject       ButtonNext;
@@ -75,9 +75,10 @@ public class CompleteViewModel : ViewModel
     private void UpdateModel()
     {
         score.text = _levelManager.LevelScore.ToString();
-        string minutes = Mathf.Floor(_levelManager.LevelTime / 60).ToString("00");
-        string seconds = (_levelManager.LevelTime % 60).ToString("00");
-        time.text = string.Format("{0}:{1}", minutes, seconds);
+        //string minutes = Mathf.Floor(_levelManager.LevelTime / 60).ToString("00");
+        //string seconds = (_levelManager.LevelTime % 60).ToString("00");
+        //time.text = string.Format("{0}:{1}", minutes, seconds);
+        time.text = _levelManager.GetLevelDate();
         killed.text = _levelManager.LevelKilled.ToString();
         this.continueFunds.text = _levelManager.ContinueFunds.ToString();
     }

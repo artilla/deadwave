@@ -24,9 +24,13 @@ namespace ARZombieShooter
     [System.Serializable]
     public class PlayerData
     {
-        public int      score;
-        public string   primaryWeapon;
-        public int      runCount;
+        public int      score           = 0;
+        public int      storyDay        = 0;
+        public int      storyKilled     = 0;
+        public int      survivalDay     = 0; // last day for survival
+        public int      survivalKilled  = 0;
+        public string   primaryWeapon   = "";
+        public int      runCount        = 0;
     }
 
     public enum GamePlayMode
@@ -40,30 +44,12 @@ namespace ARZombieShooter
     {
         [SerializeField] private bool   m_IsAR;
         [SerializeField] private bool   m_UseMouseInput = false;
-        public GamePlayMode _playMode;
-        /// <summary>
-        /// Reference to audio mixer for volume changing
-        /// </summary>
-        public AudioMixer               gameMixer;
-
-        /// <summary>
-        /// Master volume parameter on the mixer
-        /// </summary>
-        public string                   masterVolumeParameter;
-
-        /// <summary>
-        /// SFX volume parameter on the mixer
-        /// </summary>
-        public string                   sfxVolumeParameter;
-
-        /// <summary>
-        /// Music volume parameter on the mixer
-        /// </summary>
-        public string                   musicVolumeParameter;
-
-
+        public GamePlayMode             _playMode;
+        public AudioMixer               gameMixer; // Reference to audio mixer for volume changing
+        public string                   masterVolumeParameter;  // Master volume parameter on the mixer
+        public string                   sfxVolumeParameter;     // SFX volume parameter on the mixer
+        public string                   musicVolumeParameter;   // Music volume parameter on the mixer
         protected GameDataStore         m_DataStore;
-
         // 
         // Private
         //

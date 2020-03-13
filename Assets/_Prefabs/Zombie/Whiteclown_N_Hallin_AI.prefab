@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 148467940691544195}
   - component: {fileID: 5367200525292028054}
   - component: {fileID: 7685884771486140151}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -456,8 +456,8 @@ Transform:
   - {fileID: 148467940691544241}
   - {fileID: 148467940691544309}
   - {fileID: 148467940691544307}
-  m_Father: {fileID: 3041442481619594757}
-  m_RootOrder: 2
+  m_Father: {fileID: 1711465182229224227}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3262137871015822306
 Rigidbody:
@@ -1625,7 +1625,7 @@ GameObject:
   - component: {fileID: 148467940691544263}
   - component: {fileID: 6598891471091265575}
   - component: {fileID: 1929599138323048531}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2961,8 +2961,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 15.466187, y: 15.466194, z: 15.466194}
   m_Children: []
-  m_Father: {fileID: 3041442481619594757}
-  m_RootOrder: 3
+  m_Father: {fileID: 1711465182229224227}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &148467940694628783
 SkinnedMeshRenderer:
@@ -3195,7 +3195,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3041442481619592363}
+  m_GameObject: {fileID: 1111632737941692698}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
@@ -3213,7 +3213,7 @@ GameObject:
   - component: {fileID: 816960170362986705}
   - component: {fileID: 1854263134820066663}
   - component: {fileID: 1694670163165311425}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: Mouth Trigger (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3359,13 +3359,13 @@ PrefabInstance:
       objectReference: {fileID: 3262137871015822306}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
---- !u!4 &3041442481619594757 stripped
+--- !u!4 &1711465182229224227 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 3041442481619592026}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3041442481619592363 stripped
+--- !u!1 &1111632737941692698 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}

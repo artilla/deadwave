@@ -141,13 +141,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede3b80dfa7ef4d23927b0559ec46c86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: {fileID: 2489892956951496069}
+  title: {fileID: 0}
   icon: {fileID: 2991796736925162483}
   desc: {fileID: 4997298935704155925}
   usage: {fileID: 5689662270055178143}
   locText: {fileID: 5141906335318763}
   price: {fileID: 710704617697079669}
-  sold: {fileID: 0}
   model: {fileID: 6209558436871878850}
   uppercase: 0
   hideOnUnlock:
@@ -627,7 +626,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8c06dddcdf3c6414a9a6a807d99a75b5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5c417156a07fd43eda7efcc60831a187, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1075,6 +1074,7 @@ MonoBehaviour:
   enableHoverSound: 1
   enableClickSound: 1
   isNotification: 0
+  ignoreListenerPause: 0
 --- !u!1 &6209558436871878850
 GameObject:
   m_ObjectHideFlags: 0

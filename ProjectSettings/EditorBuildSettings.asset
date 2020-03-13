@@ -15,9 +15,9 @@ EditorBuildSettings:
     path: Assets/_Scenes/LevelAR.unity
     guid: 7346b13f913b34827a6074e7449537e2
   - enabled: 0
-    path: Assets/Scenes/TestAR.unity
-    guid: e79b76b3261094e2cbe300e49dc5b3ef
+    path: 
+    guid: 00000000000000000000000000000000
   - enabled: 0
-    path: Assets/_Scenes/MainMenu 1.unity
-    guid: 439e1f154b0604e14b78eac7b06b451b
+    path: 
+    guid: 00000000000000000000000000000000
   m_configObjects: {}

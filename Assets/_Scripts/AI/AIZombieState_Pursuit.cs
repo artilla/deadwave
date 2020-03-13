@@ -179,6 +179,8 @@ namespace DeadWave
 				else
 				{
 					_zombieStateMachine.navAgent.ResetPath();
+					_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
+					_zombieStateMachine.navAgent.isStopped = false;
 				}
 			}
 

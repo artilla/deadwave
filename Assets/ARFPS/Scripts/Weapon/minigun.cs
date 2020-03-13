@@ -111,6 +111,11 @@ namespace ARFPS
    
         void Update()
         {
+            if (Time.timeScale == 0)
+            {
+                return;
+            }
+
             //Debug.Log("playercontrol.running: " + playercontrol.running);
             if (Input.GetButton("Reload"))
             {

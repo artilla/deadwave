@@ -249,38 +249,69 @@ namespace ARFPS
         public void OnLevelStateChanged(LevelMessage message)
         {
             Debug.Log("[level] message: " + message);
-            if (message == LevelMessage.Start )
+            switch(message)
             {
-                StartSpawn();
-            } else if(message == LevelMessage.Pause )
-            {
-                for (int i = 0; i < spawners.Count; i++)
-                {
-                    spawners[i].SetPaused(true);
-                }
-            } else if (message == LevelMessage.Continue)
-            {
-                for (int i = 0; i < spawners.Count; i++)
-                {
-                    spawners[i].SetPaused(false);
-                }
+                case LevelMessage.Start:
+                    StartSpawn();
+                    break;
+                case LevelMessage.Pause:
+                    for (int i = 0; i < spawners.Count; i++)
+                    {
+                        spawners[i].SetPaused(true);
+                    }
+                    break;
+                case LevelMessage.Continue:
+                    for (int i = 0; i < spawners.Count; i++)
+                    {
+                        spawners[i].SetPaused(false);
+                    }
+                    break;
+                case LevelMessage.StopSpawn:
+                    for (int i = 0; i < spawners.Count; i++)
+                    {
+                        spawners[i].StopSpawn();
+                    }
+                    break;
+                case LevelMessage.End:
+                    for (int i = 0; i < spawners.Count; i++)
+                    {
+                        spawners[i].StopSpawn();
+                        spawners[i].EndSpawn();
+                    }
+                    break;
             }
-            else if (message == LevelMessage.StopSpawn)
-            {
-                for (int i = 0; i < spawners.Count; i++)
-                {
-                    spawners[i].StopSpawn();
-                }
-            }
-            else if (message == LevelMessage.End)
-            {
-                Debug.Log("[SpawnManager/StopSpawn]");
-                for (int i = 0; i < spawners.Count; i++)
-                {
-                    spawners[i].StopSpawn();
-                    spawners[i].EndSpawn();
-                }
-            }
+            //if (message == LevelMessage.Start )
+            //{
+            //    StartSpawn();
+            //} else if(message == LevelMessage.Pause )
+            //{
+            //    for (int i = 0; i < spawners.Count; i++)
+            //    {
+            //        spawners[i].SetPaused(true);
+            //    }
+            //} else if (message == LevelMessage.Continue)
+            //{
+            //    for (int i = 0; i < spawners.Count; i++)
+            //    {
+            //        spawners[i].SetPaused(false);
+            //    }
+            //}
+            //else if (message == LevelMessage.StopSpawn)
+            //{
+            //    for (int i = 0; i < spawners.Count; i++)
+            //    {
+            //        spawners[i].StopSpawn();
+            //    }
+            //}
+            //else if (message == LevelMessage.End)
+            //{
+            //    Debug.Log("[SpawnManager/StopSpawn]");
+            //    for (int i = 0; i < spawners.Count; i++)
+            //    {
+            //        spawners[i].StopSpawn();
+            //        spawners[i].EndSpawn();
+            //    }
+            //}
         }
 
         public void SetSpawnCount(int count)

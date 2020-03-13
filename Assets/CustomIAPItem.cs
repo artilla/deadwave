@@ -4,17 +4,17 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using SIS;
+using TMPro;
 
 public class CustomIAPItem : MonoBehaviour
 {
-    public Text         title;
-    public Image        icon;
-    public Text         desc;
-    public Text         usage;
-    public Text         locText;
-    public Text         price;
-    public GameObject   sold;
-    public GameObject   model;
+    public TextMeshProUGUI  title;
+    public Image            icon;
+    public Text             desc;
+    public Text             usage;
+    public Text             locText;
+    public Text             price;
+    public GameObject       model;
 
     public bool uppercase = false;
 
@@ -156,7 +156,7 @@ public class CustomIAPItem : MonoBehaviour
             state = !hasUpgrade;
 
         //activate the sold gameobject
-        if (sold) sold.SetActive(state);
+        //if (sold) sold.SetActive(state);
 
         //hide both buy trigger and buy button, for ignoring further purchase clicks.
         //but don't do that for subscriptions, so that the user could easily renew it

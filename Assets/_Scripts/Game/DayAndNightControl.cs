@@ -52,7 +52,12 @@ public class DayAndNightControl : MonoBehaviour {
 		_start = true;
 	}
 
-    public override string ToString()
+	public void StopDay()
+	{
+		_start = false;
+	}
+
+	public override string ToString()
     {
 		int scaledTime = (int)(1440.0f * currentTime);
 		int hours = scaledTime / 60;

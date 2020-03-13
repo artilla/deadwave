@@ -94,8 +94,7 @@ namespace ARFPS
 
         void Update()
         {
-            if ((int)Time.timeScale == 0)
-            {
+            if (Time.timeScale == 0) {
                 return;
             }
 

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6174407367614120149}
   - component: {fileID: 7753902723086734682}
   - component: {fileID: 8230320819622623446}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: Mouth Trigger (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63,19 +63,6 @@ CapsuleCollider:
   m_Height: 0.4
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0.3}
---- !u!114 &2356399041831871365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4585686027305398364}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  poolItemName: Warzombie_F_Pedroso_AI
 --- !u!1 &4413081017726465024
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,7 +740,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4585686027305401074}
+  m_Father: {fileID: 168505053429993428}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &4413081017721190566
@@ -1123,7 +1110,7 @@ Transform:
   - {fileID: 4413081017726626232}
   - {fileID: 4413081017726626300}
   - {fileID: 4413081017726626298}
-  m_Father: {fileID: 4585686027305401074}
+  m_Father: {fileID: 168505053429993428}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &9035835387249134434
@@ -1335,7 +1322,7 @@ GameObject:
   - component: {fileID: 4413081017726626186}
   - component: {fileID: 905693203623727647}
   - component: {fileID: 4010563420113382107}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2965,7 +2952,7 @@ GameObject:
   - component: {fileID: 4413081017726626254}
   - component: {fileID: 3718349570354924520}
   - component: {fileID: 6457027621280270341}
-  m_Layer: 10
+  m_Layer: 13
   m_Name: RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3267,6 +3254,19 @@ Transform:
   m_Father: {fileID: 4413081017726626256}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2356399041831871365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944339950178727405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Warzombie_F_Pedroso_AI
 --- !u!1001 &4585686027305400237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3361,13 +3361,13 @@ PrefabInstance:
       objectReference: {fileID: 9035835387249134434}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6a1d674a2f49c4443a8a89804767a024, type: 3}
---- !u!4 &4585686027305401074 stripped
+--- !u!4 &168505053429993428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}
   m_PrefabInstance: {fileID: 4585686027305400237}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4585686027305398364 stripped
+--- !u!1 &1944339950178727405 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2690918125800669760, guid: 6a1d674a2f49c4443a8a89804767a024,
     type: 3}

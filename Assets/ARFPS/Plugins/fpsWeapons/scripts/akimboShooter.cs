@@ -102,7 +102,12 @@ namespace ARFPS
 
 		void Update()
 		{
-            if( deactivating )
+			if (Time.timeScale == 0)
+			{
+				return;
+			}
+
+			if ( deactivating )
             {
 				return;
             }

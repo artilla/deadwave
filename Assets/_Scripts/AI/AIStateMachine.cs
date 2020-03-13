@@ -232,12 +232,12 @@ namespace DeadWave
 			_aiBodyPartLayer = LayerMask.NameToLayer("Enemy");
 
 			// Do we have a valid Game Scene Manager
-			if (GameSceneManager.instance != null)
-			{
-				// Register State Machines with Scene Database
-				//if (_collider) GameSceneManager.instance.RegisterAIStateMachine(_collider.GetInstanceID(), this);
-				//if (_sensorTrigger) GameSceneManager.instance.RegisterAIStateMachine(_sensorTrigger.GetInstanceID(), this);
-			}
+			//if (GameSceneManager.instance != null)
+			//{
+			//	// Register State Machines with Scene Database
+			//	//if (_collider) GameSceneManager.instance.RegisterAIStateMachine(_collider.GetInstanceID(), this);
+			//	//if (_sensorTrigger) GameSceneManager.instance.RegisterAIStateMachine(_sensorTrigger.GetInstanceID(), this);
+			//}
 
 			if (_rootBone != null)
 			{

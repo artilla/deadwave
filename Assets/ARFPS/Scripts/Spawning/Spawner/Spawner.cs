@@ -16,6 +16,7 @@ public abstract class Spawner : MonoBehaviour
     public bool             startSpawnOnStart;
     public bool             isPaused = false;
     private GameManager     _gameManager;
+    private int             _lastIndex = -1;
 
     public abstract void StopSpawn();
 
@@ -63,7 +64,13 @@ public abstract class Spawner : MonoBehaviour
 
     protected Vector3 GetRandomPoint()
     {
-        return spawnFields[Random.Range(0, spawnFields.Count)].GetPosition();
+        int index;
+        do
+        {
+            index = Random.Range(0, spawnFields.Count);
+        } while (index == _lastIndex);
+        _lastIndex = index;
+        return spawnFields[_lastIndex].GetPosition();
     }
 
     protected Quaternion GetRandomRotation(Vector3 position)

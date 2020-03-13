@@ -49,8 +49,7 @@ namespace ARFPS {
                                 Quaternion rot, Vector3 direction, Rigidbody rigidbody)
         {
             //Debug.Log("[hit] [OnHit] damage: " + damage + ", health: " + _health.Value + ", dispatcher: " + dispatcher);
-            if (!_health.IsAlive && _deathHandled )
-            {
+            if (!_health.IsAlive && _deathHandled ) {
                 return;
             }
 
