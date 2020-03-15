@@ -81,19 +81,24 @@ namespace SIS
         //starts a coroutine with the desired target value
         void UpdateValue(string s)
         {
-            if (audioClip && audioSource) {
-                audioSource.Stop();
-            }
-            //stop existing text animation routines,
-            //we don't want to have two running at the same time
-            StopCoroutine("CountTo");
-    
-    	    //if this gameobject is active and visible in our GUI,
-    	    //start text animation to the current currency value
-    	    //(if it isn't active, the value will be updated in OnEnable())
-            if(gameObject.activeInHierarchy)
+            int target = DBManager.GetFunds(currency);
+            if( curValue != target )
             {
-                StartCoroutine("CountTo", DBManager.GetFunds(currency));
+                if (audioClip && audioSource)
+                {
+                    audioSource.Stop();
+                }
+                //stop existing text animation routines,
+                //we don't want to have two running at the same time
+                StopCoroutine("CountTo");
+
+                //if this gameobject is active and visible in our GUI,
+                //start text animation to the current currency value
+                //(if it isn't active, the value will be updated in OnEnable())
+                if (gameObject.activeInHierarchy)
+                {
+                    StartCoroutine("CountTo", target);
+                }
             }
         }
     

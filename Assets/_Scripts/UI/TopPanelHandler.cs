@@ -27,7 +27,6 @@ namespace DeadWave
 
         void Start()
         {
-            Debug.Log("[Start]" + this.gameObject.name);
             if(_initOnStart) {
                 Init();
             }
@@ -35,8 +34,6 @@ namespace DeadWave
 
         public void Init()
         {
-            Debug.Log("[Init]" + this.gameObject.name);
-
             foreach(var panel in panels)
             {
                 Animator animator = panel.GetComponent<Animator>();
@@ -58,8 +55,8 @@ namespace DeadWave
 
         public void PanelAnim(int newPanel)
         {
-            Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);
-            Debug.Log("[PanelAnim] newPanel:" + newPanel + ", currentPanelIndex: " + currentPanelIndex);
+            //Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);
+            //Debug.Log("[PanelAnim] newPanel:" + newPanel + ", currentPanelIndex: " + currentPanelIndex);
             if (newPanel != currentPanelIndex)
             {
                 currentPanel = panels[currentPanelIndex];
@@ -70,11 +67,11 @@ namespace DeadWave
                 nextPanel = panels[currentPanelIndex];
                 SetCurrentPanel(nextPanel);
                 
-                if (IsInWeapons(currentPanel))
+                if (IsInTargetShop(currentPanel, "Weapons", 0))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
                     MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", false, 0f);
-                } else if(IsInWeapons(nextPanel))
+                } else if(IsInTargetShop(nextPanel, "Weapons", 0))
                 {
                     MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
                     MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", true, 0.5f);
@@ -95,7 +92,7 @@ namespace DeadWave
 
         private void SetCurrentPanel(GameObject panel)
         {
-            Debug.Log("[TopPanelManager] panel.name: " + panel.name + ", " + panelFadeIn);
+            //Debug.Log("[TopPanelManager] panel.name: " + panel.name + ", " + panelFadeIn);
             currentPanelAnimator = panel.GetComponent<Animator>();
             currentPanelAnimator.Play(panelFadeIn);
             TopPanelManager _topPanelManager = panel.GetComponent<TopPanelManager>();
@@ -109,22 +106,22 @@ namespace DeadWave
             }
         }
 
-        private bool IsInWeapons(GameObject panel)
-        {
-            if (panel.name.Equals("Shop"))
-            {
-                TopPanelManager manager = panel.GetComponent<TopPanelManager>();
-                if (manager && manager.currentPanelIndex == 0)
-                {
-                    return true;
-                }
-            }
-            else if (panel.name.Equals("Weapons"))
-            {
-                return true;
-            }
-            return false;
-        }
+        //private bool IsInWeapons(GameObject panel)
+        //{
+        //    if (panel.name.Equals("Shop"))
+        //    {
+        //        TopPanelManager manager = panel.GetComponent<TopPanelManager>();
+        //        if (manager && manager.currentPanelIndex == 0)
+        //        {
+        //            return true;
+        //        }
+        //    }
+        //    else if (panel.name.Equals("Weapons"))
+        //    {
+        //        return true;
+        //    }
+        //    return false;
+        //}
 
         private bool IsInTargetShop(GameObject panel, string target, int index)
         {

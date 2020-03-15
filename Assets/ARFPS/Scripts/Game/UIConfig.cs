@@ -36,7 +36,6 @@ public class UIConfig : ScriptableObject {
 
     public Sprite Get(string name)
     {
-        Debug.Log("[UIConfig] [Get]" + name); 
         return items[name].sprite;
     }
 }

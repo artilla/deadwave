@@ -200,7 +200,7 @@ MonoBehaviour:
       type: 1
       refId: ammo_shutgun
       title: Shotgun
-      description: robust, gas- operated rifle.
+      description: pump-activity shotgun
       realPrice: 
       fetch: 0
       icon: {fileID: 21300000, guid: ece4838c4ce7d49b69a1d768f51e5b35, type: 3}

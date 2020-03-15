@@ -425,11 +425,6 @@ namespace DeadWave
 					_health.Value = 0;
 					shouldRagdoll = true;
 				}
-
-				//if ((_upperBodyDamage + _lowerBodyDamage) > 50)
-				//{
-				//	shouldRagdoll = true;
-				//}
 			}
 
 			if (_boneControlType != AIBoneControlType.Animated || isCrawling || IsLayerActive("Cinematic") || attackerLocPos.z < 0) shouldRagdoll = true;
@@ -703,7 +698,7 @@ namespace DeadWave
 
 
 				// Conditional to exit reanimation mode
-				if (blendAmount == 1.0f)
+				if (blendAmount >= 1.0f)
 				{
 					_boneControlType = AIBoneControlType.Animated;
 					if (_navAgent) _navAgent.enabled = true;

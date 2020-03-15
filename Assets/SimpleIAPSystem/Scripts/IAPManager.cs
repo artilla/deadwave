@@ -98,7 +98,6 @@ namespace SIS
         //as well as shop components in this order
         void Awake()
         {
-            Debug.Log("gameData: Awake");
             //make sure we keep one instance of this script in the game
             if (instance)
             {
@@ -156,7 +155,6 @@ namespace SIS
         /// </summary>
         public void Initialize()
         {
-            Debug.Log("gameData: Initialize");
 #if UNITY_PURCHASING
             //initialized already
             if(controller != null)
@@ -232,7 +230,6 @@ namespace SIS
         //populate IAP dictionary and arrays with product ids
         private void InitIds()
         {
-            Debug.Log("gameData: InitIds");
             //create a list only for real money purchases
             List<string> ids = new List<string>();
 
@@ -307,7 +304,6 @@ namespace SIS
         /// </summary>
         public void OnInitialized(IStoreController ctrl, IExtensionProvider ext)
         {
-            Debug.Log("[iap] OnInitialized");
             initializeTime = Time.unscaledTime;
             controller = ctrl;
             extensions = ext;

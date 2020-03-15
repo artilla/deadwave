@@ -29,7 +29,7 @@ public class SettingAudioManager : MonoBehaviour
     {
         float master, sfx, music;
         gameManager.GetVolumes(out master, out sfx, out music);
-        Debug.Log("masterVolume: " + master + ", sfxVolume: " + sfx + ", musicVolume: " + music);
+        //Debug.Log("masterVolume: " + master + ", sfxVolume: " + sfx + ", musicVolume: " + music);
         if (masterSlider != null)
         {
             masterSlider.value = master;
@@ -52,7 +52,7 @@ public class SettingAudioManager : MonoBehaviour
 		float masterVolume, sfxVolume, musicVolume;
 		GetSliderVolumes(out masterVolume, out sfxVolume, out musicVolume);
 
-		Debug.Log("masterVolume: " + masterVolume + ", sfxVolume: " + sfxVolume + ", musicVolume: " + musicVolume);
+		//Debug.Log("masterVolume: " + masterVolume + ", sfxVolume: " + sfxVolume + ", musicVolume: " + musicVolume);
         gameManager.SetVolumes(masterVolume, sfxVolume, musicVolume, save);
     }
 

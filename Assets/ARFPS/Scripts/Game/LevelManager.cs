@@ -139,13 +139,14 @@ namespace ARFPS
 
         void Start()
         {
-            Debug.Log("[Level] [GameManger]Start PlayMode: " + GameManager.PlayMode);
+            Debug.Log("[Level] [GameManger]Start PlayMode: " + GameManager.PlayMode + ",  ID: " + GameManager.instance.GetInstanceID());
             // consumer
             _gameManager = Store.Get<GameManager>(Store.GameManager);
             _playerHandler = _gameManager.player?.GetComponent<PlayerHandler>();
             _anchorManager = _gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
             _isAR = GameManager.IsAR;
-            //Debug.Log("m_AgentManager Bind:" + agentManager);
+           
+            Debug.Log("[Level] [GameManger] Start _gameManager ID: " + _gameManager.GetInstanceID());
 
             agentManager.OnCreated += IncrementNumberOfEnemies;
             agentManager.OnDestroyed += DecrementNumberOfEnemies;
@@ -214,6 +215,9 @@ namespace ARFPS
             _levelCoins = 10 + (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
             _levelKilled = 0;
             _levelTime = 0;
+
+            Debug.Log("[Level] [StartLevel] _currentLevel: " + _currentLevel + ", PlayMode: " + GameManager.PlayMode);
+
             if (_timeController)
             {
                 if(GameManager.PlayMode == GamePlayMode.Story ) {
@@ -403,7 +407,7 @@ namespace ARFPS
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
-            agent.Set(_currentLevel);
+            agent.SetDataByLevel(_currentLevel);
             _agents.Add(agent);
             //Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
         }
@@ -426,14 +430,14 @@ namespace ARFPS
                 NumberOfEnemies = 0;
             }
             //Debug.Log("DecrementNumberOfEnemies: " + NumberOfEnemies);
-            if (_levelState == LevelState.AllEnemiesSpawned && NumberOfEnemies == 0)
-            {
+            if (_levelState == LevelState.AllEnemiesSpawned && NumberOfEnemies == 0) {
                 StartCoroutine(WaitForWrapUp());
             }
         }
 
         IEnumerator WaitForWrapUp()
         {
+            // 죽은 좀비들 에니메이션 등....
             yield return new WaitForSeconds(1.5f);
             ChangeLevelState(LevelState.Win);
         }
@@ -441,8 +445,7 @@ namespace ARFPS
         protected virtual void ChangeLevelState(LevelState newState)
         {
             // If the state hasn't changed then return
-            if (_levelState == newState)
-            {
+            if (_levelState == newState) {
                 return;
             }
 
@@ -474,5 +477,12 @@ namespace ARFPS
             }
             //Debug.Log("levelState: " + LevelState);
         }
+
+#if UNITY_EDITOR
+        public void Test()
+        {
+            ChangeLevelState(LevelState.Win);
+        }
+#endif
     }
 }

@@ -65,13 +65,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede3b80dfa7ef4d23927b0559ec46c86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: {fileID: 2489892956951496069}
+  title: {fileID: 0}
   icon: {fileID: 0}
   desc: {fileID: 4997298935704155925}
   usage: {fileID: 0}
   locText: {fileID: 5141906335318763}
   price: {fileID: 4811939757758132263}
-  sold: {fileID: 0}
   model: {fileID: 0}
   uppercase: 0
   hideOnUnlock: []
@@ -456,7 +455,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 8047456017588045700}
+  - {fileID: 8047456017588051150}
   m_Father: {fileID: 246072241541928611}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -704,7 +703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2d7fa478de42149ca80dea5a5eafad4f, type: 3}
---- !u!224 &8047456017588045700 stripped
+--- !u!224 &8047456017588051150 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3547085267432811784, guid: 2d7fa478de42149ca80dea5a5eafad4f,
     type: 3}

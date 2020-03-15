@@ -104,7 +104,7 @@ namespace ARFPS
         {
             LevelManager.EventLevelStateChanged += OnLevelStateChanged;
             ARSession.stateChanged += OnARSessionStateChanged;
-            Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
+            //Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
             MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
             MessageDispatcher.AddListener("GameState", OnGameStateChanged, true);
         }
@@ -113,7 +113,7 @@ namespace ARFPS
         {
             LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
             ARSession.stateChanged -= OnARSessionStateChanged;
-            Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
+            //Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
             MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
             MessageDispatcher.RemoveListener("GameState", OnGameStateChanged, true);
         }
@@ -164,7 +164,7 @@ namespace ARFPS
 
         void OnLevelStateChanged(LevelMessage message)
         {
-            Debug.Log("[OnLevelStateChanged] " + message);
+            //Debug.Log("[OnLevelStateChanged] " + message);
             if( message == LevelMessage.Start )
             {
                 // 맨처음 시작할 때만 선택해 준다 
@@ -181,7 +181,7 @@ namespace ARFPS
         // UI ScrollSnap.OnWeaponPageChanged calls it
         void OnSelectWeapon(IMessage rMessage)
         {
-            Debug.Log("[OnSelectWeapon] " + rMessage);
+            //Debug.Log("[OnSelectWeapon] " + rMessage);
             if(!isDead) { // WaitForKilCam 동안 change 버튼 click할 경우 버그 발생
                 m_WeaponManager.SelectWeapon((int)rMessage.Data);
             }
@@ -190,7 +190,7 @@ namespace ARFPS
         protected void OnGameStateChanged(IMessage rMessage)
         {
             GameState state = (GameState)rMessage.Data;
-            Debug.Log("OnGameStateChanged: " + state.Current);
+            //Debug.Log("OnGameStateChanged: " + state.Current);
             switch (state.Current)
             {
                 case GameState.State.Paused:

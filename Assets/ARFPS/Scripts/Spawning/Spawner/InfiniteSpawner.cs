@@ -52,6 +52,10 @@ namespace ARFPS
                             var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                             agent.Initialize();
                         }
+                        if(LevelManager.instance.NumberOfEnemies > (maxSpawn / 2))
+                        {
+                            break;
+                        }
                     }
 
                     if (day < 10)

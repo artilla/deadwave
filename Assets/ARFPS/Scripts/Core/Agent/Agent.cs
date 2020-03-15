@@ -64,7 +64,7 @@ namespace ARFPS {
             m_Manager?.OnDestroyed?.Invoke(this);
         }
 
-        public virtual void Set(int level)
+        public virtual void SetDataByLevel(int level)
         {
             this.score = (int)(Math.Floor(Math.Log10(level) + 1) * 10);
             this.damage = 10 + (int)(Math.Floor(Math.Log10(level) + 1) * 10);

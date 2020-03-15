@@ -14,7 +14,6 @@ public class WeaponShopManager : MonoBehaviour
     
     private void OnEnable()
     {
-        Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
         MessageDispatcher.AddListener("WeaponShop", "OnShow",  OnShow, true);
     }
 

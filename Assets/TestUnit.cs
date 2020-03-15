@@ -68,8 +68,15 @@ public class TestUnit : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.C))
         {
-            Store.Get<GameUIManager>(Store.GameUIManager).OnLevelStateChanged(LevelMessage.Complete);
+#if UNITY_EDITOR
+            LevelManager.instance.Test();
+#endif
         }
 
+    }
+
+    public void OnClick(int index)
+    {
+        Debug.Log("OnClick index: " + index);
     }
 }

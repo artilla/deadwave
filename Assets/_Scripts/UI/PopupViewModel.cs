@@ -56,7 +56,7 @@ public class PopupViewModel : ViewModel
 
     public void ShowDialog(string title, string desc, UnityAction action, float showTime)
     {
-        Debug.Log("[popup] PopupViewModel [ShowDialog]");
+        //Debug.Log("[popup] PopupViewModel [ShowDialog]");
         if (_popup)
         {
             _popup.SetActive(false);
@@ -77,7 +77,7 @@ public class PopupViewModel : ViewModel
 
     IEnumerator _RoutineClose(UnityAction action, float showTime)
     {
-        Debug.Log("[popup] _RoutineClose showTime: " + showTime);
+        //Debug.Log("[popup] _RoutineClose showTime: " + showTime);
         yield return new WaitForSeconds(showTime);
         action?.Invoke();
         FadeOut();
