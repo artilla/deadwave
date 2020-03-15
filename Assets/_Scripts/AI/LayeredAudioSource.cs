@@ -227,7 +227,10 @@ namespace DeadWave
 					if (AudioManager.instance)
 						_audioSource.outputAudioMixerGroup =
 							AudioManager.instance.GetAudioGroupFromTrackName(layer.Collection.audioGroup);
-					_audioSource.Play();
+                    if(_audioSource.isActiveAndEnabled )
+                    {
+						_audioSource.Play();
+					}
 				}
 			}
 
