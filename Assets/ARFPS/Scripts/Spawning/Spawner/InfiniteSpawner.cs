@@ -16,7 +16,7 @@ namespace ARFPS
         
         public override void StartSpawn()
         {
-            Debug.Log("[SpawnManager/StartSpawn]");
+            Debug.Log("[InfiniteSpawner/StartSpawn]");
             _stopSpawn  = false;
             isPaused    = false;
             StartCoroutine(StartSwarm());
