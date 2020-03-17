@@ -24,7 +24,7 @@ namespace ARFPS
         private int                         selWeaponIndex = -1;
 
         private WeaponManager               _weaponManager;
-        public  EventValue                  _grenade = new EventValue("Grenade", 10);
+        public  EventValue                  _grenade = new EventValue("Grenade", 0);
         public float                        lastGrenade;
 
         public bool             IsSelect { get; internal set; }
@@ -64,7 +64,7 @@ namespace ARFPS
                 if (item != null)
                 {
                     item.Usage += (int)weapon.m_CurrentAmmo.m_Value;
-                    Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage + ", weapon.m_CurrentAmmo.m_Value: " + weapon.m_CurrentAmmo.m_Value);
+                    //Debug.Log("[Inventory] item: " + item.Id + ", " + item.Usage + ", weapon.m_CurrentAmmo.m_Value: " + weapon.m_CurrentAmmo.m_Value);
                 }
             }
             SaveInventory();
@@ -73,7 +73,7 @@ namespace ARFPS
 
         private void OnUpdateInventory(IMessage rMessage)
         {
-            Debug.Log("[IAP] [OnUpdateInventory]");
+            //Debug.Log("[IAP] [OnUpdateInventory]");
             UpdateInventory(true);
             SaveInventory();
             Funds.Update();
@@ -83,11 +83,11 @@ namespace ARFPS
         {
             // GetAllPurchased() : purchased 또는 free
             List<string> allPurchased = DBManager.GetAllPurchased(true);
-            Debug.Log("[IAP][Awake] allPurchased: " + allPurchased.Count);
-            foreach (string item in allPurchased)
-            {
-                Debug.Log("[IAP] item: " + item);
-            }
+            //Debug.Log("[IAP][Awake] allPurchased: " + allPurchased.Count);
+            //foreach (string item in allPurchased)
+            //{
+            //    Debug.Log("[IAP] item: " + item);
+            //}
 
             // bullet은 이것으로 얻어 올 수 없기 때문에 save를 따로 구현 해야한다.
             List<string> selected = DBManager.GetSelectedGroup("Armory");
@@ -97,9 +97,9 @@ namespace ARFPS
             bool added = false;
             foreach (IAPObject item in armoryInShop)
             {
-                Debug.Log("[IAP] item: " + item);
+                //Debug.Log("[IAP] item: " + item);
                 ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.id));
-                Debug.Log("[IAP] item weaponID: " + weaponID);
+                //Debug.Log("[IAP] item weaponID: " + weaponID);
                 if (weaponID)
                 {
                     var temp = compartments.Find(t => t.Id == item.id);
@@ -124,15 +124,15 @@ namespace ARFPS
             List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
             foreach (var item in list)
             {
-                Debug.Log("[IAP] item: " + item);
+                //Debug.Log("[IAP] item: " + item);
                 ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Item1));
-                Debug.Log("[IAP] item ammoID: " + ammoID);
+                //Debug.Log("[IAP] item ammoID: " + ammoID);
                 // 구매한 ammo가 db에 존재하는 item일 경우
                 if (ammoID)
                 {
                     // 기존 inventory에 있는지 체크
                     var temp = compartments.Find(t => t.Id == item.Item1);
-                    Debug.Log("[IAP] ready in compartments : " + temp);
+                    //Debug.Log("[IAP] ready in compartments : " + temp);
                     if (temp == null)
                     {
                         // 기존 inventory에 없을 경우 새로 추가
@@ -143,7 +143,11 @@ namespace ARFPS
                     } else {
                         temp.Usage += item.Item2;
                     }
+                    if (temp.Id == GameManager.GameConfig.grenadeAmmoId) {
+                        _grenade.m_Value = temp.Usage;
+                    }
                     if (OnUpdate) {
+                        _grenade.Update();
                         _weaponManager.UpdateWeaponAmmon(temp);
                     }
                     DBManager.RemovePlayerData(item.Item1);
@@ -173,10 +177,10 @@ namespace ARFPS
                 }
                 Weapons[j + 1] = item1;
             }
-            Debug.Log("[Inventory] sort : " + Weapons);
-            foreach (var item in Weapons) {
-                Debug.Log("[Inventory] item : " + item);
-            }
+            //Debug.Log("[Inventory] sort : " + Weapons);
+            //foreach (var item in Weapons) {
+            //    Debug.Log("[Inventory] item : " + item);
+            //}
         }
 
         public void SetDefaultWeapon()
@@ -191,6 +195,14 @@ namespace ARFPS
                 }
             }
 
+            var ammo = compartments.Find(t => t.Id.Equals(GameManager.GameConfig.grenadeAmmoId));
+            if (ammo == null)
+            {
+                if (GameManager.instance.CurrentLevel == 1) {
+                    ammo = SetAmmo(GameManager.GameConfig.grenadeAmmoId, GameManager.GameConfig.grenadeAmmoUsage, true);
+                }
+            }
+            _grenade.m_Value = ammo.Usage;
         }
 
         public ItemID SelectWeapon(int index = 0)
@@ -210,7 +222,7 @@ namespace ARFPS
             {
                 index = 0;
             }
-            Debug.Log("[Inventory] GetNextWeaponIndex: selWeaponIndex: " + selWeaponIndex + ", index: " + index);
+            //Debug.Log("[Inventory] GetNextWeaponIndex: selWeaponIndex: " + selWeaponIndex + ", index: " + index);
             return index;
         }
 
@@ -223,14 +235,14 @@ namespace ARFPS
         {
             int index = -1;
             int primaryIndex = -1;
-            Debug.Log("[Inventory] Player.primaryWeapon: " + GameManager.PlayerData.primaryWeapon);
+            //Debug.Log("[Inventory] Player.primaryWeapon: " + GameManager.PlayerData.primaryWeapon);
             int maxAmmoCount = 0;
             for (int i = 0; i < Weapons.Count; i++)
             {
                 ItemID weapon = Weapons[i];
                 bool isPrimary = (weapon.Id == GameManager.PlayerData.primaryWeapon) ? true : false;
                 WeaponHandler handler = weaponHandlers.Find(t => t.m_WeaponID.Id == weapon.Id);
-                Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
+                //Debug.Log("[Inventory] Id: " + weapon.Id + ", isPrimary: " + isPrimary + ", CA: " + handler.m_CurrentAmmo);
                 int ammoCount = GetWeaponAmmo(weapon.RefId);
                 if( isPrimary )
                 {
@@ -244,11 +256,12 @@ namespace ARFPS
                     maxAmmoCount = ammoCount;
                 }
             }
-            Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
+            //Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
             if( maxAmmoCount == 0 ) {
                 SetAmmo(GameManager.GameConfig.defaultAmmoId, GameManager.GameConfig.defaultAmmoUsage, true);
             }
-            if( primaryIndex != -1 ) {
+
+            if ( primaryIndex != -1 ) {
                 return primaryIndex;
             }
             return index;
@@ -291,7 +304,7 @@ namespace ARFPS
         // ammo id : ammo_xxx
         public ItemInfo SetAmmo(string productId, float value, bool add = false)
         {
-            Debug.Log("[Inventory] [SetAmmo]: " + productId);
+            //Debug.Log("[Inventory] [SetAmmo]: " + productId);
             ItemInfo item = compartments.Find(t => t.Id.Equals(productId));
             if(item != null)
             {
@@ -304,7 +317,7 @@ namespace ARFPS
             {
                 List<ItemID> ammos = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
                 ItemID ammo = ammos.Find(t => t.Id.Equals(productId));
-                Debug.Log("[Inventory] item ammo: " + ammo);
+                //Debug.Log("[Inventory] item ammo: " + ammo);
                 if (ammo)
                 {
                     item = new ItemInfo(ammo);
@@ -321,7 +334,7 @@ namespace ARFPS
 
         public void UpdateAmmo(string productId, float value)
         {
-            Debug.Log("[Inventory] [UpdateAmmo]: " + productId);
+            //Debug.Log("[Inventory] [UpdateAmmo]: " + productId);
             ItemInfo item = SetAmmo(productId, value, true);
 
             // Notify WeaponManager to Update
@@ -337,6 +350,7 @@ namespace ARFPS
         public void ModifyGrenade(int count)
         {
             _grenade += count;
+            SetAmmo(GameManager.GameConfig.grenadeAmmoId, _grenade.m_Value, false);
         }
 
         internal void AddFunds(float value)
@@ -354,7 +368,36 @@ namespace ARFPS
         #region Private 
         private void LoadInventory()
         {
-            Debug.Log("[Inventory] Load");
+            void setConfig()
+            {
+                List<ItemID> weaponsInDB = GameManager.GameConfig.GetItemsByType(ItemType.Weapon);
+                List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+                foreach (var item in compartments)
+                {
+                    //Debug.Log("[Inventory] item: " + item);
+                    // if inventory item is weapon, put weapon list
+                    // else ammo, put ammo list for quick search
+                    ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.Id));
+                    if (weaponID)
+                    {
+                        Weapons.Add(weaponID);
+                    }
+                    else
+                    {
+                        ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Id));
+                        if (ammoID)
+                        {
+                            Ammos.Add(ammoID);
+                            if (ammoID.Id == GameManager.GameConfig.grenadeAmmoId)
+                            {
+                                _grenade.m_Value = item.Usage;
+                            }
+                        }
+                    }
+                }
+            };
+
+            //Debug.Log("[Inventory] Load");
             try
             {
                 compartments = ES3.Load<List<ItemInfo>>("PlayerInventory");
@@ -370,40 +413,16 @@ namespace ARFPS
 
             SetDefaultWeapon();
 
-            void setConfig()
-            {
-                List<ItemID> weaponsInDB = GameManager.GameConfig.GetItemsByType(ItemType.Weapon);
-                List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
-                foreach (var item in compartments)
-                {
-                    Debug.Log("[Inventory] item: " + item);
-                    // if inventory item is weapon, put weapon list
-                    // else ammo, put ammo list for quick search
-                    ItemID weaponID = weaponsInDB.Find(t => t.Id.Equals(item.Id));
-                    if (weaponID)
-                    {
-                        Weapons.Add(weaponID);
-                    }
-                    else
-                    {
-                        ItemID ammoID = ammosInDB.Find(t => t.Id.Equals(item.Id));
-                        if (ammoID)
-                        {
-                            Ammos.Add(ammoID);
-                        }
-                    }
-                }
-            };
-            Debug.Log("[Inventory] compartments: " + compartments.Count + ", Weapons: " + Weapons.Count + ", Ammos: " + Ammos.Count);
+            //Debug.Log("[Inventory] compartments: " + compartments.Count + ", Weapons: " + Weapons.Count + ", Ammos: " + Ammos.Count);
         }
 
         private void SaveInventory()
         {
-            Debug.Log("[Inventory] [Save] compartments: " + compartments.Count);
-            foreach (var item in compartments)
-            {
-                Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
-            }
+            //Debug.Log("[Inventory] [Save] compartments: " + compartments.Count);
+            //foreach (var item in compartments)
+            //{
+            //    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
+            //}
             ES3.Save<List<ItemInfo>>("PlayerInventory", compartments);
         }
         #endregion

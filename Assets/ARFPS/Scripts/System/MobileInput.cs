@@ -11,14 +11,8 @@ namespace ARFPS
 
         public static MobileInputImpl InputImpl = new MobileInputImpl();
 
-        public MobileInput()
-        {
-            Debug.Log("[MobileInput]");
-        }
-        
         private void Awake()
         {
-            Debug.Log("[MobileInput/Awake]");
             InputImpl.UseMobileInput = !GameManager.UseMouseInput;
             InputImpl.SetMobileInput(mobileInputs);
         }

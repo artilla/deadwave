@@ -124,7 +124,6 @@ namespace ARFPS
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
-            Debug.Log("lockCursor:" + lockCursor + ", Cursor.visible:" + Cursor.visible);
         }
 
         public void UpdateCursorLock()

@@ -1,9 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using com.ootii.Messages;
-using System;
 
 namespace ARFPS
 {
@@ -68,7 +65,7 @@ namespace ARFPS
 
         public void GenerateSpawnData(int level, ZombieCollection zombieCollection)
         {
-            Debug.Log("[level] [GenerateSpawnData] level: " + level);
+            //Debug.Log("[level] [GenerateSpawnData] level: " + level);
             //var Dummy = new
             //{
             //    type = 2,
@@ -238,7 +235,7 @@ namespace ARFPS
         // Start is called before the first frame update
         void Start()
         {
-            Debug.Log("[SpawnManager/Start]");
+            //Debug.Log("[SpawnManager/Start]");
             //OnSpawnStart?.Invoke();
             if (startSpawnOnStart)
             {
@@ -248,7 +245,7 @@ namespace ARFPS
 
         public void OnLevelStateChanged(LevelMessage message)
         {
-            Debug.Log("[level] message: " + message);
+            //Debug.Log("[level] message: " + message);
             switch(message)
             {
                 case LevelMessage.Start:
@@ -316,7 +313,7 @@ namespace ARFPS
 
         public void SetSpawnCount(int count)
         {
-            Debug.Log("[SpawnManager/StartSpawn]");
+            //Debug.Log("[SpawnManager/StartSpawn]");
             for (int i = 0; i < spawners.Count; i++) {
                 spawners[i].SetSpawnCount(count);
             }
@@ -324,7 +321,7 @@ namespace ARFPS
 
         public void StartSpawn()
         {
-            Debug.Log("[SpawnManager/StartSpawn]");
+            //Debug.Log("[SpawnManager/StartSpawn]");
 
             if ( seriesType == SeriesType.None )
             {

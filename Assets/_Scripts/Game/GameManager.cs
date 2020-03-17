@@ -27,7 +27,7 @@ namespace ARZombieShooter
         public int      score           = 0;
         public int      storyDay        = 0;
         public int      storyKilled     = 0;
-        public int      survivalDay     = 0; // last day for survival
+        public float    survivalDay     = 0; // last day for survival
         public int      survivalKilled  = 0;
         public string   primaryWeapon   = "";
         public int      runCount        = 0;
@@ -173,6 +173,9 @@ namespace ARZombieShooter
             {
                 Store.Set<GameManager>(Store.GameManager, this);
                 _player = GameObject.FindGameObjectWithTag("Player");
+#if !UNITY_EDITOR
+                m_UseMouseInput = false;
+#endif
             }
             else
             {
@@ -181,7 +184,7 @@ namespace ARZombieShooter
                     instance._player = GameObject.FindGameObjectWithTag("Player");
                 }
 
-                Debug.Log("[ar] instance.ARSession: " + instance.ARSession + ", this: " + this.ARSession);
+                //Debug.Log("[ar] instance.ARSession: " + instance.ARSession + ", this: " + this.ARSession);
                 if (!instance.ARSession && this.ARSession)
                 {
                     instance.ARSession = this.ARSession;
@@ -227,9 +230,9 @@ namespace ARZombieShooter
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-        #endregion
+#endregion
 
-        #region Binder Methods
+#region Binder Methods
 
         public void SetPrimaryWeapon(string id)
         {
@@ -285,15 +288,9 @@ namespace ARZombieShooter
             SaveData();
         }
 
-		#endregion
+#endregion
 
-		#region Public Methods
-
-		public void PlayerControllPause(bool pause)
-        {
-            Debug.Log("PlayerControllPause: " + pause);
-            isPaused = pause;
-        }
+#region Public Methods
 
         public void LoadHome()
         {
@@ -303,13 +300,12 @@ namespace ARZombieShooter
 
         internal void RestartLevel()
         {
-            //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             _levelManager.OnRestartLevel();
         }
 
         internal void ContinueLevel()
         {
-            Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
+            //Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
             _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
             _levelManager.OnContinueLevel();
         }
@@ -317,13 +313,17 @@ namespace ARZombieShooter
         public void NextLevel()
         {
             _currentLevel++;
-            Debug.Log("NextLevel level: " + _currentLevel);
             _levelManager.OnNextLevel();
         }
 
         internal void LoadNextLevel()
         {
             LoadLevel(_currentLevel + 1);
+        }
+
+        internal void PlayerControllPause(bool pause)
+        {
+            isPaused = pause;
         }
 
         public virtual void GetVolumes(out float master, out float sfx, out float music)
@@ -368,10 +368,10 @@ namespace ARZombieShooter
                 SaveData();
             }
         }
-        #endregion
+#endregion
 
 
-        #region Private Methods
+#region Private Methods
 
         //**************************************************
         // called second
@@ -453,10 +453,10 @@ namespace ARZombieShooter
             //Debug.Log("[SetData] _playerData: " + _playerData.storyDay + ", " +_playerData.storyKilled);
             //Debug.Log("[SetData] _playerData: " + _playerData.survivalDay + ", " + _playerData.survivalKilled);
         }
-        #endregion
+#endregion
 
 
-        #region Utilities
+#region Utilities
 
         protected static float LogarithmicDbTransform(float volume)
         {
@@ -464,7 +464,7 @@ namespace ARZombieShooter
             return volume - 80;
         }
 
-        #endregion
+#endregion
 
     }    
 

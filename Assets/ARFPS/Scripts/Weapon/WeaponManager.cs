@@ -33,10 +33,8 @@ public class WeaponManager: MonoBehaviour {
 
     private void Awake()
     {
-        Debug.Log("Awake");
         for (int i = 0; i < Weapons.Count; i++)
         {
-            Debug.Log("m_WeaponHandler: " + Weapons[i].gameObject);
             Weapons[i].gameObject.SetActive(false);
         }
         if (m_PlayerHandler == null) {
@@ -74,38 +72,7 @@ public class WeaponManager: MonoBehaviour {
     {
         if (m_Inventory.GetActiveIndex() != index)
         {
-            ItemID weapon = m_Inventory.SelectWeapon(index);
-            //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
-            WeaponHandler handler = GetWeaponHandler(weapon);
-            Debug.Log("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
-            if (weapon && handler)
-            {
-                if( handler != m_WeaponHandler )
-                {
-                    if (m_WeaponHandler)
-                    {
-                        m_WeaponHandler.Deactivate();
-                        m_WeaponHandler.ReserveClip(m_Inventory);
-                        handler.RestoreClip(m_Inventory);
-                    }
-                    Debug.Log("handler: " + handler.gameObject);
-                    if (handler)
-                    {
-                        m_WeaponHandler = handler;
-                        // set ammo, weapon 각자가 onStart에서
-                        m_WeaponHandler.ActivateTakeOut();
-                        m_WeaponHandler.Owner = m_PlayerHandler;
-                    }
-                }
-                if(refreshWeapons)
-                {
-                    print("[Inventory] SendMessage!!!");
-                    MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, index), 0);
-                } else
-                {
-                    MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(null, index), 0);
-                }
-            }
+            StartCoroutine(ChangeWeapon(index, refreshWeapons));
         }
         else
         {
@@ -113,18 +80,53 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
+    IEnumerator ChangeWeapon(int index, bool refreshWeapons = false)
+    {
+        ItemID weapon = m_Inventory.SelectWeapon(index);
+        //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
+        WeaponHandler handler = GetWeaponHandler(weapon);
+        //Debug.Log("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
+        if (weapon && handler)
+        {
+            if (handler != m_WeaponHandler)
+            {
+                if (m_WeaponHandler)
+                {
+                    yield return m_WeaponHandler.Deactivate();
+                    m_WeaponHandler.ReserveClip(m_Inventory);
+                    handler.RestoreClip(m_Inventory);
+                }
+                //Debug.Log("handler: " + handler.gameObject);
+                if (handler)
+                {
+                    m_WeaponHandler = handler;
+                    // set ammo, weapon 각자가 onStart에서
+                    m_WeaponHandler.ActivateTakeOut();
+                    m_WeaponHandler.Owner = m_PlayerHandler;
+                }
+
+            }
+            if (refreshWeapons)
+            {                
+                MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, index), 0);
+            }
+            else
+            {
+                MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(null, index), 0);
+            }
+        }
+        yield return null;
+    }
+
     private WeaponHandler GetWeaponHandler(ItemID weapon)
     {
-        Debug.Log("[Inventory] GetWeaponHandler: " + weapon);
         return Weapons.Find(item => item.m_WeaponID.Id == weapon.Id);
     }
 
     public void UpdateWeaponAmmon(ItemInfo item)
     {
-        Debug.Log("[iap] [UpdateWeaponAmmon] item: " + item.Id);
         if (item.Id == m_WeaponHandler.m_WeaponID.RefId )
         {
-            Debug.Log("[iap][UpdateWeaponAmmon] Usage: " + item.Usage);
             m_WeaponHandler.m_Ammo.Set(item.Usage);
         }
     }

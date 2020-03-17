@@ -331,8 +331,15 @@ namespace DeadWave
 			}
 		}
 
-		public void Reset(AIStateType state)
+		public virtual void ResetState(AIStateType state)
 		{
+			_rootPositionRefCount = 0;
+			_rootRotationRefCount = 0;
+			_isTargetReached = false;
+			_animator.enabled = true;
+			_collider.enabled = true;
+			_navAgent.enabled = true;
+			ClearTarget();
 			// Set the current state
 			if (_states.ContainsKey(state))
 			{
@@ -347,6 +354,18 @@ namespace DeadWave
 				VisualThreat.Clear();
 				AudioThreat.Clear();
 			}
+			_navAgent.ResetPath();
+		}
+
+		public void Disable()
+		{
+			ClearTarget();
+			if (_currentState != null)
+				_currentState.OnExitState();
+			_currentState = null;
+			_animator.enabled = false;
+			_collider.enabled = false;
+			_navAgent.enabled = false;
 		}
 
 		// -----------------------------------------------------------------------------
@@ -400,10 +419,12 @@ namespace DeadWave
 				{
 					waypoint = GetRandomWaypointPosition();
 				}
-				SetTarget(AITargetType.Waypoint,
+				AITarget t = new AITarget();
+				t.Set(AITargetType.Waypoint,
 							null,
 							waypoint,
 							Vector3.Distance(waypoint, transform.position));
+				SetTarget(t);
 				_currentWayPoint = waypoint;
 				return _currentWayPoint;
 			}

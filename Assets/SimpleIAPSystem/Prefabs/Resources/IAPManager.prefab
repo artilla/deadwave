@@ -366,7 +366,7 @@ MonoBehaviour:
     foldout: 1
   currencies:
   - name: coins
-    amount: 10000
+    amount: 100
 --- !u!114 &11400004
 MonoBehaviour:
   m_ObjectHideFlags: 0

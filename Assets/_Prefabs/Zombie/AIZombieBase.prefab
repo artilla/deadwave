@@ -284,6 +284,7 @@ MonoBehaviour:
   - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
   - {fileID: 1121649373063722, guid: 177675180edb289479dd6999acf35179, type: 3}
   sfx: {fileID: 11400000, guid: c6b202f91cb6f467689eb1e7eac8aaef, type: 2}
+  _deathHandled: 0
   deadEffect: {fileID: 100024, guid: a402a5bf2f94b4c7bac16867370dbe2d, type: 3}
   headshotEffect: {fileID: 1698979638433960, guid: 35f735ea8ab99424893b817d677b094d,
     type: 3}
@@ -326,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304d436e89eaf45f695d591f070c6721, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dropRate: 0.3
+  dropRate: 0.2
   itemTables: 0500000001000000
   rateTables:
   - 0.65

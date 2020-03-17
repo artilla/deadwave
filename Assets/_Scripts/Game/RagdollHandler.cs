@@ -30,7 +30,7 @@ public class RagdollHandler : MonoBehaviour
 			{
 				//Debug.Log("collider.gameObject.layer: " + collider.gameObject.layer + ", name: " + collider.name);
                 Physics.IgnoreCollision(mainCollider, collider, offCollision);
-                collider.isTrigger = !offCollision;
+                collider.isTrigger = !offCollision; // false 시에 ragdoll에서 중력 작용에 오류 발생할 수 있음(?)
             }
 		}
 

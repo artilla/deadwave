@@ -8,6 +8,7 @@ namespace ARFPS
     public class KillCam : MonoBehaviour
     {
         [SerializeField] private Camera     fpsCamera;
+        [SerializeField] private Camera     weaponCamera;
         [SerializeField] private Transform  killCamera;
         [SerializeField] private float      radius;
         [SerializeField] private float      minDistance;
@@ -61,6 +62,7 @@ namespace ARFPS
         public void StartDeadBody()
         {
             fpsCamera.enabled = false;
+            weaponCamera.enabled = false;
             killCamera.gameObject.SetActive(true);
             _origin = bodyModel.transform.position;
             bodyModel.SetActive(true);
@@ -79,6 +81,7 @@ namespace ARFPS
             bodyModel.SetActive(false);
             bodyModel.transform.position = _origin;
             fpsCamera.enabled = true;
+            weaponCamera.enabled = true;
             if (fpsModel)
             {
                 //fpsModel.SetActive(true);

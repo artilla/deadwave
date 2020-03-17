@@ -46,7 +46,7 @@ public class TimeViewModel : MonoBehaviour
                 dayText.text = "Day " + _timeController.currentDay.ToString();
                 _currentDay = _timeController.currentDay;
             }
-            timeText.text = _timeController.TimeOfDay(); //.ToString();
+            timeText.text = _timeController.timeOfDay; //.ToString();
         }
     }
 

@@ -3296,6 +3296,16 @@ PrefabInstance:
       propertyPath: _idleTimeRange.y
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 4089571277912171340, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089571277912171340, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: m_AutoBraking
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4464482651584018553, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_LocalPosition.x

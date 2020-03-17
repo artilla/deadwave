@@ -42,7 +42,7 @@ public class PauseViewModel : ViewModel
     protected override void OnGameStateChanged(IMessage rMessage)
     {
         GameState state = (GameState)rMessage.Data;
-        Debug.Log("[PauseViewModel] OnGameStateChanged: " + state.Current + ", sub: " + state.Sub);
+        //Debug.Log("[PauseViewModel] OnGameStateChanged: " + state.Current + ", sub: " + state.Sub);
         switch (state.Current)
         {
             case GameState.State.Paused:

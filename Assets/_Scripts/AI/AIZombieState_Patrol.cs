@@ -66,7 +66,7 @@ namespace DeadWave
 				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
 				_zombieStateMachine.speed = 0;
 				_zombieStateMachine.navAgent.isStopped = false;
-				Debug.Log("[ai] ERROR DETECTION:\n================\nRassigning Zero Length Path");
+				//Debug.Log("[ai] ERROR DETECTION:\n================\nRassigning Zero Length Path");
 				return AIStateType.Alerted;
 			}
 

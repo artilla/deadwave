@@ -1,15 +1,14 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.XR.ARFoundation;
+using DarkTonic.PoolBoss;
 
-namespace ARFPS {
+namespace ARFPS
+{
 
 
     /*
      * AI를 가진 애들??   
-     */   
+     */
     public class Agent : Dispatcher
     {
         protected IAgentManager m_Manager;
@@ -45,6 +44,7 @@ namespace ARFPS {
         // Awake 가 Initialize 보다 먼저 호출됨 
         public virtual void Initialize()
         {
+            // save position for reset
             origin = transform.position;
             m_Manager?.OnCreated?.Invoke(this);
             //Debug.Log("[Initialize] manager: " + manager);
@@ -58,17 +58,13 @@ namespace ARFPS {
 
         }
 
-        public virtual void Uninitialize()
+        public virtual void Uninitialize(bool self = false)
         {
             // Pool을 사용하면 OnDestroy가 호출되지 않는다
-            m_Manager?.OnDestroyed?.Invoke(this);
-        }
-
-        public virtual void SetDataByLevel(int level)
-        {
-            this.score = (int)(Math.Floor(Math.Log10(level) + 1) * 10);
-            this.damage = 10 + (int)(Math.Floor(Math.Log10(level) + 1) * 10);
-            //Debug.Log("[agent] score: " + score + ", damage: " + damage);
+            //Debug.Log("[agent] Uninitialize manager: " + m_Manager + ", OnDestroyed:  " + m_Manager.OnDestroyed);
+            if( !self ) {
+                m_Manager.OnDestroyed.Invoke(this);
+            }
         }
 
         public virtual void Reset()
@@ -78,7 +74,8 @@ namespace ARFPS {
 
         public void KillSelf()
         {
-            Destroy(transform.root.gameObject);
+            Uninitialize(true);
+            PoolBoss.Despawn(transform.root);
         }
     }
 }

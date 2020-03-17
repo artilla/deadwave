@@ -18,8 +18,8 @@ namespace DeadWave
 		// Private Fields
 		private float _timer        = 0.0f;
 		private float _repathTimer  = 0.0f;
-		private float[] rateTable = { 0.6f, 0.3f, 0.1f };
-
+		private float[] rateTable1 = { 0.6f, 0.3f, 0.1f };
+		private float[] rateTable2 = { 0.1f, 0.4f, 0.5f };
 		// Mandatory Overrides
 		public override AIStateType GetStateType() { return AIStateType.Pursuit; }
 
@@ -33,21 +33,23 @@ namespace DeadWave
 
             // Configure State Machine
             _zombieStateMachine.NavAgentControl(true, false);
-			_zombieStateMachine.seeking = 0;
-			_zombieStateMachine.feeding = false;
-			_zombieStateMachine.attackType = 0;
+			_zombieStateMachine.seeking     = 0;
+			_zombieStateMachine.feeding     = false;
+			_zombieStateMachine.attackType  = 0;
 
 			// Zombies will only pursue for so long before breaking off
 			// todo: test
 			//_speed = 3; // Random.Range(1f, 3f);
             float totalRnd = 0;
             float rnd = Random.value;
-            for (int i = 0; i < rateTable.Length; i++)
+			float[] rateTable = (_zombieStateMachine.TargetDistance < 10.0f) ? rateTable1 : rateTable2;
+
+			for (int i = 0; i < rateTable.Length; i++)
             {
                 if (rateTable[i] > 0 && rnd <= totalRnd + rateTable[i])
                 {
-                    _speed = i + 1;
-                    break;
+					_speed = i + 1;
+					break;
                 }
                 totalRnd += rateTable[i];
             }
@@ -58,7 +60,7 @@ namespace DeadWave
 			_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
 			_zombieStateMachine.navAgent.isStopped = false;
 
-            //Debug.Log("[AI] _speed: " + _speed + ", targetPosition: " + _zombieStateMachine.targetPosition);
+            //Debug.Log("[AI] _speed: " + _speed + ", targetPosition: " + _zombieStateMachine.TargetDistance);
         }
 
 		// ---------------------------------------------------------------------
@@ -84,7 +86,6 @@ namespace DeadWave
 			{
 				switch (_stateMachine.targetType)
 				{
-
 					// If we have reached the source
 					case AITargetType.Audio:
 					case AITargetType.Visual_Light:
@@ -110,7 +111,15 @@ namespace DeadWave
 				_zombieStateMachine.speed = 0;
 			else
 			{
-                _zombieStateMachine.speed = _speed;
+                //_zombieStateMachine.speed = _speed;
+                if (_zombieStateMachine.TargetDistance > 2.0f)
+                {
+                    _zombieStateMachine.speed = _speed;
+                }
+                else
+                {
+                    _zombieStateMachine.speed = 1.0f;
+                }
 
                 // If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
                 if (!_zombieStateMachine.useRootRotation &&
@@ -128,13 +137,7 @@ namespace DeadWave
                 if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
 				{
                     // Generate a new Quaternion representing the rotation we should have
-     //               Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
-					//Debug.Log("[ai] navAgent.desiredVelocity: " + _zombieStateMachine.navAgent.desiredVelocity);
-
-					Vector3 targetPos = _zombieStateMachine.targetPosition;
-					targetPos.y = _zombieStateMachine.transform.position.y;
-					Quaternion newRot = Quaternion.LookRotation(targetPos - _zombieStateMachine.transform.position);
-					_zombieStateMachine.transform.rotation = newRot;
+                    Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
 					// Smoothly rotate to that new rotation over time
 					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
 				}
@@ -165,23 +168,6 @@ namespace DeadWave
 				}
 				// Remain in pursuit state
 				return AIStateType.Pursuit;
-			}
-
-
-			// pursuit 상태에서 멀리 가버리는 버그 때문에 방어 코드 삽입 
-			if (_zombieStateMachine.navAgent.pathStatus == UnityEngine.AI.NavMeshPathStatus.PathComplete)
-			{
-				Debug.Log("[ai] PathComplete / TargetDistance: " + _zombieStateMachine.TargetDistance);
-				if (_zombieStateMachine.TargetDistance < _zombieStateMachine.stoppingDistance)
-				{
-					return AIStateType.Alerted;
-				}
-				else
-				{
-					_zombieStateMachine.navAgent.ResetPath();
-					_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.targetPosition);
-					_zombieStateMachine.navAgent.isStopped = false;
-				}
 			}
 
 			// If our target is the last sighting of a player then remain
@@ -243,10 +229,10 @@ namespace DeadWave
 				if (_zombieStateMachine.targetType == AITargetType.Audio)
 				{
 					// Get unique ID of the collider of our target
-					int currentID = _zombieStateMachine.targetColliderID;
+					//int currentID = _zombieStateMachine.targetColliderID;
 
 					// If this is the same light
-					if (currentID == _zombieStateMachine.AudioThreat.collider.GetInstanceID())
+					//if (currentID == _zombieStateMachine.AudioThreat.collider.GetInstanceID())
 					{
 						// The position is different - maybe same threat but it has moved so repath periodically
 						if (_zombieStateMachine.targetPosition != _zombieStateMachine.AudioThreat.position)
@@ -263,11 +249,11 @@ namespace DeadWave
 						_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);
 						return AIStateType.Pursuit;
 					}
-					else
-					{
-						_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);
-						return AIStateType.Alerted;
-					}
+					//else
+					//{
+					//	_zombieStateMachine.SetTarget(_zombieStateMachine.AudioThreat);
+					//	return AIStateType.Alerted;
+					//}
 				}
 			}
 

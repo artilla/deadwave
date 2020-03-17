@@ -238,15 +238,18 @@ namespace DeadWave
 			// Get the pool item
 			AudioPoolItem poolItem = _pool[poolIndex];
 
-			// Generate new ID so we can stop it later if we want to
-			_idGiver++;
-
 			// Configure the audio source's position and colume
 			AudioSource source = poolItem.AudioSource;
 			source.clip = clip;
 			source.volume = volume;
 			source.spatialBlend = spatialBlend;
 
+			//if (!source.isActiveAndEnabled) {
+			//	return 0;
+   //         }
+
+			// Generate new ID so we can stop it later if we want to
+			_idGiver++;
 
 			// Assign to requested audio group/track
 			source.outputAudioMixerGroup = _tracks[track].Group;

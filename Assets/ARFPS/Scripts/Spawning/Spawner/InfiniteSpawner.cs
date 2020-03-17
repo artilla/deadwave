@@ -10,13 +10,14 @@ namespace ARFPS
         public int delayToStart         = 3;
         public int delayToSpawn         = 3;
         public int delayToCooling       = 5;
-        public int maxSpawn             = 20;
+        public int maxSpawn             = 15;
+        public int minSpawn             = 5;
 
         private bool                    _stopSpawn = true;
         
         public override void StartSpawn()
         {
-            Debug.Log("[InfiniteSpawner/StartSpawn]");
+            //Debug.Log("[InfiniteSpawner/StartSpawn]");
             _stopSpawn  = false;
             isPaused    = false;
             StartCoroutine(StartSwarm());
@@ -31,7 +32,7 @@ namespace ARFPS
         IEnumerator StartSwarm()
         {
             // Time.timeScale = 0.1f;
-            Debug.Log("[StartSwarm]");
+            //Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
             do
             {
@@ -39,7 +40,7 @@ namespace ARFPS
                 if (!isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
                     //Debug.Log("[spawn] day: " + day);
-                    for (int i = 0; i < day; i++)
+                    //for (int i = 0; i < day; i++)
                     {
                         GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();
                         Vector3 position = GetSpawnPosition();
@@ -52,22 +53,31 @@ namespace ARFPS
                             var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                             agent.Initialize();
                         }
-                        if(LevelManager.instance.NumberOfEnemies > (maxSpawn / 2))
-                        {
-                            break;
-                        }
+                        //if (LevelManager.instance.NumberOfEnemies > (maxSpawn / 2))
+                        //{
+                        //    break;
+                        //}
                     }
 
-                    if (day < 10)
+                    if(LevelManager.instance.NumberOfEnemies > minSpawn)
                     {
-                        delayToSpawn = 3;
-                    } if( day < 50 )
-                    {
-                        delayToSpawn = 2;
+                        if (day < 5)
+                        {
+                            delayToSpawn = 3;
+                        } else if (day < 10)
+                        {
+                            delayToSpawn = 2;
+                        }
+                        else
+                        {
+                            delayToSpawn = 1;
+                        }
+                       
                     } else
                     {
                         delayToSpawn = 1;
                     }
+                    //Debug.Log("[ai] delayToSpawn: " + delayToSpawn + ", day: " + day + ", enemy: " + LevelManager.instance.NumberOfEnemies);
                     yield return new WaitForSeconds(delayToSpawn);
                 }  else
                 {

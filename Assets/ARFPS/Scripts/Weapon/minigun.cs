@@ -95,7 +95,6 @@ namespace ARFPS
         raycastfire             weaponfirer;
         PlayerInventory         inventory;
         camerarotate            cameracontroller;
-        Animation               myanimation;
         GrenadeThrower          _grenadeThrower;
 
         void Awake()
@@ -259,19 +258,16 @@ namespace ARFPS
             onstart();
         }
 
-        protected override void TakeIn()
+        protected override IEnumerator TakeIn()
         {
-            doRetract();
-        }
-
-        void doRetract()
-        {
+            //myanimation[hideAnim.name].speed = 1.5f;
             myanimation.Play(hideAnim.name);
+            yield return new WaitForSeconds(myanimation[hideAnim.name].length * myanimation[hideAnim.name].normalizedTime);
         }
 
         void onstart()
         {
-            Debug.Log("[onstart]");
+            //Debug.Log("[onstart]");
             m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
             if (m_CurrentAmmo.m_Value == 0)
             {
@@ -331,6 +327,9 @@ namespace ARFPS
                 TriggerHeavyImpact();
 
                 weaponfirer.fire(this.Owner);
+                if (this.Owner) {
+                    Owner.Dispatch("OnFire", new object[] { soundRadius });
+                }
 
                 fireAudioSource.clip = fireSound;
                 fireAudioSource.pitch = 0.9f + 0.1f * Random.value;
@@ -352,11 +351,12 @@ namespace ARFPS
             {
                 StartCoroutine(setreload(myanimation[reloadAnim.name].length));
 
+                myanimation.Play(reloadAnim.name);
+
                 myAudioSource.clip = reloadSound;
                 myAudioSource.loop = false;
                 myAudioSource.volume = 1;
                 myAudioSource.Play();
-                myanimation.Play(reloadAnim.name);
             }
         }
         

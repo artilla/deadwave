@@ -78,7 +78,7 @@ namespace ARFPS
         raycastfire             weaponfirer;
         PlayerInventory         inventory;
         camerarotate            cameracontroller;
-        Animation               myanimation;
+        //Animation               myanimation;
         GrenadeThrower          _grenadeThrower;
 
         void Awake()
@@ -215,21 +215,16 @@ namespace ARFPS
             onstart();
         }
 
-        protected override void TakeIn()
+        protected override IEnumerator TakeIn()
         {
-            doRetract();
-        }
-
-        void doRetract()
-        {
-            Debug.Log("[shooter] [doRetract]");
             myanimation[hideAnim.name].speed = 1.5f;
             myanimation.Play(hideAnim.name);
+            yield return new WaitForSeconds(myanimation[hideAnim.name].length * myanimation[hideAnim.name].normalizedTime);
         }
 
         void onstart()
         {
-            Debug.Log("[shooter]  [onstart] isreloading: " + isreloading);
+            //Debug.Log("[shooter]  [onstart] isreloading: " + isreloading);
             m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
             if (m_CurrentAmmo.m_Value == 0)
             {
@@ -246,7 +241,6 @@ namespace ARFPS
             fireAudioSource.Stop();
 
             if (weaponfirer == null) weaponfirer = rayfirer.GetComponent<raycastfire>();
-            Debug.Log("weaponfirer: " + weaponfirer);
             weaponfirer.inaccuracy = inaccuracy;
             weaponfirer.damage = damage;
             weaponfirer.range = range;

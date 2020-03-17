@@ -53,7 +53,6 @@ namespace ARFPS
         {
             isAR = GameManager.IsAR;
             useMouseInput = GameManager.UseMouseInput;
-            Debug.Log("lockCursor: isAR: " + isAR + ", useMouseInput: " + useMouseInput);
             // MobileInput.InputImpl.UseMobileInput = useMobieInput;
         }
 

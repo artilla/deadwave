@@ -42,6 +42,35 @@ namespace ARFPS {
         }
         #endregion
 
+        // Pool을 이용할 경우 초기화를 여기서 해주어야 한다.
+        public override void Initialize()
+        {
+            base.Initialize();
+            _deathHandled = false;
+            _health.Fill(false);
+            if (_dismanager) {
+                _dismanager.Reset();
+            }
+            _stateMachine.ResetState(AIStateType.Idle);
+        }
+
+        public override void Uninitialize(bool self)
+        {
+            // Pool을 사용하면 OnDestroy가 호출되지 않는다
+            base.Uninitialize(self);
+            if (_stateMachine) {
+                _stateMachine.Disable();
+            }
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+            if (_stateMachine) {
+                _stateMachine.ResetState(AIStateType.Idle);
+            }
+        }
+
         #region Dispatcher Methods
         public void OnExplosion(Dispatcher dispatcher, float damage, Vector3 force,
                                 Transform hitBodyPart, Transform hitParent,
@@ -78,16 +107,16 @@ namespace ARFPS {
                 return;
             }
 
+            if (_stateMachine) {
+                _stateMachine.TakeDamage(hit.point, force, (int)damage, hit.rigidbody, this);
+            } else {
+                _health.ApplyDamage(damage);
+            }
+            // dismembering 때문에 TakeDage가 먼저 
             if (hit.rigidbody.CompareTag("Head")) {
                 HandleHeadShot(hit, origin, direction);
             } else {
                 HitEffect(hit.transform, hit.transform.parent, hit.point, hit.normal, origin, rot, direction);
-            }
-
-            if (_stateMachine) {
-                _stateMachine.TakeDamage(hit.point, force, (int)damage, hit.rigidbody,  this);
-            } else {
-                _health.ApplyDamage(damage);
             }
 
             if (!_health.IsAlive)
@@ -100,17 +129,6 @@ namespace ARFPS {
             }
         }
         #endregion
-
-        public override void Initialize()
-        {
-            base.Initialize();
-        }
-
-        public override void Reset()
-        {
-            base.Reset();
-            _stateMachine.Reset(AIStateType.Idle);
-        }
 
         public void HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
         {
@@ -141,40 +159,51 @@ namespace ARFPS {
                 Destroy(effect, 0.5f);
             }
 
-            if (_sds)
+            GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
+            if (limbScript) {
+                limbScript.LH_Damage(damageAmount, canDismember);
+            } else
             {
-                Debug.Log("_sds: " + _sds);
-                _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
-                //Debug.Log("hit: " + hit.transform.tag);
+                if (_sds)
+                {
+                    _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
+                    //Debug.Log("hit: " + hit.transform.tag);
+                }
             }
         }
 
         // 3가지 효과:  Blood Splitter / Decal / Dismembering 
         protected override void HitEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction) {
             //Debug.Log("hit.transform.tag: " + hit.transform.tag);
-            //PlaySFX(States.hit); // Hit sound는 animator에서 처리 
-            BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction);
+            //PlaySFX(States.hit); // Hit sound는 animator에서 처리
+            bool onlyBody = false;
             GenericDismembering limbScript = hitBodyPart.GetComponent<GenericDismembering>();
-            if (limbScript)
+            if (limbScript) {
+                limbScript.LH_Damage(damageAmount, canDismember);
+                onlyBody = true;
+            }
+            if (hitEffect != null && hitEffect.Length > 0)
             {
-                limbScript.Damage(damageAmount, direction * forceAmount, canDismember);
+                BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction, onlyBody);
             }
         }
 
-        protected override void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction) {
+        protected override void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction, bool onlyBody) {
             //Debug.Log("[BloodEffect] hit.transform.tag: " + hit.transform.tag);
             GameObject prefab = null;
-            if(hitBodyPart.tag.ToLower().Contains("arm"))
-            {
-                prefab = hitEffect[0];
-            }
-            else if (hitBodyPart.CompareTag("Body"))
+            if (hitBodyPart.CompareTag("Body"))
             {
                 prefab = hitEffect[2];
             }
-            else
+            else if( !onlyBody )
             {
-                prefab = hitEffect[1];
+                if (hitBodyPart.tag.ToLower().Contains("arm"))
+                {
+                    prefab = hitEffect[0];
+                } else
+                {
+                    prefab = hitEffect[1];
+                }
             }
 
             if (prefab != null)

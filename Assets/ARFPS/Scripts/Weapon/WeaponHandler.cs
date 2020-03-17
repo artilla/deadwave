@@ -20,7 +20,7 @@ namespace ARFPS
         public EventValue   m_CurrentAmmo = new EventValue("CurrentAmmo", 20);
         public int          ClipSize = 20;
 
-        private bool        _deactivating = false;
+        protected Animation myanimation;
         private Dispatcher  _owner;
         private int         _remainBullets;
 
@@ -28,11 +28,6 @@ namespace ARFPS
         {
             get { return _remainBullets;  }
             set { _remainBullets = value; }
-        }
-
-        public bool deactivating
-        {
-            get { return _deactivating;  }
         }
 
         public Dispatcher Owner
@@ -69,7 +64,7 @@ namespace ARFPS
         //    Debug.Log("[WeaponHandler/TakeOut]");
         //}
 
-        protected abstract void TakeIn();
+        protected abstract IEnumerator TakeIn();
         //{
         //    Debug.Log("[WeaponHandler/TakeIn]");
         //}
@@ -77,22 +72,37 @@ namespace ARFPS
         public void ActivateTakeOut()
         {
             gameObject.SetActive(true);
+            StartCoroutine(Extract());
+        }
+
+        public IEnumerator Deactivate()
+        {
+            //Retract();
+            // reloading 중에 take in 하면 오류 발생
+            if (myanimation.isPlaying) {
+                yield return new WaitForSeconds(myanimation.clip.length);
+            }
+            yield return TakeIn();
+            gameObject.SetActive(false);
+        }
+
+        IEnumerator Extract()
+        {
+            if (myanimation.isPlaying) {
+                yield return new WaitForSeconds(myanimation.clip.length);
+            }
             TakeOut();
         }
 
-        public void Deactivate()
-        {
-            _deactivating = true;
-            StartCoroutine(Retract());
-        }
-
-        IEnumerator Retract()
-        {
-            TakeIn();
-            yield return new WaitForSeconds(0.5f);
-            gameObject.SetActive(false);
-            _deactivating = false;
-        }
+        //IEnumerator Retract()
+        //{
+        //    // reloading 중에 take in 하면 오류 발생
+        //    if (myanimation.isPlaying) {
+        //        yield return new WaitForSeconds(myanimation.clip.length);
+        //    }
+        //    yield return TakeIn();
+        //    gameObject.SetActive(false);
+        //}
 
         public virtual void TriggerLightImpact()
         {

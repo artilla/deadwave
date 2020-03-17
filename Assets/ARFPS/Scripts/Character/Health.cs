@@ -55,10 +55,13 @@ namespace ARFPS
             m_HealthValue.Set(Mathf.Max(m_HealthValue.m_Value - (amount * Time.deltaTime), 0.0f));
         }
 
-        public void Fill()
+        public void Fill(bool update = true)
         {
             m_HealthValue.m_Value = m_HealthValue.m_MaxValue;
-            m_HealthValue.Update();
+            if( update )
+            {
+                m_HealthValue.Update();
+            }
         }
     }
 }

@@ -95,30 +95,39 @@ public class DayAndNightControl : MonoBehaviour {
 		}
 	}
 
-	public string TimeOfDay ()
+    public string timeOfDay
+    {
+		get
+		{
+			return DayAndNightControl.TimeOfDay(currentTime);
+		}
+    }
+
+	public static string TimeOfDay (float time)
 	{
-	string dayState = "";
-		if (currentTime > 0f && currentTime < 0.1f) {
+	    string dayState = "";
+		if (time > 0f && time < 0.1f) {
 			dayState = "Midnight";
 		}
-		if (currentTime < 0.5f && currentTime > 0.1f)
+		if (time < 0.5f && time > 0.1f)
 		{
 			dayState = "Morning";
 
 		}
-		if (currentTime > 0.5f && currentTime < 0.6f)
+		if (time > 0.5f && time < 0.6f)
 		{
 			dayState = "Mid Noon";
 		}
-		if (currentTime > 0.6f && currentTime < 0.8f)
+		if (time > 0.6f && time < 0.8f)
 		{
 			dayState = "Evening";
 
 		}
-		if (currentTime > 0.8f && currentTime < 1f)
+		if (time > 0.8f && time < 1f)
 		{
 			dayState = "Night";
 		}
 		return dayState;
 	}
+
 }

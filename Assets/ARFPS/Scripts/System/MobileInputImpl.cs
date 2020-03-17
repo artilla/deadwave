@@ -29,7 +29,7 @@ namespace ARFPS
 
         internal void SetMobileInput(Inputs mobileInput)
         {
-            Debug.Log("[setMobileInput] mobileInput: " + mobileInput);
+            //Debug.Log("[setMobileInput] mobileInput: " + mobileInput);
             mobileInputs = mobileInput;
             if(UseMobileInput)
             {

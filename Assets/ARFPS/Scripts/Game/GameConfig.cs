@@ -31,7 +31,9 @@ public class GameConfig : ScriptableObject {
     [Space(6)]
     [Header("Default Setting")]
     public string                   defaultAmmoId = "ammo_pistol";
-    public int                      defaultAmmoUsage = 10;
+    public int                      defaultAmmoUsage = 20;
+    public string                   grenadeAmmoId = "ammo_grenade";
+    public int                      grenadeAmmoUsage = 10;
 
     [Space(6)]
     [Header("Spawning")]
@@ -51,21 +53,21 @@ public class GameConfig : ScriptableObject {
     #region Utilities
     public ItemID FindItemByType(ItemType type)
     {
-        Debug.Log("[FindItemByType] type: " + type);
+        //Debug.Log("[FindItemByType] type: " + type);
         return items.FirstOrDefault(t => t.Value.Type == type).Value;
     }
 
     public ItemID FindItemById(string id)
     {
-        Debug.Log("[FindItemById] id: " + id);
+        //Debug.Log("[FindItemById] id: " + id);
         return items[id];
     }
 
     public ItemID FindItemByRefId(string refId, ItemType type)
     {
-        Debug.Log("[FindItemByRefId] refId: " + refId + ", type: " + type);
+        //Debug.Log("[FindItemByRefId] refId: " + refId + ", type: " + type);
         var query = items.Where(t => t.Value.RefId == refId && t.Value.Type == type).Select(x => x.Value);
-        Debug.Log("[loot] " + query.ToList<ItemID>()[0]);
+        //Debug.Log("[loot] " + query.ToList<ItemID>()[0]);
         return query.ToList<ItemID>()[0];
     }
 

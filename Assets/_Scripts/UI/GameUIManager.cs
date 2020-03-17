@@ -70,7 +70,6 @@ namespace ARZombieShooter
 
         protected override void OnDestroy()
         {
-            Debug.Log("GameUIManager [OnDestroy]");
             base.OnDestroy();
             // singleton일 경우 
             if (instance == this)
@@ -102,7 +101,7 @@ namespace ARZombieShooter
         public void OnRestartButton()
         {
             Debug.Log("OnRestartButton");
-            SetState(State.Normal);
+            SetState(State.Intro);
             _gameManager.RestartLevel();
         }
 
@@ -194,7 +193,7 @@ namespace ARZombieShooter
         // LevelManager
         public void OnLevelStateChanged(LevelMessage message)
         {
-            Debug.Log("[OnLevelChanged] " + message);
+            //Debug.Log("[OnLevelChanged] " + message);
             if (message == LevelMessage.Start)
             {
                 SetState(State.Normal);
@@ -204,11 +203,9 @@ namespace ARZombieShooter
                 SetState(State.Normal);
             } else if (message == LevelMessage.Complete)
             {
-                Debug.Log("OnLevelCompleted");
                 GameOver(SubState.Complete);
             } else if (message == LevelMessage.Failed)
             {
-                Debug.Log("OnLevelFailed");
                 GameOver(SubState.Fail);
             }
         }
@@ -230,8 +227,8 @@ namespace ARZombieShooter
         /// <exception cref="ArgumentOutOfRangeException">thrown on an invalid state</exception>
         void SetState(State newState, SubState sub = 0)
         {
-            Debug.Log("SetState: " + newState + ", " + state + ", " + Time.timeScale);
-            DebugInfoScreen.SetInfo("GameUIState", newState.ToString());
+            //Debug.Log("SetState: " + newState + ", " + state + ", " + Time.timeScale);
+            //DebugInfoScreen.SetInfo("GameUIState", newState.ToString());
 
             if (state == newState)
             {
@@ -269,7 +266,7 @@ namespace ARZombieShooter
         #region utilities
         public static void ShowDialog(string title, string desc, UnityAction action = null, float showTime = 2f)
         {
-            Debug.Log("[popup] [ShowDialog]");
+            //Debug.Log("[popup] [ShowDialog]");
             if (instance && instance._popupManager)
             {
                 instance._popupManager.ShowDialog(title, desc, action, showTime);

@@ -165,7 +165,7 @@ public class CustomIAPItem : MonoBehaviour
 
     public void SetUnlock(bool flag)
     {
-        Debug.Log("[SetUnlock] gameObject.activeSelf: " + gameObject.activeSelf + ", " + gameObject.activeInHierarchy);
+        //Debug.Log("[SetUnlock] gameObject.activeSelf: " + gameObject.activeSelf + ", " + gameObject.activeInHierarchy);
         for (int i = 0; i < hideOnUnlock.Length; i++)
             hideOnUnlock[i].SetActive(!flag);
 

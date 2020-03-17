@@ -46,7 +46,7 @@ public class TestUnit : MonoBehaviour
         //    Debug.Log("[ar]  ar.FOV: " + arCamera.fieldOfView);
         //    timer = Time.timeSinceLevelLoad;
         //}
-
+#if UNITY_EDITOR
         if (Input.GetKeyDown("space"))
         {
             print("space key was pressed");
@@ -54,10 +54,10 @@ public class TestUnit : MonoBehaviour
             //MessageDispatcher.SendMessage("LevelManager", "LevelCompleted");
             //Store.Get<LevelManager>(Store.LevelManager).OnLevelCompleted();
 
-            if (_playerHandler)
-            {
-                _playerHandler.Test();
-            }
+            //if (_playerHandler)
+            //{
+            //    _playerHandler.Test();
+            //}
         }
 
         // for test
@@ -68,11 +68,15 @@ public class TestUnit : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.C))
         {
-#if UNITY_EDITOR
-            LevelManager.instance.Test();
-#endif
-        }
 
+            //LevelManager.instance.Test();
+            if (_playerHandler)
+            {
+                _playerHandler.Test();
+            }
+
+        }
+#endif
     }
 
     public void OnClick(int index)

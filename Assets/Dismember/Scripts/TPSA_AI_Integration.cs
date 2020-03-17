@@ -39,7 +39,7 @@ public class TPSA_AI_Integration : MonoBehaviour {
 		tpsa_ai 			= GetComponent<TPSA_AI> ();
 		dismemberManager 	= GetComponent<DismemberManager> ();
 
-		dismemberManager.handleOwnHealth = false; // let TPSA handle the health
+		//dismemberManager.handleOwnHealth = false; // let TPSA handle the health
 
 		dismemberManager.OnDamage.AddListener(OnDamage); // called when model is damaged
 		dismemberManager.OnDie.AddListener (OnDie); // called when a vital part is shot off

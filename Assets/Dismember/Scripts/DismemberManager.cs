@@ -104,40 +104,40 @@ namespace Ungamed.Dismember {
 		}
 		
 		// When using 3rd party AI you can set this in your bridge damage controller
-		[HideInInspector] public bool handleOwnHealth = true;
+		public bool handleOwnHealth = true;
 		
 		[Header("Damage multipliers")]
-		public float dmgArms = .5f;
-		public float dmgLowerLeg = .5f;
-		public float dmgFootHand = .1f;
-		public float dmgHead = 2f;
-		public float dmgUpperLeg = .8f;
-		public float dmgBody = 1f;
+		public float dmgArms        = .5f;
+		public float dmgLowerLeg    = .5f;
+		public float dmgFootHand    = .1f;
+		public float dmgHead        = 2f;
+		public float dmgUpperLeg    = .8f;
+		public float dmgBody        = 1f;
 		
 		[Header("When limb is shot off")]
-		public GameObject bloodEffect;
+		public GameObject           bloodEffect;
 		[Tooltip("How many seconds before destrying the gameobject?\nIf 0 then it will try to detect the duration (only works with particlesystems.")]
-		public float bloodEffectDuration = 0f;
-		public AudioClip soundEffect;
+		public float                bloodEffectDuration = 0f;
+		public AudioClip            soundEffect;
 		
 		[Header("Events")]
 		[Tooltip("This is called every time a limb is shot off. The parameter says what kind of limb was hit.")]
-		public DismemberEventType OnDismember;
+		public DismemberEventType   OnDismember;
 		[Tooltip("This event is called every time the model receives damage, with the damage amount as a float parameter ")]
-		public DamageEventType OnDamage;
+		public DamageEventType      OnDamage;
 		[Tooltip("This event is called when the health reaches 0")]
-		public UnityEvent OnDie;
+		public UnityEvent           OnDie;
 		[Tooltip("Called when a upper leg, lower leg or a foot is dismembered")]
-		public UnityEvent OnCripple;
+		public UnityEvent           OnCripple;
 		
-		private AudioSource _audio;
+		private AudioSource         _audio;
 		
-		private Animator animator;
+		private Animator            animator;
 		private SkinnedMeshRenderer[] renderers;
 #if UNITY_EDITOR
-        private ColliderHelper colliderHelper;
+        private ColliderHelper      colliderHelper;
 #endif
-        private AdvancedDismember advDismember;
+        private AdvancedDismember   advDismember;
 		
 		private List<SkinnedMeshRenderer> usedMeshes = new List<SkinnedMeshRenderer>();
 
@@ -183,6 +183,55 @@ namespace Ungamed.Dismember {
 			effect.transform.parent = parent; // attach the effect to the mesh
 		}
 
+        // 각 bardy part에서 호출
+		public void LH_OnLimbDie(DAMAGETYPE dmgType, Transform placement, bool dieOnDismember)
+		{
+			if (advDismember)
+			{
+				advDismember.OnDismember(dmgType, placement, dieOnDismember);
+			}
+			else
+			{
+				if (bloodEffect)
+				{
+					GameObject effect = Instantiate(bloodEffect, placement.position, Quaternion.identity) as GameObject;
+					SetEffectTransform(placement, effect);
+
+					float duration = bloodEffectDuration;
+					if (duration == 0f)
+					{
+						duration = GetEffectDuration(effect);
+					}
+
+					Destroy(effect, duration);
+				}
+			}
+			//if (isDead)
+			//{
+			//	if (_audio)
+			//	{
+			//		_audio.Stop();
+			//	}
+			//	return;
+			//}
+
+			//if (soundEffect && !dieOnDismember)
+			//{
+			//	if (_audio)
+			//	{
+			//		_audio.PlayOneShot(soundEffect);
+			//	}
+			//	else
+			//	{
+			//		AudioSource.PlayClipAtPoint(soundEffect, placement.position);
+			//	}
+			//}
+			//if (dieOnDismember)
+			//{
+			//	Die(-Vector3.forward);
+			//}
+		}
+
 		public void OnLimbDie(DAMAGETYPE dmgType, Transform placement, bool dieOnDismember) {
 			if (advDismember) {
 				advDismember.OnDismember (dmgType, placement, dieOnDismember);
@@ -221,16 +270,16 @@ namespace Ungamed.Dismember {
 		
 		void Awake() {
 			// Set up refferences
-			_audio = GetComponent<AudioSource> (); // not required but recomendet
-			animator = GetComponent<Animator> ();
-			advDismember = GetComponent<AdvancedDismember> ();
+			_audio          = GetComponent<AudioSource> (); // not required but recomendet
+			animator        = GetComponent<Animator> ();
+			advDismember    = GetComponent<AdvancedDismember> ();
 			// We don't start dead
-			isDead = false; // lets not use object pooling rutines when it's the first spawn
+			isDead          = false; // lets not use object pooling rutines when it's the first spawn
 			// Reset is meant to be called if we use object pooling or respawning
 			Reset ();
 		}
 		
-		void Reset() {
+		public void Reset() {
 			if (isDead) { // we are respawning, so reset all limbs (so shot of limbs are restored and limb-health is back to normal)
 				GenericDismembering[] allScripts = GetComponentsInChildren<GenericDismembering>();
 				for (int i = 0; i < allScripts.Length; i++) {
@@ -322,9 +371,10 @@ namespace Ungamed.Dismember {
 		public void Damage(float amount) {
 			if (isDead)
 				return;
-			Damage (amount, -transform.forward * 100);
+            Damage(amount, -transform.forward * 100);
+            //Damage (amount, Vector3.zero);
 		}
-		
+
 		public void Damage(float amount, Vector3 addForce) {
 			if (isDead)
 				return;

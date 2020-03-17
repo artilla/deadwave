@@ -20,7 +20,6 @@ public class PlayerUIHandler : ViewModel
     protected override void OnGameStateChanged(IMessage rMessage)
     {
         GameState state = (GameState)rMessage.Data;
-        Debug.Log("[PlayerUIHandler] OnGameStateChanged: " + state.Current);
         switch (state.Current)
         {
             case GameState.State.Normal:

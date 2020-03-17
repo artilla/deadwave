@@ -57,7 +57,7 @@ namespace DeadWave
 		[Header("Reanimation Settings")]
 		[SerializeField]                        bool    _reanimate              = true;
 		[SerializeField]                        float   _reanimationBlendTime   = 1.5f;
-		[SerializeField]                        float   _reanimationWaitTime    = 1.0f;
+		[SerializeField]                        float   _reanimationWaitTime    = 3.0f;
 		[SerializeField]                        float   _headFeetHeightError    = 0.18f;
 		[SerializeField]                    LayerMask   _geometryLayers         = 0;
 
@@ -90,6 +90,7 @@ namespace DeadWave
 		// Ragdoll Stuff
 		//private AIBoneControlType _boneControlType = AIBoneControlType.Animated;
 		private List<BodyPartSnapshot> _bodyPartSnapShots = new List<BodyPartSnapshot>();
+		private List<BodyPartSnapshot> _originSnapShots = new List<BodyPartSnapshot>();
 		private float       _ragdollEndTime = float.MinValue;
 		private Vector3     _ragdollHipPosition;
 		private Vector3     _ragdollFeetPosition;
@@ -219,6 +220,11 @@ namespace DeadWave
 					BodyPartSnapshot snapShot = new BodyPartSnapshot();
 					snapShot.transform = trans;
 					_bodyPartSnapShots.Add(snapShot);
+					BodyPartSnapshot origin = new BodyPartSnapshot();
+					origin.transform = trans;
+					origin.position = trans.position;
+					origin.rotation = trans.rotation;
+					_originSnapShots.Add(origin);
 				}
 			}
 
@@ -511,13 +517,13 @@ namespace DeadWave
 					}
 				}
 
-				if (hitStrength > 1.0f)
-				{
-					if (bodyPart != null)
-						bodyPart.AddForce(force, ForceMode.Impulse);
-				}
+                if (hitStrength > 1.0f)
+                {
+                    if (bodyPart != null)
+                        bodyPart.AddForce(force, ForceMode.Impulse);
+                }
 
-				_boneControlType = AIBoneControlType.Ragdoll;
+                _boneControlType = AIBoneControlType.Ragdoll;
 
 				OnRagdoll.Invoke(this);
 
@@ -547,23 +553,17 @@ namespace DeadWave
 			// Only reanimate if we are in a ragdoll state
 			if (_boneControlType != AIBoneControlType.Ragdoll || _animator == null) yield break;
 
-			yield return new WaitForSeconds(2);
-			//foreach (Rigidbody body in _bodyParts)
-			//{
-			//	body.isKinematic = true;
-			//}
-
 			// Wait for the desired number of seconds before initiating the reanimation process
 			yield return new WaitForSeconds(_reanimationWaitTime);
 
 			// Record time at start of reanimation procedure
 			_ragdollEndTime = Time.time;
 
-			//// Set rigidbodies back to being kinematic
-			//foreach (Rigidbody body in _bodyParts)
-			//{
-			//	body.isKinematic = true;
-			//}
+            // Set rigidbodies back to being kinematic
+            foreach (Rigidbody body in _bodyParts)
+            {
+                body.isKinematic = true;
+            }
 
             // Put us in reanimation mode
             _boneControlType = AIBoneControlType.RagdollToAnim;
@@ -586,7 +586,6 @@ namespace DeadWave
 			{
 				// Enable Animator
 				_animator.enabled = true;
-
 				if (_rootBone != null)
 				{
 					float forwardTest;
@@ -622,7 +621,7 @@ namespace DeadWave
 				_health.Value = 0;
 				if (_navAgent) _navAgent.enabled = false;
 				this.enabled = false;
-				_zombieHandler.HandleDead(false);
+				_zombieHandler.HandleDead(true);
 				OnDeath.Invoke(this);
 			}
 		}
@@ -646,25 +645,17 @@ namespace DeadWave
 
 					foreach (RaycastHit hit in hits)
 					{
-
-						if (!hit.transform.IsChildOf(transform))
-						{
-
+						if (!hit.transform.IsChildOf(transform)) {
 							newRootPosition.y = Mathf.Max(hit.point.y, newRootPosition.y);
-
-
 						}
 					}
 
 					NavMeshHit navMeshHit;
 					Vector3 baseOffset = Vector3.zero;
 					if (_navAgent) baseOffset.y = _navAgent.baseOffset;
-					if (NavMesh.SamplePosition(newRootPosition + Vector3.up, out navMeshHit, 5.0f, NavMesh.AllAreas))
-					{
+					if (NavMesh.SamplePosition(newRootPosition + Vector3.up, out navMeshHit, 5.0f, NavMesh.AllAreas)) {
 						transform.position = navMeshHit.position + baseOffset;
-					}
-					else
-					{
+					} else {
 						//Debug.Log("Couldn't find position on nav mesh");
 						transform.position = newRootPosition + baseOffset;
 					}
@@ -716,6 +707,35 @@ namespace DeadWave
 
 			}
 		}
-	}
+
+        public override void ResetState(AIStateType state)
+        {
+            //Debug.Log("[ai] ResetState");
+            if(_reanimationCoroutine != null) {
+				StopCoroutine(_reanimationCoroutine);
+            }
+
+            base.ResetState(state);
+
+			_satisfaction           = 1.0f;
+			_lowerBodyDamage        = 0;
+		    _upperBodyDamage        = 0;
+			_satisfaction           = 1.0f;
+			_boneControlType        = AIBoneControlType.Animated;
+			_reanimate              = true;
+			_ragdollEndTime         = float.MinValue;
+			_reanimationCoroutine   = null;
+			foreach (BodyPartSnapshot snapshot in _originSnapShots)
+			{
+				if (snapshot.transform == _rootBone)
+				{
+					snapshot.transform.position = snapshot.position;
+				}
+				snapshot.transform.rotation = snapshot.rotation;
+			}
+
+			UpdateAnimatorDamage();
+		}
+    }
 
 }

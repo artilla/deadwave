@@ -39,7 +39,6 @@ namespace ARFPS
 		public Transform        player;
 		raycastfire             weaponfirer;
 		PlayerInventory         inventory;
-		Animation               myanimation;
 		GrenadeThrower          _grenadeThrower;
 
 		void Awake()
@@ -52,27 +51,29 @@ namespace ARFPS
 			}
 		}
 
-		void Start()
-		{
-			myanimation.Stop();
-			onstart();
-		}
+		//void Start()
+		//{
+		//	myanimation.Stop();
+		//	onstart();
+		//}
 
 		void Update()
 		{
+			if (Time.timeScale == 0) {
+				return;
+			}
+
 			float step = speed * Time.deltaTime;
 
-			float newField = Mathf.Lerp(Camera.main.fieldOfView, normalFOV, Time.deltaTime * 2);
-			float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnormalFOV, Time.deltaTime * 2);
-			Camera.main.fieldOfView = newField;
-			weaponcamera.fieldOfView = newfieldweapon;
+			//float newField = Mathf.Lerp(Camera.main.fieldOfView, normalFOV, Time.deltaTime * 2);
+			//float newfieldweapon = Mathf.Lerp(weaponcamera.fieldOfView, weaponnormalFOV, Time.deltaTime * 2);
+			//Camera.main.fieldOfView = newField;
+			//weaponcamera.fieldOfView = newfieldweapon;
 
 			if (retract)
 			{
 				canfire = false;
-
 				transform.localPosition = Vector3.MoveTowards(transform.localPosition, retractPos, 5 * Time.deltaTime);
-
 			}
 			//else if (playercontrol.running)
 			//{
@@ -103,13 +104,13 @@ namespace ARFPS
 
 			if (Input.GetButton("Fire1") && canfire || Input.GetAxis("Fire1") > 0.1 && canfire)
 			{
-				fire();
+ 				fire();
 			}
 		}
 
 		void onstart()
 		{
-			Debug.Log("[onstart]");
+			//Debug.Log("[weapon] [onstart] activeSelf: " + gameObject.name + ", " +  gameObject.activeSelf);
 			m_Ammo.m_Value = -1; // inventory.GetWeaponAmmo(m_WeaponID.Id);
 
 			myAudioSource.Stop();
@@ -138,8 +139,8 @@ namespace ARFPS
 			//myAudioSource.volume = 1;
 			myAudioSource.Play();
 
-			myanimation.Play(readyAnim.name);
-			canfire = true;
+            myanimation.Play(readyAnim.name);
+            canfire = true;
 
 			m_Ammo.Update();
 			m_CurrentAmmo.Update();
@@ -147,6 +148,7 @@ namespace ARFPS
 
 		void fire()
 		{
+			//Debug.Log("[weapon] [fire] activeSelf: " + gameObject.name + ", " + gameObject.activeSelf);
 			if (!myanimation.isPlaying)
 			{
 				fireAudioSource.clip = fireSounds[Random.Range(0, fireSounds.Length)];
@@ -156,11 +158,6 @@ namespace ARFPS
 				myanimation.Play();
 				StartCoroutine(firedelayed(0.3f));
 			}
-		}
-
-		void doRetract()
-		{
-			myanimation.Play(hideAnim.name);
 		}
 
 		void doNormal()
@@ -193,13 +190,13 @@ namespace ARFPS
 
 		protected override void TakeOut()
 		{
-			Debug.Log("[baseballbat/TakeOut]");
 			onstart();
 		}
 
-		protected override void TakeIn()
+		protected override IEnumerator TakeIn()
 		{
-			doRetract();
+			myanimation.Play(hideAnim.name);
+			yield return new WaitForSeconds(myanimation[hideAnim.name].length);
 		}
 	}
 }

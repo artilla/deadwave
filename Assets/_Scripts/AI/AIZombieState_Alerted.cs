@@ -56,7 +56,7 @@ namespace DeadWave
 			// If we have timed out searching for a target then transition set a new target along the waypoint route
 			if (_timer <= 0.0f)
 			{
-                _zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
+				_zombieStateMachine.navAgent.SetDestination(_zombieStateMachine.GetWaypointPosition(false));
 				_zombieStateMachine.navAgent.isStopped = false;
 				_timer = _maxDuration;
 			}

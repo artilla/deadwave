@@ -18,7 +18,7 @@ namespace ARFPS
 
         protected   float           AttackDistance = 1.5f;
         protected   float           attackTolerance = 0.5f;
-        protected   bool            _deathHandled = false;
+        public      bool            _deathHandled = false;
 
         protected   PlayerHandler   m_TargetHandler;
         protected   GameManager     gameManager;
@@ -40,7 +40,9 @@ namespace ARFPS
             //Debug.Log("[hit] HandleDead");
             _deathHandled = true;
             Uninitialize();
-            _lootManager.OnLoot();
+            if(_lootManager ) {
+                _lootManager.OnLoot();
+            }
             //Destroy(transform.root.gameObject, 5f);
             if( destory ) {
                 StartCoroutine(RoutineDespawn());
@@ -55,10 +57,10 @@ namespace ARFPS
 
         protected virtual void HitEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction)
         {
-            BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction);
+            BloodEffect(hitBodyPart, hitParent, hitPoint, hitNormal, origin, rot, direction, false);
         }
 
-        protected virtual void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction)
+        protected virtual void BloodEffect(Transform hitBodyPart, Transform hitParent, Vector3 hitPoint, Vector3 hitNormal, Vector3 origin, Quaternion rot, Vector3 direction, bool onlyBodby)
         {
             //Debug.Log("[BloodEffect]");
             if( hitEffect != null && hitEffect.Length > 0 )
@@ -122,7 +124,7 @@ namespace ARFPS
                     AudioManager.instance.PlayOneShotSound("Zombies",
                         clip,
                         transform.position,
-                        0.486f,
+                        0.5f,
                         1,
                         128);
                 }
