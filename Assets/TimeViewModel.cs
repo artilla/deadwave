@@ -11,7 +11,6 @@ public class TimeViewModel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI    dayText;
     [SerializeField] private TextMeshProUGUI    timeText;
 
-    private LevelManager                        _levelManager;
     private DayAndNightControl                  _timeController;
     private int                                 _currentDay;
 
@@ -25,8 +24,7 @@ public class TimeViewModel : MonoBehaviour
 
     private void Start()
     {
-        _levelManager = Store.Get<LevelManager>(Store.LevelManager);
-        _timeController = _levelManager.TimeController;
+        _timeController = LevelManager.TimeController;
 
         //if( _timeController )
         //{

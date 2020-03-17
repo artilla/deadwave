@@ -3255,19 +3255,6 @@ Transform:
   m_Father: {fileID: 1474731533406260980}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3922003763543340970
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5139087298843252220}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  poolItemName: Zombiegirl_W_Kurniawan_AI
 --- !u!1 &6908257821204020115
 GameObject:
   m_ObjectHideFlags: 0
@@ -3331,6 +3318,19 @@ CapsuleCollider:
   m_Height: 0.4
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0.3}
+--- !u!114 &3922003763543340970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5139087298843252220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Zombiegirl_W_Kurniawan_AI
 --- !u!1001 &7064383566616221628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3358,6 +3358,11 @@ PrefabInstance:
       propertyPath: _rootBone
       value: 
       objectReference: {fileID: 1474731533406260920}
+    - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: _currentStateType
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3595733212045695896, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: _idleTimeRange.y

@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using ARFPS;
+using UnityEngine;
 
 namespace DeadWave
 {
-	public class AIZombieState_Pursuit : AIZombieState
+    public class AIZombieState_Pursuit : AIZombieState
 	{
 		[SerializeField] [Range(0, 10)] private float _speed        = 1.0f;
 		[SerializeField] private float _slerpSpeed                  = 5.0f;
@@ -53,7 +53,12 @@ namespace DeadWave
                 }
                 totalRnd += rateTable[i];
             }
-            _timer = 0.0f;
+
+			if( LevelManager.TimeController.currentDay < 5 ) {
+				_speed = Mathf.Min(2.0f, _speed);
+            }
+
+			_timer = 0.0f;
 			_repathTimer = 0.0f;
 
 			// Set path
@@ -112,7 +117,7 @@ namespace DeadWave
 			else
 			{
                 //_zombieStateMachine.speed = _speed;
-                if (_zombieStateMachine.TargetDistance > 2.0f)
+                if (_zombieStateMachine.TargetDistance > 3.0f)
                 {
                     _zombieStateMachine.speed = _speed;
                 }

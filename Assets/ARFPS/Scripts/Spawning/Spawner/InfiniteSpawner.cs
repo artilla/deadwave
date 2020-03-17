@@ -36,7 +36,7 @@ namespace ARFPS
             yield return new WaitForSeconds(delayToStart);
             do
             {
-                int day = LevelManager.instance.TimeController.currentDay;
+                int day = LevelManager.TimeController.currentDay;
                 if (!isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
                     //Debug.Log("[spawn] day: " + day);

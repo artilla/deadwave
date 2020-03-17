@@ -36,7 +36,6 @@ namespace ARFPS
         public void ApplyHeal(float heal)
         {
             m_HealthValue += (int)heal;
-            Debug.Log("m_HealthValue: " + m_HealthValue.m_Value);
         }
 
         public void ApplyDamage(int damage)
@@ -47,7 +46,6 @@ namespace ARFPS
         public void ApplyDamage(float damage)
         {
             m_HealthValue -= (int)damage;
-            Debug.Log("m_HealthValue: " + m_HealthValue.m_Value);
         }
 
         public void ApplyDeltaDamage(float amount)

@@ -65,12 +65,11 @@ namespace ARFPS
 
         public int                      _NumberOfEnemies;
 
-        public DayAndNightControl TimeController
+        public static DayAndNightControl TimeController
         {
-            get { return _timeController; }
+            get { return instance._timeController; }
         }
 
-        
         public int NumberOfEnemies { 
             get { return _NumberOfEnemies; }
             set { _NumberOfEnemies = value; }
@@ -329,7 +328,7 @@ namespace ARFPS
             {
                 if(_timeController.currentDay >= GameManager.PlayerData.survivalDay && _levelKilled > GameManager.PlayerData.survivalKilled )
                 {
-                    GameManager.PlayerData.survivalDay = _timeController.currentDay;
+                    GameManager.PlayerData.survivalDay = _timeController.currentDay + _timeController.currentTime;
                     GameManager.PlayerData.survivalKilled = _levelKilled;
                 }
             } else

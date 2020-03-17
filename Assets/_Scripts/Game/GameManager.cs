@@ -377,8 +377,8 @@ namespace ARZombieShooter
         // called second
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            Debug.Log("[GameManger] OnSceneLoaded: " + scene.name + ", " + mode);
-            Debug.Log("[GameManger] _levelManager: " + _levelManager);
+            //Debug.Log("[GameManger] OnSceneLoaded: " + scene.name + ", " + mode);
+            //Debug.Log("[GameManger] _levelManager: " + _levelManager);
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
             _player = GameObject.FindGameObjectWithTag("Player");
             if (_player) {

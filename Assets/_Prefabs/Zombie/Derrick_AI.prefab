@@ -3543,6 +3543,11 @@ PrefabInstance:
       propertyPath: _rootBone
       value: 
       objectReference: {fileID: 665463917255109420}
+    - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: _currentStateType
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3595733212045695896, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: _idleTimeRange.y

@@ -561,6 +561,19 @@ Transform:
   m_Father: {fileID: 1281879678403772164}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5394847512661530949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3882796863062827918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poolItemName: Copzombie_L_Actisdato_AI
 --- !u!1 &1260818061412243101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,19 +1424,6 @@ Transform:
   m_Father: {fileID: 1852848564738396693}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5394847512661530949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3882796863062827918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2094b3483abfa294e8f875d77c46178a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  poolItemName: Copzombie_L_Actisdato_AI
 --- !u!1 &3920901040771863394
 GameObject:
   m_ObjectHideFlags: 0
@@ -3611,6 +3611,11 @@ PrefabInstance:
       propertyPath: _rootBone
       value: 
       objectReference: {fileID: 6054462188217286900}
+    - target: {fileID: 3209158520749190089, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: _currentStateType
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3416043137856974564, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: m_Height

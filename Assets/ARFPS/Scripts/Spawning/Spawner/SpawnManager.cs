@@ -139,7 +139,7 @@ namespace ARFPS
             SwarmInstruction instruction    = new SwarmInstruction();
             //instruction.prefab = enemies[rnd.Next(enemies.Length)];
             instruction.zombieCollection    = zombieCollection;
-            Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
+            //Debug.Log("[spawn] val: " + val + ", ratio: " +  _ratio.Evaluate(val) + ", " + ((int)(100 * _ratio.Evaluate(val))));
             instruction.count = 0; // (int)(100 * _ratio.Evaluate(val));
             list.Add(instruction);
             //if (level < 4)

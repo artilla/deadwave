@@ -32,7 +32,6 @@ public class AREnvironmentHandler : MonoBehaviour
 
     void OnARSessionStateChanged(ARSessionStateChangedEventArgs arg)
     {
-        Debug.Log(this.name + " [OnARSessionStateChanged] state: " + arg.state);
         if (arg.state == ARSessionState.SessionTracking)
         {
             GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
@@ -46,8 +45,7 @@ public class AREnvironmentHandler : MonoBehaviour
                     refrenceAxis.transform.localPosition = Vector3.zero;
                     refrenceAxis.transform.localRotation = Quaternion.identity;
                     refrenceAxis.transform.SetParent(anchor.transform);
-                    Debug.Log(this.name + " [OnARSessionStateChanged] anchor: " + anchor.trackableId);
-
+                    
                     //_anchor = _anchorManager.AddAnchor(new Pose(Vector3.zero, Quaternion.identity));
                     //plane.transform.localPosition = Vector3.zero;
                     //plane.transform.localRotation = Quaternion.identity;

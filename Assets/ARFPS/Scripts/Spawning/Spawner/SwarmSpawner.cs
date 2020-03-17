@@ -27,7 +27,6 @@ namespace ARFPS {
         
         public override void StartSpawn()
         {
-            Debug.Log("[SpawnManager/StartSpawn]");
             _stopSpawn  = false;
             isPaused    = false;
             StartCoroutine(StartSwarm());
@@ -50,13 +49,13 @@ namespace ARFPS {
         IEnumerator StartSwarm()
         {
             // Time.timeScale = 0.1f;
-            Debug.Log("[StartSwarm]");
+            //Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
             do
             {
                 for (int i = 0; i < swarmInstructions.Count && !_stopSpawn; i++)
                 {
-                    Debug.Log("[spawn] cout: " + swarmInstructions[i].count);
+                    //Debug.Log("[spawn] cout: " + swarmInstructions[i].count);
                     for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
                     {
                         GameObject prefab = swarmInstructions[i].prefab ? swarmInstructions[i].prefab : swarmInstructions[i].zombieCollection.GetRandom();

@@ -93,7 +93,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4a8bbb5fce40440dc82078ec42ca9b9b, type: 2}
     - {fileID: 11400000, guid: c7a49f2198eb946b6ab0a38c58efff46, type: 2}
   defaultAmmoId: ammo_pistol
-  defaultAmmoUsage: 10
+  defaultAmmoUsage: 20
+  grenadeAmmoId: ammo_grenade
+  grenadeAmmoUsage: 10
   spawnAreas:
   - {fileID: 5307761264582909123, guid: 6133e2d219fa341b9bab3a2cc7a137ad, type: 3}
   - {fileID: 3999384675958668439, guid: ca97cd0b19a994edca416c763b3dc21b, type: 3}

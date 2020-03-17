@@ -57,7 +57,6 @@ namespace ARZombieShooter
 
         void Start()
         {
-            Debug.Log("GameUIManager [Start]");
             // singleton의 경우 다른 instance들은 생성되었다가 destory되기 때문에 binding되었다가 unbinding됨
             if (instance == this)
             {

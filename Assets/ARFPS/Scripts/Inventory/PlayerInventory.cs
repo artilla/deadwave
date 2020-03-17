@@ -200,6 +200,9 @@ namespace ARFPS
             {
                 if (GameManager.instance.CurrentLevel == 1) {
                     ammo = SetAmmo(GameManager.GameConfig.grenadeAmmoId, GameManager.GameConfig.grenadeAmmoUsage, true);
+                } else
+                {
+                    ammo = SetAmmo(GameManager.GameConfig.grenadeAmmoId, 0, true);
                 }
             }
             _grenade.m_Value = ammo.Usage;

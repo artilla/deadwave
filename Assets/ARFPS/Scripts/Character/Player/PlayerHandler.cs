@@ -299,7 +299,7 @@ namespace ARFPS
                 if (_cameraBloodEffect != null)
                 {
                     _cameraBloodEffect.minBloodAmount = (1.0f - m_Health.Value / 100.0f) * 0.5f;
-                    _cameraBloodEffect.bloodAmount = Mathf.Min(_cameraBloodEffect.minBloodAmount + 0.3f, 1.0f);
+                    _cameraBloodEffect.bloodAmount = Mathf.Min(_cameraBloodEffect.minBloodAmount + 0.3f, 0.8f);
                 }
                 if(!_bloodParticles)
                 {
