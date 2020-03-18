@@ -19,7 +19,7 @@ namespace ARFPS {
         public int delayToStart         = 3;
         public int delayToSpawn         = 3;
         public int maxSpawn             = 10;
-        public int minSpawn             = 5;
+        public int minSpawn             = 3;
         public SwarmInstruction         swarmInstruction;
         public GameObject               target;
 
@@ -52,6 +52,7 @@ namespace ARFPS {
         IEnumerator StartSwarm()
         {
             yield return new WaitForSeconds(delayToStart);
+            int day = LevelManager.TimeController.currentDay;
             for (int i = 0; i < swarmInstruction.count && !_stopSpawn; i++)
             {
                 if( !isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
@@ -65,7 +66,7 @@ namespace ARFPS {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
                     }
-                    if (LevelManager.instance.NumberOfEnemies < minSpawn ) {
+                    if (day > 3 && LevelManager.instance.NumberOfEnemies < minSpawn ) {
                         yield return new WaitForSeconds(2);
                     } else
                     {
