@@ -168,7 +168,7 @@ PlayerSettings:
   applicationIdentifier:
     iPhone: com.lhsg.game.deadwave
   buildNumber:
-    iPhone: 4
+    iPhone: 7
   AndroidBundleVersionCode: 1
   AndroidMinSdkVersion: 16
   AndroidTargetSdkVersion: 0
@@ -447,9 +447,9 @@ PlayerSettings:
   enableInternalProfiler: 0
   logObjCUncaughtExceptions: 1
   enableCrashReportAPI: 1
-  cameraUsageDescription: AR
-  locationUsageDescription: AR
-  microphoneUsageDescription: AR
+  cameraUsageDescription: Dead Wave - AR Game
+  locationUsageDescription: Dead Wave - AR Game
+  microphoneUsageDescription: 
   switchNetLibKey: 
   switchSocketMemoryPoolSize: 6144
   switchSocketAllocatorPoolSize: 128

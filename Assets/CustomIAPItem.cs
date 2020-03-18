@@ -61,13 +61,8 @@ public class CustomIAPItem : MonoBehaviour
         _desc = obj.description.Replace("\\n", "\n");
         _locText = obj.req.labelText;
 
-        Debug.Log("locText: " + _locText);
-
         //store the item id for later purposes
         productId = obj.id;
-
-        Debug.Log("[iap] id: " + obj.id + ", editortype: " + obj.editorType + ", virtualPrice: " + obj.virtualPrice[0].amount);
-
 
         if (icon)
         {
@@ -92,7 +87,7 @@ public class CustomIAPItem : MonoBehaviour
         if (title) title.text = _name;
         if (desc) desc.text = _desc;
         if (obj.editorType == IAPType.Virtual && usage) {
-            usage.text = "X" + _usage;
+            usage.text = "x" + _usage;
         } else if (obj.editorType == IAPType.Currency && usage)
         {
             // unlock에서 설정하기 때문에 inactive로 만들 수 없다.
@@ -206,7 +201,6 @@ public class CustomIAPItem : MonoBehaviour
 
     public void Deselect()
     {
-        Debug.Log("[Deselect]");
         ////hide the deselect button and 'selected' state
         //deselectButton.SetActive(false);
         //if (selected) selected.SetActive(false);

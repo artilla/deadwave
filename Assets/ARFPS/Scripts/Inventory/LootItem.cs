@@ -90,7 +90,7 @@ public class LootItem : Dispatcher
 
     public void OnHit(Dispatcher dispatcher, float damage, Vector3 force, RaycastHit hit, Vector3 origin, Quaternion rot, Vector3 direction)
     {
-        Debug.Log("[OnHit] dispatcher: " +  dispatcher);
+        //Debug.Log("[OnHit] dispatcher: " +  dispatcher);
         if (dispatcher.transform.root.CompareTag("Player"))
         {
             dispatcher.Dispatch("OnPickUp", new object[] { itemType, itemValue, productId });     

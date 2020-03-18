@@ -44,7 +44,6 @@ public class CustomIAPItemDetail : MonoBehaviour
     public void SetPurchased(bool state)
     {
         bool canBuy = !state;
-        Debug.Log("[SetPurchased] canBuy: " + canBuy);
         for (int i = 0; i < showInCanBuy.Length; i++)
             showInCanBuy[i].SetActive(canBuy);
 
@@ -104,7 +103,6 @@ public class CustomIAPItemDetail : MonoBehaviour
 
     public void OnSetPrimaryClicked()
     {
-        Debug.Log("[OnSetPrimaryClicked]");
         GameManager.PlayerData.primaryWeapon = this.productId;
         GameManager.SavePlayerData();
         this.SetPrimary(true);

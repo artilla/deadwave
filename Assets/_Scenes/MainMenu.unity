@@ -360,7 +360,7 @@ PrefabInstance:
     - target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
         type: 3}
       propertyPath: m_UseMouseInput
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
         type: 3}
@@ -9671,7 +9671,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 151.6, y: -7.9999695}
+  m_AnchoredPosition: {x: 236, y: -7.9999695}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1013544535
@@ -11235,7 +11235,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 151.59996, y: -7.9999695}
+  m_AnchoredPosition: {x: 235.99994, y: -7.9999695}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1191101920

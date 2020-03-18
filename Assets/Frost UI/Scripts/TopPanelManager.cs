@@ -66,13 +66,13 @@ namespace Michsky.UI.Frost
             currentPanelAnimator = currentPanel.GetComponent<Animator>();
             currentPanelAnimator.Play(panelFadeIn);
 
-            Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name + ", panelFadeIn: " + panelFadeIn);
+            //Debug.Log("[TopPanelManager] currentPanel.name:" + currentPanel.name + ", panelFadeIn: " + panelFadeIn);
         }
 
         public void PanelAnim(int newPanel)
         {
-            Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);
-            Debug.Log("[PanelAnim] newPanel:" + newPanel + ", currentPanelIndex: " + currentPanelIndex);
+            //Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);
+            //Debug.Log("[PanelAnim] newPanel:" + newPanel + ", currentPanelIndex: " + currentPanelIndex);
             if (newPanel != currentPanelIndex)
             {
                 currentPanel = panels[currentPanelIndex];
@@ -94,7 +94,7 @@ namespace Michsky.UI.Frost
 
                 currentButtonAnimator.Play(buttonFadeOut);
                 nextButtonAnimator.Play(buttonFadeIn);
-                Debug.Log("[PanelAnim] buttonFadeIn:" + buttonFadeIn);
+                //Debug.Log("[PanelAnim] buttonFadeIn:" + buttonFadeIn);
 
                 if (IsInWeapons(currentPanel))
                 {

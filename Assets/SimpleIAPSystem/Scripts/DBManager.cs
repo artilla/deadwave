@@ -823,13 +823,11 @@ namespace SIS
 
         public static List<(string, int)> GetAllPlayerData()
         {
-            Debug.Log("[GetAllPlayerData]");
             List<(string, int)> list = new List<(string, int)>();
             JSONNode node = instance.gameData[playerKey];
             var keys = instance.gameData[playerKey].AsObject.Keys.ToList<string>();
             for (int i = 0; i < node.Count; i++)
             {               
-                Debug.Log("[GetAllPlayerData] node[i].Value: " + keys[i] + ", " + node[i].Value);
                 list.Add((keys[i], Int32.Parse(node[i].Value)));
             }
             return list;

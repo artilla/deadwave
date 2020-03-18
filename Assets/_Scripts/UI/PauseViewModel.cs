@@ -12,31 +12,26 @@ public class PauseViewModel : ViewModel
 
     private Animator animator;
 
-    //private ILevelManager levelManager;
-
     protected override void Awake()
     {
         base.Awake();
         animator = GetComponent<Animator>();
-        //levelManager = Binder<ILevelManager>.Bind();
     }
 
-    protected override void OnDestroy()
+    protected override void FadeIn()
     {
-        base.OnDestroy();
-        //Binder<ILevelManager>.Unbind();
+        if (this.canvasGroup && this.canvasGroup.alpha < 1)
+        {
+            animator.Play("CanvasFadeIn");
+        }
     }
 
-
-    // Start is called before the first frame update
-    void Start()
+    protected override void FadeOut()
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (this.canvasGroup && this.canvasGroup.alpha > 0)
+        {
+            animator.Play("CanvasFadeOut");
+        }
     }
 
     protected override void OnGameStateChanged(IMessage rMessage)
@@ -49,26 +44,16 @@ public class PauseViewModel : ViewModel
                 pauseButton.SetActive(false);
                 if (state.Sub == GameState.SubState.Pause)
                 {
-                    if (this.canvasGroup && this.canvasGroup.alpha < 1) { 
-                        animator.Play("CanvasFadeIn");
-                    }
-                    //FadeIn("PauseFadeIn");
+                    FadeIn();
                 }
                 break;
             case GameState.State.Normal:
                 pauseButton.SetActive(true);
-                if (this.canvasGroup && this.canvasGroup.alpha > 0)
-                {
-                    animator.Play("CanvasFadeOut");
-                }
-                //FadeOut();
+                FadeOut();
                 break;
             default:
                 pauseButton.SetActive(false);
-                if (this.canvasGroup && this.canvasGroup.alpha > 0)
-                {
-                    animator.Play("CanvasFadeOut");
-                }
+                FadeOut();
                 break;
 
         }

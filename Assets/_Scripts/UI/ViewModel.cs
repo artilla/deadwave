@@ -42,19 +42,20 @@ public abstract class ViewModel : MonoBehaviour
 
     protected abstract void OnGameStateChanged(IMessage rMessage);
 
-    protected void FadeIn()
+    protected virtual void FadeIn()
     {
         //Debug.Log(this.name + "[PauseViewModel] [FadeIn]");
         if (this.canvasGroup && this.canvasGroup.alpha == 0)
         {
             if (anim)
             {
+                anim.enabled = true;
                 anim.Play("CanvasGroupFadeIn");
                 //Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + "CanvasGroupFadeIn");
             }
             else
             {
-                if( view ) view.SetActive(true);
+                if ( view ) view.SetActive(true);
                 this.canvasGroup.alpha = 1;
                 this.canvasGroup.interactable = true;
                 this.canvasGroup.blocksRaycasts = true;
@@ -63,33 +64,14 @@ public abstract class ViewModel : MonoBehaviour
         }
     }
 
-    protected void FadeIn(string animName)
-    {
-        if (this.canvasGroup && this.canvasGroup.alpha < 1)
-        {
-            if (anim)
-            {
-                this.anim.Play(animName);
-                //Debug.Log(this.name + "[PauseViewModel] [FadeIn] " + animName);
-            }
-            else
-            {
-                if (view) view.SetActive(true);
-                this.canvasGroup.alpha = 1;
-                this.canvasGroup.interactable = true;
-                this.canvasGroup.blocksRaycasts = true;
-
-            }
-        }
-    }
-
-    protected void FadeOut()
+    protected virtual void FadeOut()
     {
         if (this.canvasGroup && this.canvasGroup.alpha > 0)
         {
             if (anim)
             {
-                this.anim.Play("CanvasGroupFadeOut");
+                anim.enabled = true;
+                anim.Play("CanvasGroupFadeOut");
             }
             else 
             {

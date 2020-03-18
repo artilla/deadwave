@@ -14,12 +14,13 @@ namespace DeadWave
 		[SerializeField] private float _repathAudioMaxDuration      = 5.0f;
 		[SerializeField] private float _maxDuration                 = 40.0f;
 
-
 		// Private Fields
 		private float _timer        = 0.0f;
 		private float _repathTimer  = 0.0f;
-		private float[] rateTable1 = { 0.6f, 0.3f, 0.1f };
+		private float[] rateTable1 = { 0.7f, 0.2f, 0.1f };
 		private float[] rateTable2 = { 0.1f, 0.4f, 0.5f };
+        private float _modifiedSpeed = 0.0f;
+
 		// Mandatory Overrides
 		public override AIStateType GetStateType() { return AIStateType.Pursuit; }
 
@@ -57,6 +58,7 @@ namespace DeadWave
 			if( LevelManager.TimeController.currentDay < 5 ) {
 				_speed = Mathf.Min(2.0f, _speed);
             }
+			_modifiedSpeed = _speed;
 
 			_timer = 0.0f;
 			_repathTimer = 0.0f;
@@ -68,10 +70,6 @@ namespace DeadWave
             //Debug.Log("[AI] _speed: " + _speed + ", targetPosition: " + _zombieStateMachine.TargetDistance);
         }
 
-		// ---------------------------------------------------------------------
-		// Name	:	OnUpdateAI
-		// Desc	:	The engine of this state
-		// ---------------------------------------------------------------------
 		public override AIStateType OnUpdate()
 		{
 			_timer += Time.deltaTime;
@@ -112,22 +110,34 @@ namespace DeadWave
                 return AIStateType.Alerted;
             }
 
-            if (_zombieStateMachine.navAgent.pathPending)
+			if (_zombieStateMachine.navAgent.pathPending)
 				_zombieStateMachine.speed = 0;
 			else
 			{
-                //_zombieStateMachine.speed = _speed;
-                if (_zombieStateMachine.TargetDistance > 3.0f)
-                {
-                    _zombieStateMachine.speed = _speed;
-                }
-                else
-                {
-                    _zombieStateMachine.speed = 1.0f;
+				//_zombieStateMachine.speed = _speed;
+				if (_zombieStateMachine.TargetDistance > 3.0f)
+				{
+					_modifiedSpeed = _speed;
+				}
+				else
+				{
+                    if( _modifiedSpeed == _speed )
+                    {
+						if (Random.value > 0.2f)
+						{
+							_modifiedSpeed = _speed / 2;
+						}
+						else
+						{
+							_modifiedSpeed = 1.0f;
+						}
+					}
                 }
 
-                // If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
-                if (!_zombieStateMachine.useRootRotation &&
+				_zombieStateMachine.speed = _modifiedSpeed;
+
+				// If we are close to the target that was a player and we still have the player in our vision then keep facing right at the player
+				if (!_zombieStateMachine.useRootRotation &&
 					_zombieStateMachine.targetType == AITargetType.Visual_Player &&
 					_zombieStateMachine.VisualThreat.type == AITargetType.Visual_Player &&
 					_zombieStateMachine.isTargetReached)

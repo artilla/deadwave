@@ -18,6 +18,7 @@ namespace ARFPS
         public override void StartSpawn()
         {
             //Debug.Log("[InfiniteSpawner/StartSpawn]");
+            base.StartSpawn();
             _stopSpawn  = false;
             isPaused    = false;
             StartCoroutine(StartSwarm());
@@ -25,60 +26,50 @@ namespace ARFPS
 
         public override void StopSpawn()
         {
+            //Debug.Log("[InfiniteSpawner/StopSpawn]");
             _stopSpawn = true;
             StopAllCoroutines();
         }
 
         IEnumerator StartSwarm()
         {
-            // Time.timeScale = 0.1f;
             //Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
             do
             {
                 int day = LevelManager.TimeController.currentDay;
+                //Debug.Log("[spawn] day: " + day + ", " + this.GetInstanceID());
                 if (!isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
-                    //Debug.Log("[spawn] day: " + day);
-                    //for (int i = 0; i < day; i++)
+                    GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();
+                    Vector3 position = GetSpawnPosition();
+                    //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
+                    Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
+                    if (go)
                     {
-                        GameObject prefab = GameManager.GameConfig.ZombieCollection.GetRandom();
-                        Vector3 position = GetSpawnPosition();
-                        //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
-                        Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
-                        if( go )
-                        {
-                            //go.transform.localPosition = GetSpawnPosition();
-                            //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                            var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                            agent.Initialize();
-                        }
-                        //if (LevelManager.instance.NumberOfEnemies > (maxSpawn / 2))
-                        //{
-                        //    break;
-                        //}
+                        var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                        agent.Initialize();
                     }
 
-                    if(LevelManager.instance.NumberOfEnemies > minSpawn)
+                    if (LevelManager.instance.NumberOfEnemies < minSpawn) {
+                        delayToSpawn = 2;
+                    } else
                     {
                         if (day < 5)
                         {
-                            delayToSpawn = 3;
-                        } else if (day < 10)
+                            delayToSpawn = 4;
+                        }
+                        else if (day < 10)
                         {
-                            delayToSpawn = 2;
+                            delayToSpawn = 3;
                         }
                         else
                         {
-                            delayToSpawn = 1;
+                            delayToSpawn = 2;
                         }
-                       
-                    } else
-                    {
-                        delayToSpawn = 1;
                     }
-                    //Debug.Log("[ai] delayToSpawn: " + delayToSpawn + ", day: " + day + ", enemy: " + LevelManager.instance.NumberOfEnemies);
-                    yield return new WaitForSeconds(delayToSpawn);
+                    //Debug.Log("[ai] delayToSpawn: " + delayToSpawn + ", enemy: " + LevelManager.instance.NumberOfEnemies + ", day: " + day);
+                    yield return new WaitForSecondsRealtime(delayToSpawn);
                 }  else
                 {
                     if (day < 10)
@@ -93,9 +84,11 @@ namespace ARFPS
                     {
                         delayToCooling = 3;
                     }
-                    yield return new WaitForSeconds(delayToCooling);
+                    //Debug.Log("[ai] delayToCooling isPaused : " + isPaused + ", enemy: " + LevelManager.instance.NumberOfEnemies + ", day: " + day);
+                    yield return new WaitForSecondsRealtime(delayToCooling);
                 }
             } while (!_stopSpawn);
+            //Debug.Log("[InfiniteSpawner/Ending]");
         }
     }    
 }

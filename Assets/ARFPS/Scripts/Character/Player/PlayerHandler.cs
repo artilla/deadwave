@@ -56,13 +56,13 @@ namespace ARFPS
             if( isAR ) {
                 GetComponent<ARHandler>().enabled = true;
             }
-            m_Health            = GetComponent<Health>();
-            m_AudioSource       = GetComponent<AudioSource>();
-            m_FpsController     = GetComponent<ARFPSController>();
-            m_Inventory         = GetComponent<PlayerInventory>();
-            m_WeaponManager     = GetComponent<WeaponManager>();
-            m_KillCam           = GetComponent<KillCam>();
-            m_KillCam.OnComplete = this.OnKillCamComplete;
+            m_Health                = GetComponent<Health>();
+            m_AudioSource           = GetComponent<AudioSource>();
+            m_FpsController         = GetComponent<ARFPSController>();
+            m_Inventory             = GetComponent<PlayerInventory>();
+            m_WeaponManager         = GetComponent<WeaponManager>();
+            m_KillCam               = GetComponent<KillCam>();
+            m_KillCam.OnComplete    = this.OnKillCamComplete;
 
             _collider   = GetComponent<Collider>();
             GameManager.Player = this.gameObject;
@@ -102,7 +102,7 @@ namespace ARFPS
 
         private void OnEnable()
         {
-            LevelManager.EventLevelStateChanged += OnLevelStateChanged;
+            LevelManager.LevelMessageListener += OnLevelStateChanged;
             ARSession.stateChanged += OnARSessionStateChanged;
             //Debug.Log(this.name + " [OnEnable] " + "AddListener(GameState)");
             MessageDispatcher.AddListener("Player", "WeaponSelect", OnSelectWeapon, true);
@@ -111,7 +111,7 @@ namespace ARFPS
 
         private void OnDisable()
         {
-            LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
+            LevelManager.LevelMessageListener -= OnLevelStateChanged;
             ARSession.stateChanged -= OnARSessionStateChanged;
             //Debug.Log(this.name + " [OnDisable] " + "RemoveListener(GameState)");
             MessageDispatcher.RemoveListener("Player", "WeaponSelect", OnSelectWeapon, true);
@@ -169,21 +169,12 @@ namespace ARFPS
             {
                 // 맨처음 시작할 때만 선택해 준다 
                 if( m_Inventory.GetActiveIndex() == -1 ) {
-                    m_WeaponManager.SelectAvaiableWeapon();
+                    m_WeaponManager.SelectAvailableWeapon();
                 }
                 //else
                 //{
                 //    m_WeaponManager.ReselectWeapon();
                 //}
-            }
-        }
-
-        // UI ScrollSnap.OnWeaponPageChanged calls it
-        void OnSelectWeapon(IMessage rMessage)
-        {
-            //Debug.Log("[OnSelectWeapon] " + rMessage);
-            if(!isDead) { // WaitForKilCam 동안 change 버튼 click할 경우 버그 발생
-                m_WeaponManager.SelectWeapon((int)rMessage.Data);
             }
         }
 
@@ -205,6 +196,29 @@ namespace ARFPS
                     //ClosePauseMenu();
                     break;
             }
+        }
+
+        // UI ScrollSnap.OnWeaponPageChanged calls it
+        void OnSelectWeapon(IMessage rMessage)
+        {
+            //Debug.Log("[OnSelectWeapon] " + rMessage);
+            if (!isDead)
+            { // WaitForKilCam 동안 change 버튼 click할 경우 버그 발생
+                m_WeaponManager.SelectWeapon((int)rMessage.Data);
+            }
+        }
+
+        // Restart level or Continue level
+        public void Restart()
+        {
+            isDead = false;
+            if (_collider) _collider.enabled = true;
+            _meleeZoneTrigger?.SetActive(true);
+            _soundEmitter.gameObject.SetActive(true);
+            m_Health.Fill();
+            m_WeaponManager.TakeOutWeapon();
+            m_KillCam.ResetDeadBody();
+            if (_cameraBloodEffect) _cameraBloodEffect.Reset();
         }
 
         private void HandleDead()
@@ -238,18 +252,6 @@ namespace ARFPS
             _levelManager?.OnPlayerDeath();
         }
 
-        // Restart level or Continue level
-        public void Restart()
-        {
-            isDead = false;
-            m_Health.Fill();
-            if (_collider) _collider.enabled = true;
-            _meleeZoneTrigger?.SetActive(true);
-            _soundEmitter.gameObject.SetActive(true);
-            m_WeaponManager.TakeOutWeapon();
-            m_KillCam.ResetDeadBody();
-        }
-
         private void OnKillCamComplete()
         {
             _levelManager?.OnPlayerDeath();
@@ -267,7 +269,6 @@ namespace ARFPS
             }
             return false;
         }
-
 
         #region Dispatch Methods
 

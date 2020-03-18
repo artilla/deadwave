@@ -333,13 +333,17 @@ namespace DeadWave
 
 		public virtual void ResetState(AIStateType state)
 		{
-			_rootPositionRefCount = 0;
-			_rootRotationRefCount = 0;
-			_isTargetReached = false;
-			_animator.enabled = true;
-			_collider.enabled = true;
-			_navAgent.enabled = true;
+			_rootPositionRefCount   = 0;
+			_rootRotationRefCount   = 0;
+			_isTargetReached        = false;
+			_animator.enabled       = true;
+			_collider.enabled       = true;
+			_navAgent.enabled       = true;
+			inMeleeRange            = false;
+			VisualThreat.Clear();
+			AudioThreat.Clear();
 			ClearTarget();
+			_navAgent.ResetPath();
 			// Set the current state
 			if (_states.ContainsKey(state))
 			{
@@ -349,12 +353,7 @@ namespace DeadWave
 				_currentState = _states[state];
 				_currentStateType = state;
 				_currentState.OnEnterState();
-
-				inMeleeRange = false;
-				VisualThreat.Clear();
-				AudioThreat.Clear();
 			}
-			_navAgent.ResetPath();
 		}
 
 		public void Disable()

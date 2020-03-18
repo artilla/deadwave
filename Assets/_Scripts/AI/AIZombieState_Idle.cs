@@ -25,7 +25,6 @@ namespace DeadWave
 				return;
 
 			// Set Idle Time
-            // todo: test
 			_idleTime = Random.Range(_idleTimeRange.x, _idleTimeRange.y);
 			_timer      = 0.0f;
 

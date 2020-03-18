@@ -45,10 +45,10 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
-    public void SelectAvaiableWeapon()
+    public void SelectAvailableWeapon()
     {
         m_Inventory.SortWeapons(Weapons);
-        int index = m_Inventory.GetAvaiableWeaponIndex(Weapons);
+        int index = m_Inventory.GetAvailableWeaponIndex(Weapons);
         if( index != -1 )
         {
             SelectWeapon(index, true);

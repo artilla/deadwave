@@ -26,7 +26,7 @@ namespace ARFPS
     public enum LevelMessage {
         Start = 1,
         Pause,
-        StopSpawn,
+        StopSpawn, // Pause 후에 Main Menu로 이동 시 spawner 멈춤
         End,
         Continue,
         Complete,
@@ -36,7 +36,7 @@ namespace ARFPS
     public class LevelManager : Singleton<LevelManager>
     {
         // publish (outbound)
-        public static event UnityAction<LevelMessage>   EventLevelStateChanged;
+        public static event UnityAction<LevelMessage>   LevelMessageListener;
         public static event UnityAction<float, int>     OnScoreChanged; //(float score, int killed)
 
         public string                   LevelName = "Level";
@@ -200,10 +200,17 @@ namespace ARFPS
         /// <summary>
         /// 
         /// Entry Point
+        /// GameManager.PlayGame() / NextLevel() 에서 level +1 해서 시작함
         /// 
         /// </summary>
         public void StartLevel()
         {
+#if UNITY_EDITOR
+            if ( _gameManager.CurrentLevel == 0 )
+            {
+                _gameManager.CurrentLevel = 1;
+            }
+#endif
             _currentLevel = _gameManager.CurrentLevel;
             _levelScore = 0;
             _levelCoins = 10 + (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
@@ -215,7 +222,7 @@ namespace ARFPS
             if (_timeController)
             {
                 if(GameManager.PlayMode == GamePlayMode.Story ) {
-                    _timeController.currentDay = _gameManager.CurrentLevel;
+                    _timeController.currentDay = _currentLevel;
                 } else {
                     _timeController.currentDay = 1;
                 }
@@ -258,6 +265,65 @@ namespace ARFPS
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
         }
 
+        /**********************************************************************/
+        #region Game UI Event Handler
+        /*********************************************************************/
+
+        public void OnMainMenu()
+        {
+            //Debug.Log("[Level] [OnMainMenu]");
+            LevelMessageListener?.Invoke(LevelMessage.StopSpawn);
+        }
+
+        public void OnRestartLevel()
+        {
+            //Debug.Log("[Level] [OnRestartLevel]");
+            LevelMessageListener?.Invoke(LevelMessage.StopSpawn);
+            _playerHandler.Restart();
+            StartLevel();
+        }
+
+        public void OnContinueLevel()
+        {
+            //Debug.Log("[Level] [OnContinueLevel] oldState: " + oldState);
+            //Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count);
+            Vector3 position = _playerHandler.transform.position;
+
+            int reaminCount = 5;
+            if (_agents.Count > reaminCount)
+            {
+                var temp = _agents.GetRange(reaminCount, _agents.Count - reaminCount);
+                foreach (var agent in temp)
+                {
+                    agent.KillSelf();
+                    _agents.Remove(agent);
+                }
+                _NumberOfEnemies = _agents.Count;
+            }
+
+            for (int i = _agents.Count - 1; i >= 0; i--)
+            {
+                Agent agent = _agents[i];
+                float distance = Vector3.Distance(agent.gameObject.transform.position, position);
+                if (distance < 5)
+                {
+                    agent.Reset();
+                }
+            }
+            //Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count + ", _NumberOfEnemies: " + _NumberOfEnemies);
+            _playerHandler.Restart();
+            ChangeLevelState(oldState);
+            LevelMessageListener?.Invoke(LevelMessage.Continue);
+        }
+
+        public void OnNextLevel()
+        {
+            _levelState = LevelState.None;
+            StartLevel();
+        }
+
+        #endregion
+
         #region State Handler
 
         void HandleIntroState()
@@ -282,9 +348,10 @@ namespace ARFPS
             //Debug.Log("[HandleWinState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
-            _timeController.StopDay();
+            if (_timeController) {
+                _timeController.StopDay();
+            }
             RoutineGameOver();
-            //StartCoroutine(_RoutineGameOver());
         }
 
         void HandleLoseState()
@@ -292,14 +359,12 @@ namespace ARFPS
             //Debug.Log("[HandleLoseState] gameManager.currentLevel: " + _gameManager.currentLevel);
             this.endTime = Time.time;
             _levelTime = this.endTime - this.startTime;
-            if (_timeController)
-            {
+            if (_timeController) {
                 _timeController.StopDay();
             }
             // continue 선택의 경우를 위해서 일단 pause 상태로
-            EventLevelStateChanged?.Invoke(LevelMessage.Pause);
+            LevelMessageListener?.Invoke(LevelMessage.Pause);
             RoutineGameOver();
-            //StartCoroutine(_RoutineGameOver());
         }
 
         #endregion
@@ -314,38 +379,35 @@ namespace ARFPS
             if (GameManager.PlayMode == GamePlayMode.Story)
             {
                 // 5, 15, ..., 
-                int spawnCount = 5 * _currentLevel + (int)(Math.Floor(Math.Log10(_currentLevel)) * 10);
-                spawnManager.SetSpawnCount(spawnCount);
+                spawnManager.SetSpawnCount(_currentLevel);
             }
-            EventLevelStateChanged?.Invoke(LevelMessage.Start);
+            LevelMessageListener?.Invoke(LevelMessage.Start);
         }
 
         void RoutineGameOver()
         {
-            //yield return new WaitForSeconds(2);
-            //Debug.Log("[_RoutineGameOver] levelBinder.LevelTime: " + _levelTime);
             if (GameManager.PlayMode == GamePlayMode.Survival)
             {
                 if(_timeController.currentDay >= GameManager.PlayerData.survivalDay && _levelKilled > GameManager.PlayerData.survivalKilled )
                 {
-                    GameManager.PlayerData.survivalDay = _timeController.currentDay + _timeController.currentTime;
-                    GameManager.PlayerData.survivalKilled = _levelKilled;
+                    GameManager.PlayerData.survivalDay      = _timeController.currentDay + _timeController.currentTime;
+                    GameManager.PlayerData.survivalKilled   = _levelKilled;
                 }
             } else
             {
-                GameManager.PlayerData.storyDay = _timeController.currentDay;
-                GameManager.PlayerData.storyKilled += _levelKilled;
+                GameManager.PlayerData.storyDay             = _timeController.currentDay;
+                GameManager.PlayerData.storyKilled          += _levelKilled;
             }
             if (_levelState == LevelState.Win)
             {
+                LevelMessageListener?.Invoke(LevelMessage.Complete);
                 _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
                 DBManager.IncreaseFunds("coins", (int)_levelCoins);
-                EventLevelStateChanged?.Invoke(LevelMessage.Complete);
             }
             else
             {
                 GameManager.PlayerData.score += _levelScore;
-                EventLevelStateChanged?.Invoke(LevelMessage.Failed); // GameUIManager.OnLevelStateChanged
+                LevelMessageListener?.Invoke(LevelMessage.Failed); // GameUIManager.OnLevelStateChanged
             }
             GameManager.SavePlayerData();
         }
@@ -356,67 +418,12 @@ namespace ARFPS
         //    //Debug.Log("[Level] [RoutineLevelEnd]");
         //    EventLevelStateChanged?.Invoke(LevelMessage.End);
         //}
-        /***********************************************************************
-         *
-         * ********************************************************************/
-        #region Game UI Event Handler
-        public void OnMainMenu()
-        {
-            //Debug.Log("[Level] [OnMainMenu]");
-            EventLevelStateChanged?.Invoke(LevelMessage.StopSpawn);
-        }
 
-        public void OnRestartLevel()
-        {
-            //Debug.Log("[Level] [OnRestartLevel]");
-            _playerHandler.Restart();
-            StartLevel();
-        }
-
-        public void OnContinueLevel()
-        {
-            Debug.Log("[Level] [OnContinueLevel] oldState: " + oldState);
-            Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count);
-            Vector3 position = _playerHandler.transform.position;
-            int agentCount = 0;
-            for (int i = _agents.Count - 1; i >= 0; i--)
-            {
-                Agent agent = _agents[i];
-                float distance = Vector3.Distance(agent.gameObject.transform.position, position);
-                if (distance < 5)
-                {
-                    agent.Reset();
-                }
-                agentCount++;
-            }
-            int reaminCount = 5;
-            if( agentCount > reaminCount)
-            {
-                var temp = _agents.GetRange(reaminCount, _agents.Count - reaminCount);
-                foreach(var agent in temp )
-                {
-                    agent.KillSelf();
-                    _agents.Remove(agent);
-                }
-                _NumberOfEnemies = _agents.Count;
-            }
-            Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count + ", _NumberOfEnemies: " + _NumberOfEnemies);
-            _playerHandler.Restart();
-            ChangeLevelState(oldState);
-            EventLevelStateChanged?.Invoke(LevelMessage.Continue);
-        }
-
-        public void OnNextLevel()
-        {
-            _levelState = LevelState.None;
-            StartLevel();
-        }
-        #endregion
-
+       
         public virtual void IncrementNumberOfEnemies(Agent agent)
         {
             NumberOfEnemies++;
-            SetAgetByLevel(agent);
+            SetAgentByLevel(agent);
             _agents.Add(agent);
             //Debug.Log("IncrementNumberOfEnemies: " + NumberOfEnemies);
         }
@@ -448,7 +455,7 @@ namespace ARFPS
             ChangeLevelState(LevelState.Win);
         }
 
-        private void SetAgetByLevel(Agent agent)
+        private void SetAgentByLevel(Agent agent)
         {
             agent.score = 10 + (int)(Math.Floor(Math.Log10(_currentLevel)) * 10); // (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
             agent.damage = 10 + (int)(Math.Floor(Math.Log10(_currentLevel)) * 10);

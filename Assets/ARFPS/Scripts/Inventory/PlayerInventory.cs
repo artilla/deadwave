@@ -234,7 +234,7 @@ namespace ARFPS
             return Weapons[selWeaponIndex];
         }
 
-        public int GetAvaiableWeaponIndex(List<WeaponHandler> weaponHandlers)
+        public int GetAvailableWeaponIndex(List<WeaponHandler> weaponHandlers)
         {
             int index = -1;
             int primaryIndex = -1;

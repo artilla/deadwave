@@ -50,8 +50,6 @@ public class CustomShopManager : MonoBehaviour
 
     public void Init()
     {
-        Debug.Log("[Init]");
-
         //get list of all shop groups from IAPManager
         List<IAPGroup> list = IAPManager.GetInstance().IAPs;
         int index = 0;
@@ -69,13 +67,11 @@ public class CustomShopManager : MonoBehaviour
         }
         IAPItems.Clear();
 
-        Debug.Log("list: " + list);
         //loop over groups
         for (int i = 0; i < list.Count; i++)
         {
             //cache current group
             IAPGroup group = list[i];
-            Debug.Log("group: " + group.name);
             // ShopContainer container = GetContainer(group.id);
             //
             // //skip group if prefab or parent wasn't set
@@ -89,7 +85,7 @@ public class CustomShopManager : MonoBehaviour
             {
                 //cache item
                 IAPObject obj = group.items[j];
-                Debug.Log("obj: " + obj.id + " , " + obj.title + " , " + obj.icon + " , " + obj.description + " , " + obj.req.labelText);
+                //Debug.Log("obj: " + obj.id + " , " + obj.title + " , " + obj.icon + " , " + obj.description + " , " + obj.req.labelText);
                 //the item has already been placed in the scene manually
                 //dont instantiate it in a container then
                 if (IAPItems.ContainsKey(obj.id)) {
@@ -155,7 +151,6 @@ public class CustomShopManager : MonoBehaviour
                             Destroy(child.gameObject);
                         }   
                     }
-                    Debug.Log("itemModel: " + itemModel.Id);
                     GameObject go = Instantiate(itemModel.Model);
                     go.transform.SetParent(item.model.transform, false);
                 }
@@ -196,7 +191,6 @@ public class CustomShopManager : MonoBehaviour
     /// </summary>
     public void Refresh(string id)
     {
-        Debug.Log("[Refresh] id: " + id);
         //this method is based on data from the database,
         //so if we don't have a DBManager instance don't continue
         if (!DBManager.GetInstance()) return;
@@ -253,7 +247,7 @@ public class CustomShopManager : MonoBehaviour
     
     public void ShowDetail(CustomIAPItem item)
     {
-        Debug.Log("[ShowDetail] id: " + item.productId);
+        //Debug.Log("[ShowDetail] id: " + item.productId);
         if (detailView != null)
         {
             bool isPurchased = DBManager.GetPurchase(item.productId) > 0;
@@ -268,7 +262,6 @@ public class CustomShopManager : MonoBehaviour
         if (fundsView)
         {
             int funds = DBManager.GetFunds("coins");
-            Debug.Log("[RefreshFunds] " + funds);
             //display value in the UILabel
             fundsView.text = funds.ToString();
         }

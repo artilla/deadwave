@@ -17,16 +17,15 @@ namespace ARFPS {
     public class SwarmSpawner : Spawner
     {
         public int delayToStart         = 3;
-        public int delayToSpawn         = 1;
-        public List<SwarmInstruction>   swarmInstructions;
+        public int delayToSpawn         = 3;
+        public SwarmInstruction         swarmInstruction;
         public GameObject               target;
-
-        public bool                     _infinite;
 
         private bool                    _stopSpawn = true;
         
         public override void StartSpawn()
         {
+            base.StartSpawn();
             _stopSpawn  = false;
             isPaused    = false;
             StartCoroutine(StartSwarm());
@@ -34,58 +33,47 @@ namespace ARFPS {
 
         public override void StopSpawn()
         {
+            isPaused = false;
             _stopSpawn = true;
             StopAllCoroutines();
         }
 
-        public override void SetSpawnCount(int count)
+        public override void SetSpawnCount(int count, int delay)
         {
-            for (int i = 0; i < swarmInstructions.Count; i++)
+            swarmInstruction.count = count;
+            if( delay > 0 )
             {
-                swarmInstructions[i].count = count;
+                delayToSpawn = delay;
             }
         }
 
         IEnumerator StartSwarm()
         {
-            // Time.timeScale = 0.1f;
-            //Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
-            do
+            for (int i = 0; i < swarmInstruction.count && !_stopSpawn; i++)
             {
-                for (int i = 0; i < swarmInstructions.Count && !_stopSpawn; i++)
+                if( !isPaused )
                 {
-                    //Debug.Log("[spawn] cout: " + swarmInstructions[i].count);
-                    for (int j = 0; j < swarmInstructions[i].count && !_stopSpawn; j++)
+                    GameObject prefab = swarmInstruction.prefab ? swarmInstruction.prefab : swarmInstruction.zombieCollection.GetRandom();
+                    Vector3 position = GetSpawnPosition();
+                    //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
+                    Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
+                    if (go)
                     {
-                        GameObject prefab = swarmInstructions[i].prefab ? swarmInstructions[i].prefab : swarmInstructions[i].zombieCollection.GetRandom();
-                        Vector3 position = GetSpawnPosition();
-                        //GameObject go = Instantiate(prefab, position, GetRandomRotation(position)) as GameObject;
-                        Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, GetRandomRotation(position));
-                        if (go)
-                        {
-                            //go.transform.localPosition = GetSpawnPosition();
-                            //Debug.Log("[ZombieHandler] localPosition: " + go.transform.localPosition);
-                            var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                            agent.Initialize();
-                        }
-                        if (delayToSpawn > 0)
-                        {
-                            yield return new WaitForSeconds(delayToSpawn);
-                        }
+                        var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
+                        agent.Initialize();
                     }
                     if (delayToSpawn > 0)
                     {
                         yield return new WaitForSeconds(delayToSpawn);
                     }
-
-                    while( isPaused && !_stopSpawn)
-                    {
-                        yield return new WaitForSeconds(2);
-                    }
                 }
-            } while (_infinite && !_stopSpawn);
-            if( !_infinite && !_stopSpawn )
+                while (isPaused)
+                {
+                    yield return new WaitForSecondsRealtime(3);
+                }
+            }
+            if ( !_stopSpawn )
             {
                 EndSpawn();
             }

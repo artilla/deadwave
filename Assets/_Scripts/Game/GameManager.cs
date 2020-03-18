@@ -93,6 +93,9 @@ namespace ARZombieShooter
         public int CurrentLevel
         {
             get { return _currentLevel; }
+#if UNITY_EDITOR
+            set { _currentLevel = value; }
+#endif
         }
 
         public int CompletedLevel
@@ -230,15 +233,9 @@ namespace ARZombieShooter
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-#endregion
+        #endregion
 
-#region Binder Methods
-
-        public void SetPrimaryWeapon(string id)
-        {
-            _playerData.primaryWeapon = id;
-            //_binder.playerData.primaryWeapon = id;
-        }
+        #region Binder Methods
 
         public void PlayGame(int playMode)
         {
@@ -247,11 +244,34 @@ namespace ARZombieShooter
             LoadingScreenPro.LoadScene("LevelAR");
         }
 
-        public void LoadLevel(int level)
+        public void LoadHome()
         {
-            Debug.Log("[LoadLevel] level: " + level);
-            _currentLevel = level;
-            LoadingScreenPro.LoadScene("LevelAR");
+            SceneLoader.Load("MainMenu");
+            _levelManager.OnMainMenu();
+        }
+
+        internal void RestartLevel()
+        {
+            _levelManager.OnRestartLevel();
+        }
+
+        internal void ContinueLevel()
+        {
+            //Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
+            _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
+            _levelManager.OnContinueLevel();
+        }
+
+        public void NextLevel()
+        {
+            _currentLevel++;
+            _levelManager.OnNextLevel();
+        }
+
+        public void SetPrimaryWeapon(string id)
+        {
+            _playerData.primaryWeapon = id;
+            //_binder.playerData.primaryWeapon = id;
         }
 
 		public void SaveLevelData(int level, int score, float time, int killed)
@@ -292,33 +312,16 @@ namespace ARZombieShooter
 
 #region Public Methods
 
-        public void LoadHome()
-        {
-            SceneLoader.Load("MainMenu");
-            _levelManager.OnMainMenu();
-        }
-
-        internal void RestartLevel()
-        {
-            _levelManager.OnRestartLevel();
-        }
-
-        internal void ContinueLevel()
-        {
-            //Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
-            _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
-            _levelManager.OnContinueLevel();
-        }
-
-        public void NextLevel()
-        {
-            _currentLevel++;
-            _levelManager.OnNextLevel();
-        }
-
         internal void LoadNextLevel()
         {
             LoadLevel(_currentLevel + 1);
+        }
+
+        internal void LoadLevel(int level)
+        {
+            Debug.Log("[LoadLevel] level: " + level);
+            _currentLevel = level;
+            LoadingScreenPro.LoadScene("LevelAR");
         }
 
         internal void PlayerControllPause(bool pause)

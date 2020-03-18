@@ -33,12 +33,16 @@ namespace ARZombieShooter
         [SerializeField] private GameObject MobileInputUI; //HUD Canvas
         [SerializeField] private bool       pauseGame; //Set game pause
         
-        public State state { get; private set; }
+        public State    stateMain   { get; private set; }
+        public SubState stateSub    { get; private set; }
 
         public event Action<State, State>   stateChanged;
 
         private GameManager                 _gameManager;
         private PopupViewModel              _popupManager;
+
+        private State       _oldState;
+        private SubState    _oldSub;
 
         #region MonoBehaviour
         /// <summary>
@@ -62,7 +66,7 @@ namespace ARZombieShooter
             {
                 _gameManager = Store.Get<GameManager>(Store.GameManager);
                 _popupManager = GetComponentInChildren<PopupViewModel>();
-                LevelManager.EventLevelStateChanged += OnLevelStateChanged;
+                LevelManager.LevelMessageListener += OnLevelStateChanged;
             }
             SetState(State.Intro);
         }
@@ -74,7 +78,7 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameUIManager>(Store.GameUIManager, null);
-                LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
+                LevelManager.LevelMessageListener -= OnLevelStateChanged;
             }
         }
         #endregion
@@ -92,51 +96,45 @@ namespace ARZombieShooter
         // PauseView/MainMenu
         public void OnHomeButton()
         {
-            Debug.Log("OnHomeButton");
             Time.timeScale = 1f;
             _gameManager.LoadHome();
         }
 
         public void OnRestartButton()
         {
-            Debug.Log("OnRestartButton");
             SetState(State.Intro);
             _gameManager.RestartLevel();
         }
 
         public void OnNextButton()
         {
-            Debug.Log("OnNextButton");
             SetState(State.Intro);
             _gameManager.NextLevel();
         }
 
         public void OnPauseButton()
         {
-            Debug.Log("OnPauseButton");
             Pause();
         }
 
         public void OnResumeButton()
         {
-            Debug.Log("OnResumeButton");
-            Unpause();
+            SetState(_oldState, _oldSub);
         }
 
         public void OnShopReturnButton()
         {
-            Debug.Log("OnShopReturnButton");
-            Unpause();
+            SetState(_oldState, _oldSub);
             MessageDispatcher.SendMessage(null, "OnUpdateInventory", null, EnumMessageDelay.NEXT_UPDATE);
         }
 
         public void OnContinueButton()
         {
-            Debug.Log("OnContinueButton");
-            if (DBManager.GetFunds("coins") < 50 )
+            if (DBManager.GetFunds("coins") < 50)
             {
                 _popupManager.Show("Not enough coins! \n Buy coins at Shop menu");
-            } else
+            }
+            else
             {
                 _gameManager.ContinueLevel();
             }
@@ -144,7 +142,6 @@ namespace ARZombieShooter
 
         public void OnCoinsClicked()
         {
-            Debug.Log("OnCoinsClicked");
             SetState(State.Paused, SubState.Shop);
             //_gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }
@@ -159,25 +156,17 @@ namespace ARZombieShooter
 
         public void Pause()
         {
-            Debug.Log("Pause");
             SetState(State.Paused, SubState.Pause);
             // Open PaseMenu
         }
 
         public void Unpause()
         {
-            Debug.Log("Unpause");
             SetState(State.Normal);
-        }
-
-        public void ButtonClicked()
-        {
-            Debug.Log("ButtonClicked");
         }
 
         public void ExitGame()
         {
-            Debug.Log("ExitGame");
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -209,12 +198,6 @@ namespace ARZombieShooter
             }
         }
 
-        //void OnLevelChanged(IMessage rMessage)
-        //{
-        //    Debug.Log("[OnLevelChanged] " + rMessage.Data);
-        //    LevelMessage cmd = (LevelMessage)rMessage.Data;
-        //    OnLevelStateChanged(cmd);
-        //}
         #endregion
 
         #region Privates 
@@ -229,15 +212,12 @@ namespace ARZombieShooter
             //Debug.Log("SetState: " + newState + ", " + state + ", " + Time.timeScale);
             //DebugInfoScreen.SetInfo("GameUIState", newState.ToString());
 
-            if (state == newState)
+            if (stateMain == newState)
             {
 
             }
-            State oldState = state;
-            //if (oldState == State.Paused || oldState == State.GameOver)
-            //{
-            //    Time.timeScale = 1f;
-            //}
+            _oldState = stateMain;
+            _oldSub   = stateSub;
 
             switch (newState)
             {
@@ -256,8 +236,9 @@ namespace ARZombieShooter
                 default:
                     throw new ArgumentOutOfRangeException("newState", newState, null);
             }
-            state = newState;
-            MessageDispatcher.SendMessage(null, "GameState", new GameState(oldState, newState, sub), 0);
+            stateMain = newState;
+            stateSub = sub;
+            MessageDispatcher.SendMessage(null, "GameState", new GameState(_oldState, stateMain, stateSub), 0);
         }
 
         #endregion

@@ -19,6 +19,30 @@ public class PopupViewModel : ViewModel
     public Text         _title;
     public Text         _desc;
 
+    private Animator animator;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        animator = GetComponent<Animator>();
+    }
+
+    protected override void FadeIn()
+    {
+        if (this.canvasGroup && this.canvasGroup.alpha < 1)
+        {
+            animator.Play("CanvasFadeIn");
+        }
+    }
+
+    protected override void FadeOut()
+    {
+        if (this.canvasGroup && this.canvasGroup.alpha > 0)
+        {
+            animator.Play("CanvasFadeOut");
+        }
+    }
+
     public void Show(string str, UnityAction p = null)
     {
         if(_dialog) {

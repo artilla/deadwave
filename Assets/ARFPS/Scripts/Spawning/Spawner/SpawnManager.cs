@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -23,7 +24,7 @@ namespace ARFPS
         {
             public SpawnManager.SpawnerType type;
             public List<SpawnField>         spawnFields;
-            public List<SwarmInstruction>   instructions;
+            public SwarmInstruction         instruction;
             public int                      delayToSpawn;
             // Spawner
             // FieldMode : None, Area, Point
@@ -79,7 +80,7 @@ namespace ARFPS
             _spawnData              = new SpawnData();
             _spawnData.type         = SpawnerType.Swarm;
             _spawnData.spawnFields  = PickRandomSpawnFields(level, spawnFields);
-            _spawnData.instructions = PickRandomInstructions(level, zombieCollection);
+            _spawnData.instruction  = PickRandomInstruction(level, zombieCollection);
             _spawnData.delayToSpawn = GetDelayToSpawn(level);
         }
 
@@ -131,6 +132,16 @@ namespace ARFPS
             return list;
         }
 
+        public SwarmInstruction PickRandomInstruction(int level, ZombieCollection zombieCollection)
+        {
+            float val = ((float)level) / 100.0f;
+            System.Random rnd = new System.Random();
+            SwarmInstruction instruction = new SwarmInstruction();
+            instruction.zombieCollection = zombieCollection;
+            instruction.count = 0;
+            return instruction;
+        }
+
         public List<SwarmInstruction> PickRandomInstructions(int level, ZombieCollection zombieCollection)
         {
             float val = ((float)level)/100.0f;
@@ -175,9 +186,8 @@ namespace ARFPS
                     SwarmSpawner spawner            = spawnSystem.AddComponent<SwarmSpawner>();
                     spawner.FieldMode               = SpawnField.Mode.Area;
                     spawner.spawnFields             = _spawnData.spawnFields;
-                    spawner.swarmInstructions       = _spawnData.instructions;
+                    spawner.swarmInstruction        = _spawnData.instruction;
                     spawner.delayToSpawn            = _spawnData.delayToSpawn;
-                    //spawner._infinite               = true;
                     spawners.Add(spawner);
                 }
                 //else if (spawnData.type == SpawnManager.SpawnerType.Wave)
@@ -221,14 +231,14 @@ namespace ARFPS
         private void OnEnable()
         {
             if (!startSpawnOnStart) {
-                LevelManager.EventLevelStateChanged += OnLevelStateChanged;
+                LevelManager.LevelMessageListener += OnLevelStateChanged;
             }
         }
 
         private void OnDisable()
         {
             if (!startSpawnOnStart) {
-                LevelManager.EventLevelStateChanged -= OnLevelStateChanged;
+                LevelManager.LevelMessageListener -= OnLevelStateChanged;
             }
         }
 
@@ -311,11 +321,12 @@ namespace ARFPS
             //}
         }
 
-        public void SetSpawnCount(int count)
+        public void SetSpawnCount(int level)
         {
-            //Debug.Log("[SpawnManager/StartSpawn]");
+            int spawnCount = 5 * level + (int)(Math.Floor(Math.Log10(level)) * 10);
+            //Debug.Log("[Spawn] SetSpawnCount level: " + level + ", spawnCount: " + spawnCount);
             for (int i = 0; i < spawners.Count; i++) {
-                spawners[i].SetSpawnCount(count);
+                spawners[i].SetSpawnCount(spawnCount, GetDelayToSpawn(level));
             }
         }
 

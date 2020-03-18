@@ -2,6 +2,7 @@
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using ARZombieShooter;
+using DeadWave;
 
 namespace Michsky.UI.Frost
 {
@@ -14,10 +15,11 @@ namespace Michsky.UI.Frost
         public AudioClip notificationSound;
 
         [Header("SETTINGS")]
-        public bool enableHoverSound = true;
-        public bool enableClickSound = true;
-        public bool isNotification = false;
+        public bool enableHoverSound    = true;
+        public bool enableClickSound    = true;
+        public bool isNotification      = false;
         public bool ignoreListenerPause = false;
+        public bool useAudioManager     = false;
 
         private AudioSource HoverSource { get { return GetComponent<AudioSource>(); } }
         private AudioSource ClickSource { get { return GetComponent<AudioSource>(); } }
@@ -34,23 +36,29 @@ namespace Michsky.UI.Frost
 
             GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
 
-            AudioSource source = gameObject.AddComponent<AudioSource>();
-            
-            source.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];
-            source.ignoreListenerPause = ignoreListenerPause;
-            HoverSource.clip = hoverSound;
-            ClickSource.clip = clickSound;
+            if (!useAudioManager)
+            {
+                AudioSource source = gameObject.AddComponent<AudioSource>();
+                source.outputAudioMixerGroup = gameManager.gameMixer.FindMatchingGroups("UI")[0];
+                source.ignoreListenerPause = ignoreListenerPause;
 
-            HoverSource.playOnAwake = false;
-            ClickSource.playOnAwake = false;
+                HoverSource.clip = hoverSound;
+                ClickSource.clip = clickSound;
+
+                HoverSource.playOnAwake = false;
+                ClickSource.playOnAwake = false;
+            }
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (enableHoverSound == true)
             {
-                HoverSource.ignoreListenerPause = ignoreListenerPause;
-                HoverSource.PlayOneShot(hoverSound);
+                if (!useAudioManager)
+                {
+                    HoverSource.ignoreListenerPause = ignoreListenerPause;
+                    HoverSource.PlayOneShot(hoverSound);
+                }
             }
         }
 
@@ -58,8 +66,15 @@ namespace Michsky.UI.Frost
         {
             if (enableClickSound == true)
             {
-                ClickSource.ignoreListenerPause = ignoreListenerPause;
-                ClickSource.PlayOneShot(clickSound);
+                if( useAudioManager)
+                {
+                    AudioManager.instance.PlayOneShotSound("UI", clickSound, transform.position, 0.5f, 0.0f, 128);
+                } else
+                {
+
+                    ClickSource.ignoreListenerPause = ignoreListenerPause;
+                    ClickSource.PlayOneShot(clickSound);
+                }
             }
         }
 
@@ -67,8 +82,11 @@ namespace Michsky.UI.Frost
         {
             if (isNotification == true)
             {
-                NotificationSource.ignoreListenerPause = ignoreListenerPause;
-                NotificationSource.PlayOneShot(notificationSound);
+                if (!useAudioManager)
+                {
+                    NotificationSource.ignoreListenerPause = ignoreListenerPause;
+                    NotificationSource.PlayOneShot(notificationSound);
+                }
             }
         }
     }

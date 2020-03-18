@@ -38,7 +38,13 @@ public class CameraBloodEffect : MonoBehaviour
 	public float fadeSpeed			{ get{ return _fadeSpeed;}		set{ _fadeSpeed = value;}}
 	public bool  autoFade			{ get{ return _autoFade;}		set{ _autoFade = value;}}
 
-	void Update()
+    public void Reset()
+    {
+		_bloodAmount = 0.0f;
+		_minBloodAmount = 0.0f;
+    }
+
+    void Update()
 	{
 		if (_autoFade)
 		{

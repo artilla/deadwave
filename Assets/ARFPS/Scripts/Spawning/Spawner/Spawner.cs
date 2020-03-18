@@ -41,7 +41,7 @@ public abstract class Spawner : MonoBehaviour
         MessageDispatcher.SendMessage("Spawner", "OnSpawnCompleted"); // EnumMessageDelay.NEXT_UPDATE);
     }
 
-    public virtual void SetSpawnCount(int count)
+    public virtual void SetSpawnCount(int count, int delay)
     {
 
     }
@@ -77,9 +77,9 @@ public abstract class Spawner : MonoBehaviour
     {
         if(GameManager.instanceExists)
         {
-            Vector3 direction = (GameManager.Player.transform.position - position).normalized;
+            Vector3 relativePos = (GameManager.Player.transform.position - position);
             // the second argument, upwards, defaults to Vector3.up
-            Quaternion rotation = Quaternion.LookRotation(direction);
+            Quaternion rotation = Quaternion.LookRotation(relativePos);
             rotation = Quaternion.Euler(0, Random.Range(rotation.eulerAngles.y - 90.0f, rotation.eulerAngles.y + 90.0f), 0);
             return rotation;
         }
