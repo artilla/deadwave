@@ -31,6 +31,7 @@ public class PopupViewModel : ViewModel
     {
         if (this.canvasGroup && this.canvasGroup.alpha < 1)
         {
+            if (view) view.SetActive(true);
             animator.Play("CanvasFadeIn");
         }
     }
@@ -39,6 +40,7 @@ public class PopupViewModel : ViewModel
     {
         if (this.canvasGroup && this.canvasGroup.alpha > 0)
         {
+            if (view) view.SetActive(false);
             animator.Play("CanvasFadeOut");
         }
     }
@@ -80,7 +82,7 @@ public class PopupViewModel : ViewModel
 
     public void ShowDialog(string title, string desc, UnityAction action, float showTime)
     {
-        //Debug.Log("[popup] PopupViewModel [ShowDialog]");
+        Debug.Log("[popup] PopupViewModel [ShowDialog]");
         if (_popup)
         {
             _popup.SetActive(false);

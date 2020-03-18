@@ -5165,6 +5165,16 @@ PrefabInstance:
       propertyPath: _ragdollRigid
       value: 
       objectReference: {fileID: 3724955923686391769}
+    - target: {fileID: 4865711992851120061, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: combineMeshesOfSameDecalType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865711992851120061, guid: 6a1d674a2f49c4443a8a89804767a024,
+        type: 3}
+      propertyPath: allowOver65kVertices
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6454605858391207862, guid: 6a1d674a2f49c4443a8a89804767a024,
         type: 3}
       propertyPath: _rootBone

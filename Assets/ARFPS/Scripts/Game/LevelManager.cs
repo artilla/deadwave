@@ -206,10 +206,11 @@ namespace ARFPS
         public void StartLevel()
         {
 #if UNITY_EDITOR
-            if ( _gameManager.CurrentLevel == 0 )
-            {
-                _gameManager.CurrentLevel = 1;
-            }
+            //if ( _gameManager.CurrentLevel == 0 )
+            //{
+            //    _gameManager.CurrentLevel = 1;
+            //}
+            _gameManager.CurrentLevel = 8;
 #endif
             _currentLevel = _gameManager.CurrentLevel;
             _levelScore = 0;

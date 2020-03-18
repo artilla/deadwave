@@ -18,6 +18,8 @@ namespace ARFPS {
     {
         public int delayToStart         = 3;
         public int delayToSpawn         = 3;
+        public int maxSpawn             = 10;
+        public int minSpawn             = 5;
         public SwarmInstruction         swarmInstruction;
         public GameObject               target;
 
@@ -52,7 +54,7 @@ namespace ARFPS {
             yield return new WaitForSeconds(delayToStart);
             for (int i = 0; i < swarmInstruction.count && !_stopSpawn; i++)
             {
-                if( !isPaused )
+                if( !isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
                     GameObject prefab = swarmInstruction.prefab ? swarmInstruction.prefab : swarmInstruction.zombieCollection.GetRandom();
                     Vector3 position = GetSpawnPosition();
@@ -63,18 +65,19 @@ namespace ARFPS {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
                     }
-                    if (delayToSpawn > 0)
+                    if (LevelManager.instance.NumberOfEnemies < minSpawn ) {
+                        yield return new WaitForSeconds(2);
+                    } else
                     {
-                        yield return new WaitForSeconds(delayToSpawn);
+                        if (delayToSpawn > 0) {
+                            yield return new WaitForSeconds(delayToSpawn);
+                        }
                     }
-                }
-                while (isPaused)
-                {
-                    yield return new WaitForSecondsRealtime(3);
+                } else {
+                    yield return new WaitForSecondsRealtime(5);
                 }
             }
-            if ( !_stopSpawn )
-            {
+            if ( !_stopSpawn ) {
                 EndSpawn();
             }
         }

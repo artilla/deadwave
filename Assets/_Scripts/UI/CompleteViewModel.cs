@@ -32,7 +32,7 @@ public class CompleteViewModel : ViewModel
 
     private void OnEnable()
     {
-        DBManager.updatedDataEvent -= UpdateFunds;
+        DBManager.updatedDataEvent += UpdateFunds;
     }
 
     void OnDisable()
@@ -66,6 +66,7 @@ public class CompleteViewModel : ViewModel
             {
                 if (this.canvasGroup && this.canvasGroup.alpha < 1)
                 {
+                    if (view) view.SetActive(true);
                     _animator.enabled = true;
                     _animator.Play("CanvasFadeIn");
                 }
@@ -94,6 +95,7 @@ public class CompleteViewModel : ViewModel
         {
             if (this.canvasGroup && this.canvasGroup.alpha > 0)
             {
+                if (view) view.SetActive(false);
                 _animator.enabled = true;
                 _animator.Play("CanvasFadeOut");
             }
@@ -149,6 +151,6 @@ public class CompleteViewModel : ViewModel
 
     private void UpdateFunds(string s)
     {
-        fundsText.text = DBManager.GetFunds("coins").ToString();
+        if( fundsText) fundsText.text = DBManager.GetFunds("coins").ToString();
     }
 }

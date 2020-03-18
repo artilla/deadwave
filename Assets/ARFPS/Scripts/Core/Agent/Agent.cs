@@ -69,7 +69,7 @@ namespace ARFPS
 
         public virtual void Reset()
         {
-            transform.position = origin;
+            transform.position = new Vector3(origin.x, transform.position.y, origin.z);
         }
 
         public void KillSelf()

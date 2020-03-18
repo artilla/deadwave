@@ -10,7 +10,7 @@ namespace ARFPS
         public int delayToStart         = 3;
         public int delayToSpawn         = 3;
         public int delayToCooling       = 5;
-        public int maxSpawn             = 15;
+        public int maxSpawn             = 10;
         public int minSpawn             = 5;
 
         private bool                    _stopSpawn = true;

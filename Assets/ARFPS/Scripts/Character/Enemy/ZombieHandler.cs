@@ -57,10 +57,11 @@ namespace ARFPS {
         public override void Uninitialize(bool self)
         {
             // Pool을 사용하면 OnDestroy가 호출되지 않는다
-            base.Uninitialize(self);
+            if (_sds) _sds.Clear();
             if (_stateMachine) {
                 _stateMachine.Disable();
             }
+            base.Uninitialize(self);
         }
 
         public override void Reset()
@@ -167,7 +168,6 @@ namespace ARFPS {
                 if (_sds)
                 {
                     _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
-                    //Debug.Log("hit: " + hit.transform.tag);
                 }
             }
         }
@@ -224,7 +224,6 @@ namespace ARFPS {
                 {
                     //Debug.Log("_sds: " + _sds);
                     _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hitNormal);
-                    //Debug.Log("hit: " + hit.transform.tag);
                 }
             }
         }

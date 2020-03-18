@@ -47,7 +47,7 @@ namespace ARFPS
             if( destory ) {
                 StartCoroutine(RoutineDespawn());
             }
-        }
+  }
 
         IEnumerator RoutineDespawn()
         {

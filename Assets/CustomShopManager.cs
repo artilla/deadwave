@@ -23,7 +23,9 @@ public class CustomShopManager : MonoBehaviour
     public GameObject                           itemScrollView;
     public GameObject                           coinScrollView;
     public Text                                 fundsView;
+    public PopupViewModel                      _popupManager;
 
+    [Header("Prefabs")]
     public GameObject                           IAPArmory;
     public GameObject                           IAPItem;
 
@@ -41,11 +43,13 @@ public class CustomShopManager : MonoBehaviour
     private void OnEnable()
     {
         DBManager.updatedDataEvent += Refresh;
+        IAPManager.purchaseFailedEvent += OnPurchaseFailed;
     }
 
     void OnDisable()
     {
         DBManager.updatedDataEvent -= Refresh;
+        IAPManager.purchaseFailedEvent -= OnPurchaseFailed;
     }
 
     public void Init()
@@ -275,5 +279,14 @@ public class CustomShopManager : MonoBehaviour
     private void OnItemClicked(string id)
     {
         IAPManager.PurchaseProduct(id);
+    }
+
+    private void OnPurchaseFailed(string reason)
+    {
+        Debug.Log("reason : [" + reason + "]");
+        if( reason == "Insufficient funds.")
+        {
+            _popupManager.Show("Not enough coins! \n Buy coins at Coins menu");
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -47,9 +48,14 @@ namespace SkinnedDecals {
 		// texture
 		public Bounds totalBounds;
 
-		#region  Initialization
+        internal void RemoveAll()
+        {
+			GetComponentsInChildren<SkinnedMeshRenderer>();
+        }
 
-		void Awake() {
+        #region  Initialization
+
+        void Awake() {
 			Initialize();
 		}
 
@@ -133,7 +139,7 @@ namespace SkinnedDecals {
 
 			// random rotation
 			if(decalType.randomRotation) {
-				Quaternion randomRotation = Quaternion.AngleAxis(Random.Range(0f, 360f), direction);
+				Quaternion randomRotation = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), direction);
 				up = randomRotation * up;
 			}
 

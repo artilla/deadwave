@@ -383,11 +383,12 @@ namespace DeadWave
 						_health.Value = 0;
 					}
 
+					if (_reanimationCoroutine != null) {
+						StopCoroutine(_reanimationCoroutine);
+					}
+
 					if (_health.Value > 0)
 					{
-						if (_reanimationCoroutine != null) {
-							StopCoroutine(_reanimationCoroutine);
-						}
 						_reanimationCoroutine = Reanimate();
 						StartCoroutine(_reanimationCoroutine);
 					} else
@@ -527,11 +528,11 @@ namespace DeadWave
 
 				OnRagdoll.Invoke(this);
 
+				if (_reanimationCoroutine != null)
+					StopCoroutine(_reanimationCoroutine);
+
 				if (_health.Value > 0)
                 {
-                    if (_reanimationCoroutine != null)
-                        StopCoroutine(_reanimationCoroutine);
-
                     _reanimationCoroutine = Reanimate();
                     StartCoroutine(_reanimationCoroutine);
                 }

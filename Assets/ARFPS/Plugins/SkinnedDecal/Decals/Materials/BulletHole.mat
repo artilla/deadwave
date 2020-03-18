@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: BulletHole
-  m_Shader: {fileID: 4800000, guid: 355ccde42c778ce4f806df09af147870, type: 3}
+  m_Shader: {fileID: 4800000, guid: 3983235e10a7e0e45b60e28d96ee6852, type: 3}
   m_ShaderKeywords: _ALPHABLEND_ON _METALLICGLOSSMAP _NORMALMAP _SPECGLOSSMAP
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0

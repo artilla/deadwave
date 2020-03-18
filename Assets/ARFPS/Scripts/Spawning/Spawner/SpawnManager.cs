@@ -86,16 +86,16 @@ namespace ARFPS
 
         private int GetDelayToSpawn(int level)
         {
-            if( level < 5 )
+            if( level < 10 )
             {
                 return 5;
-            } else if( level < 10 )
+            } else if( level < 20 )
             {
                 return 4;
-            } else if (level < 20)
+            } else if (level < 30)
             {
                 return 3;
-            } else if (level < 30)
+            } else if (level < 50)
             {
                 return 2;
             }
