@@ -22,7 +22,7 @@ public class LoadingScreenProDrawer : LoadingScreenProBaseDrawer {
     protected override void OnEnable() {
         base.OnEnable();
 
-        if (loadingScreen.config != null && loadingScreen.config.loadAdditively) {
+        if (loadingScreen && loadingScreen.config != null && loadingScreen.config.loadAdditively) {
             EditorGUILayout.PropertyField(audioListener);
 
             if (DrawButton("Detect AudioListener"))
