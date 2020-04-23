@@ -186,6 +186,9 @@ MonoBehaviour:
   - BoltExecutionOrderAttribute
   - BoltNetworkUtils
   - BoltRuntimeConfigs
+  - ES3Reader
+  - ES3Writer
+  - PlayerInventory
   alternateRPCAnnotations:
   - PunRPC
   - Photon.Pun.PunRPC

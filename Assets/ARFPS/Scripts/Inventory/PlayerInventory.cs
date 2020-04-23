@@ -6,6 +6,7 @@ using SIS;
 using ARZombieShooter;
 using com.ootii.Messages;
 using LHGame.Core;
+using Beebyte.Obfuscator;
 
 namespace ARFPS
 {
