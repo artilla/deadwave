@@ -119,7 +119,6 @@ namespace ARFPS
             agentManager = Binder<IAgentManager>.Bind();
 
             _timeController = GetComponent<DayAndNightControl>();
-            MMVibrationManager.iOSInitializeHaptics();
         }
 
         private void OnEnable()
@@ -173,8 +172,6 @@ namespace ARFPS
                 agentManager.OnDestroyed -= DecrementNumberOfEnemies;
                 Binder<IAgentManager>.Unbind();
             }
-
-            MMVibrationManager.iOSReleaseHaptics();
             base.OnDestroy();
         }
         #endregion

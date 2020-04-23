@@ -146,6 +146,7 @@ namespace ARFPS
 
         public void fire(Dispatcher shooter=null)
         {
+            Debug.Log("[raycastfire/fire]");
             for (int i = 0; i < projectilecount; i++)
             {
                 firebullet(shooter);
@@ -154,7 +155,7 @@ namespace ARFPS
 
         void firebullet(Dispatcher shooter)
         {
-            //Debug.Log("firebullet");
+            Debug.Log("firebullet");
             Vector3 fwrd = transform.forward;
 
             Vector3 camUp = transform.up;

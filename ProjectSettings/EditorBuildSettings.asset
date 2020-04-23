@@ -5,6 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 0
+    path: Assets/MMFeedbacks/NiceVibrations/Demos/NiceVibrationsDemo.unity
+    guid: a40d966b5d8df3140955c23cdc4994c8
+  - enabled: 1
+    path: Assets/_Scenes/Splash.unity
+    guid: 2dfdda872ab18426ab2dc294f8d2945d
   - enabled: 1
     path: Assets/_Scenes/MainMenu.unity
     guid: a0fe7b207b77a454c853c18691ecea15
