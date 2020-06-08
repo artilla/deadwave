@@ -1,0 +1,759 @@
+fileFormatVersion: 2
+guid: 97f984017dada174f98d8fc811b83f1b
+ModelImporter:
+  serializedVersion: 26
+  internalIDToNameTable:
+  - first:
+      1: 100000
+    second: Base Human001Head
+  - first:
+      1: 100002
+    second: Base Human001LCalf
+  - first:
+      1: 100004
+    second: Base Human001LCollarbone
+  - first:
+      1: 100006
+    second: Base Human001LDigit11
+  - first:
+      1: 100008
+    second: Base Human001LDigit12
+  - first:
+      1: 100010
+    second: Base Human001LDigit13
+  - first:
+      1: 100012
+    second: Base Human001LDigit21
+  - first:
+      1: 100014
+    second: Base Human001LDigit22
+  - first:
+      1: 100016
+    second: Base Human001LDigit23
+  - first:
+      1: 100018
+    second: Base Human001LDigit31
+  - first:
+      1: 100020
+    second: Base Human001LDigit32
+  - first:
+      1: 100022
+    second: Base Human001LDigit33
+  - first:
+      1: 100024
+    second: Base Human001LDigit41
+  - first:
+      1: 100026
+    second: Base Human001LDigit42
+  - first:
+      1: 100028
+    second: Base Human001LDigit43
+  - first:
+      1: 100030
+    second: Base Human001LDigit51
+  - first:
+      1: 100032
+    second: Base Human001LDigit52
+  - first:
+      1: 100034
+    second: Base Human001LDigit53
+  - first:
+      1: 100036
+    second: Base Human001LFoot
+  - first:
+      1: 100038
+    second: Base Human001LForearm
+  - first:
+      1: 100040
+    second: Base Human001LPalm
+  - first:
+      1: 100042
+    second: Base Human001LPlatform
+  - first:
+      1: 100044
+    second: Base Human001LThigh
+  - first:
+      1: 100046
+    second: Base Human001LToe
+  - first:
+      1: 100048
+    second: Base Human001LUpperarm
+  - first:
+      1: 100050
+    second: Base Human001Neck
+  - first:
+      1: 100052
+    second: Base Human001Pelvis
+  - first:
+      1: 100054
+    second: Base Human001RCalf
+  - first:
+      1: 100056
+    second: Base Human001RCollarbone
+  - first:
+      1: 100058
+    second: Base Human001RDigit11
+  - first:
+      1: 100060
+    second: Base Human001RDigit11 1
+  - first:
+      1: 100062
+    second: Base Human001RDigit12
+  - first:
+      1: 100064
+    second: Base Human001RDigit13
+  - first:
+      1: 100066
+    second: Base Human001RDigit21
+  - first:
+      1: 100068
+    second: Base Human001RDigit22
+  - first:
+      1: 100070
+    second: Base Human001RDigit23
+  - first:
+      1: 100072
+    second: Base Human001RDigit31
+  - first:
+      1: 100074
+    second: Base Human001RDigit32
+  - first:
+      1: 100076
+    second: Base Human001RDigit33
+  - first:
+      1: 100078
+    second: Base Human001RDigit41
+  - first:
+      1: 100080
+    second: Base Human001RDigit42
+  - first:
+      1: 100082
+    second: Base Human001RDigit43
+  - first:
+      1: 100084
+    second: Base Human001RDigit51
+  - first:
+      1: 100086
+    second: Base Human001RDigit52
+  - first:
+      1: 100088
+    second: Base Human001RDigit53
+  - first:
+      1: 100090
+    second: Base Human001RFoot
+  - first:
+      1: 100092
+    second: Base Human001RForearm
+  - first:
+      1: 100094
+    second: Base Human001Ribcage
+  - first:
+      1: 100096
+    second: Base Human001RPalm
+  - first:
+      1: 100098
+    second: Base Human001RPlatform
+  - first:
+      1: 100100
+    second: Base Human001RThigh
+  - first:
+      1: 100102
+    second: Base Human001RUpperarm
+  - first:
+      1: 100104
+    second: Base Human001Spine1
+  - first:
+      1: 100106
+    second: Base Human001Spine2
+  - first:
+      1: 100108
+    second: Base Human001Spine3
+  - first:
+      1: 100110
+    second: Particle View 001
+  - first:
+      1: 100112
+    second: //RootNode
+  - first:
+      4: 400000
+    second: Base Human001Head
+  - first:
+      4: 400002
+    second: Base Human001LCalf
+  - first:
+      4: 400004
+    second: Base Human001LCollarbone
+  - first:
+      4: 400006
+    second: Base Human001LDigit11
+  - first:
+      4: 400008
+    second: Base Human001LDigit12
+  - first:
+      4: 400010
+    second: Base Human001LDigit13
+  - first:
+      4: 400012
+    second: Base Human001LDigit21
+  - first:
+      4: 400014
+    second: Base Human001LDigit22
+  - first:
+      4: 400016
+    second: Base Human001LDigit23
+  - first:
+      4: 400018
+    second: Base Human001LDigit31
+  - first:
+      4: 400020
+    second: Base Human001LDigit32
+  - first:
+      4: 400022
+    second: Base Human001LDigit33
+  - first:
+      4: 400024
+    second: Base Human001LDigit41
+  - first:
+      4: 400026
+    second: Base Human001LDigit42
+  - first:
+      4: 400028
+    second: Base Human001LDigit43
+  - first:
+      4: 400030
+    second: Base Human001LDigit51
+  - first:
+      4: 400032
+    second: Base Human001LDigit52
+  - first:
+      4: 400034
+    second: Base Human001LDigit53
+  - first:
+      4: 400036
+    second: Base Human001LFoot
+  - first:
+      4: 400038
+    second: Base Human001LForearm
+  - first:
+      4: 400040
+    second: Base Human001LPalm
+  - first:
+      4: 400042
+    second: Base Human001LPlatform
+  - first:
+      4: 400044
+    second: Base Human001LThigh
+  - first:
+      4: 400046
+    second: Base Human001LToe
+  - first:
+      4: 400048
+    second: Base Human001LUpperarm
+  - first:
+      4: 400050
+    second: Base Human001Neck
+  - first:
+      4: 400052
+    second: Base Human001Pelvis
+  - first:
+      4: 400054
+    second: Base Human001RCalf
+  - first:
+      4: 400056
+    second: Base Human001RCollarbone
+  - first:
+      4: 400058
+    second: Base Human001RDigit11
+  - first:
+      4: 400060
+    second: Base Human001RDigit11 1
+  - first:
+      4: 400062
+    second: Base Human001RDigit12
+  - first:
+      4: 400064
+    second: Base Human001RDigit13
+  - first:
+      4: 400066
+    second: Base Human001RDigit21
+  - first:
+      4: 400068
+    second: Base Human001RDigit22
+  - first:
+      4: 400070
+    second: Base Human001RDigit23
+  - first:
+      4: 400072
+    second: Base Human001RDigit31
+  - first:
+      4: 400074
+    second: Base Human001RDigit32
+  - first:
+      4: 400076
+    second: Base Human001RDigit33
+  - first:
+      4: 400078
+    second: Base Human001RDigit41
+  - first:
+      4: 400080
+    second: Base Human001RDigit42
+  - first:
+      4: 400082
+    second: Base Human001RDigit43
+  - first:
+      4: 400084
+    second: Base Human001RDigit51
+  - first:
+      4: 400086
+    second: Base Human001RDigit52
+  - first:
+      4: 400088
+    second: Base Human001RDigit53
+  - first:
+      4: 400090
+    second: Base Human001RFoot
+  - first:
+      4: 400092
+    second: Base Human001RForearm
+  - first:
+      4: 400094
+    second: Base Human001Ribcage
+  - first:
+      4: 400096
+    second: Base Human001RPalm
+  - first:
+      4: 400098
+    second: Base Human001RPlatform
+  - first:
+      4: 400100
+    second: Base Human001RThigh
+  - first:
+      4: 400102
+    second: Base Human001RUpperarm
+  - first:
+      4: 400104
+    second: Base Human001Spine1
+  - first:
+      4: 400106
+    second: Base Human001Spine2
+  - first:
+      4: 400108
+    second: Base Human001Spine3
+  - first:
+      4: 400110
+    second: Particle View 001
+  - first:
+      4: 400112
+    second: //RootNode
+  - first:
+      74: 7400000
+    second: Walk Back
+  - first:
+      95: 9500000
+    second: //RootNode
+  externalObjects: {}
+  materials:
+    importMaterials: 0
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that
+      might lower retargeting quality:\nNote: Activate translation DOF on avatar to
+      improve retargeting quality.\n\t'Base Human001Ribcage' is inbetween humanoid
+      transforms and has rotation animation that will be discarded.\n\t'Base Human001LDigit32'
+      has scale animation that will be discarded.\n\t'Base Human001LDigit52' has scale
+      animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Walk Back
+      takeName: Take 001
+      internalID: 0
+      firstFrame: 0
+      lastFrame: 55
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: Zombie Girl@Walk Back(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Base Human001Pelvis
+      parentName: Zombie Girl@Walk Back(Clone)
+      position: {x: -0.003206471, y: 0.87772644, z: -0.015625868}
+      rotation: {x: 0.42511457, y: -0.51818335, z: -0.45050704, w: 0.5897518}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Base Human001LThigh
+      parentName: Base Human001Pelvis
+      position: {x: -0.016832657, y: 0.045891095, z: 0.08598912}
+      rotation: {x: 0.018056152, y: 0.9918831, z: 0.10330494, w: 0.07190304}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: Base Human001LCalf
+      parentName: Base Human001LThigh
+      position: {x: -0.44938087, y: 0.00000074386594, z: -0.00000017166137}
+      rotation: {x: -0.08873909, y: -0.020366168, z: 0.31043762, w: 0.94622356}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1.0000001}
+    - name: Base Human001LFoot
+      parentName: Base Human001LCalf
+      position: {x: -0.48322037, y: -0.000000014305114, z: 0}
+      rotation: {x: -0.11153148, y: 0.09841141, z: -0.776095, w: 0.61282355}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: Base Human001LToe
+      parentName: Base Human001LFoot
+      position: {x: -0.1632962, y: -0.000000014305114, z: 0}
+      rotation: {x: -0.03481141, y: 0.0030790973, z: -0.16109489, w: 0.98632}
+      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+    - name: Base Human001RThigh
+      parentName: Base Human001Pelvis
+      position: {x: -0.0168326, y: 0.045891106, z: -0.085989125}
+      rotation: {x: 0.016375808, y: 0.99169016, z: -0.1274455, w: -0.006343662}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Base Human001RCalf
+      parentName: Base Human001RThigh
+      position: {x: -0.44938087, y: 0.000000629425, z: 0.00000017166137}
+      rotation: {x: -0.13069168, y: 0.03513543, z: 0.31319457, w: 0.939997}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000001}
+    - name: Base Human001RFoot
+      parentName: Base Human001RCalf
+      position: {x: -0.4832203, y: 0, z: 0.000000007152557}
+      rotation: {x: 0.1515003, y: 0.024633693, z: -0.8793413, w: 0.45077702}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
+    - name: Base Human001RDigit11
+      parentName: Base Human001RFoot
+      position: {x: -0.1632962, y: -0.000000007152557, z: 0.000000021457671}
+      rotation: {x: 0.000039751405, y: -0.0002384156, z: -0.15411998, w: 0.9880521}
+      scale: {x: 0.9999998, y: 1, z: 0.99999994}
+    - name: Base Human001Spine1
+      parentName: Base Human001Pelvis
+      position: {x: -0.044678994, y: -0.0034184074, z: -0.000000007152557}
+      rotation: {x: 0.0092359595, y: -0.003388178, z: -0.14496605, w: 0.98938775}
+      scale: {x: 1.0000004, y: 1.0000004, z: 0.9999999}
+    - name: Base Human001Spine2
+      parentName: Base Human001Spine1
+      position: {x: -0.17156564, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.043555256, y: -0.021420497, z: 0.027373949, w: 0.99844617}
+      scale: {x: 1.0000004, y: 1.0000002, z: 0.9999998}
+    - name: Base Human001Spine3
+      parentName: Base Human001Spine2
+      position: {x: -0.14615089, y: 0, z: -0.000000014305114}
+      rotation: {x: 0.024381807, y: -0.024226675, z: -0.027657546, w: 0.99902636}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000002}
+    - name: Base Human001Ribcage
+      parentName: Base Human001Spine3
+      position: {x: -0.15705779, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.0035992821, y: -0.007916978, z: -0.123476975, w: 0.99230933}
+      scale: {x: 0.9999996, y: 0.9999997, z: 1}
+    - name: Base Human001LCollarbone
+      parentName: Base Human001Ribcage
+      position: {x: 0.026573524, y: 0.086815104, z: 0.015056404}
+      rotation: {x: 0.023825264, y: 0.67860967, z: 0.13768624, w: 0.7210852}
+      scale: {x: 0.99999994, y: 1, z: 0.9999998}
+    - name: Base Human001LUpperarm
+      parentName: Base Human001LCollarbone
+      position: {x: -0.15999995, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.07067252, y: 0.08046085, z: -0.14876246, w: 0.983057}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: Base Human001LForearm
+      parentName: Base Human001LUpperarm
+      position: {x: -0.30259436, y: 0, z: 0.000000057220458}
+      rotation: {x: 0.067044124, y: -0.014099087, z: -0.019926965, w: 0.9974514}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Base Human001LPalm
+      parentName: Base Human001LForearm
+      position: {x: -0.27350074, y: 0.000000007152557, z: 0}
+      rotation: {x: -0.8040259, y: 0.04665263, z: 0.028512916, w: 0.59207517}
+      scale: {x: 0.9999999, y: 1.0000001, z: 0.9999999}
+    - name: Base Human001LDigit11
+      parentName: Base Human001LPalm
+      position: {x: -0.024551468, y: 0.0013586998, z: 0.03739221}
+      rotation: {x: 0.16546173, y: 0.40661862, z: -0.05137268, w: 0.8970198}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.9999999}
+    - name: Base Human001LDigit12
+      parentName: Base Human001LDigit11
+      position: {x: -0.027196912, y: 0, z: 0.000000028610229}
+      rotation: {x: -0.039943743, y: -0.025999779, z: 0.014022488, w: 0.99876523}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.99999887}
+    - name: Base Human001LDigit13
+      parentName: Base Human001LDigit12
+      position: {x: -0.027196826, y: -0.000000057220458, z: 0}
+      rotation: {x: -0.0000009853392, y: 8.148897e-13, z: -0.00000082701445, w: 1}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Base Human001LDigit21
+      parentName: Base Human001LPalm
+      position: {x: -0.09376384, y: 0.00014402388, z: 0.030957311}
+      rotation: {x: 0.00669518, y: 0.037304472, z: 0.044867095, w: 0.99827385}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    - name: Base Human001LDigit22
+      parentName: Base Human001LDigit21
+      position: {x: -0.027604293, y: 0.000000028610229, z: -0.000000028610229}
+      rotation: {x: 0.0000017452975, y: -0.0009673977, z: 0.009451886, w: 0.9999549}
+      scale: {x: 0.99999994, y: 1, z: 1.0000001}
+    - name: Base Human001LDigit23
+      parentName: Base Human001LDigit22
+      position: {x: -0.028705744, y: -0.000000057220458, z: -0.000000014305114}
+      rotation: {x: 0.0000008419155, y: 0.0000019185245, z: 0.00000003725129, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Base Human001LDigit31
+      parentName: Base Human001LPalm
+      position: {x: -0.104007564, y: 0.004367409, z: 0.008895335}
+      rotation: {x: 0.007074442, y: 0.03730359, z: 0.043086443, w: 0.99834967}
+      scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+    - name: Base Human001LDigit32
+      parentName: Base Human001LDigit31
+      position: {x: -0.031608753, y: 0, z: -0.000000014305114}
+      rotation: {x: 0.00000048102794, y: -0.00097127596, z: 0.009452265, w: 0.99995494}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1}
+    - name: Base Human001LDigit33
+      parentName: Base Human001LDigit32
+      position: {x: -0.023299856, y: -0.000000057220458, z: 0}
+      rotation: {x: 0.00000084191544, y: 0.000001665205, z: 0.00000007450441, w: 1}
+      scale: {x: 0.9999999, y: 1, z: 1}
+    - name: Base Human001LDigit41
+      parentName: Base Human001LPalm
+      position: {x: -0.10133697, y: -0.002855873, z: -0.0127903605}
+      rotation: {x: 0.017087156, y: 0.03573886, z: 0.038054556, w: 0.9984902}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    - name: Base Human001LDigit42
+      parentName: Base Human001LDigit41
+      position: {x: -0.027702427, y: -0.000000028610229, z: 0}
+      rotation: {x: 0.0000014621758, y: -0.00095922826, z: 0.009354129, w: 0.99995583}
+      scale: {x: 1.0000001, y: 1, z: 1.0000001}
+    - name: Base Human001LDigit43
+      parentName: Base Human001LDigit42
+      position: {x: -0.022846956, y: 0, z: 0}
+      rotation: {x: 0.0000008419156, y: 0.0000019483264, z: -0.000000044705114, w: 1}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1}
+    - name: Base Human001LDigit51
+      parentName: Base Human001LPalm
+      position: {x: -0.092421226, y: -0.00814888, z: -0.032462396}
+      rotation: {x: -0.014516618, y: 0.031676445, z: 0.04198884, w: 0.99851036}
+      scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
+    - name: Base Human001LDigit52
+      parentName: Base Human001LDigit51
+      position: {x: -0.025932942, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.0000008298079, y: -0.0009675635, z: 0.009454583, w: 0.9999549}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Base Human001LDigit53
+      parentName: Base Human001LDigit52
+      position: {x: -0.022183327, y: 0.000000057220458, z: -0.0000000035762786}
+      rotation: {x: 0.0000010207298, y: 0.0000016372651, z: -0.000000029803996, w: 1}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1}
+    - name: Base Human001RCollarbone
+      parentName: Base Human001Ribcage
+      position: {x: 0.02657341, y: 0.086815104, z: -0.015056433}
+      rotation: {x: -0.025034899, y: -0.64164394, z: 0.1483171, w: 0.75210935}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.9999999}
+    - name: Base Human001RUpperarm
+      parentName: Base Human001RCollarbone
+      position: {x: -0.15999995, y: 0, z: 0.000000114440915}
+      rotation: {x: -0.20484278, y: -0.052950095, z: -0.10345803, w: 0.9718704}
+      scale: {x: 0.9999998, y: 0.9999997, z: 0.99999964}
+    - name: Base Human001RForearm
+      parentName: Base Human001RUpperarm
+      position: {x: -0.30259436, y: 0, z: 0.000000057220458}
+      rotation: {x: -0.058491543, y: 0.016177695, z: 0.0105038695, w: 0.99810153}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Base Human001RPalm
+      parentName: Base Human001RForearm
+      position: {x: -0.27350068, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.6098513, y: 0.041012507, z: -0.06631476, w: 0.78867084}
+      scale: {x: 1, y: 1, z: 0.9999998}
+    - name: Base Human001RDigit11 1
+      parentName: Base Human001RPalm
+      position: {x: -0.024551496, y: 0.0013586998, z: -0.03739218}
+      rotation: {x: -0.13468692, y: -0.24246092, z: -0.30656376, w: 0.9105442}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: Base Human001RDigit12
+      parentName: Base Human001RDigit11 1
+      position: {x: -0.027196912, y: 0.000000114440915, z: 0.000000028610229}
+      rotation: {x: -0.0000005066394, y: 0.031411152, z: 0.01876944, w: 0.99933034}
+      scale: {x: 0.9999999, y: 0.9999998, z: 0.99999994}
+    - name: Base Human001RDigit13
+      parentName: Base Human001RDigit12
+      position: {x: -0.027196798, y: 0.000000114440915, z: 0.000000028610229}
+      rotation: {x: -0.00000004470349, y: 6.66134e-16, z: -0.000000014901163, w: 1}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.9999999}
+    - name: Base Human001RDigit21
+      parentName: Base Human001RPalm
+      position: {x: -0.09376381, y: 0.00014396667, z: -0.030957341}
+      rotation: {x: -0.007123529, y: -0.038683712, z: 0.042953163, w: 0.99830246}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Base Human001RDigit22
+      parentName: Base Human001RDigit21
+      position: {x: -0.02760435, y: 0, z: 0}
+      rotation: {x: 0.0000013080422, y: 0.00048049155, z: 0.0059410217, w: 0.99998224}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: Base Human001RDigit23
+      parentName: Base Human001RDigit22
+      position: {x: -0.02870573, y: 0, z: 0}
+      rotation: {x: 0.00000008940696, y: -0.0000008456409, z: -0.000000011175795,
+        w: 1}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Base Human001RDigit31
+      parentName: Base Human001RPalm
+      position: {x: -0.104007594, y: 0.004367409, z: -0.008895364}
+      rotation: {x: -0.01603409, y: -0.037042752, z: 0.03906863, w: 0.99842095}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: Base Human001RDigit32
+      parentName: Base Human001RDigit31
+      position: {x: -0.031608697, y: 0, z: 0.000000028610229}
+      rotation: {x: -0.0000015515834, y: 0.0004860051, z: 0.005992011, w: 0.99998194}
+      scale: {x: 0.99999994, y: 1.0000001, z: 1}
+    - name: Base Human001RDigit33
+      parentName: Base Human001RDigit32
+      position: {x: -0.023299826, y: 0.000000057220458, z: 0}
+      rotation: {x: 0.000000029802282, y: -0.0000009564682, z: -0.00000004749742,
+        w: 1}
+      scale: {x: 1.0000001, y: 0.9999999, z: 0.9999999}
+    - name: Base Human001RDigit41
+      parentName: Base Human001RPalm
+      position: {x: -0.101337045, y: -0.002855873, z: 0.012790388}
+      rotation: {x: -0.018429395, y: -0.037340533, z: 0.035416808, w: 0.9985047}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Base Human001RDigit42
+      parentName: Base Human001RDigit41
+      position: {x: -0.027702311, y: -0.000000028610229, z: 0}
+      rotation: {x: -0.00000032596282, y: 0.0004846825, z: 0.0059468104, w: 0.9999822}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: Base Human001RDigit43
+      parentName: Base Human001RDigit42
+      position: {x: -0.022846984, y: 0, z: -0.000000028610229}
+      rotation: {x: 0.0000001043081, y: -0.0000009462236, z: -0.00000002980222, w: 1}
+      scale: {x: 1.0000001, y: 1, z: 0.9999999}
+    - name: Base Human001RDigit51
+      parentName: Base Human001RPalm
+      position: {x: -0.09242127, y: -0.008148994, z: 0.03246241}
+      rotation: {x: -0.0106287, y: -0.03445675, z: 0.031108443, w: 0.99886537}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Base Human001RDigit52
+      parentName: Base Human001RDigit51
+      position: {x: -0.025932997, y: 0.000000028610229, z: -0.000000014305114}
+      rotation: {x: -0.0000001424923, y: 0.0004846154, z: 0.005987566, w: 0.99998194}
+      scale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+    - name: Base Human001RDigit53
+      parentName: Base Human001RDigit52
+      position: {x: -0.02218337, y: 0, z: 0}
+      rotation: {x: 2.5313088e-14, y: -0.00000084936624, z: 0.000000029802326, w: 1}
+      scale: {x: 0.99999994, y: 1.0000001, z: 1.0000001}
+    - name: Base Human001Neck
+      parentName: Base Human001Ribcage
+      position: {x: -0.000795021, y: -0.0035005186, z: -0.000000014305114}
+      rotation: {x: 0.034411944, y: 0.07319096, z: 0.16593833, w: 0.982814}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000004}
+    - name: Base Human001Head
+      parentName: Base Human001Neck
+      position: {x: -0.13947704, y: -0.000000028610229, z: -0.000000007152557}
+      rotation: {x: 0.029118234, y: 0.0645703, z: 0.17995806, w: 0.98112077}
+      scale: {x: 1.0000008, y: 1.0000005, z: 1.0000006}
+    - name: Base Human001LPlatform
+      parentName: Zombie Girl@Walk Back(Clone)
+      position: {x: -0.25973848, y: 0.023519836, z: 0.27551118}
+      rotation: {x: 0.47439742, y: 0.38099918, z: 0.6000626, w: 0.51933765}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: Base Human001RPlatform
+      parentName: Zombie Girl@Walk Back(Clone)
+      position: {x: 0.114810355, y: -0.0038929, z: 0.2545083}
+      rotation: {x: 0.61650145, y: 0.66596395, z: 0.27819386, w: 0.3146843}
+      scale: {x: 1.0000002, y: 0.99999994, z: 1.0000002}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
