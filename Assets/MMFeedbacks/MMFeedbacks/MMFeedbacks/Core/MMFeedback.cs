@@ -27,6 +27,22 @@ namespace MoreMountains.Feedbacks
         [HideInInspector]
         /// whether or not this feedback is in debug mode
         public bool DebugActive = false;
+        /// set this to true if your feedback should pause the execution of the feedback sequence
+        public virtual YieldInstruction Pause { get { return null; } }
+        /// if this is true, this feedback will wait until all previous feedbacks have run
+        public virtual bool HoldingPause { get { return false; } }
+        /// if this is true, this feedback will wait until all previous feedbacks have run, then run all previous feedbacks again
+        public virtual bool LooperPause { get { return false; } }
+        /// if this is true, this feedback will wait until all previous feedbacks have run, then run all previous feedbacks again
+        public virtual bool LooperStart { get { return false; } }
+        /// an overridable color for your feedback, that can be redefined per feedback. White is the only reserved color, and the feedback will revert to 
+        /// normal (light or dark skin) when left to White
+        #if UNITY_EDITOR
+        public virtual Color FeedbackColor { get { return Color.white;  } }
+        #endif
+        /// returns true if this feedback is in cooldown at this time (and thus can't play), false otherwise
+        public virtual bool InCooldown { get { return (Timing.CooldownDuration > 0f) && (FeedbackTime - _lastPlayTimestamp < Timing.CooldownDuration); } }
+        
         /// the time (or unscaled time) based on the selected Timing settings
         public float FeedbackTime { get {
                 if (Timing.TimescaleMode == TimescaleModes.Scaled)
@@ -54,10 +70,18 @@ namespace MoreMountains.Feedbacks
             }
         }
 
+
+        // the timestamp at which this feedback was last played
+        public virtual float FeedbackStartedAt { get { return _lastPlayTimestamp; } }
+        // the perceived duration of the feedback, to be used to display its progress bar, meant to be overridden with meaningful data by each feedback
+        public virtual float FeedbackDuration { get { return 0f; } }
+        /// whether or not this feedback is playing right now
+        public virtual bool FeedbackPlaying { get { return ((FeedbackStartedAt > 0f) && (Time.time - FeedbackStartedAt < FeedbackDuration)); } }
+
         protected WaitForSeconds _initialDelayWaitForSeconds;
         protected WaitForSeconds _betweenDelayWaitForSeconds;
         protected WaitForSeconds _sequenceDelayWaitForSeconds;
-        protected float _lastPlayTimestamp = 0f;
+        protected float _lastPlayTimestamp = -1f;
         protected int _playsLeft;
         protected bool _initialized = false;
         protected Coroutine _playCoroutine;
@@ -74,7 +98,7 @@ namespace MoreMountains.Feedbacks
         {
             _initialized = true;
             Owner = owner;
-            _playsLeft = Timing.NumberOfRepeats;
+            _playsLeft = Timing.NumberOfRepeats + 1;
 
             if (Timing.InitialDelay > 0f)
             {
@@ -83,7 +107,7 @@ namespace MoreMountains.Feedbacks
 
             if (Timing.DelayBetweenRepeats > 0f)
             {
-                _betweenDelayWaitForSeconds = new WaitForSeconds(Timing.DelayBetweenRepeats);
+                _betweenDelayWaitForSeconds = new WaitForSeconds(Timing.DelayBetweenRepeats + FeedbackDuration);
             }
             
             if (Timing.Sequence != null)
@@ -109,6 +133,10 @@ namespace MoreMountains.Feedbacks
         /// <param name="attenuation"></param>
         public virtual void Play(Vector3 position, float attenuation = 1.0f)
         {
+            if (!Active)
+            {
+                return;
+            }
 
             if (!_initialized)
             {
@@ -116,7 +144,7 @@ namespace MoreMountains.Feedbacks
             }
             
             // we check the cooldown
-            if ((Timing.CooldownDuration > 0f) && (FeedbackTime - _lastPlayTimestamp < Timing.CooldownDuration))
+            if (InCooldown)
             {
                 return;
             }
@@ -234,7 +262,7 @@ namespace MoreMountains.Feedbacks
                     yield return _sequenceDelayWaitForSeconds;
                 }
             }
-            _playsLeft = Timing.NumberOfRepeats;
+            _playsLeft = Timing.NumberOfRepeats + 1;
         }
 
         protected float _beatInterval;
@@ -309,13 +337,13 @@ namespace MoreMountains.Feedbacks
             if (_sequenceCoroutine != null) { StopCoroutine(_sequenceCoroutine);  }
 
             _lastPlayTimestamp = 0f;
-            _playsLeft = Timing.NumberOfRepeats;
+            _playsLeft = Timing.NumberOfRepeats + 1;
             CustomStopFeedback(position, attenuation);
         }
 
         public virtual void ResetFeedback()
         {
-            _playsLeft = Timing.NumberOfRepeats;
+            _playsLeft = Timing.NumberOfRepeats + 1;
             CustomReset();
         }
         

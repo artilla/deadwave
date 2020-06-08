@@ -1,14 +1,14 @@
 A more user friendly doc is available at http://nice-vibrations-docs.moremountains.com/
 Find out more about the asset at http://nice-vibrations.moremountains.com/
 
-Nice Vibrations v2.0.1
+Nice Vibrations v3.4
 
 ## WHAT'S IN THE ASSET ?
 -------------------------
 
 The asset contains three main folders : Common, Demos, and ThirdParty.
 
-- As the name implies, Common contains all the scripts necessary for the mobile vibrations to work. 
+- As the name implies, Common contains all the scripts necessary for the mobile vibrations and gamepad rumble to work. 
 You'll want to keep that folder in your game. 
 
 - Demos contains a demo scene meant to be compiled for Android or iOS.
@@ -17,7 +17,7 @@ It's recommended to keep that folder, but if you really want to, you can remove 
 - ThirdParty contains an open source json parsing library used to convert AHAP files to Android Waveforms.
 You'll also want to keep that folder.
 
-- v1.7 contains the last 1.x released version of Nice Vibrations
+- OlderVersions contains old releases of Nice Vibrations
 
 
 ## HOW DO I ADD THIS TO MY GAME ?
@@ -27,7 +27,7 @@ You should probably go check out http://nice-vibrations-docs.moremountains.com/,
 But basically all you need is to import the asset into your project, and you can instantly call the vibration 
 methods from anywhere in your code. 
 No need to add anything to your scenes. 
-Nice Vibrations comes with universal methods (that will target both iOS and Android in one line), 
+Nice Vibrations comes with universal methods (that will target both iOS and Android in one line, as well as gamepad rumble on PC/Console), 
 or specific ones to get more tailored results on each platform.
 
 ## IS THERE DOCUMENTATION SOMEWHERE ?

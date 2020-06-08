@@ -53,6 +53,23 @@ namespace DeadWave
 
         }
 
+        public void Hide()
+        {
+            currentPanel = panels[currentPanelIndex];
+            currentPanelAnimator = currentPanel.GetComponent<Animator>();
+            currentPanelAnimator.Play(panelFadeOut);
+            if (IsInTargetShop(currentPanel, "Weapons", 0))
+            {
+                MessageDispatcher.RemoveMessage("OnShow", "WeaponShop");
+                MessageDispatcher.SendMessage(null, "OnShow", "WeaponShop", false, 0f);
+            }
+            if (IsInTargetShop(currentPanel, "Items", 1) || IsInTargetShop(currentPanel, "Coins", 2))
+            {
+                MessageDispatcher.RemoveMessage("OnShow", "ItemShop");
+                MessageDispatcher.SendMessage(null, "OnShow", "ItemShop", false, 0f);
+            }
+        }
+
         public void PanelAnim(int newPanel)
         {
             //Debug.Log("[PanelAnim] name:" + gameObject.name + ", panels.Count:" + panels.Count);
@@ -105,23 +122,6 @@ namespace DeadWave
                 CustomShopManager.GetInstance().Init();
             }
         }
-
-        //private bool IsInWeapons(GameObject panel)
-        //{
-        //    if (panel.name.Equals("Shop"))
-        //    {
-        //        TopPanelManager manager = panel.GetComponent<TopPanelManager>();
-        //        if (manager && manager.currentPanelIndex == 0)
-        //        {
-        //            return true;
-        //        }
-        //    }
-        //    else if (panel.name.Equals("Weapons"))
-        //    {
-        //        return true;
-        //    }
-        //    return false;
-        //}
 
         private bool IsInTargetShop(GameObject panel, string target, int index)
         {

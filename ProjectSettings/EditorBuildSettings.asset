@@ -5,6 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/TestARInteraction.unity
+    guid: e7692be3501d44e93935e0a3cded043d
   - enabled: 1
     path: Assets/_Scenes/ARMainMenu.unity
     guid: 49086b3c97e6b49f2ad1e72c74acd69a
@@ -20,4 +23,10 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_Scenes/LevelAR.unity
     guid: 7346b13f913b34827a6074e7449537e2
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.xr.arcore.PlayerSettings: {fileID: 11400000, guid: e064fc5f2784b41a497bc76ccf286acd,
+      type: 2}
+    com.unity.xr.arkit.PlayerSettings: {fileID: 11400000, guid: 765674ae99ea9436d843ee91f4f09657,
+      type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7eb1523731c784a9abbb4b47fe84f208,
+      type: 2}

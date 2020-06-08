@@ -14,6 +14,7 @@ namespace MoreMountains.NiceVibrations
         public Sprite AssociatedSprite;
         public AudioSource AssociatedSound;
         public MMNVAndroidWaveFormAsset WaveFormAsset;
+        public MMNVRumbleWaveFormAsset RumbleWaveFormAsset;
     }
 
     public class PresetDemoManager : DemoManager
@@ -38,7 +39,11 @@ namespace MoreMountains.NiceVibrations
         public virtual void PlayAHAP(int index)
         {
             Logo.Shaking = true;
-            MMVibrationManager.AdvancedHapticPattern(DemoItems[index].AHAPFile.text, DemoItems[index].WaveFormAsset.WaveForm.Pattern, DemoItems[index].WaveFormAsset.WaveForm.Amplitudes, -1, HapticTypes.LightImpact);
+            MMVibrationManager.AdvancedHapticPattern(DemoItems[index].AHAPFile.text, 
+                                                     DemoItems[index].WaveFormAsset.WaveForm.Pattern, DemoItems[index].WaveFormAsset.WaveForm.Amplitudes, -1,
+                                                     DemoItems[index].RumbleWaveFormAsset.WaveForm.Pattern, DemoItems[index].RumbleWaveFormAsset.WaveForm.LowFrequencyAmplitudes,
+                                                     DemoItems[index].RumbleWaveFormAsset.WaveForm.HighFrequencyAmplitudes, -1,
+                                                     HapticTypes.LightImpact, this);
             DemoItems[index].AssociatedSound.Play();
             StartCoroutine(ChangeIcon(DemoItems[index].AssociatedSprite));
         }
@@ -93,8 +98,8 @@ namespace MoreMountains.NiceVibrations
         protected virtual void OnDisable()
         {
             MMNViOSCoreHaptics.OnHapticPatternStopped -= OnHapticsStopped;
-            MMNViOSCoreHaptics.OnHapticPatternError += OnHapticsError;
-            MMNViOSCoreHaptics.OnHapticPatternReset += OnHapticsReset;
+            MMNViOSCoreHaptics.OnHapticPatternError -= OnHapticsError;
+            MMNViOSCoreHaptics.OnHapticPatternReset -= OnHapticsReset;
         }
     }
 }

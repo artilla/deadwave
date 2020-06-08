@@ -1,15 +1,14 @@
 A more user friendly doc is available at http://feedbacks-docs.moremountains.com/
 Find out more about the asset at http://feedbacks.moremountains.com/
 
-MMFeedbacks v1.0
+MMFeedbacks v1.4
 
 ## WHAT'S IN THE ASSET ?
 -------------------------
 
 The MMFeedbacks asset contains the following folders : 
-- MMFeedbacks : all you need to add custom feedbacks with only a few clicks
-- MMFeedbacksForThirdParty : more feedbacks, but these have dependencies (PostProcessing, Cinemachine, Nice Vibrations...). 
-  You'll need to unpack the Unity package and install the corresponding packages for these to work.
+- MMFeedbacks : all you need to add custom feedbacks with only a few clicks, including MMFeedbacksForThirdParty : more feedbacks, but these have dependencies (PostProcessing, Cinemachine, Nice Vibrations...). 
+- MMTools : a set of tools and helpers
 - NiceVibrations : the NiceVibrations package, exactly the same as https://assetstore.unity.com/packages/tools/integration/nice-vibrations-108559?aid=1011lKhG&utm_source=aff, offered as a gift
 
 

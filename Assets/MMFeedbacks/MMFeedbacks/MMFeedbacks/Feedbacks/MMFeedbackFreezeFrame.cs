@@ -12,9 +12,18 @@ namespace MoreMountains.Feedbacks
     [FeedbackPath("Time/Freeze Frame")]
     public class MMFeedbackFreezeFrame : MMFeedback
     {
+        /// sets the inspector color for this feedback
+        #if UNITY_EDITOR
+        public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.TimeColor; } }
+        #endif
+
         [Header("Freeze Frame")]
         /// the duration of the freeze frame
         public float FreezeFrameDuration = 0.02f;
+
+
+        /// the duration of this feedback is the duration of the freeze frame
+        public override float FeedbackDuration { get { return FreezeFrameDuration; } }
 
         /// <summary>
         /// On Play we trigger a freeze frame event

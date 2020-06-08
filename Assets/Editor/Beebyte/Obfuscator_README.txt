@@ -1,4 +1,4 @@
-Obfuscator v2.8.1 Copyright (c) 2015-2020 Beebyte Limited. All Rights Reserved
+Obfuscator v3.1.1 Copyright (c) 2015-2020 Beebyte Limited. All Rights Reserved
 
 Please see the Obfuscator.pdf document for more detailed guidance.
 
@@ -176,7 +176,7 @@ Notable 3rd Party Plugins (Beebyte is not affiliated with these products or comp
 
 
     * Photon Networking
-      Add 'ExitGames' to the list of Skipped Namespaces if it's not already declared there.
+      Add 'ExitGames', and 'Photon' to the list of Skipped Namespaces if it's not already declared there.
       Photon uses ToString() often with its enums, so if you choose to obfuscate enums, make sure to skip the enums in PhotonNetwork/Enums.cs. For a more obfuscated approach you could annotate each enum value with [SkipRename] instead.
 
       For convenience the default settings have been updated to include the list of enums to skip:
@@ -220,9 +220,34 @@ Notable 3rd Party Plugins (Beebyte is not affiliated with these products or comp
 Update History
 ==============
 
+3.1.1 - 25th May 2020
+
+    * Fixed a System.ArgumentNullException on build when obfuscating a string const assigned to be null
+
+3.1.0 - 3rd May 2020
+
+    * A build exception is now thrown if the length of the salt used for name translation is too short
+    * Added a button click that will regenerate the salt
+    * New option to randomise salt each build
+    * A new option to include the hash salt must now be enabled for it to appear in the name translation file
+    * String literals containing only null characters are no longer obfuscated
+    * Added 'Photon' to the list of namespaces to skip when using fresh settings
+
+3.0.1 - 10th March 2020
+
+    * Potentially fixed the 'Copying assembly from '' to '' failed after builds.
+
+3.0.0 - 10th March 2020
+
+    * Namespaces whose name start with a skipped namespace no longer assume they should be skipped when skipping recursively (i.e. 'ABC' is no longer skipped when only 'AB' is specified, however AB.X would be skipped).
+    * Namespaces whose name start with an explicitly obfuscated namespace no longer assume to be obfuscated when obfuscating recursively.
+    * Classes that are the base class to a Serializable class are now also treated as Serializable.
+    * Improvements to string literal obfuscation.
+    * Updated the default options to include the following 'Unity Methods': OnJointBreak2D, OnParticleSystemStopped, OnParticleTrigger, OnParticleUpdateJobScheduled
+
 2.8.1 - 8th January 2020
 
-    * Visual Studio no longer reports exceptions when builds restore option files that were corrupted.
+    * Visual Studio no longer reports a FormatException warning when obfuscating. 
     * Fixed a UI issue with ObfuscatorOptions when 'Use RSA' is unselected.
 
 2.8.0 - 18th November 2019

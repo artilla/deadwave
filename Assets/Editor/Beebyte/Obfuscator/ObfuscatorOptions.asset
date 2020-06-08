@@ -58,6 +58,7 @@ MonoBehaviour:
   - UdpKit
   - LapinerTools
   - VRInteraction
+  - Photon
   unityMethods:
   - Awake
   - FixedUpdate
@@ -149,6 +150,10 @@ MonoBehaviour:
   - OnWebRpcResponse
   - OnOwnershipRequest
   - OnLobbyStatisticsUpdate
+  - OnJointBreak2D
+  - OnParticleSystemStopped
+  - OnParticleTrigger
+  - OnParticleUpdateJobScheduled
   skipClasses:
   - MonoPInvokeCallbackAttribute
   - CloudRegionCode
@@ -186,9 +191,6 @@ MonoBehaviour:
   - BoltExecutionOrderAttribute
   - BoltNetworkUtils
   - BoltRuntimeConfigs
-  - ES3Reader
-  - ES3Writer
-  - PlayerInventory
   alternateRPCAnnotations:
   - PunRPC
   - Photon.Pun.PunRPC
@@ -212,7 +214,7 @@ MonoBehaviour:
   inheritBeebyteAttributes: 0
   treatScriptableObjectsAsSerializable: 1
   deriveNamesFromCryptoHash: 1
-  sha1seed: HMDQY5WvNZiUT
+  sha1seed: 6vxCW5L5N9jDhHcoYrexQ5LN
   numberOfDifferentCharactersAsPowerOfTwo: 4
   numberOfHashBitsToUse: 6
   allowCopyingOfAllAttributesInFakeCode: 0
@@ -293,3 +295,9 @@ MonoBehaviour:
   - UnityEngine.Tooltip
   appendGenericTick: 0
   equivalentAttributesForRename: []
+  doNotConvertConstantLiteralsToStatics: 0
+  useRandomisedNameGenerator: 0
+  forcedRandomSeed: 0
+  allowShortShaSalt: 0
+  printShaSaltInNameTranslationFile: 0
+  randomiseShaSaltOnBuild: 1

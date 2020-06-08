@@ -1,8 +1,9 @@
 import Foundation
 import CoreHaptics
+import UnityFramework_NiceVibrationsPrivate
 
 @available(iOS 13.0, *)
-class MMNViOSCoreHapticsInterface : NSObject
+public class MMNViOSCoreHapticsInterface : NSObject
 {
     //MARK: Variables
 
@@ -22,7 +23,7 @@ class MMNViOSCoreHapticsInterface : NSObject
 
     //MARK: Support
 
-    @objc static func CoreHapticsSupported() -> Bool
+    @objc public static func CoreHapticsSupported() -> Bool
     {
         if #available(iOS 9.0, *)
         {
@@ -36,7 +37,7 @@ class MMNViOSCoreHapticsInterface : NSObject
 
 	//MARK : Debug
 
-	@objc static func SetDebugMode(status: Bool)
+	@objc public static func SetDebugMode(status: Bool)
 	{
 		DebugMode = status;
 	}
@@ -108,7 +109,7 @@ class MMNViOSCoreHapticsInterface : NSObject
     }
   }
 
-    @objc static func StopEngine()
+    @objc public static func StopEngine()
     {
         self.HapticEngine.stop();
         EngineStarted = false;
@@ -118,7 +119,7 @@ class MMNViOSCoreHapticsInterface : NSObject
 
   //MARK: Transient
 
-  @objc static func PlayTransientHaptic(intensity: Float, sharpness: Float)
+  @objc public static func PlayTransientHaptic(intensity: Float, sharpness: Float)
   {
     DebugLog("PlayTransientHaptic method");
 
@@ -151,7 +152,7 @@ class MMNViOSCoreHapticsInterface : NSObject
   //MARK: From JSON string
 
 
-  @objc static func PlayHapticsFromJSON(patternAsString: String)
+  @objc public static func PlayHapticsFromJSON(patternAsString: String)
   {
     DebugLog("PlayHapticsFromJSON method");
 
@@ -187,7 +188,7 @@ class MMNViOSCoreHapticsInterface : NSObject
 
   //MARK: Continuous
 
-  @objc static func PlayContinuousHaptic(intensity: Float, sharpness: Float, duration: Double)
+  @objc public static func PlayContinuousHaptic(intensity: Float, sharpness: Float, duration: Double)
   {
     DebugLog("PlayContinuousHaptic method, intensity : \(intensity) sharpness : \(sharpness) duration : \(duration)");
     
@@ -229,7 +230,7 @@ class MMNViOSCoreHapticsInterface : NSObject
     }
   }
 
-  @objc static func UpdateContinuousHaptic(intensity: Float, sharpness: Float)
+  @objc public static func UpdateContinuousHaptic(intensity: Float, sharpness: Float)
   {
     if (!CoreHapticsSupported())
     {
@@ -267,7 +268,7 @@ class MMNViOSCoreHapticsInterface : NSObject
     }
   }
 
-  @objc static func StopContinuousHaptic()
+  @objc public static func StopContinuousHaptic()
   {
     DebugLog("StopContinuousHaptic method");
 
@@ -303,17 +304,17 @@ class MMNViOSCoreHapticsInterface : NSObject
 
 
 
-    @objc static func RegisterHapticEngineFinishedCallback(callback: @escaping HapticCallback)
+    @objc public static func RegisterHapticEngineFinishedCallback(callback: @escaping HapticCallback)
   {
       HapticEngineFinishedCallback = callback;
   }
 
-    @objc static func RegisterHapticEngineResetCallback(callback: @escaping HapticCallback)
+    @objc public static func RegisterHapticEngineResetCallback(callback: @escaping HapticCallback)
   {
       HapticEngineResetCallback = callback;
   }
 
-    @objc static func RegisterHapticEngineErrorCallback(callback: @escaping HapticCallback)
+    @objc public static func RegisterHapticEngineErrorCallback(callback: @escaping HapticCallback)
   {
       HapticEngineErrorCallback = callback;
   }

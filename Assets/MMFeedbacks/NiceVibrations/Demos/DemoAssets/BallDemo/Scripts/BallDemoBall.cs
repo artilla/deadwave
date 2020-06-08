@@ -60,7 +60,7 @@ namespace MoreMountains.NiceVibrations
         protected virtual void HitWall()
         {
             float intensity = _rigidBody.velocity.magnitude / 100f;
-            MMVibrationManager.TransientHaptic(intensity, 0.7f);
+            MMVibrationManager.TransientHaptic(intensity, 0.7f, true, this);
             TransientAudioSource.volume = intensity;
             StartCoroutine(LogoShaker.Shake(0.2f));
             TransientAudioSource.Play();
@@ -70,7 +70,7 @@ namespace MoreMountains.NiceVibrations
         public virtual void HitPusher()
         {
             HitPusherParticles.Play();
-            MMVibrationManager.TransientHaptic(0.15f, 0.1f);
+            MMVibrationManager.TransientHaptic(0.15f, 0.1f, true, this);
             TransientAudioSource.volume = 0.1f;
             StartCoroutine(LogoShaker.Shake(0.2f));
             TransientAudioSource.Play();

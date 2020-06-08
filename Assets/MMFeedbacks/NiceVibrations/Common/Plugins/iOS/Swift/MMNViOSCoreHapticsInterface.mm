@@ -1,7 +1,9 @@
 #import <Foundation/Foundation.h>
 #import <CoreHaptics/CoreHaptics.h>
-#import "unityswift-Swift.h"
+//#import "unityswift-Swift.h"
 #import "UnitySwift-Bridging-Header.h"
+#import "UnityFramework/UnityFramework-Swift.h"
+
 
 extern "C"
 {

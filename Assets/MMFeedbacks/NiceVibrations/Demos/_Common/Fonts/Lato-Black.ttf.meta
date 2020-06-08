@@ -1,7 +1,8 @@
 fileFormatVersion: 2
-guid: 102fce4d667d54640b80441f64017de6
+guid: 8261aa344a446cc4d8fed11f893904eb
+timeCreated: 1506413398
+licenseType: Store
 TrueTypeFontImporter:
-  externalObjects: {}
   serializedVersion: 4
   fontSize: 16
   forceTextureCase: -2
@@ -24,8 +25,6 @@ TrueTypeFontImporter:
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1
-  useLegacyBoundsCalculation: 0
-  shouldRoundAdvanceValue: 1
   userData: 
   assetBundleName: 
   assetBundleVariant: 
