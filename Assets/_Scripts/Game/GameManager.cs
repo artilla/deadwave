@@ -246,7 +246,7 @@ namespace ARZombieShooter
 
         public void LoadHome()
         {
-            SceneLoader.Load("MainMenu");
+            SceneLoader.Load("ARMainMenu");
             _levelManager.OnMainMenu();
         }
 

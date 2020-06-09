@@ -282,7 +282,7 @@ MonoBehaviour:
   hitEffect:
   - {fileID: 1176165167328636, guid: 6f5c1fefc5a1904479713463a42c8402, type: 3}
   - {fileID: 1862702955490848, guid: ec8d3f2d1e540084399da023f13f87d7, type: 3}
-  - {fileID: 1121649373063722, guid: 177675180edb289479dd6999acf35179, type: 3}
+  - {fileID: 1835477299728120, guid: 98ceda76bf806a14a80c20c9edfad7ae, type: 3}
   sfx: {fileID: 11400000, guid: c6b202f91cb6f467689eb1e7eac8aaef, type: 2}
   _deathHandled: 0
   deadEffect: {fileID: 100024, guid: a402a5bf2f94b4c7bac16867370dbe2d, type: 3}

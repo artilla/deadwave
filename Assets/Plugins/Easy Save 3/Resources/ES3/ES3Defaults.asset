@@ -32,25 +32,25 @@ MonoBehaviour:
     - Assembly-CSharp-firstpass
     - MoreMountains.Tools
     - Assembly-CSharp
+    - Cinemachine
     - MoreMountains.Feedbacks
     - MoreMountains.NiceVibrations.Demos
+    - MoreMountains.Feedbacks.PostProcessing
+    - MoreMountains.NiceVibrations
     - ootii
     - MoreMountains.NiceVibrations.Haptics
     - ootii.Demos
-    - MoreMountains.Tools.Feedbacks
-    - MoreMountains.Feedbacks.Editor
-    - MoreMountains.NiceVibrations.Editor
-    - MoreMountains.NiceVibrations
-    - MoreMountains.Feedbacks.PostProcessing
     - MoreMountains.Feedbacks.MMTools
     - MoreMountains.Feedbacks.Cinemachine
+    - MoreMountains.Tools.Feedbacks
     - MoreMountains.Tools.Cinemachine
     - MoreMountains.Feedbacks.NiceVibrations
     - MoreMountains.NiceVibrations.Rumble
     - MoreMountains.NiceVibrations.Rumble.Editor
-    - Cinemachine
     - MoreMountains.Tools.Editor
     - ootii.Editor
+    - MoreMountains.Feedbacks.Editor
+    - MoreMountains.NiceVibrations.Editor
     - MoreMountains.Tools.Feedbacks.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0

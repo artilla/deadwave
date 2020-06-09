@@ -7,6 +7,11 @@ public class SplashManager : MonoBehaviour
 {
     private void Start()
     {
-        SceneManager.LoadScene("MainMenu");
+        Invoke("LoadScene", 1f);
+    }
+
+    public void LoadScene()
+    {
+        SceneManager.LoadSceneAsync("ARMainMenu");
     }
 }
