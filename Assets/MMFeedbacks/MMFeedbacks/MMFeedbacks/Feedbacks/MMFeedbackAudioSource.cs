@@ -6,13 +6,23 @@ using UnityEngine.Audio;
 namespace MoreMountains.Feedbacks
 {
     [AddComponentMenu("")]
-    [FeedbackPath("Sounds/AudioSource")]
+    [FeedbackPath("Audio/AudioSource")]
     [FeedbackHelp("This feedback lets you play a target audio source, with some elements at random.")]
     public class MMFeedbackAudioSource : MMFeedback
     {
-        [Header("Sound")]
+        /// sets the inspector color for this feedback
+        #if UNITY_EDITOR
+        public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.SoundsColor; } }
+        #endif
+
+        /// the possible ways to interact with the audiosource
+        public enum Modes { Play, Pause, UnPause, Stop }
+
+        [Header("AudioSource")]
         /// the target audio source to play
         public AudioSource TargetAudioSource;
+        /// whether we should play the audio source or stop it or pause it
+        public Modes Mode = Modes.Play;
 
         [Header("Random Sound")]
         /// an array to pick a random sfx from
@@ -33,8 +43,12 @@ namespace MoreMountains.Feedbacks
         [Header("Mixer")]
         /// the audiomixer to play the sound with (optional)
         public AudioMixerGroup SfxAudioMixerGroup;
+        
+        /// the duration of this feedback is the duration of the clip being played
+        public override float FeedbackDuration { get { return _duration; } }
 
-        protected AudioClip _randomClip;    
+        protected AudioClip _randomClip;
+        protected float _duration;
 
         /// <summary>
         /// Custom init to cache the audiosource if required
@@ -54,14 +68,35 @@ namespace MoreMountains.Feedbacks
         {
             if (Active)
             {
-                if (RandomSfx.Length > 0)
+                switch(Mode)
                 {
-                    _randomClip = RandomSfx[Random.Range(0, RandomSfx.Length)];
-                    TargetAudioSource.clip = _randomClip;
+                    case Modes.Play:
+                        if (RandomSfx.Length > 0)
+                        {
+                            _randomClip = RandomSfx[Random.Range(0, RandomSfx.Length)];
+                            TargetAudioSource.clip = _randomClip;
+                        }
+                        float volume = Random.Range(MinVolume, MaxVolume);
+                        float pitch = Random.Range(MinPitch, MaxPitch);
+                        _duration = TargetAudioSource.clip.length;
+                        PlayAudioSource(TargetAudioSource, volume, pitch);
+                        break;
+
+                    case Modes.Pause:
+                        _duration = 0.1f;
+                        TargetAudioSource.Pause();
+                        break;
+
+                    case Modes.UnPause:
+                        _duration = 0.1f;
+                        TargetAudioSource.UnPause();
+                        break;
+
+                    case Modes.Stop:
+                        _duration = 0.1f;
+                        TargetAudioSource.Stop();
+                        break;
                 }
-                float volume = Random.Range(MinVolume, MaxVolume);
-                float pitch = Random.Range(MinPitch, MaxPitch);
-                PlayAudioSource(TargetAudioSource, volume, pitch);
             }
         }
         
@@ -88,7 +123,10 @@ namespace MoreMountains.Feedbacks
         public override void Stop(Vector3 position, float attenuation = 1.0f)
         {
             base.Stop(position, attenuation);
-            TargetAudioSource?.Stop();
+            if (TargetAudioSource != null)
+            {
+                TargetAudioSource?.Stop();
+            }            
         }
     }
 }

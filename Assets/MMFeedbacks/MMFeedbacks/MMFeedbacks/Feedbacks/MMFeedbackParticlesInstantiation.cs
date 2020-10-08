@@ -13,6 +13,19 @@ namespace MoreMountains.Feedbacks
     [FeedbackPath("Particles/Particles Instantiation")]
     public class MMFeedbackParticlesInstantiation : MMFeedback
     {
+        /// sets the inspector color for this feedback
+        #if UNITY_EDITOR
+        public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.ParticlesColor; } }
+        #endif
+        /// the different ways to position the instantiated object :
+        /// - FeedbackPosition : object will be instantiated at the position of the feedback, plus an optional offset
+        /// - Transform : the object will be instantiated at the specified Transform's position, plus an optional offset
+        /// - WorldPosition : the object will be instantiated at the specified world position vector, plus an optional offset
+        /// - Script : the position passed in parameters when calling the feedback
+        public enum PositionModes { FeedbackPosition, Transform, WorldPosition, Script }
+        /// the possible delivery modes
+        /// - cached : will cache a copy of the particle system and reuse it
+        /// - on demand : will instantiate a new particle system for every play
         public enum Modes { Cached, OnDemand }
 
         [Header("Particles Instantiation")]
@@ -23,12 +36,25 @@ namespace MoreMountains.Feedbacks
         public bool CachedRecycle = true;
         /// the particle system to spawn
         public ParticleSystem ParticlesPrefab;
+        /// the possible random particle systems
+        public List<ParticleSystem> RandomParticlePrefabs;
+
+        [Header("Position")]
+        /// the selected position mode
+        public PositionModes PositionMode = PositionModes.FeedbackPosition;
         /// the position at which to spawn this particle system
+        [MMFEnumCondition("PositionMode", (int)PositionModes.Transform)]
         public Transform InstantiateParticlesPosition;
+        [MMFEnumCondition("PositionMode", (int)PositionModes.WorldPosition)]
+        public Vector3 TargetWorldPosition;
+        /// an offset to apply to the instantiation position
+        public Vector3 Offset;
         /// whether or not the particle system should be nested in hierarchy or floating on its own
+        [MMFEnumCondition("PositionMode", (int)PositionModes.Transform, (int)PositionModes.FeedbackPosition)]
         public bool NestParticles = true;
 
         protected ParticleSystem _instantiatedParticleSystem;
+        protected List<ParticleSystem> _instantiatedRandomParticleSystems;
 
         /// <summary>
         /// On init, instantiates the particle system, positions it and nests it if needed
@@ -41,15 +67,18 @@ namespace MoreMountains.Feedbacks
                 if (Mode == Modes.Cached)
                 {
                     InstantiateParticleSystem();
-                }                
+                }
             }
         }
 
+        /// <summary>
+        /// Instantiates the particle system
+        /// </summary>
         protected virtual void InstantiateParticleSystem()
         {
             if ((Mode == Modes.OnDemand) && (!CachedRecycle))
             {
-
+                //do nothing
             }
             else
             {
@@ -57,11 +86,46 @@ namespace MoreMountains.Feedbacks
                 {
                     Destroy(_instantiatedParticleSystem.gameObject);
                 }
-            }            
+            }
 
-            _instantiatedParticleSystem = GameObject.Instantiate(ParticlesPrefab) as ParticleSystem;
-            _instantiatedParticleSystem.Stop();
+            if (RandomParticlePrefabs.Count > 0)
+            {
+                if (Mode == Modes.Cached)
+                {
+                    _instantiatedRandomParticleSystems = new List<ParticleSystem>();
+                    foreach(ParticleSystem system in RandomParticlePrefabs)
+                    {
+                        ParticleSystem newSystem = GameObject.Instantiate(system) as ParticleSystem;
+                        _instantiatedRandomParticleSystems.Add(newSystem);
+                    }
+                }
+                else
+                {
+                    int random = Random.Range(0, RandomParticlePrefabs.Count);
+                    _instantiatedParticleSystem = GameObject.Instantiate(RandomParticlePrefabs[random]) as ParticleSystem;
+                }
+            }
+            else
+            {
+                _instantiatedParticleSystem = GameObject.Instantiate(ParticlesPrefab) as ParticleSystem;
+            }
 
+            if (_instantiatedParticleSystem != null)
+            {
+                PositionParticleSystem(_instantiatedParticleSystem);
+            }
+
+            if ((_instantiatedRandomParticleSystems != null) && (_instantiatedRandomParticleSystems.Count > 0))
+            {
+                foreach (ParticleSystem system in _instantiatedRandomParticleSystems)
+                {
+                    PositionParticleSystem(system);
+                }
+            }
+        }
+
+        protected virtual void PositionParticleSystem(ParticleSystem system)
+        {
             if (InstantiateParticlesPosition == null)
             {
                 if (Owner != null)
@@ -70,21 +134,46 @@ namespace MoreMountains.Feedbacks
                 }
             }
 
-            if (InstantiateParticlesPosition)
+            if (system != null)
             {
-                _instantiatedParticleSystem.gameObject.transform.position = InstantiateParticlesPosition.transform.position;
-                if (NestParticles)
+                system.Stop();
+            }
+
+            if (NestParticles)
+            {
+                if (PositionMode == PositionModes.FeedbackPosition)
                 {
-                    _instantiatedParticleSystem.transform.SetParent(InstantiateParticlesPosition);
+                    system.transform.SetParent(this.transform);
+                }
+                if (PositionMode == PositionModes.Transform)
+                {
+                    system.transform.SetParent(InstantiateParticlesPosition);
                 }
             }
-            else
+
+            system.transform.position = GetPosition(this.transform.position);
+            system.Clear();
+        }
+
+        /// <summary>
+        /// Gets the position 
+        /// </summary>
+        /// <param name="position"></param>
+        /// <returns></returns>
+        protected virtual Vector3 GetPosition(Vector3 position)
+        {
+            switch (PositionMode)
             {
-                _instantiatedParticleSystem.gameObject.transform.position = this.transform.position;
-                if (NestParticles)
-                {
-                    this.transform.SetParent(InstantiateParticlesPosition);
-                }
+                case PositionModes.FeedbackPosition:
+                    return this.transform.position + Offset;
+                case PositionModes.Transform:
+                    return InstantiateParticlesPosition.position + Offset;
+                case PositionModes.WorldPosition:
+                    return TargetWorldPosition + Offset;
+                case PositionModes.Script:
+                    return position + Offset;
+                default:
+                    return position + Offset;
             }
         }
 
@@ -104,7 +193,24 @@ namespace MoreMountains.Feedbacks
             {
                 InstantiateParticleSystem();
             }
-            _instantiatedParticleSystem?.Play();
+
+            if (_instantiatedParticleSystem != null)
+            {
+                _instantiatedParticleSystem?.Stop();
+                _instantiatedParticleSystem.transform.position = GetPosition(position);
+                _instantiatedParticleSystem?.Play();
+            }
+
+            if ((_instantiatedRandomParticleSystems != null) && (_instantiatedRandomParticleSystems.Count > 0))
+            {
+                foreach (ParticleSystem system in _instantiatedRandomParticleSystems)
+                {
+                    system.Stop();
+                    system.transform.position = GetPosition(position);
+                }
+                int random = Random.Range(0, _instantiatedRandomParticleSystems.Count);
+                _instantiatedRandomParticleSystems[random].Play();
+            }
         }
 
         /// <summary>
@@ -118,8 +224,17 @@ namespace MoreMountains.Feedbacks
             {
                 return;
             }
-
-            _instantiatedParticleSystem?.Stop();
+            if (_instantiatedParticleSystem != null)
+            {
+                _instantiatedParticleSystem?.Stop();
+            }    
+            if ((_instantiatedRandomParticleSystems != null) && (_instantiatedRandomParticleSystems.Count > 0))
+            {
+                foreach(ParticleSystem system in _instantiatedRandomParticleSystems)
+                {
+                    system.Stop();
+                }
+            }
         }
 
         /// <summary>
@@ -134,7 +249,22 @@ namespace MoreMountains.Feedbacks
                 return;
             }
 
-            _instantiatedParticleSystem?.Stop();
+            if (InCooldown)
+            {
+                return;
+            }
+
+            if (_instantiatedParticleSystem != null)
+            {
+                _instantiatedParticleSystem?.Stop();
+            }
+            if ((_instantiatedRandomParticleSystems != null) && (_instantiatedRandomParticleSystems.Count > 0))
+            {
+                foreach (ParticleSystem system in _instantiatedRandomParticleSystems)
+                {
+                    system.Stop();
+                }
+            }
         }
     }
 }

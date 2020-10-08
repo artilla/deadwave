@@ -12,6 +12,11 @@ namespace MoreMountains.Feedbacks
     [FeedbackPath("GameObject/Rigidbody2D")]
     public class MMFeedbackRigidbody2D : MMFeedback
     {
+        /// sets the inspector color for this feedback
+        #if UNITY_EDITOR
+        public override Color FeedbackColor { get { return MMFeedbacksInspectorColors.GameObjectColor; } }
+        #endif
+
         public enum Modes { AddForce, AddRelativeForce, AddTorque}
 
         [Header("Rigidbody")]

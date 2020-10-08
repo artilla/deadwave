@@ -9,6 +9,7 @@ namespace MoreMountains.Feedbacks
     /// <summary>
     /// This class lets you design a quantized MMSequence using a sequencer interface, and lets you play a quantized sequence, triggering events on beats if specified
     /// </summary>
+    [AddComponentMenu("More Mountains/Feedbacks/Sequencing/MMSequencer")]
     public class MMSequencer : MonoBehaviour
     {
         [Header("Sequence")]
@@ -93,6 +94,21 @@ namespace MoreMountains.Feedbacks
                 _beatSoundAudiosource.playOnAwake = false;                
             }
             if (PlayOnStart)
+            {
+                PlaySequence();
+            }
+        }
+
+        /// <summary>
+        /// Plays or stops the sequence based on its current state
+        /// </summary>
+        public virtual void ToggleSequence()
+        {
+            if (Playing)
+            {
+                StopSequence();
+            }
+            else
             {
                 PlaySequence();
             }
