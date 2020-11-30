@@ -100,7 +100,7 @@ namespace MoreMountains.NiceVibrations
         static MMVibrationManager()
         {
             DebugLog("[MMVibrationManager] Initialize vibration manager");
-            iOSVersion = MMNViOS.ComputeiOSVersion();
+            iOSVersion = ComputeiOSVersion();
         }
 
         /// <summary>
@@ -490,7 +490,7 @@ namespace MoreMountains.NiceVibrations
             {
                 if ((iOSVersion >= 13) && HapticsSupported())
                 {
-                    MMNViOSCoreHaptics.UpdateContinuousHapticPattern(iosIntensity, iosSharpness, threaded);
+                    MMNViOSCoreHaptics.UpdateContinuousHapticPatternRational(iosIntensity, iosSharpness, threaded);
                     _hapticsPlayedOnce = true;
                 }
             }
@@ -617,6 +617,27 @@ namespace MoreMountains.NiceVibrations
                 MMNVRumble.Rumble(rumblePattern, rumbleLowFreqAmplitudes, rumbleHighFreqAmplitudes, rumbleRepeat, coroutineSupport, controllerID);
             }
 #endif
+        }
+
+        /// <summary>
+        /// Computes and stores the current iOS version
+        /// </summary>
+        /// <returns></returns>
+        public static float ComputeiOSVersion()
+        {
+            int version = 0;
+            string versionAsString = "0.0.0";
+            #if UNITY_IOS && !UNITY_EDITOR
+                versionAsString = Device.systemVersion;
+            #endif
+
+            string[] versionArray = versionAsString.Split('.');
+
+            int.TryParse(versionArray[0], out version);
+
+            DebugLog("[MMVibrationManager] iOS Version : "+version.ToString());
+
+            return version;
         }
 
         // DEBUG -------------------------------------------------------------------------------------------------------------------

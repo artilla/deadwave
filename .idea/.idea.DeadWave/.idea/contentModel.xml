@@ -1696,33 +1696,104 @@
           </e>
           <e p="NiceVibrations" t="Include">
             <e p="Common" t="Include">
+              <e p="Plugins" t="Include">
+                <e p="Android" t="Include">
+                  <e p="AndroidManifest.xml" t="Include" />
+                </e>
+              </e>
               <e p="Scripts" t="Include">
                 <e p="Editor" t="Include">
+                  <e p="DefineSymbols" t="Include">
+                    <e p="NiceVibrationsDefineSymbols.cs" t="Include" />
+                  </e>
                   <e p="MMNVAndroidWaveFormAssetEditor.cs" t="Include" />
+                  <e p="MMNVAssetPostProcessor.cs" t="Include" />
+                  <e p="MMNVBuildPostProcessor.cs" t="Include" />
+                  <e p="MMNVRumbleWaveFormAssetEditor.cs" t="Include" />
+                </e>
+                <e p="Haptics" t="Include">
+                  <e p="MMNVAHAP.cs" t="Include" />
+                  <e p="MMNVAltThread.cs" t="Include" />
+                  <e p="MMNVAndroid.cs" t="Include" />
+                  <e p="MMNVAndroidWaveFormAsset.cs" t="Include" />
+                  <e p="MMNVEnumCondition.cs" t="Include" />
+                  <e p="MMNVHapticTypes.cs" t="Include" />
+                  <e p="MMNVInspectorButton.cs" t="Include" />
+                  <e p="MMNViOS.cs" t="Include" />
+                  <e p="MMNViOSCoreHaptics.cs" t="Include" />
+                  <e p="MMNVPlatform.cs" t="Include" />
+                  <e p="MMNVRumbleWaveFormAsset.cs" t="Include" />
+                </e>
+                <e p="NiceVibrations" t="Include">
+                  <e p="MMNVPath.cs" t="Include" />
+                  <e p="MMVibrationManager.cs" t="Include" />
+                  <e p="MMVibrationManagerTester.cs" t="Include" />
+                </e>
+                <e p="Rumble" t="Include">
+                  <e p="Editor" t="Include">
+                    <e p="DefineSymbols" t="Include">
+                      <e p="NiceVibrationsRumbleDefineSymbols.cs" t="Include" />
+                    </e>
+                  </e>
+                  <e p="Scripts" t="Include">
+                    <e p="MMNVRumble.cs" t="Include" />
+                  </e>
                 </e>
               </e>
             </e>
             <e p="Demos" t="Include">
               <e p="_Common" t="Include">
                 <e p="Scripts" t="Include">
+                  <e p="DemoManager.cs" t="Include" />
+                  <e p="NiceVibrationsDemoHelpers.cs" t="Include" />
+                  <e p="SoundSwitch.cs" t="Include" />
+                  <e p="UI" t="Include">
+                    <e p="HapticCurve.cs" t="Include" />
+                    <e p="MMFPSCounter.cs" t="Include" />
+                    <e p="MMFPSUnlock.cs" t="Include" />
+                    <e p="MMKnob.cs" t="Include" />
+                    <e p="MMProgressBar.cs" t="Include" />
+                    <e p="MMSignal.cs" t="Include" />
+                    <e p="MMSpriteReplace.cs" t="Include" />
+                    <e p="MMSwitch.cs" t="Include" />
+                    <e p="MMTouchButton.cs" t="Include" />
+                    <e p="MMUIShaker.cs" t="Include" />
+                    <e p="Pagination.cs" t="Include" />
+                  </e>
                   <e p="V2DemoManager.cs" t="Include" />
                   <e p="VersionNumber.cs" t="Include" />
+                </e>
+                <e p="Shaders" t="Include">
+                  <e p="MaskedUI.shader" t="Include" />
+                </e>
+              </e>
+              <e p="_OLD" t="Include">
+                <e p="v1Demo" t="Include">
+                  <e p="Scripts" t="Include">
+                    <e p="NiceVibrationsDemoManager.cs" t="Include" />
+                  </e>
                 </e>
               </e>
               <e p="DemoAssets" t="Include">
                 <e p="AHAPPresetsDemo" t="Include">
                   <e p="Scripts" t="Include">
                     <e p="PresetDemoManager.cs" t="Include" />
+                    <e p="PresetDemoRotator.cs" t="Include" />
                   </e>
                 </e>
                 <e p="BallDemo" t="Include">
                   <e p="Scripts" t="Include">
                     <e p="BallDemoBall.cs" t="Include" />
+                    <e p="BallDemoManager.cs" t="Include" />
+                    <e p="BallDemoWall.cs" t="Include" />
+                    <e p="BallPusher.cs" t="Include" />
+                    <e p="BallTouchZone.cs" t="Include" />
                   </e>
                 </e>
                 <e p="CarDemo" t="Include">
                   <e p="Scripts" t="Include">
                     <e p="CarDemoManager.cs" t="Include" />
+                    <e p="PowerBarElement.cs" t="Include" />
                   </e>
                 </e>
                 <e p="ContinuousDemo" t="Include">
@@ -1741,10 +1812,12 @@
                 <e p="WobbleDemo" t="Include">
                   <e p="Scripts" t="Include">
                     <e p="WobbleButton.cs" t="Include" />
+                    <e p="WobbleDemoManager.cs" t="Include" />
                   </e>
                 </e>
               </e>
             </e>
+            <e p="license.txt" t="Include" />
             <e p="OlderVersions" t="Include">
               <e p="v1.7" t="Include">
                 <e p="NiceVibrations-v-1-7-readme.txt" t="Include" />
@@ -1808,174 +1881,6 @@
             <e p="weaponselector.cs" t="Include" />
             <e p="Zombie.cs" t="Include" />
           </e>
-        </e>
-        <e p="NiceVibrations" t="Include">
-          <e p="Common" t="Include">
-            <e p="Plugins" t="Include">
-              <e p="Android" t="Include">
-                <e p="AndroidManifest.xml" t="Include" />
-              </e>
-            </e>
-            <e p="Scripts" t="Include">
-              <e p="Editor" t="Include">
-                <e p="DefineSymbols" t="Include">
-                  <e p="NiceVibrationsDefineSymbols.cs" t="Include" />
-                </e>
-                <e p="MMNVAndroidWaveFormAssetEditor.cs" t="Include" />
-                <e p="MMNVAssetPostProcessor.cs" t="Include" />
-                <e p="MMNVBuildPostProcessor.cs" t="Include" />
-                <e p="MMNVRumbleWaveFormAssetEditor.cs" t="Include" />
-              </e>
-              <e p="Haptics" t="Include">
-                <e p="Editor" t="Include">
-                  <e p="DefineSymbols" t="Include">
-                    <e p="NiceVibrationsDefineSymbols.cs" t="Include" />
-                  </e>
-                  <e p="MMNVBuildPostProcessor.cs" t="Include" />
-                  <e p="MMNVRumbleWaveFormAssetEditor.cs" t="Include" />
-                </e>
-                <e p="Haptics" t="Include">
-                  <e p="MMNVAHAP.cs" t="Include" />
-                  <e p="MMNVAndroid.cs" t="Include" />
-                  <e p="MMNVAndroidWaveFormAsset.cs" t="Include" />
-                  <e p="MMNVEnumCondition.cs" t="Include" />
-                  <e p="MMNVHapticTypes.cs" t="Include" />
-                  <e p="MMNVInspectorButton.cs" t="Include" />
-                  <e p="MMNViOS.cs" t="Include" />
-                  <e p="MMNViOSCoreHaptics.cs" t="Include" />
-                  <e p="MMNVPlatform.cs" t="Include" />
-                  <e p="MMNVRumbleWaveFormAsset.cs" t="Include" />
-                </e>
-                <e p="MMNVAHAP.cs" t="Include" />
-                <e p="MMNVAltThread.cs" t="Include" />
-                <e p="MMNVAndroid.cs" t="Include" />
-                <e p="MMNVAndroidWaveFormAsset.cs" t="Include" />
-                <e p="MMNVEnumCondition.cs" t="Include" />
-                <e p="MMNVHapticTypes.cs" t="Include" />
-                <e p="MMNVInspectorButton.cs" t="Include" />
-                <e p="MMNViOS.cs" t="Include" />
-                <e p="MMNViOSCoreHaptics.cs" t="Include" />
-                <e p="MMNVPlatform.cs" t="Include" />
-                <e p="MMNVRumbleWaveFormAsset.cs" t="Include" />
-                <e p="NiceVibrations" t="Include">
-                  <e p="MMNVPath.cs" t="Include" />
-                  <e p="MMVibrationManager.cs" t="Include" />
-                  <e p="MMVibrationManagerTester.cs" t="Include" />
-                </e>
-                <e p="Rumble" t="Include">
-                  <e p="Editor" t="Include">
-                    <e p="DefineSymbols" t="Include">
-                      <e p="NiceVibrationsRumbleDefineSymbols.cs" t="Include" />
-                    </e>
-                  </e>
-                  <e p="Scripts" t="Include">
-                    <e p="MMNVRumble.cs" t="Include" />
-                  </e>
-                </e>
-              </e>
-              <e p="NiceVibrations" t="Include">
-                <e p="MMNVPath.cs" t="Include" />
-                <e p="MMVibrationManager.cs" t="Include" />
-                <e p="MMVibrationManagerTester.cs" t="Include" />
-              </e>
-              <e p="Rumble" t="Include">
-                <e p="Editor" t="Include">
-                  <e p="DefineSymbols" t="Include">
-                    <e p="NiceVibrationsRumbleDefineSymbols.cs" t="Include" />
-                  </e>
-                </e>
-                <e p="Scripts" t="Include">
-                  <e p="MMNVRumble.cs" t="Include" />
-                </e>
-              </e>
-            </e>
-          </e>
-          <e p="Demos" t="Include">
-            <e p="_Common" t="Include">
-              <e p="Scripts" t="Include">
-                <e p="DemoManager.cs" t="Include" />
-                <e p="NiceVibrationsDemoHelpers.cs" t="Include" />
-                <e p="SoundSwitch.cs" t="Include" />
-                <e p="UI" t="Include">
-                  <e p="HapticCurve.cs" t="Include" />
-                  <e p="MMFPSCounter.cs" t="Include" />
-                  <e p="MMFPSUnlock.cs" t="Include" />
-                  <e p="MMKnob.cs" t="Include" />
-                  <e p="MMProgressBar.cs" t="Include" />
-                  <e p="MMSignal.cs" t="Include" />
-                  <e p="MMSpriteReplace.cs" t="Include" />
-                  <e p="MMSwitch.cs" t="Include" />
-                  <e p="MMTouchButton.cs" t="Include" />
-                  <e p="MMUIShaker.cs" t="Include" />
-                  <e p="Pagination.cs" t="Include" />
-                </e>
-                <e p="V2DemoManager.cs" t="Include" />
-                <e p="VersionNumber.cs" t="Include" />
-              </e>
-              <e p="Shaders" t="Include">
-                <e p="MaskedUI.shader" t="Include" />
-              </e>
-            </e>
-            <e p="_OLD" t="Include">
-              <e p="v1Demo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="NiceVibrationsDemoManager.cs" t="Include" />
-                </e>
-              </e>
-            </e>
-            <e p="DemoAssets" t="Include">
-              <e p="AHAPPresetsDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="PresetDemoManager.cs" t="Include" />
-                  <e p="PresetDemoRotator.cs" t="Include" />
-                </e>
-              </e>
-              <e p="BallDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="BallDemoBall.cs" t="Include" />
-                  <e p="BallDemoManager.cs" t="Include" />
-                  <e p="BallDemoWall.cs" t="Include" />
-                  <e p="BallPusher.cs" t="Include" />
-                  <e p="BallTouchZone.cs" t="Include" />
-                </e>
-              </e>
-              <e p="CarDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="CarDemoManager.cs" t="Include" />
-                  <e p="PowerBarElement.cs" t="Include" />
-                </e>
-              </e>
-              <e p="ContinuousDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="ContinuousHapticsDemoManager.cs" t="Include" />
-                </e>
-              </e>
-              <e p="RegularPresetsDemo" t="Include">
-                <e p="RegularPresetsDemoManager.cs" t="Include" />
-              </e>
-              <e p="TransientDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="TransientHapticsDemoManager.cs" t="Include" />
-                </e>
-              </e>
-              <e p="WobbleDemo" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="WobbleButton.cs" t="Include" />
-                  <e p="WobbleDemoManager.cs" t="Include" />
-                </e>
-              </e>
-            </e>
-          </e>
-          <e p="license.txt" t="Include" />
-          <e p="OlderVersions" t="Include">
-            <e p="v1.7" t="Include">
-              <e p="NiceVibrations-v-1-7-readme.txt" t="Include" />
-            </e>
-            <e p="v2.0.1" t="Include">
-              <e p="NiceVibrations-v-2-0-1-readme.txt" t="Include" />
-            </e>
-          </e>
-          <e p="readme.txt" t="Include" />
         </e>
         <e p="NoAnimBehaviour.cs" t="Include" />
         <e p="Plugins" t="Include">

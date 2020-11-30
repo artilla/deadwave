@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: e029130dc4bd1404fa8a6b7e707c4d55
 ModelImporter:
-  serializedVersion: 19301
+  serializedVersion: 19300
   internalIDToNameTable:
   - first:
       1: 100000
@@ -73,7 +73,6 @@ ModelImporter:
     importBlendShapes: 1
     importCameras: 1
     importLights: 1
-    fileIdsGeneration: 1
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1
@@ -98,10 +97,7 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
-  referencedClips:
-  - b2fccabcb9892894a8720b37575d77ad
-  - 14309b80c23b62044b2e4d8e4017ed68
-  - 2a4a40e5b8a2c674d9d8d35164810540
+  referencedClips: []
   importAnimation: 1
   humanDescription:
     serializedVersion: 3

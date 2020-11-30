@@ -37,17 +37,17 @@ MonoBehaviour:
     - MoreMountains.Feedbacks.PostProcessing
     - MoreMountains.Feedbacks.MMTools
     - ootii
-    - MoreMountains.NiceVibrations
-    - MoreMountains.NiceVibrations.Haptics
     - ootii.Demos
     - MoreMountains.Tools.Feedbacks
     - MoreMountains.Feedbacks.NiceVibrations
-    - MoreMountains.NiceVibrations.Rumble.Editor
+    - MoreMountains.NiceVibrations.Haptics
+    - MoreMountains.NiceVibrations
     - MoreMountains.NiceVibrations.Rumble
+    - MoreMountains.NiceVibrations.Rumble.Editor
     - MoreMountains.Tools.Editor
     - ootii.Editor
-    - MoreMountains.NiceVibrations.Editor
     - MoreMountains.Feedbacks.Editor
+    - MoreMountains.NiceVibrations.Editor
     - MoreMountains.Tools.Feedbacks.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0

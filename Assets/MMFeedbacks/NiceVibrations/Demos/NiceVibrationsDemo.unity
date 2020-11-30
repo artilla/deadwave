@@ -24050,7 +24050,7 @@ PrefabInstance:
     - target: {fileID: 6194878424033597846, guid: d76991629602e0d4481b47f5707daafe,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 20
+      value: 20.00003
       objectReference: {fileID: 0}
     - target: {fileID: 6194878424632781398, guid: d76991629602e0d4481b47f5707daafe,
         type: 3}
@@ -41630,7 +41630,7 @@ PrefabInstance:
     - target: {fileID: 6194878424033597846, guid: d76991629602e0d4481b47f5707daafe,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 20
+      value: 20.00003
       objectReference: {fileID: 0}
     - target: {fileID: 6194878424632781398, guid: d76991629602e0d4481b47f5707daafe,
         type: 3}
@@ -44876,7 +44876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61c0f36737ce72e4282216983bcc84d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Version: v3.8.1
+  Version: v3.8
 --- !u!114 &1839090468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44909,7 +44909,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: v3.8.1
+  m_Text: v3.8
 --- !u!222 &1839090469
 CanvasRenderer:
   m_ObjectHideFlags: 0
