@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   settings:
     _location: 0
-    path: SaveData.es3
-    encryptionType: 1
+    path: SaveFile.es3
+    encryptionType: 0
     compressionType: 0
-    encryptionPassword: kingofbeers
+    encryptionPassword: password
     directory: 0
     format: 0
     prettyPrint: 1
     bufferSize: 2048
-    saveChildren: 0
+    saveChildren: 1
     typeChecking: 1
     safeReflection: 1
     memberReferenceMode: 0
@@ -30,13 +30,31 @@ MonoBehaviour:
     serializationDepthLimit: 32
     assemblyNames:
     - Assembly-CSharp-firstpass
+    - MoreMountains.Tools
     - Assembly-CSharp
+    - Cinemachine
+    - MoreMountains.Feedbacks
+    - MoreMountains.NiceVibrations.Demos
+    - MoreMountains.Feedbacks.PostProcessing
+    - MoreMountains.NiceVibrations
     - ootii
+    - MoreMountains.NiceVibrations.Haptics
     - ootii.Demos
+    - MoreMountains.Feedbacks.MMTools
+    - MoreMountains.Feedbacks.Cinemachine
+    - MoreMountains.Tools.Feedbacks
+    - MoreMountains.Tools.Cinemachine
+    - MoreMountains.Feedbacks.NiceVibrations
+    - MoreMountains.NiceVibrations.Rumble
+    - MoreMountains.NiceVibrations.Rumble.Editor
+    - MoreMountains.Tools.Editor
     - ootii.Editor
+    - MoreMountains.Feedbacks.Editor
+    - MoreMountains.NiceVibrations.Editor
+    - MoreMountains.Tools.Feedbacks.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
   logDebugInfo: 0
-  logWarnings: 0
+  logWarnings: 1
   logErrors: 1
