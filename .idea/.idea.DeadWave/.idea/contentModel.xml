@@ -1238,9 +1238,6 @@
                 <e p="MMGroupSelection.cs" t="Include" />
                 <e p="MMLockInspector.cs" t="Include" />
               </e>
-              <e p="MMDebugMenu" t="Include">
-                <e p="MMDebugMenuDataEditor.cs" t="Include" />
-              </e>
               <e p="MMRadio" t="Include">
                 <e p="MMPropertyEmitterDrawer.cs" t="Include" />
                 <e p="MMPropertyPickerDrawer.cs" t="Include" />
@@ -1283,17 +1280,6 @@
               </e>
             </e>
             <e p="Tools" t="Include">
-              <e p="Achievements" t="Include">
-                <e p="Scripts" t="Include">
-                  <e p="MMAchievement.cs" t="Include" />
-                  <e p="MMAchievementDisplayItem.cs" t="Include" />
-                  <e p="MMAchievementEvent.cs" t="Include" />
-                  <e p="MMAchievementList.cs" t="Include" />
-                  <e p="MMAchievementManager.cs" t="Include" />
-                  <e p="MMAchievementRules.cs" t="Include" />
-                  <e p="SerializedMMAchievementManager.cs" t="Include" />
-                </e>
-              </e>
               <e p="Activation" t="Include">
                 <e p="MMActivationOnStart.cs" t="Include" />
                 <e p="MMApplicationPlatformActivation.cs" t="Include" />
@@ -1322,22 +1308,6 @@
                 <e p="MMRagdoller.cs" t="Include" />
                 <e p="MMRagdollerIgnore.cs" t="Include" />
                 <e p="MMStopMotionAnimation.cs" t="Include" />
-              </e>
-              <e p="Attributes" t="Include">
-                <e p="MMBackgroundColorAttribute.cs" t="Include" />
-                <e p="MMColorAttribute.cs" t="Include" />
-                <e p="MMConditionAttribute.cs" t="Include" />
-                <e p="MMDropdownAttribute.cs" t="Include" />
-                <e p="MMEnumConditionAttribute.cs" t="Include" />
-                <e p="MMExecutionOrderAttribute.cs" t="Include" />
-                <e p="MMHiddenAttribute.cs" t="Include" />
-                <e p="MMHiddenPropertiesAttribute.cs" t="Include" />
-                <e p="MMInformationAttribute.cs" t="Include" />
-                <e p="MMInspectorButtonAttribute.cs" t="Include" />
-                <e p="MMReadOnlyAttribute.cs" t="Include" />
-                <e p="MMReadOnlyWhenPlayingAttribute.cs" t="Include" />
-                <e p="MMRequiresConstantRepaintAttribute.cs" t="Include" />
-                <e p="MMVectorAttribute.cs" t="Include" />
               </e>
               <e p="Audio" t="Include">
                 <e p="AudioAnalyzer" t="Include">
@@ -1621,9 +1591,6 @@
                 </e>
                 <e p="reorderable-list-licence.txt" t="Include" />
                 <e p="ReorderableArray.cs" t="Include" />
-              </e>
-              <e p="RigidbodyInterface" t="Include">
-                <e p="MMRigidbodyInterface.cs" t="Include" />
               </e>
               <e p="SceneLoading" t="Include">
                 <e p="LoadingSceneManager.cs" t="Include" />
