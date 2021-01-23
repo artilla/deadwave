@@ -36,12 +36,12 @@ MonoBehaviour:
     - MoreMountains.NiceVibrations.Demos
     - MoreMountains.Feedbacks.PostProcessing
     - MoreMountains.Feedbacks.MMTools
+    - MoreMountains.NiceVibrations
     - ootii
+    - MoreMountains.NiceVibrations.Haptics
     - ootii.Demos
     - MoreMountains.Tools.Feedbacks
     - MoreMountains.Feedbacks.NiceVibrations
-    - MoreMountains.NiceVibrations.Haptics
-    - MoreMountains.NiceVibrations
     - MoreMountains.NiceVibrations.Rumble
     - MoreMountains.NiceVibrations.Rumble.Editor
     - MoreMountains.Tools.Editor
