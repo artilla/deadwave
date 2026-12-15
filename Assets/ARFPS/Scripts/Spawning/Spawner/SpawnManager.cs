@@ -326,6 +326,8 @@ namespace ARFPS
             int spawnCount = 5 * level + (int)(Math.Floor(Math.Log10(level)) * 10);
             //Debug.Log("[Spawn] SetSpawnCount level: " + level + ", spawnCount: " + spawnCount);
             for (int i = 0; i < spawners.Count; i++) {
+                if (IsDynamic && spawners[i] is SwarmSpawner swarm)
+                    swarm.spawnFields = PickRandomSpawnFields(level, spawnFields);
                 spawners[i].SetSpawnCount(spawnCount, GetDelayToSpawn(level));
             }
         }

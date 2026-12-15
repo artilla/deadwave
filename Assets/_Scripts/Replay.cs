@@ -1,6 +1,6 @@
 ﻿using System;
 using UnityEngine;
-#if PLATFORM_IOS
+#if PLATFORM_IOS && !UNITY_6000_0_OR_NEWER
 using UnityEngine.iOS;
 using UnityEngine.Apple.ReplayKit;
 

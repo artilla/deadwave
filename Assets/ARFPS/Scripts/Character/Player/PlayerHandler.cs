@@ -40,12 +40,10 @@ namespace ARFPS
 
         private ParticleSystem                      _bloodParticles;
         private LevelManager                        _levelManager;
-        private ARAnchorManager                     _anchorManager;
 
         private bool                                isDead = false;
         private float                               _changeWeaponTime = 0;
         private bool                                _isAR;
-        private ARAnchor                            _anchor;
 
         public PlayerInventory Inventory { get { return m_Inventory; } }
 
@@ -78,26 +76,6 @@ namespace ARFPS
         void OnARSessionStateChanged(ARSessionStateChangedEventArgs arg)
         {
             Debug.Log(this.name + " [OnARSessionStateChanged] state: " + arg.state);
-            //if ( arg.state == ARSessionState.Ready )
-            //{
-            //    GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
-            //    if (gameManager)
-            //    {
-            //        _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
-            //        _isAR = gameManager.isAR;
-            //        if (_anchorManager && _isAR)
-            //        {
-            //            _anchor = _anchorManager.AddAnchor(new Pose(transform.position, transform.rotation));
-            //        }
-            //    }
-            //}
-        }
-
-        private void OnDestroy()
-        {
-            if( _anchorManager && _anchor ) {
-                _anchorManager.RemoveAnchor(_anchor);
-            }
         }
 
         private void OnEnable()

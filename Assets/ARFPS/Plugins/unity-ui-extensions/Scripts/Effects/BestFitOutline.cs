@@ -17,7 +17,7 @@ namespace UnityEngine.UI.Extensions
 		//
 		// Methods
 		//
-		public override void ModifyMesh (Mesh mesh)
+		public override void ModifyMesh (VertexHelper helper)
 		{
 			if (!this.IsActive ())
 			{
@@ -25,10 +25,7 @@ namespace UnityEngine.UI.Extensions
 			}
 
             List<UIVertex> verts = new List<UIVertex>();
-            using (var helper = new VertexHelper(mesh))
-            {
-                helper.GetUIVertexStream(verts);
-            }
+            helper.GetUIVertexStream(verts);
 
             Text foundtext = GetComponent<Text>();
 
@@ -52,11 +49,8 @@ namespace UnityEngine.UI.Extensions
 			count = verts.Count;
 			base.ApplyShadowZeroAlloc(verts, base.effectColor, start, verts.Count, -base.effectDistance.x*best_fit_adjustment, -base.effectDistance.y*best_fit_adjustment);
 
-            using (var helper = new VertexHelper())
-            {
-                helper.AddUIVertexTriangleStream(verts);
-                helper.FillMesh(mesh);
-            }
+            helper.Clear();
+            helper.AddUIVertexTriangleStream(verts);
         }
 	}
 }

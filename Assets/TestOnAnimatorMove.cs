@@ -25,7 +25,7 @@ public class TestOnAnimatorMove : MonoBehaviour
         if( Time.deltaTime > Mathf.Epsilon )
         {
             //transform.position += (_animator.deltaPosition);
-            _rigidbody.velocity = (_animator.deltaPosition / Time.deltaTime);
+            _rigidbody.linearVelocity = (_animator.deltaPosition / Time.deltaTime);
             //transform.rotation = (_animator.deltaRotation);
         }
     }

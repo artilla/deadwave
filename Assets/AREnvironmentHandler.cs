@@ -1,60 +1,54 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using ARZombieShooter;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 
 public class AREnvironmentHandler : MonoBehaviour
 {
-    public GameObject       plane;
-    public GameObject       refrenceAxis;
+    public GameObject plane;
+    public GameObject refrenceAxis;
 
-    private ARAnchorManager _anchorManager;
-    private ARAnchor        _anchor;
-    private bool            _isAR;
-    List<ARAnchor>          m_Anchors;
+    private ARAnchorManager manager;
+    private ARAnchor anchor;
+    private bool pending;
+    private Transform originalParent;
 
-    // Start is called before the first frame update
     void Start()
     {
-        m_Anchors = new List<ARAnchor>();
-        ARSession.stateChanged += OnARSessionStateChanged;
+        if (!refrenceAxis) return;
+        originalParent = refrenceAxis.transform.parent;
+        ARSession.stateChanged += OnStateChanged;
+        TryAttach();
     }
 
-    private void OnDestroy()
-    {
-        if (_anchorManager && _anchor)
-        {
-            _anchorManager.RemoveAnchor(_anchor);
-        }
-        ARSession.stateChanged -= OnARSessionStateChanged;
-    }
+    void OnStateChanged(ARSessionStateChangedEventArgs args) => TryAttach();
 
-    void OnARSessionStateChanged(ARSessionStateChangedEventArgs arg)
+    async void TryAttach()
     {
-        if (arg.state == ARSessionState.SessionTracking)
+        if (anchor || pending || ARSession.state != ARSessionState.SessionTracking || !GameManager.IsAR) return;
+        var origin = GameManager.instance.ARSessionOrigin;
+        if (!origin || !origin.TryGetComponent(out manager) || !manager.isActiveAndEnabled) return;
+        pending = true;
+        try
         {
-            GameManager gameManager = Store.Get<GameManager>(Store.GameManager);
-            if (gameManager)
+            var result = await manager.TryAddAnchorAsync(Pose.identity);
+            if (!result.status.IsSuccess() || !result.value) return;
+            if (!this || !refrenceAxis)
             {
-                _anchorManager = gameManager.ARSessionOrigin.GetComponent<ARAnchorManager>();
-                _isAR = GameManager.IsAR;
-                if (_anchorManager && _isAR)
-                {
-                    ARAnchor anchor = _anchorManager.AddAnchor(new Pose(Vector3.zero, Quaternion.identity));
-                    refrenceAxis.transform.localPosition = Vector3.zero;
-                    refrenceAxis.transform.localRotation = Quaternion.identity;
-                    refrenceAxis.transform.SetParent(anchor.transform);
-                    
-                    //_anchor = _anchorManager.AddAnchor(new Pose(Vector3.zero, Quaternion.identity));
-                    //plane.transform.localPosition = Vector3.zero;
-                    //plane.transform.localRotation = Quaternion.identity;
-                    //plane.transform.SetParent(_anchor.transform);
-
-                    //Debug.Log(this.name + " [OnARSessionStateChanged] anchor: " + _anchor.trackableId + ", position: " + _anchor.transform.position + ", local: " + _anchor.transform.localPosition);
-                    //Debug.Log(this.name + " [OnARSessionStateChanged] plane position: " + plane.transform.position + ", local: " + plane.transform.localPosition);
-                }
+                if (manager) manager.TryRemoveAnchor(result.value);
+                return;
             }
+            anchor = result.value;
+            refrenceAxis.transform.SetParent(anchor.transform, false);
+            refrenceAxis.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         }
+        finally { pending = false; }
+    }
+
+    void OnDestroy()
+    {
+        ARSession.stateChanged -= OnStateChanged;
+        if (!anchor) return;
+        if (refrenceAxis) refrenceAxis.transform.SetParent(originalParent, true);
+        if (manager) manager.TryRemoveAnchor(anchor);
     }
 }

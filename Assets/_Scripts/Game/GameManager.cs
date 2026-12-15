@@ -239,8 +239,9 @@ namespace ARZombieShooter
 
         public void PlayGame(int playMode)
         {
-            _currentLevel = _currentLevel + 1;
             _playMode = (GamePlayMode)playMode;
+            _currentLevel = _playMode == GamePlayMode.Story
+                ? Mathf.Min(_completedLevel + 1, _levelList.Count) : 1;
             LoadingScreenPro.LoadScene("LevelAR");
         }
 
@@ -258,12 +259,16 @@ namespace ARZombieShooter
         internal void ContinueLevel()
         {
             //Debug.Log("[GameManger] [ContinueLevel]" + _levelManager);
+            if (_levelManager._levelState != LevelState.Lose || SIS.DBManager.GetFunds("coins") < _gameConfig.ContinueFunds) return;
             _playerHandler.Inventory.SubFunds(_gameConfig.ContinueFunds);
             _levelManager.OnContinueLevel();
         }
 
+        public bool HasNextLevel => _playMode == GamePlayMode.Story && _currentLevel < _levelList.Count;
+
         public void NextLevel()
         {
+            if (!HasNextLevel) return;
             _currentLevel++;
             _levelManager.OnNextLevel();
         }
@@ -275,31 +280,25 @@ namespace ARZombieShooter
         }
 
 		public void SaveLevelData(int level, int score, float time, int killed)
-		{
-			Debug.Log("[SaveLevelData] level: " + level);
-            _completedLevel = level;
-            _levelList[level - 1].score = score;
-            _levelList[level - 1].time = time;
-            _levelList[level - 1].killed = killed;
-			Debug.Log("m_DataStore.completedLevels: " + m_DataStore.completedLevels);
-			if (m_DataStore.completedLevels.Count > level)
-			{
-				m_DataStore.completedLevels[level - 1].index = level;
-				m_DataStore.completedLevels[level - 1].score = _levelList[level - 1].score;
-				m_DataStore.completedLevels[level - 1].time = _levelList[level - 1].time;
-				m_DataStore.completedLevels[level - 1].killed = _levelList[level - 1].killed;
-			} else
-			{
-				m_DataStore.completedLevels.Add(new LevelSaveData(level, _levelList[level - 1].score, _levelList[level - 1].time, _levelList[level - 1].killed));
-                _completedLevel = level;
-            }
-			m_DataStore.level = _completedLevel;
+        {
+            if (level < 1 || level > _levelList.Count) return;
+            _completedLevel = Mathf.Max(_completedLevel, level);
+            m_DataStore.level = _completedLevel;
+            var record = new LevelSaveData(level, score, time, killed);
+            m_DataStore.completedLevels.RemoveAll(entry => entry != null && entry.index == level);
+            m_DataStore.completedLevels.Add(record);
+            ApplyRecord(record);
+        }
 
-            _playerData.score += score;
-            m_DataStore.playerData.score = _playerData.score;
-
-            SaveData();
-		}
+        private void ApplyRecord(LevelSaveData record)
+        {
+            if (record == null || record.index < 1 || record.index > _levelList.Count) return;
+            var level = _levelList[record.index - 1];
+            level.score = record.score;
+            level.time = record.time;
+            level.killed = record.killed;
+            level.UnLocked = 1;
+        }
 
         private void CommitPlayerData()
         {
@@ -314,7 +313,7 @@ namespace ARZombieShooter
 
         internal void LoadNextLevel()
         {
-            LoadLevel(_currentLevel + 1);
+            if (HasNextLevel) LoadLevel(_currentLevel + 1);
         }
 
         internal void LoadLevel(int level)
@@ -400,48 +399,35 @@ namespace ARZombieShooter
             //} 
         }
 
+        private bool canSave;
+
         protected void LoadData()
         {
             try
             {
-                m_DataStore = ES3.Load<GameDataStore>("GameData");
+                m_DataStore = ES3.KeyExists("GameData") ? ES3.Load<GameDataStore>("GameData") : new GameDataStore();
+                if (m_DataStore == null || m_DataStore.completedLevels == null || m_DataStore.playerData == null)
+                    throw new InvalidOperationException("Incomplete GameData");
+                canSave = true;
             }
-            catch (Exception)
+            catch (Exception error)
             {
-                Debug.Log("Failed to load data, resetting");
+                Debug.LogException(error);
+                canSave = false;
                 m_DataStore = new GameDataStore();
-                SaveData();
             }
         }
 
-        /// <summary>
-        /// Saves the gamme
-        /// </summary>
         protected virtual void SaveData()
         {
-            ES3.Save<GameDataStore>("GameData", m_DataStore);
+            if (canSave) ES3.Save<GameDataStore>("GameData", m_DataStore);
         }
 
         void SetData()
         {
-			//Debug.Log("[SetData] m_DataStore.completedLevels.Count: " + m_DataStore.completedLevels.Count);
-            _completedLevel = m_DataStore.level;
+            _completedLevel = Mathf.Clamp(m_DataStore.level, 0, _levelList.Count);
             _currentLevel = _completedLevel;
-
-			//Debug.Log("[SetData] _completedLevel: " + m_DataStore.level);
-            if (m_DataStore.level > 0)
-            {
-                for (int i = 0; i < m_DataStore.completedLevels.Count; i++)
-                {
-                    //Debug.Log("m_DataStore.completedLevels[i] score:" + m_DataStore.completedLevels[i].score);
-                    _levelList[i].score = m_DataStore.completedLevels[i].score;
-                    _levelList[i].time = m_DataStore.completedLevels[i].time;
-                    _levelList[i].killed = m_DataStore.completedLevels[i].killed;
-                    _levelList[i].UnLocked = 1;
-                }
-                _levelList[_currentLevel - 1].UnLocked = 1;
-            }
-
+            foreach (var record in m_DataStore.completedLevels) ApplyRecord(record);
             _playerData = m_DataStore.playerData;
             if (m_DataStore.playerData.primaryWeapon != null && !m_DataStore.playerData.primaryWeapon.Equals("") )
             {

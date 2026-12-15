@@ -114,12 +114,12 @@ public class CustomNavAgent : MonoBehaviour
     {
         get
         {
-            return _rigidbody.velocity;
+            return _rigidbody.linearVelocity;
         }
 
         set
         {
-            _rigidbody.velocity = value;
+            _rigidbody.linearVelocity = value;
         }
 
     }
@@ -150,7 +150,7 @@ public class CustomNavAgent : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Debug.Log("[ai] NavAget FixedUpdate _rigidbody.velocity: " + _rigidbody.velocity);
+        Debug.Log("[ai] NavAget FixedUpdate _rigidbody.velocity: " + _rigidbody.linearVelocity);
         //LimitMovement();
         Avoid();
     }
@@ -183,12 +183,12 @@ public class CustomNavAgent : MonoBehaviour
 
     void LimitMovement()
     {
-        Vector3 startVelocity = _rigidbody.velocity;
+        Vector3 startVelocity = _rigidbody.linearVelocity;
 
         /* If we are currently on a wall then limit our movement */
-        if (wallNormal != Vector3.zero && IsMovingInto(_rigidbody.velocity, wallNormal))
+        if (wallNormal != Vector3.zero && IsMovingInto(_rigidbody.linearVelocity, wallNormal))
         {
-            _rigidbody.velocity = LimitVelocityOnWall(_rigidbody.velocity, wallNormal);
+            _rigidbody.linearVelocity = LimitVelocityOnWall(_rigidbody.linearVelocity, wallNormal);
         }
         /* Else we have no wall or we are moving away from the wall so we will no longer be touching it */
         else
@@ -199,8 +199,8 @@ public class CustomNavAgent : MonoBehaviour
         /* Check if we are moving into a wall */
         for (int i = 0; i < 2; i++)
         {
-            Vector3 direction = _rigidbody.velocity.normalized;
-            float dist = _rigidbody.velocity.magnitude * Time.deltaTime;
+            Vector3 direction = _rigidbody.linearVelocity.normalized;
+            float dist = _rigidbody.linearVelocity.magnitude * Time.deltaTime;
 
             Vector3 origin = ColliderPosition;
             countDebug++;
@@ -230,7 +230,7 @@ public class CustomNavAgent : MonoBehaviour
                 float moveUpDist = Mathf.Max(0, hitInfo.distance);
                 _rigidbody.MovePosition(_rigidbody.position + (direction * moveUpDist));
 
-                Vector3 projectedVel = LimitVelocityOnWall(_rigidbody.velocity, hitInfo.normal);
+                Vector3 projectedVel = LimitVelocityOnWall(_rigidbody.linearVelocity, hitInfo.normal);
                 Vector3 projectedStartVel = LimitVelocityOnWall(startVelocity, hitInfo.normal);
 
                 /* If we have a previous wall. And if the latest velocity is moving into the previous wall or if 
@@ -241,16 +241,16 @@ public class CustomNavAgent : MonoBehaviour
                     Vector3 vel = Vector3.zero;
                     if (_rigidbody.useGravity)
                     {
-                        vel.y = _rigidbody.velocity.y;
+                        vel.y = _rigidbody.linearVelocity.y;
                     }
-                    _rigidbody.velocity = vel;
+                    _rigidbody.linearVelocity = vel;
 
                     break;
                 }
                 /* Else move along the wall */
                 else
                 {
-                    _rigidbody.velocity = projectedVel;
+                    _rigidbody.linearVelocity = projectedVel;
 
                     /* Make this wall the previous wall */
                     wallNormal = hitInfo.normal;
@@ -305,10 +305,10 @@ public class CustomNavAgent : MonoBehaviour
             Vector3 downSlope = Vector3.Cross(rightSlope, planeNormal);
 
             /* Keep any downward movement (like gravity) */
-            float yComponent = Mathf.Min(0f, _rigidbody.velocity.y);
+            float yComponent = Mathf.Min(0f, _rigidbody.linearVelocity.y);
 
             /* Project the remaining movement on to the wall */
-            Vector3 newVel = _rigidbody.velocity;
+            Vector3 newVel = _rigidbody.linearVelocity;
             newVel.y = 0;
             newVel = Vector3.ProjectOnPlane(newVel, planeNormal);
 
@@ -333,7 +333,7 @@ public class CustomNavAgent : MonoBehaviour
 
     public void Avoid()
     {
-        if( _rigidbody.velocity.magnitude > 0.1f )
+        if( _rigidbody.linearVelocity.magnitude > 0.1f )
         {
             //RaycastHit[] hits = Physics.SphereCastAll(transform.position, 0.5f, transform.forward, 0.25f, avoidLayerMask);
 

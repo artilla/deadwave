@@ -130,7 +130,7 @@ namespace DeadWave
 		public NavMeshAgent         navAgent { get { return _navAgent; } }
 		public Collider             TriggerCollider { get { return _collider; } }
 		public float                TargetDistance { get { return _target.distance; } }
-        public Vector3              DesiredVelocity {  get { return _rigidbody.velocity; } }
+        public Vector3              DesiredVelocity {  get { return _rigidbody.linearVelocity; } }
 		public Vector3              sensorPosition
 		{
 			get
@@ -160,14 +160,14 @@ namespace DeadWave
 		public bool         useRootRotation     { get { return _rootRotationRefCount > 0; } } // { get { return _animatiorRootMotion.Count > 0 && _animatiorRootMotion[0].Item2 > 0; } }
 		public AITargetType targetType          { get { return _target.type; } }
 		public Vector3      targetPosition      { get { return _target.position; } }
-		public int          targetColliderID
+		public Collider     targetCollider
 		{
 			get
 			{
 				if (_target.collider)
-					return _target.collider.GetInstanceID();
+					return _target.collider;
 				else
-					return -1;
+					return null;
 			}
 		}
         public float        stoppingDistance {  get { return _stoppingDistance;  } }

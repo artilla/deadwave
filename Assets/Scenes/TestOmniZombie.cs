@@ -84,13 +84,13 @@ public class TestOmniZombie : MonoBehaviour
 		if (physicMaterial != null)
 			return;
 
-		physicMaterial = new PhysicMaterial("Frictionless")
+		physicMaterial = new PhysicsMaterial("Frictionless")
 		{
 			dynamicFriction = 0.0f,
 			staticFriction = 0.0f,
 			bounciness = 0.0f,
-			frictionCombine = PhysicMaterialCombine.Multiply,
-			bounceCombine = PhysicMaterialCombine.Average
+			frictionCombine = PhysicsMaterialCombine.Multiply,
+			bounceCombine = PhysicsMaterialCombine.Average
 		};
 
 		aCollider.material = physicMaterial;

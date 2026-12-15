@@ -69,7 +69,7 @@ namespace ARFPS
                         }
                     }
                     //Debug.Log("[ai] delayToSpawn: " + delayToSpawn + ", enemy: " + LevelManager.instance.NumberOfEnemies + ", day: " + day);
-                    yield return new WaitForSecondsRealtime(delayToSpawn);
+                    yield return new WaitForSeconds(delayToSpawn);
                 }  else
                 {
                     if (day < 10)
@@ -85,7 +85,7 @@ namespace ARFPS
                         delayToCooling = 3;
                     }
                     //Debug.Log("[ai] delayToCooling isPaused : " + isPaused + ", enemy: " + LevelManager.instance.NumberOfEnemies + ", day: " + day);
-                    yield return new WaitForSecondsRealtime(delayToCooling);
+                    yield return new WaitForSeconds(delayToCooling);
                 }
             } while (!_stopSpawn);
             //Debug.Log("[InfiniteSpawner/Ending]");

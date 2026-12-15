@@ -254,7 +254,7 @@ public class ES2AutoSaveVariableInfo : IES2Selectable
 	[SerializeField]
 	private bool _selected = false;
 	public bool selected { get{ return _selected; } set{_selected = value; selectionChanged = true; } }
-	[SerializeField]
+	[field: SerializeField]
 	public bool selectionChanged {get; set;}
 	[SerializeField]
 	private bool saveButtonSelected = false;

@@ -52,6 +52,7 @@ namespace ARFPS
         private float                   _levelTime;
         private int                     _levelCoins;
         private int                     _levelKilled;
+        private int _creditedScore, _creditedKills;
         private float                   startTime;
         private float                   endTime;
         private bool                    _debug_quickStart = false;
@@ -196,19 +197,13 @@ namespace ARFPS
         /// <summary>
         /// 
         /// Entry Point
-        /// GameManager.PlayGame() / NextLevel() 에서 level +1 해서 시작함
+        /// Start the day chosen by GameManager.
         /// 
         /// </summary>
         public void StartLevel()
         {
-#if UNITY_EDITOR
-            //if ( _gameManager.CurrentLevel == 0 )
-            //{
-            //    _gameManager.CurrentLevel = 1;
-            //}
-            _gameManager.CurrentLevel = 8;
-#endif
-            _currentLevel = _gameManager.CurrentLevel;
+            _currentLevel = Mathf.Max(1, _gameManager.CurrentLevel);
+            _creditedScore = _creditedKills = 0;
             _levelScore = 0;
             _levelCoins = 10 + (int)(Math.Floor(Math.Log10(_currentLevel) + 1) * 10);
             _levelKilled = 0;
@@ -218,6 +213,7 @@ namespace ARFPS
 
             if (_timeController)
             {
+                _timeController.currentTime = 0f;
                 if(GameManager.PlayMode == GamePlayMode.Story ) {
                     _timeController.currentDay = _currentLevel;
                 } else {
@@ -225,7 +221,7 @@ namespace ARFPS
                 }
             }
             //KillAllEnemy()
-            foreach (Agent agent in _agents) {
+            foreach (Agent agent in _agents.ToArray()) {
                 agent.KillSelf();
             }
             _agents.Clear();
@@ -309,8 +305,9 @@ namespace ARFPS
             }
             //Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count + ", _NumberOfEnemies: " + _NumberOfEnemies);
             _playerHandler.Restart();
-            ChangeLevelState(oldState);
+            _timeController.StartDay();
             LevelMessageListener?.Invoke(LevelMessage.Continue);
+            ChangeLevelState(oldState);
         }
 
         public void OnNextLevel()
@@ -329,7 +326,7 @@ namespace ARFPS
             if (!_debug_quickStart)
             {
                 string title = "Day " + _gameManager.CurrentLevel;
-                string desc = "Zombie is comming";
+                string desc = "Zombies are coming!";
                 if (GameManager.PlayMode == GamePlayMode.Survival) {
                     title = "Survival!";
                 }
@@ -385,16 +382,18 @@ namespace ARFPS
         {
             if (GameManager.PlayMode == GamePlayMode.Survival)
             {
-                if(_timeController.currentDay >= GameManager.PlayerData.survivalDay && _levelKilled > GameManager.PlayerData.survivalKilled )
-                {
-                    GameManager.PlayerData.survivalDay      = _timeController.currentDay + _timeController.currentTime;
-                    GameManager.PlayerData.survivalKilled   = _levelKilled;
-                }
-            } else
-            {
-                GameManager.PlayerData.storyDay             = _timeController.currentDay;
-                GameManager.PlayerData.storyKilled          += _levelKilled;
+                GameManager.PlayerData.survivalDay = Mathf.Max(GameManager.PlayerData.survivalDay,
+                    _timeController.currentDay + _timeController.currentTime);
+                GameManager.PlayerData.survivalKilled = Mathf.Max(GameManager.PlayerData.survivalKilled, _levelKilled);
             }
+            else
+            {
+                GameManager.PlayerData.storyDay = _timeController.currentDay;
+                GameManager.PlayerData.storyKilled += _levelKilled - _creditedKills;
+            }
+            GameManager.PlayerData.score += _levelScore - _creditedScore;
+            _creditedScore = _levelScore;
+            _creditedKills = _levelKilled;
             if (_levelState == LevelState.Win)
             {
                 LevelMessageListener?.Invoke(LevelMessage.Complete);
@@ -403,7 +402,7 @@ namespace ARFPS
             }
             else
             {
-                GameManager.PlayerData.score += _levelScore;
+
                 LevelMessageListener?.Invoke(LevelMessage.Failed); // GameUIManager.OnLevelStateChanged
             }
             GameManager.SavePlayerData();
@@ -449,7 +448,8 @@ namespace ARFPS
         {
             // 죽은 좀비들 에니메이션 등....
             yield return new WaitForSeconds(1.5f);
-            ChangeLevelState(LevelState.Win);
+            if (_levelState == LevelState.AllEnemiesSpawned && NumberOfEnemies == 0)
+                ChangeLevelState(LevelState.Win);
         }
 
         private void SetAgentByLevel(Agent agent)

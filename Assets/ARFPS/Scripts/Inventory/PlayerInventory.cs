@@ -365,11 +365,13 @@ namespace ARFPS
 
         internal void SubFunds(float value)
         {
+            Funds.m_Value = DBManager.GetFunds("coins");
             Funds -= value;
             DBManager.SetFunds("coins", (int)Funds.m_Value);
         }
 
         #region Private 
+        private bool inventoryLoaded;
         private void LoadInventory()
         {
             void setConfig()
@@ -404,9 +406,9 @@ namespace ARFPS
             //Debug.Log("[Inventory] Load");
             try
             {
-                compartments = ES3.Load<List<ItemInfo>>("PlayerInventory");
-                // Master DB
+                compartments = ES3.KeyExists("PlayerInventory") ? ES3.Load<List<ItemInfo>>("PlayerInventory") : new List<ItemInfo>();
                 setConfig();
+                inventoryLoaded = true;
             }
             catch (Exception e)
             {
@@ -427,6 +429,7 @@ namespace ARFPS
             //{
             //    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
             //}
+            if (!inventoryLoaded) return;
             ES3.Save<List<ItemInfo>>("PlayerInventory", compartments);
         }
         #endregion

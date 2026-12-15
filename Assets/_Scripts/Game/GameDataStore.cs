@@ -23,6 +23,8 @@ namespace ARZombieShooter
 		public float time;
 		public int killed;
 
+        public LevelSaveData() { } // Easy Save creates records before populating their fields.
+
 		public LevelSaveData(int index, int score, float time, int killed)
 		{
 			this.index = index;

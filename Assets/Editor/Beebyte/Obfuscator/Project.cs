@@ -30,6 +30,8 @@ namespace Beebyte.Obfuscator
 
 		public bool IsSuccess()
 		{
+			// Unity 6 can finish player script compilation before PostProcessScene.
+			if (_options == null) _options = OptionsManager.LoadOptions();
 			return _options && (!ShouldObfuscate() || _hasObfuscated);
 		}
 

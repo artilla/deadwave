@@ -45,6 +45,7 @@ MonoBehaviour:
     - MoreMountains.NiceVibrations.Rumble
     - MoreMountains.NiceVibrations.Rumble.Editor
     - MoreMountains.Tools.Editor
+    - IAPResolver
     - ootii.Editor
     - MoreMountains.Feedbacks.Editor
     - MoreMountains.NiceVibrations.Editor

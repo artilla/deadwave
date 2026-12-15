@@ -161,7 +161,9 @@ namespace SIS
                 return;
 
             //create Unity IAP builder
-#if PLAYFAB_STEAM || STEAM_IAP
+#if UNITY_IOS
+            builder = ConfigurationBuilder.Instance(StandardPurchasingModule.Instance());
+#elif PLAYFAB_STEAM || STEAM_IAP
                 builder = ConfigurationBuilder.Instance(new SISPurchasingModule());
 #else
                 builder = ConfigurationBuilder.Instance(new SISPurchasingModule(), StandardPurchasingModule.Instance());
@@ -170,16 +172,6 @@ namespace SIS
                 //builder.Configure<IMoolahConfiguration>().appKey = storeKeys.moolahKey;
                 //builder.Configure<IMoolahConfiguration>().hashKey = storeKeys.moolahHash;
 
-                if (isDebug)
-                {
-                    builder.Configure<IMicrosoftConfiguration>().useMockBillingSystem = true;
-                    // Write out our Amazon Sandbox JSON file.
-                    // This has no effect when the Amazon billing service is not in use.
-                    builder.Configure<IAmazonConfiguration>().WriteSandboxJSON(builder.products);
-                    // Enable "developer mode" for purchases, not requiring real-world money
-                    builder.Configure<ISamsungAppsConfiguration>().SetMode(SamsungAppsMode.AlwaysSucceed);
-                    //builder.Configure<IMoolahConfiguration>().SetMode(CloudMoolahMode.AlwaysSucceed);
-                }
 #endif
             
             RequestProductData(builder);
@@ -376,7 +368,13 @@ namespace SIS
                 return;
             }
 
-            controller.InitiatePurchase(controller.products.WithID(productId));
+            var product = controller.products.WithID(productId);
+            if (product == null || !product.availableToPurchase)
+            {
+                OnPurchaseFailed("Product unavailable.");
+                return;
+            }
+            controller.InitiatePurchase(product);
             #endif
         }
 		
@@ -524,7 +522,7 @@ namespace SIS
                     break;
             }
 
-            purchaseSucceededEvent(id);
+            purchaseSucceededEvent?.Invoke(id);
         }
 
         #if UNITY_PURCHASING
@@ -537,7 +535,8 @@ namespace SIS
                 #if PLAYFAB
                     instance.isRestoringTransactions = true;
                 #endif
-				extensions.GetExtension<IAppleExtensions>().RestoreTransactions(OnTransactionsRestored);
+				if (extensions == null) { OnPurchaseFailed("Billing is not available."); return; }
+                extensions.GetExtension<IAppleExtensions>().RestoreTransactions((ok, message) => OnTransactionsRestored(ok));
             #elif UNITY_ANDROID
                 switch(StandardPurchasingModule.Instance().appStore)
                 {
@@ -569,7 +568,7 @@ namespace SIS
 			{
 				string error = "Restore failed.";
                 if (isDebug) Debug.Log("IAPManager reports: " + error);
-    			purchaseFailedEvent(error);
+                purchaseFailedEvent?.Invoke(error);
 				return;
 			}
 
@@ -579,13 +578,19 @@ namespace SIS
                 GetInstance().StartCoroutine(PlayfabManager.SetPurchase(restoreProducts));
             #endif
 			
-            purchaseSucceededEvent("restore");
+            purchaseSucceededEvent?.Invoke("restore");
         }
 
 
         /// <summary>
         /// Callback of Unity IAP returning why the store could not be initialized to begin with.
         /// </summary>
+        public void OnInitializeFailed(InitializationFailureReason error, string message)
+        {
+            Debug.LogWarning(message);
+            OnInitializeFailed(error);
+        }
+
         public void OnInitializeFailed(InitializationFailureReason error)
 		{
             Debug.Log("[iap] OnInitializeFailed" + error);
@@ -613,7 +618,7 @@ namespace SIS
 		{
             Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
             if (isDebug) Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
-            purchaseFailedEvent(reason.ToString());
+            purchaseFailedEvent?.Invoke(reason.ToString());
 		}
 		#endif
 
@@ -736,10 +741,10 @@ namespace SIS
         /// </summary>
         public static ProductDefinition[] GetProductDefinitions()
         {
-            if (builder == null || builder.products == null)
+            if (controller == null || controller.products == null)
                 return new ProductDefinition[0];
             else
-                return builder.products.ToArray();
+                return controller.products.all.Select(p => p.definition).ToArray();
         }
         #endif
 
@@ -909,9 +914,9 @@ namespace SIS
 
 
         #if UNITY_PURCHASING
-        public IDs GetIDs()
+        public StoreSpecificIds GetIDs()
         {
-			IDs productIDs = new IDs();
+			var productIDs = new StoreSpecificIds();
             int count = storeIDs.Count;
 
 			for(int i = count - 1; i >= 0; i--)
@@ -926,7 +931,7 @@ namespace SIS
 				productIDs.Add(storeIDs[i].id, storeIDs[i].store);
 			}
 
-            if (productIDs.Count() > 0) return productIDs;
+            if (storeIDs.Count > 0) return productIDs;
             else return null;
         }
         #endif

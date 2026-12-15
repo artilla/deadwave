@@ -98,7 +98,7 @@ namespace ARFPS
                 animator = character.AddComponent<Animator>();
             }
             animator.runtimeAnimatorController = animatorController;
-            animator.updateMode = AnimatorUpdateMode.AnimatePhysics;
+            animator.updateMode = AnimatorUpdateMode.Fixed;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         }
 

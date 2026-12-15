@@ -3,7 +3,7 @@
  * 	You shall not license, sublicense, sell, resell, transfer, assign, distribute or
  * 	otherwise make available to any third party the Service or the Content. */
 
-#if UNITY_PURCHASING
+#if UNITY_PURCHASING && !UNITY_IOS
 using UnityEngine.Purchasing;
 using UnityEngine.Purchasing.Extension;
 

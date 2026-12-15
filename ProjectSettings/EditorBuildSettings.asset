@@ -21,6 +21,7 @@ EditorBuildSettings:
     path: Assets/_Scenes/LevelAR.unity
     guid: 7346b13f913b34827a6074e7449537e2
   m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7eb1523731c784a9abbb4b47fe84f208, type: 2}
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: e064fc5f2784b41a497bc76ccf286acd,
       type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 765674ae99ea9436d843ee91f4f09657,

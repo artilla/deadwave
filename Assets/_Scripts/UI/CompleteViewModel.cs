@@ -75,7 +75,7 @@ public class CompleteViewModel : ViewModel
                 {
                     this.Title.text = "Survived!";
                     coins.text = _levelManager.LevelCoins.ToString();
-                    this.ButtonNext.SetActive(true);
+                    this.ButtonNext.SetActive(ARZombieShooter.GameManager.instance.HasNextLevel);
                     this.ButtonContinue.SetActive(false);
                 }
                 else

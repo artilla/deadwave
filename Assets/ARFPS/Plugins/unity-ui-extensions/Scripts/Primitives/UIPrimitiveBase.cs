@@ -42,7 +42,7 @@ namespace UnityEngine.UI.Extensions
 
         protected UIPrimitiveBase()
         {
-            useLegacyMeshGeneration = false;
+
         }
 
         /// <summary>
@@ -210,6 +210,8 @@ namespace UnityEngine.UI.Extensions
         public virtual void CalculateLayoutInputHorizontal() { }
         public virtual void CalculateLayoutInputVertical() { }
 
+        public virtual float maxWidth => LayoutUtility.DefaultMaxSize;
+        public virtual float maxHeight => LayoutUtility.DefaultMaxSize;
         public virtual float minWidth { get { return 0; } }
 
         public virtual float preferredWidth

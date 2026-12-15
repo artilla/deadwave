@@ -53,7 +53,7 @@ namespace ARFPS {
         {
             yield return new WaitForSeconds(delayToStart);
             int day = LevelManager.TimeController.currentDay;
-            for (int i = 0; i < swarmInstruction.count && !_stopSpawn; i++)
+            for (int i = 0; i < swarmInstruction.count && !_stopSpawn;)
             {
                 if( !isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
@@ -65,6 +65,7 @@ namespace ARFPS {
                     {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
+                        i++;
                     }
                     if (day > 3 && LevelManager.instance.NumberOfEnemies < minSpawn ) {
                         yield return new WaitForSeconds(2);
@@ -75,7 +76,7 @@ namespace ARFPS {
                         }
                     }
                 } else {
-                    yield return new WaitForSecondsRealtime(5);
+                    yield return new WaitForSeconds(5);
                 }
             }
             if ( !_stopSpawn ) {

@@ -205,10 +205,10 @@ namespace DeadWave
 				if (_zombieStateMachine.targetType == AITargetType.Visual_Light)
 				{
 					// Get unique ID of the collider of our target
-					int currentID = _zombieStateMachine.targetColliderID;
+					Collider current = _zombieStateMachine.targetCollider;
 
 					// If this is the same light
-					if (currentID == _zombieStateMachine.VisualThreat.collider.GetInstanceID())
+					if (current && current == _zombieStateMachine.VisualThreat.collider)
 					{
 						// The position is different - maybe same threat but it has moved so repath periodically
 						if (_zombieStateMachine.targetPosition != _zombieStateMachine.VisualThreat.position)

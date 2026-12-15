@@ -73,13 +73,13 @@ namespace ARZombieShooter
 
         protected override void OnDestroy()
         {
-            base.OnDestroy();
-            // singleton일 경우 
+
             if (instance == this)
             {
                 Store.Set<GameUIManager>(Store.GameUIManager, null);
                 LevelManager.LevelMessageListener -= OnLevelStateChanged;
             }
+            base.OnDestroy();
         }
         #endregion
 
@@ -130,7 +130,7 @@ namespace ARZombieShooter
 
         public void OnContinueButton()
         {
-            if (DBManager.GetFunds("coins") < 50)
+            if (DBManager.GetFunds("coins") < GameManager.GameConfig.ContinueFunds)
             {
                 _popupManager.Show("Not enough coins! \n Buy coins at Shop menu");
             }

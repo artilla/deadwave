@@ -123,14 +123,14 @@ public class RagdollCharacterControl : MonoBehaviour {
         Vector3 finalVelocity = deltaPos / Time.deltaTime;
         //if (!_jumpPressed)
         //{
-        finalVelocity.y = _rigidbody.velocity.y;
+        finalVelocity.y = _rigidbody.linearVelocity.y;
         //}
         //else
         //{
         //    _jumpStartedTime = Time.time;
         //}
         //_airVelocity = finalVelocity;       // i need this to correctly detect player velocity in air mode
-        _rigidbody.velocity = finalVelocity;
+        _rigidbody.linearVelocity = finalVelocity;
     }
 
     #region Ground Check
