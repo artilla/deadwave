@@ -30,26 +30,11 @@ MonoBehaviour:
     serializationDepthLimit: 32
     assemblyNames:
     - Assembly-CSharp-firstpass
-    - MoreMountains.Tools
     - Assembly-CSharp
-    - MoreMountains.Feedbacks
-    - MoreMountains.NiceVibrations.Demos
-    - MoreMountains.Feedbacks.PostProcessing
-    - MoreMountains.Feedbacks.MMTools
-    - MoreMountains.NiceVibrations
-    - ootii
-    - MoreMountains.NiceVibrations.Haptics
     - ootii.Demos
-    - MoreMountains.Tools.Feedbacks
-    - MoreMountains.Feedbacks.NiceVibrations
-    - MoreMountains.NiceVibrations.Rumble
-    - MoreMountains.NiceVibrations.Rumble.Editor
-    - MoreMountains.Tools.Editor
+    - ootii
     - IAPResolver
     - ootii.Editor
-    - MoreMountains.Feedbacks.Editor
-    - MoreMountains.NiceVibrations.Editor
-    - MoreMountains.Tools.Feedbacks.Editor
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

@@ -31,11 +31,10 @@ public class DayAndNightControl : MonoBehaviour {
 	void Update () {
         if( _start )
         {
-			UpdateLight();
 			currentTime += (Time.deltaTime / SecondsInAFullDay) * timeMultiplier;
 			if (currentTime >= 1)
 			{
-				currentTime = 0;//once we hit "midnight"; any time after that sunrise will begin.
+				currentTime = levelManager && levelManager.Holding ? 1f : 0f;
 				_start = false;
                 if(levelManager)
                 {
@@ -63,36 +62,6 @@ public class DayAndNightControl : MonoBehaviour {
 		return string.Format("{0:00}:{1:00}", hours, minutes);
     }
 
-	void UpdateLight()
-	{
-		float intensityMultiplier = 1;
-
-		if (currentTime <= 0.23f || currentTime >= 0.75f) 
-		{
-			intensityMultiplier = 0; //when the sun is below the horizon, or setting, the intensity needs to be 0 or else it'll look weird
-		}
-		else if (currentTime <= 0.25f) 
-		{
-			intensityMultiplier = Mathf.Clamp01((currentTime - 0.23f) * (1 / 0.02f));
-		}
-		else if (currentTime <= 0.73f) 
-		{
-			intensityMultiplier = Mathf.Clamp01(1 - ((currentTime - 0.73f) * (1 / 0.02f)));
-		}
-
-
-		//change env colors to add mood
-
-		if (currentTime <= 0.2f) { // night
-		}
-		if (currentTime > 0.2f && currentTime < 0.4f) { // dawn -> morning
-		}
-		if (currentTime > 0.4f && currentTime < 0.75f) { // day
-		}
-		if (currentTime > 0.75f) { // day -> evening
-		}
-	}
-
     public string timeOfDay
     {
 		get
@@ -103,29 +72,10 @@ public class DayAndNightControl : MonoBehaviour {
 
 	public static string TimeOfDay (float time)
 	{
-	    string dayState = "";
-		if (time > 0f && time < 0.1f) {
-			dayState = "Midnight";
-		}
-		if (time < 0.5f && time > 0.1f)
-		{
-			dayState = "Morning";
-
-		}
-		if (time > 0.5f && time < 0.6f)
-		{
-			dayState = "Mid Noon";
-		}
-		if (time > 0.6f && time < 0.8f)
-		{
-			dayState = "Evening";
-
-		}
-		if (time > 0.8f && time < 1f)
-		{
-			dayState = "Night";
-		}
-		return dayState;
-	}
-
+        if (time < 0.1f) return "Midnight";
+        if (time < 0.5f) return "Morning";
+        if (time < 0.6f) return "Mid Noon";
+        if (time < 0.8f) return "Evening";
+        return "Night";
+    }
 }

@@ -102,35 +102,30 @@ namespace HeurekaGames.AssetHunterPRO
         #endregion
 
         #region Properties
-        [SerializeField]
         public bool AutoCreateLog
         {
             get { return ((!EditorPrefs.HasKey(PrefsAutoCreateLog) && InitialValueAutoCreateLog) || AH_Utils.IntToBool(EditorPrefs.GetInt(PrefsAutoCreateLog))); }
             internal set { EditorPrefs.SetInt(PrefsAutoCreateLog, AH_Utils.BoolToInt(value)); }
         }
 
-        [SerializeField]
         public bool AutoOpenLog
         {
             get { return ((!EditorPrefs.HasKey(PrefsAutoOpenLog) && InitialValueAutoOpenLog) || AH_Utils.IntToBool(EditorPrefs.GetInt(PrefsAutoOpenLog))); }
             internal set { EditorPrefs.SetInt(PrefsAutoOpenLog, AH_Utils.BoolToInt(value)); }
         }
 
-        [SerializeField]
         public bool HideButtonText
         {
             get { return ((!EditorPrefs.HasKey(PrefsHideButtonText) && InitialValueHideButtonText) || AH_Utils.IntToBool(EditorPrefs.GetInt(PrefsHideButtonText))); }
             internal set { EditorPrefs.SetInt(PrefsHideButtonText, AH_Utils.BoolToInt(value)); }
         }
 
-        [SerializeField]
         public bool IgnoreScriptFiles
         {
             get { return ((!EditorPrefs.HasKey(PrefsIgnoreScriptFiles) && InitialIgnoreScriptFiles) || AH_Utils.IntToBool(EditorPrefs.GetInt(PrefsIgnoreScriptFiles))); }
             internal set { EditorPrefs.SetInt(PrefsIgnoreScriptFiles, AH_Utils.BoolToInt(value)); }
         }
 
-        [SerializeField]
         public string UserPreferencePath
         {
             get
@@ -143,7 +138,6 @@ namespace HeurekaGames.AssetHunterPRO
             internal set { EditorPrefs.SetString(PrefsUserPrefPath, value); }
         }
 
-        [SerializeField]
         public string BuildInfoPath
         {
             get

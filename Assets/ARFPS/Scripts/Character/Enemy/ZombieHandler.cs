@@ -1,4 +1,4 @@
-﻿using System.Collections;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using SkinnedDecals;
@@ -97,7 +97,6 @@ namespace ARFPS {
                 dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
                 HandleDead();
                 PlaySFX(States.dead);
-                StartCoroutine(ExplodeObject(gameObject));
             }
         }
 
@@ -126,7 +125,6 @@ namespace ARFPS {
                 dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
                 HandleDead();
                 PlaySFX(States.dead);
-                StartCoroutine(ExplodeObject(gameObject));
             }
         }
         #endregion
@@ -148,16 +146,7 @@ namespace ARFPS {
 
             if (headshotEffect != null)
             {
-                GameObject effect = Instantiate(headshotEffect, hit.point, new Quaternion()) as GameObject;
-                effect.transform.rotation = Quaternion.LookRotation(hit.normal);
-                effect.transform.parent = hit.transform.parent;
-                var childs = effect.GetComponentsInChildren<Transform>();
-                foreach (var child in childs)
-                {
-                    child.gameObject.SetActive(false);
-                    child.gameObject.SetActive(true);
-                }
-                Destroy(effect, 0.5f);
+                PlayBurst(headshotEffect, hit.transform.parent, hit.point, hit.normal, 0.5f);
             }
 
             GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
@@ -208,17 +197,7 @@ namespace ARFPS {
 
             if (prefab != null)
             {
-                GameObject effect = Instantiate(prefab, hitPoint, new Quaternion()) as GameObject;
-                effect.transform.rotation = Quaternion.LookRotation(hitNormal);
-                effect.transform.parent = hitParent;
-                //effect.transform.Rotate(0, -90, 0);
-                var childs = effect.GetComponentsInChildren<Transform>();
-                foreach (var child in childs)
-                {
-                    child.gameObject.SetActive(false);
-                    child.gameObject.SetActive(true);
-                }
-                Destroy(effect, 1.0f);
+                PlayBurst(prefab, hitParent, hitPoint, hitNormal, 1f);
 
                 if (_sds)
                 {
@@ -228,15 +207,115 @@ namespace ARFPS {
             }
         }
 
-        IEnumerator ExplodeObject(GameObject go)
+        // Keep bursts local to the pooled zombie so unloading a scene releases them too.
+        private sealed class Burst
         {
-            yield return new WaitForSeconds(1);
-            //if (ExploderSingleton.ExploderInstance != null)
-            //{
-            //    ExploderSingleton.ExploderInstance.ExplodeObject(go);
-            //}
+            public GameObject prefab;
+            public GameObject instance;
+            public float expires;
+            public float lastUsed;
+        }
+
+        private const int MaxCachedBursts = 6;
+        private readonly List<Burst> _bursts = new List<Burst>();
+        private int _activeBursts;
+
+        private void PlayBurst(GameObject prefab, Transform parent, Vector3 position, Vector3 normal, float duration)
+        {
+            Burst slot = null;
+            Burst spare = null;
+            foreach (var burst in _bursts)
+            {
+                if (burst.expires > 0f) continue;
+                if (burst.instance && burst.prefab == prefab)
+                {
+                    slot = burst;
+                    break;
+                }
+                if (!burst.instance) slot = burst;
+                else if (spare == null || burst.lastUsed < spare.lastUsed) spare = burst;
+            }
+
+            // On a full cache miss, preserve the only copy of each effect when possible.
+            if (slot == null && _bursts.Count >= MaxCachedBursts && spare != null)
+            {
+                slot = OldestIdleDuplicate() ?? spare;
+                if (Application.isPlaying) Destroy(slot.instance);
+                else DestroyImmediate(slot.instance);
+                slot.instance = null;
+            }
+
+            var rotation = Quaternion.LookRotation(normal);
+            if (slot == null)
+            {
+                // Never cut off a previous impact during a burst of hits.
+                if (_bursts.Count >= MaxCachedBursts)
+                {
+                    var extra = Instantiate(prefab, position, rotation);
+                    extra.transform.SetParent(parent, true);
+                    Destroy(extra, duration);
+                    return;
+                }
+                slot = new Burst();
+                _bursts.Add(slot);
+            }
+
+            if (!slot.instance)
+            {
+                slot.prefab = prefab;
+                slot.instance = Instantiate(prefab, position, rotation);
+            }
+
+            var tr = slot.instance.transform;
+            tr.SetParent(null, false);
+            tr.localScale = prefab.transform.localScale;
+            tr.SetPositionAndRotation(position, rotation);
+            tr.SetParent(parent, true);
+            // All four configured particle prefabs use Play On Awake.
+            slot.instance.SetActive(true);
+            slot.lastUsed = Time.time;
+            slot.expires = slot.lastUsed + duration;
+            _activeBursts++;
+        }
+
+        private Burst OldestIdleDuplicate()
+        {
+            Burst oldest = null;
+            foreach (var candidate in _bursts)
+            {
+                if (candidate.expires > 0f || !candidate.instance) continue;
+                if (oldest != null && candidate.lastUsed >= oldest.lastUsed) continue;
+                foreach (var other in _bursts)
+                {
+                    if (other == candidate || !other.instance || other.prefab != candidate.prefab) continue;
+                    oldest = candidate;
+                    break;
+                }
+            }
+            return oldest;
+        }
+
+        private void LateUpdate()
+        {
+            if (_activeBursts == 0) return;
+            float now = Time.time;
+            foreach (var burst in _bursts)
+                if (burst.expires > 0f && now >= burst.expires) Recycle(burst);
+        }
+
+        private void OnDisable()
+        {
+            foreach (var burst in _bursts)
+                if (burst.expires > 0f) Recycle(burst);
+        }
+
+        private void Recycle(Burst burst)
+        {
+            burst.expires = 0f;
+            _activeBursts--;
+            if (!burst.instance) return;
+            burst.instance.SetActive(false);
+            if (isActiveAndEnabled) burst.instance.transform.SetParent(transform, false);
         }
     }
-
 }
-

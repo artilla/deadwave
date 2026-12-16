@@ -36,6 +36,7 @@ public class explosionForce : MonoBehaviour {
         yield return new WaitForSeconds(waitTime);
         Vector3 explosionPos = transform.position;
         //Instantiate(debris, transform.position + new Vector3(0f,1f,0f), transform.rotation);
+        ARFPS.LevelManager.SyncBeforeQuery();
         Collider[] colliders = Physics.OverlapSphere(explosionPos, radius, _layerMask);
         //ArraySegment<Collider> temp = new ArraySegment<Collider>(colliders, 0, UnityEngine.Random.Range(1, colliders.Length/2));
         int count = UnityEngine.Random.Range(colliders.Length * 1/3, colliders.Length * 2/3);

@@ -88,7 +88,7 @@ namespace DarkTonic.PoolBoss {
 			get {
 				// ReSharper disable once ConvertIfStatementToNullCoalescingExpression
 				if (_instance == null) {
-					_instance = (PoolBoss)FindObjectOfType(typeof(PoolBoss));
+					_instance = (PoolBoss)FindAnyObjectByType(typeof(PoolBoss));
 				}
 				
 				return _instance;

@@ -28,11 +28,10 @@ public class AIZombieState_Feeding1 : AIZombieState
     {
         // Base class processing
         base.OnEnterState();
-        if (_zombieStateMachine == null) return;
-
-        // Get layer index
-        if (_eatingLayerIndex == -1)
-            _eatingLayerIndex = _zombieStateMachine.animator.GetLayerIndex("Cinematic");
+        var animator = _zombieStateMachine ? _zombieStateMachine.animator : null;
+        _eatingLayerIndex = animator && animator.runtimeAnimatorController
+            ? animator.GetLayerIndex("Cinematic") : -1;
+        if (_eatingLayerIndex < 0) return;
 
         // Reset Blood Particles Timer
         _timer = 0.0f;
@@ -59,6 +58,10 @@ public class AIZombieState_Feeding1 : AIZombieState
     // ---------------------------------------------------------------------
     public override AIStateType OnUpdate()
     {
+        var animator = _zombieStateMachine ? _zombieStateMachine.animator : null;
+        if (_eatingLayerIndex < 0 || !animator || _eatingLayerIndex >= animator.layerCount)
+            return AIStateType.Idle;
+
         _timer += Time.deltaTime;
 
         if (_zombieStateMachine.satisfaction > 0.9f)
@@ -83,7 +86,7 @@ public class AIZombieState_Feeding1 : AIZombieState
         }
 
         // Is the feeding animation playing now
-        int currentHash = _zombieStateMachine.animator.GetCurrentAnimatorStateInfo(_eatingLayerIndex).shortNameHash;
+        int currentHash = animator.GetCurrentAnimatorStateInfo(_eatingLayerIndex).shortNameHash;
         if (currentHash == _eatingStateHash || currentHash == _crawlEatingStateHash)
         {
             _zombieStateMachine.satisfaction =

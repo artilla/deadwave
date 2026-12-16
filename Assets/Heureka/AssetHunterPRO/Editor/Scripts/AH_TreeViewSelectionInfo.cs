@@ -238,6 +238,27 @@ namespace HeurekaGames.AssetHunterPRO
             }
         }
 
+        internal static void ExportBackup(string[] paths, string destination)
+        {
+            // A previous backup at the selected path must not mask a failed export.
+            string temporary = destination + "." + Guid.NewGuid().ToString("N") + ".unitypackage";
+            try
+            {
+                UnityEditor.AssetPackage.Package.Export(new UnityEditor.AssetPackage.ExportPackageParameters(
+                    paths, temporary, string.Empty, ExportPackageOptions.Default));
+                if (!System.IO.File.Exists(temporary) || new System.IO.FileInfo(temporary).Length == 0)
+                    throw new System.IO.IOException("Asset Hunter could not create the backup. No assets were deleted.");
+                if (System.IO.File.Exists(destination))
+                    System.IO.File.Replace(temporary, destination, null);
+                else
+                    System.IO.File.Move(temporary, destination);
+            }
+            finally
+            {
+                if (System.IO.File.Exists(temporary)) System.IO.File.Delete(temporary);
+            }
+        }
+
         private void exportAssetsToPackage(string header, List<string> affectedAssets)
         {
             string filename = Environment.UserName + "_Backup_" + "_" + AH_SerializationHelper.GetDateString();
@@ -250,8 +271,8 @@ namespace HeurekaGames.AssetHunterPRO
             if (!string.IsNullOrEmpty(savePath))
             {
                 EditorUtility.DisplayProgressBar("Backup", "Creating backup of " + affectedAssets.Count() + " assets", 0f);
-                AssetDatabase.ExportPackage(affectedAssets.ToArray<string>(), savePath, ExportPackageOptions.Default);
-                EditorUtility.ClearProgressBar();
+                try { ExportBackup(affectedAssets.ToArray(), savePath); }
+                finally { EditorUtility.ClearProgressBar(); }
                 EditorUtility.RevealInFinder(savePath);
 
                 deleteMultipleAssets(affectedAssets);

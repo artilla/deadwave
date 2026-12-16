@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using ARFPS;
-using com.ootii.Messages;
+﻿using ARFPS;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class TimeViewModel : MonoBehaviour
 {
@@ -12,27 +8,21 @@ public class TimeViewModel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI    timeText;
 
     private DayAndNightControl                  _timeController;
-    private int                                 _currentDay;
+    private int                                 _currentDay = -1;
 
-    //private void OnEnable()
-    //{
-    //}
-
-    //private void OnDisable()
-    //{
-    //}
+    private int _displayed = -1;
 
     private void Start()
     {
         _timeController = LevelManager.TimeController;
+        if (timeText)
+        {
+            timeText.enableAutoSizing = true;
+            timeText.fontSizeMin = 24;
+            timeText.fontSizeMax = 50;
+        }
 
-        //if( _timeController )
-        //{
-        //    dayText.text = "Day " + _timeController.currentDay.ToString();
-        //    _currentDay = _timeController.currentDay;
-        //}
     }
-
 
     // Update is called once per frame
     void Update()
@@ -43,22 +33,23 @@ public class TimeViewModel : MonoBehaviour
             {
                 dayText.text = "Day " + _timeController.currentDay.ToString();
                 _currentDay = _timeController.currentDay;
+                _displayed = -1;
             }
-            timeText.text = _timeController.timeOfDay; //.ToString();
+            if (ARZombieShooter.GameManager.PlayMode == ARZombieShooter.GamePlayMode.Survival)
+            {
+                string phase = _timeController.timeOfDay;
+                if (timeText.text != phase) timeText.text = phase;
+                _displayed = -1;
+                return;
+            }
+            var level = LevelManager.instance;
+            int value = level.ClockValue;
+            if (value != _displayed)
+            {
+                timeText.text = level.ClockText;
+                _displayed = value;
+            }
         }
     }
 
-    //void OnLevelChanged(IMessage rMessage)
-    //{
-    //    Debug.Log("[OnLevelChanged] " + rMessage.Data);
-    //    LevelMessage cmd = (LevelMessage)rMessage.Data;
-    //    if (cmd == LevelMessage.Start)
-    //    {
-    //        if (_timeController)
-    //        {
-    //            dayText.text = "Day " + _timeController.currentDay.ToString();
-    //            _currentDay = _timeController.currentDay;
-    //        }
-    //    }
-    //}
 }

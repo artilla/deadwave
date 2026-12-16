@@ -4,6 +4,12 @@ timeCreated: 1482146741
 licenseType: Store
 ModelImporter:
   serializedVersion: 19
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZombieAA_Body_MAT
+    second: {fileID: 2100000, guid: ea9e74ef6aec5f64dbc774380fd16f9a, type: 2}
   fileIDToRecycleName:
     100000: Ankle_L
     100002: Ankle_R

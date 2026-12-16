@@ -15,7 +15,7 @@ public class CustomShopManager : MonoBehaviour
     /// <summary>
     /// Instantiated shop items, ordered by their ID.
     /// </summary>
-    public Dictionary<string, CustomIAPItem>    IAPItems = new Dictionary<string, CustomIAPItem>();
+    [System.NonSerialized] public Dictionary<string, CustomIAPItem>    IAPItems = new Dictionary<string, CustomIAPItem>();
     public List<CustomIAPItem>                  ItemList = new List<CustomIAPItem>();
     
     public GameObject                           weaponScrollView;
@@ -169,7 +169,7 @@ public class CustomShopManager : MonoBehaviour
 
     public void RefreshAll()
     {
-        //RefreshFunds();
+        RefreshFunds();
 
         foreach (string key in IAPItems.Keys)
             RefreshItem(key);
@@ -199,7 +199,7 @@ public class CustomShopManager : MonoBehaviour
         //so if we don't have a DBManager instance don't continue
         if (!DBManager.GetInstance()) return;
 
-        //RefreshFunds();
+        RefreshFunds();
 
         RefreshItem(id);
 
@@ -284,9 +284,15 @@ public class CustomShopManager : MonoBehaviour
     private void OnPurchaseFailed(string reason)
     {
         Debug.Log("reason : [" + reason + "]");
-        if( reason == "Insufficient funds.")
+        if (!_popupManager || reason == "UserCancelled") return;
+        _popupManager.Show(reason switch
         {
-            _popupManager.Show("Not enough coins! \n Buy coins at Coins menu");
-        }
+            "Insufficient funds." => "Not enough coins. Open Coins to get more.",
+            "Product already owned." => "You already own this item.",
+            "Purchase pending" => "Purchase pending. Check your balance before buying again.",
+            "Product unavailable." => "This item is unavailable right now.",
+            "Storage unavailable" => "Restore your save before purchasing.",
+            _ => "Purchase failed. Check your connection and try again."
+        });
     }
 }

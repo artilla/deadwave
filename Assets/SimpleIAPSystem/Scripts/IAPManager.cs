@@ -23,11 +23,7 @@ namespace SIS
     /// Unity IAP cross-platform wrapper for real money purchases, as well as for virtual ingame purchases (for virtual currency).
     /// Initializes the Unity IAP billing system, handles different store interfaces and integrates their callbacks respectively.
     /// </summary>
-    #if UNITY_PURCHASING
-	public class IAPManager : MonoBehaviour, IStoreListener
-    #else
     public class IAPManager : MonoBehaviour
-    #endif
     {
         /// <summary>
         /// Debug messages are enabled in Development build automatically.
@@ -56,7 +52,7 @@ namespace SIS
         /// dictionary of product ids,
         /// mapped to the corresponding IAPObject for quick lookup
         /// </summary>
-        public Dictionary<string, IAPObject> IAPObjects = new Dictionary<string, IAPObject>();
+        [System.NonSerialized] public Dictionary<string, IAPObject> IAPObjects = new Dictionary<string, IAPObject>();
 
         /// <summary>
         /// fired when a purchase succeeds, delivering its product id
@@ -71,10 +67,8 @@ namespace SIS
         //disable platform specific warnings, because Unity throws them
         //for unused variables however they are used in this context
         #if UNITY_PURCHASING
-        public static IStoreController controller;
-		public static IExtensionProvider extensions;
-        private static ConfigurationBuilder builder;
-        private float initializeTime = -1f;
+        public static StoreController controller;
+        private bool catalogReady;
         private bool isRestoringTransactions = false;
         #endif
 
@@ -146,6 +140,13 @@ namespace SIS
                 return;
             #endif
 
+            if (DBManager.Ready) Initialize();
+            else StartCoroutine(WaitForWallet());
+        }
+
+        System.Collections.IEnumerator WaitForWallet()
+        {
+            while (!DBManager.Ready) yield return null;
             Initialize();
         }
 
@@ -157,26 +158,20 @@ namespace SIS
         {
 #if UNITY_PURCHASING
             //initialized already
-            if(controller != null)
-                return;
-
-            //create Unity IAP builder
-#if UNITY_IOS
-            builder = ConfigurationBuilder.Instance(StandardPurchasingModule.Instance());
-#elif PLAYFAB_STEAM || STEAM_IAP
-                builder = ConfigurationBuilder.Instance(new SISPurchasingModule());
-#else
-                builder = ConfigurationBuilder.Instance(new SISPurchasingModule(), StandardPurchasingModule.Instance());
- 
-                //builder.Configure<IGooglePlayConfiguration>().SetPublicKey(storeKeys.googleKey);
-                //builder.Configure<IMoolahConfiguration>().appKey = storeKeys.moolahKey;
-                //builder.Configure<IMoolahConfiguration>().hashKey = storeKeys.moolahHash;
-
-#endif
-            
-            RequestProductData(builder);
-            //now we're ready to initialize Unity IAP
-            UnityPurchasing.Initialize(this, builder);
+            if (controller != null) return;
+            controller = UnityIAPServices.StoreController();
+            controller.OnProductsFetched += ProductsFetched;
+            controller.OnProductsFetchFailed += ProductsFailed;
+            controller.OnPurchasePending += ProcessPurchase;
+            controller.OnPurchaseFailed += PurchaseFailed;
+            controller.OnPurchaseDeferred += PurchaseDeferred;
+            controller.OnPurchaseConfirmed += PurchaseConfirmed;
+            controller.OnPurchasesFetched += PurchasesFetched;
+            controller.OnPurchasesFetchFailed += PurchasesFailed;
+            controller.OnStoreDisconnected += Disconnected;
+            controller.OnStoreConnected += FetchCatalog;
+            controller.ProcessPendingOrdersOnPurchasesFetched(true);
+            ConnectStore(controller);
 #endif
 
             //we use PlayFab (full) on a platform that does not utilize the PlayfabStore class,
@@ -202,8 +197,8 @@ namespace SIS
             {
                 shop.Init();
                 #if UNITY_PURCHASING && (!UNITY_EDITOR || PLAYFAB)
-                    if(controller != null)
-                        ShopManager.OverwriteWithFetch(controller.products.all);
+                    if (controller != null && catalogReady)
+                        ShopManager.OverwriteWithFetch(controller.GetProducts().ToArray());
                 #endif
             }
         }
@@ -279,55 +274,106 @@ namespace SIS
 
 
         #if UNITY_PURCHASING
-        //construct IAP product data with their App Store identifiers
-        private void RequestProductData(ConfigurationBuilder builder)
+        private async void ConnectStore(StoreController store)
         {
-            for (int i = 0; i < realIDs.Length; i++)
-			{
-                IAPObject obj = GetIAPObject(realIDs[i]);
-				builder.AddProduct(obj.id, obj.type, obj.GetIDs());
-			}
-        }
-
-
-        /// <summary>
-        ///  Initialization callback of Unity IAP. Optionally: verify old purchases online.
-        ///  Once we've received the product list, we overwrite the existing shop item values with this online data.
-        /// </summary>
-        public void OnInitialized(IStoreController ctrl, IExtensionProvider ext)
-        {
-            initializeTime = Time.unscaledTime;
-            controller = ctrl;
-            extensions = ext;
-
-            if (validator && validator.shouldValidate(VerificationType.onStart))
-                validator.Validate();
-
-            if (ShopManager.GetInstance())
-                ShopManager.OverwriteWithFetch(controller.products.all);
-        }
-        #endif
-
-
-        /*
-        public void CloudMoolahButton()
-        {
-            extensions.GetExtension<IMoolahExtension>().FastRegister(DBManager.GetDeviceId(), (string moolahName) =>
+            try { await store.Connect(); }
+            catch (Exception error)
             {
-                //register succeeded
-                extensions.GetExtension<IMoolahExtension>().Login(moolahName, DBManager.GetDeviceId(), (LoginResultState loginResult, string error) =>
+                if (this && controller == store)
                 {
-                    //login succeeded?
-                    Debug.Log("Moolah Login State: " + loginResult + ", " + error);
-                });
-            }, (FastRegisterError registerResult, string error) =>
-            {
-                //register failed
-                Debug.Log("Moolah Register Error: " + registerResult + ", " + error);
-            });
+                    ReleaseStore();
+                    OnPurchaseFailed(error.Message);
+                }
+            }
         }
-        */
 
+        private List<ProductDefinition> Catalog()
+        {
+#if UNITY_IOS
+            const string platform = "AppleAppStore";
+#elif UNITY_ANDROID
+            const string platform = "GooglePlay";
+#elif UNITY_STANDALONE_OSX
+            const string platform = "MacAppStore";
+#else
+            const string platform = "";
+#endif
+            var definitions = new List<ProductDefinition>();
+            foreach (var id in realIDs)
+            {
+                var item = IAPObjects[id];
+                var alias = item.storeIDs.FirstOrDefault(entry => entry.store == platform && !string.IsNullOrEmpty(entry.id));
+                definitions.Add(new ProductDefinition(id, alias == null ? id : alias.id, item.type));
+            }
+            return definitions;
+        }
+
+        private void FetchCatalog() => controller.FetchProducts(Catalog());
+
+        private void ProductsFetched(List<Product> products)
+        {
+            catalogReady = products.Count > 0;
+            if (validator && validator.shouldValidate(VerificationType.onStart)) validator.Validate();
+            if (ShopManager.GetInstance()) ShopManager.OverwriteWithFetch(products.ToArray());
+            controller.FetchPurchases();
+        }
+
+        private void ProductsFailed(ProductFetchFailed failure)
+        {
+            catalogReady = false;
+            OnPurchaseFailed("Product catalog unavailable.");
+        }
+
+        private void Disconnected(StoreConnectionFailureDescription failure)
+        {
+            catalogReady = false;
+            OnPurchaseFailed("Billing unavailable");
+        }
+
+        // The purchase service forwards outstanding orders to OnPurchasePending.
+        private void PurchasesFetched(Orders orders)
+        {
+            if (isDebug) Debug.Log("IAP pending orders: " + orders.PendingOrders.Count);
+        }
+
+        private void PurchaseDeferred(DeferredOrder order) => OnPurchaseFailed("Purchase pending");
+
+        private void PurchaseConfirmed(Order order)
+        {
+            if (order is FailedOrder) OnPurchaseFailed("Purchase pending");
+            else if (isDebug) Debug.Log("IAP order confirmed.");
+        }
+
+        private void PurchasesFailed(PurchasesFetchFailureDescription failure) => OnPurchaseFailed("Purchase history unavailable.");
+        private void PurchaseFailed(FailedOrder order) => OnPurchaseFailed(order.FailureReason.ToString());
+
+        private void ReleaseStore()
+        {
+            if (controller == null) return;
+            controller.OnProductsFetched -= ProductsFetched;
+            controller.OnProductsFetchFailed -= ProductsFailed;
+            controller.OnPurchasePending -= ProcessPurchase;
+            controller.OnPurchaseFailed -= PurchaseFailed;
+            controller.OnPurchaseDeferred -= PurchaseDeferred;
+            controller.OnPurchaseConfirmed -= PurchaseConfirmed;
+            controller.OnPurchasesFetched -= PurchasesFetched;
+            controller.OnPurchasesFetchFailed -= PurchasesFailed;
+            controller.OnStoreDisconnected -= Disconnected;
+            controller.OnStoreConnected -= FetchCatalog;
+            controller = null;
+            catalogReady = false;
+        }
+#endif
+
+        private void OnDestroy()
+        {
+            if (instance != this) return;
+            SceneManager.sceneLoaded -= OnSceneWasLoaded;
+#if UNITY_PURCHASING
+            ReleaseStore();
+#endif
+            instance = null;
+        }
 
         /// <summary>
         /// Purchase product based on its product id. If the productId matches "restore", we restore transactions instead.
@@ -335,6 +381,7 @@ namespace SIS
         /// </summary>
         public static void PurchaseProduct(string productId)
         {
+            if (!DBManager.Ready || SaveRecovery.Blocked) { OnPurchaseFailed("Storage unavailable"); return; }
             #if UNITY_PURCHASING
             if (productId == "restore")
             {
@@ -358,8 +405,12 @@ namespace SIS
             }
 
             #if UNITY_PURCHASING
-            if(controller == null)
+            if (controller == null || !instance.catalogReady)
             {
+                if (controller == null) instance.Initialize();
+                else if (controller.GetConnectionState() == ConnectionState.Disconnected) instance.ConnectStore(controller);
+                else if (controller.GetConnectionState() == ConnectionState.Connected) instance.FetchCatalog();
+                OnPurchaseFailed("Billing unavailable");
                 if(ShopManager.GetInstance())
                 {
                     ShopManager.ShowMessage("Billing is not available.");
@@ -368,13 +419,13 @@ namespace SIS
                 return;
             }
 
-            var product = controller.products.WithID(productId);
+            var product = controller.GetProductById(productId);
             if (product == null || !product.availableToPurchase)
             {
                 OnPurchaseFailed("Product unavailable.");
                 return;
             }
-            controller.InitiatePurchase(product);
+            controller.PurchaseProduct(product);
             #endif
         }
 		
@@ -398,7 +449,8 @@ namespace SIS
             #endif
 		
             //check whether the player has enough funds
-            bool didSucceed = DBManager.VerifyVirtualPurchase(obj);
+            if (!DBManager.Ready || SaveRecovery.Blocked || obj.editorType != IAPType.Virtual) return;
+            bool didSucceed = DBManager.DebitForPurchase(obj);
             if (isDebug) Debug.Log("Purchasing virtual product " + productId + ", result: " + didSucceed);
             //on success, non-consumables are saved to the database. This automatically
 			//saves the new substracted fund value, then and fire the succeeded event
@@ -406,6 +458,7 @@ namespace SIS
             {
                 if (obj.type == ProductType.Consumable) DBManager.IncreasePlayerData(productId, obj.usageCount);
                 else DBManager.SetPurchase(obj.id);
+                if (!DBManager.Ready) return;
                 purchaseSucceededEvent?.Invoke(productId);
             }
             else
@@ -414,65 +467,78 @@ namespace SIS
 
 		
         #if UNITY_PURCHASING
-		/// <summary>
-		/// This will be called when a purchase completes.
-		/// Optional: verify new product receipt.
-		/// </summary>
-		public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs e)
-		{
-            if (IAPManager.GetIAPObject(e.purchasedProduct.definition.id) == null)
-            {
-                return PurchaseProcessingResult.Complete;
-            }
+        private readonly HashSet<string> pending = new();
 
-            /*
-            //IN DEVELOPMENT until CloudMoolah comes out of beta
-            //CloudMoolah payment request
-            if(Application.platform == RuntimePlatform.Android && StandardPurchasingModule.Instance().androidStore == AndroidStore.CloudMoolah)
+        private static IAPObject CoinOffer(PendingOrder order)
+        {
+            var items = order?.CartOrdered?.Items();
+            if (items == null || items.Count != 1 || items[0].Quantity != 1 ||
+                string.IsNullOrWhiteSpace(order.Info?.TransactionID)) return null;
+            var item = items[0];
+            if (item.Product == null || !item.Product.catalogListings.TryGetValue(item.CatalogListingId, out var listing))
+                return null;
+            var definition = listing.definition;
+            if (definition == null || definition.type != ProductType.Consumable) return null;
+            var offer = GetIAPObject(definition.id);
+            if (offer == null || offer.editorType != IAPType.Currency ||
+                definition.storeSpecificId != offer.id || offer.virtualPrice.Count != 1 ||
+                offer.virtualPrice[0].name != "coins" || offer.virtualPrice[0].amount <= 0) return null;
+            return offer;
+        }
+
+        private void ProcessPurchase(PendingOrder order)
+        {
+            var offer = CoinOffer(order);
+            if (offer == null) { OnPurchaseFailed("Purchase pending"); return; }
+            string transaction = order.Info.TransactionID;
+            if (!pending.Add(transaction)) return;
+#if UNITY_IOS && !UNITY_EDITOR
+            verifying.Add(transaction, (order, offer));
+            DWVerifyCoins(transaction, offer.id, OnVerified);
+#else
+            StartCoroutine(RetryPendingCoins(order, transaction, offer));
+#endif
+        }
+
+#if UNITY_IOS && !UNITY_EDITOR
+        readonly Dictionary<string, (PendingOrder order, IAPObject offer)> verifying = new();
+        delegate void VerificationResult(string transaction, int verified);
+
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        static extern void DWVerifyCoins(string transaction, string product, VerificationResult callback);
+
+        [AOT.MonoPInvokeCallback(typeof(VerificationResult))]
+        static void OnVerified(string transaction, int verified)
+        {
+            if (!instance || !instance.verifying.TryGetValue(transaction, out var entry)) return;
+            instance.verifying.Remove(transaction);
+            if (verified != 1 || entry.order.Info.TransactionID != transaction)
             {
-                extensions.GetExtension<IMoolahExtension>().RequestPayOut(e.purchasedProduct.transactionID, (string transactionID, RequestPayOutState state, string message) =>
+                instance.pending.Remove(transaction);
+                OnPurchaseFailed("Purchase pending");
+                return;
+            }
+            instance.StartCoroutine(instance.RetryPendingCoins(entry.order, transaction, entry.offer));
+        }
+#endif
+
+        System.Collections.IEnumerator RetryPendingCoins(PendingOrder order, string transaction, IAPObject offer)
+        {
+            try
+            {
+                do
                 {
-                    Debug.Log("RequestPayOut callback: " + transactionID + ", " + state + ", " + message);
-
-                    if (state == RequestPayOutState.RequestPayOutSucceed)
-                    {
-                        controller.ConfirmPendingPurchase(e.purchasedProduct);
-                        PurchaseVerified(e.purchasedProduct.definition.id);
-                    }
-                });
-
-                return PurchaseProcessingResult.Pending;
+                    yield return null;
+                    if (order.Info.TransactionID != transaction) yield break;
+                }
+                while (!DBManager.Ready || controller == null || !catalogReady ||
+                       !DBManager.GrantCoins(transaction, offer.virtualPrice[0].amount));
+                controller.ConfirmPurchase(order);
+                purchaseSucceededEvent?.Invoke(offer.id);
             }
-            */
-
-            #if UNITY_IOS || UNITY_TVOS
-            if(validator && validator.shouldValidate(VerificationType.onStart))
-            {
-                DBManager.SaveReceipt("Receipt", e.purchasedProduct.receipt);
-            }
-            #endif
-
-            //when auto-restoring transactions on first app launch, the time between OnInitialized and
-            //this method will be very short. So check that and do not validate for restored products
-            //also do not validate when using PlayFab and restoring transactions on Apple as there is
-            //currently a Unity IAP bug that causes PlayFab to decline any restore transactions
-            if ((Time.unscaledTime - initializeTime) > 0.1f && !isRestoringTransactions 
-                && validator && validator.shouldValidate(VerificationType.onPurchase))
-            {
-                validator.Validate(e.purchasedProduct);
-                if (!(validator is ReceiptValidatorClient))
-                    return PurchaseProcessingResult.Pending;
-            }
-            else
-            {
-                PurchaseVerified(e.purchasedProduct.definition.id);
-            }
-                
-            // Indicate we have handled this purchase, we will not be informed of it again
-            return PurchaseProcessingResult.Complete;
-		}
+            finally { pending.Remove(transaction); }
+        }
         #endif
-
 
         /// <summary>
         /// Sets a product to purchased after successful verification (or without).
@@ -488,11 +554,8 @@ namespace SIS
             switch (obj.editorType)
             {
                 case IAPType.Currency:
-                    foreach(IAPCurrency cur in obj.virtualPrice)
-                    {
-                        DBManager.IncreaseFunds(cur.name, cur.amount);
-                    }
-                    break;
+                    // Only ProcessPurchase has a transaction ID for a paid grant.
+                    return;
 
                 default:
                     //for consumables, add the defined usage count to tracking in player data
@@ -531,31 +594,10 @@ namespace SIS
         /// </summary>
         public static void RestoreTransactions()
         {
-            #if UNITY_IOS
-                #if PLAYFAB
-                    instance.isRestoringTransactions = true;
-                #endif
-				if (extensions == null) { OnPurchaseFailed("Billing is not available."); return; }
-                extensions.GetExtension<IAppleExtensions>().RestoreTransactions((ok, message) => OnTransactionsRestored(ok));
-            #elif UNITY_ANDROID
-                switch(StandardPurchasingModule.Instance().appStore)
-                {
-                    case AppStore.SamsungApps:
-                        extensions.GetExtension<ISamsungAppsExtensions>().RestoreTransactions(OnTransactionsRestored);
-                        break;
-                
-                    /*
-                    case AndroidStore.CloudMoolah:
-                        extensions.GetExtension<IMoolahExtension>().RestoreTransactionID((RestoreTransactionIDState state) =>
-                        {
-                            OnTransactionsRestored(state != RestoreTransactionIDState.NotKnown && state != RestoreTransactionIDState.RestoreFailed);
-                        });
-                        break;
-                    */
-                }
-            #endif
+            if (controller == null || !instance.catalogReady) { OnPurchaseFailed("Billing is not available."); return; }
+            instance.isRestoringTransactions = true;
+            controller.RestoreTransactions((ok, message) => OnTransactionsRestored(ok));
         }
-
 
         /// <summary>
         /// Callback invoked after initiating a restore attempt.
@@ -574,7 +616,7 @@ namespace SIS
 
             #if PLAYFAB && !PLAYFAB_VALIDATION
                 List<string> restoreProducts = DBManager.GetAllPurchased(true);
-                restoreProducts.RemoveAll(p => controller.products.WithID(p) == null);
+                restoreProducts.RemoveAll(p => controller.GetProductById(p) == null);
                 GetInstance().StartCoroutine(PlayfabManager.SetPurchase(restoreProducts));
             #endif
 			
@@ -582,47 +624,8 @@ namespace SIS
         }
 
 
-        /// <summary>
-        /// Callback of Unity IAP returning why the store could not be initialized to begin with.
-        /// </summary>
-        public void OnInitializeFailed(InitializationFailureReason error, string message)
-        {
-            Debug.LogWarning(message);
-            OnInitializeFailed(error);
-        }
+        #endif
 
-        public void OnInitializeFailed(InitializationFailureReason error)
-		{
-            Debug.Log("[iap] OnInitializeFailed" + error);
-            switch (error)
-			{
-				case InitializationFailureReason.AppNotKnown:
-					Debug.LogError("Is your App correctly uploaded on the relevant publisher console?");
-					break;
-				case InitializationFailureReason.PurchasingUnavailable:
-					// Ask the user if billing is disabled in device settings.
-					Debug.LogWarning("Billing disabled!");
-					break;
-				case InitializationFailureReason.NoProductsAvailable:
-					// Developer configuration error; check product metadata.
-					Debug.LogWarning("No products available for purchase!");
-					break;
-			}
-		}
-
-		
-		/// <summary>
-		/// This will be called when an attempted purchase fails.
-		/// </summary>
-		public void OnPurchaseFailed(Product item, PurchaseFailureReason reason)
-		{
-            Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
-            if (isDebug) Debug.Log("IAPManager reports: PurchaseFailed. Error: " + reason);
-            purchaseFailedEvent?.Invoke(reason.ToString());
-		}
-		#endif
-
-		
 		/// <summary>
 		/// Overload for failed purchases with string error message.
 		/// </summary>
@@ -704,9 +707,9 @@ namespace SIS
         public static string GetIAPIdentifier(string storeId)
         {
             #if UNITY_PURCHASING
-            if(controller != null && controller.products != null)
+            if(controller != null)
             {
-                Product p = controller.products.WithStoreSpecificID(storeId);
+                Product p = controller.GetProducts().FirstOrDefault(item => item.definition.storeSpecificId == storeId);
                 if (p != null)
                     return p.definition.id;
             }
@@ -741,10 +744,10 @@ namespace SIS
         /// </summary>
         public static ProductDefinition[] GetProductDefinitions()
         {
-            if (controller == null || controller.products == null)
+            if (controller == null)
                 return new ProductDefinition[0];
             else
-                return controller.products.all.Select(p => p.definition).ToArray();
+                return controller.GetProducts().Select(p => p.definition).ToArray();
         }
         #endif
 

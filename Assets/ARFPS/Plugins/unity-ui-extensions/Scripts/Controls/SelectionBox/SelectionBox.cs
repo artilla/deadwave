@@ -66,7 +66,7 @@ namespace UnityEngine.UI.Extensions
 		private IBoxSelectable clickedAfterDrag;
 		
 		//Custom UnityEvent so we can add Listeners to this instance when Selections are changed.
-		public class SelectionEvent : UnityEvent<IBoxSelectable[]> {}
+		[System.Serializable] public class SelectionEvent : UnityEvent<IBoxSelectable[]> {}
 		public SelectionEvent onSelectionChange = new SelectionEvent();
 		
 		//Ensures that the canvas that this component is attached to is set to the correct render mode. If not, it will not render the selection box properly.
@@ -169,7 +169,7 @@ namespace UnityEngine.UI.Extensions
 			
 			// If we do not have a group of selectables already set, we'll just loop through every object that's a monobehaviour, and look for selectable interfaces in them
 			if (selectableGroup == null) {
-				behavioursToGetSelectionsFrom = GameObject.FindObjectsOfType<MonoBehaviour>();
+				behavioursToGetSelectionsFrom = GameObject.FindObjectsByType<MonoBehaviour>();
 			} else {
 				behavioursToGetSelectionsFrom = selectableGroup;
 			}

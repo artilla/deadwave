@@ -228,8 +228,6 @@ namespace ARZombieShooter
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);
 #endif
             LoadData();
-			SetData();
-            SetVolumes(m_DataStore.masterVolume, m_DataStore.sfxVolume, m_DataStore.musicVolume, false);
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -239,6 +237,7 @@ namespace ARZombieShooter
 
         public void PlayGame(int playMode)
         {
+            if (!canSave || SaveRecovery.Blocked || !SIS.DBManager.Ready) return;
             _playMode = (GamePlayMode)playMode;
             _currentLevel = _playMode == GamePlayMode.Story
                 ? Mathf.Min(_completedLevel + 1, _levelList.Count) : 1;
@@ -405,22 +404,41 @@ namespace ARZombieShooter
         {
             try
             {
-                m_DataStore = ES3.KeyExists("GameData") ? ES3.Load<GameDataStore>("GameData") : new GameDataStore();
-                if (m_DataStore == null || m_DataStore.completedLevels == null || m_DataStore.playerData == null)
+                var data = LocalSave.LoadProgress(() => ES3.KeyExists("GameData")
+                    ? ES3.Load<GameDataStore>("GameData") : new GameDataStore());
+                if (data == null || data.completedLevels == null || data.playerData == null)
                     throw new InvalidOperationException("Incomplete GameData");
-                canSave = true;
+                ApplyData(data);
             }
             catch (Exception error)
             {
-                Debug.LogException(error);
+                ApplyData(new GameDataStore());
                 canSave = false;
-                m_DataStore = new GameDataStore();
+                SaveRecovery.Report(error, "Progress could not be loaded. Playing is paused to protect your save.",
+                    LoadData, () => {
+                        LocalSave.ArchiveProgress();
+                        ApplyData(new GameDataStore());
+                        SaveData();
+                    });
             }
+        }
+
+        void ApplyData(GameDataStore data)
+        {
+            m_DataStore = data;
+            SetData();
+            SetVolumes(data.masterVolume, data.sfxVolume, data.musicVolume, false);
+            canSave = true;
         }
 
         protected virtual void SaveData()
         {
-            if (canSave) ES3.Save<GameDataStore>("GameData", m_DataStore);
+            if (!canSave) return;
+            try { LocalSave.SaveProgress(m_DataStore); }
+            catch (Exception error)
+            {
+                SaveRecovery.Report(error, "Progress was not saved. Check free space and retry before closing the game.", SaveData);
+            }
         }
 
         void SetData()

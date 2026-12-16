@@ -28,7 +28,7 @@ namespace HeurekaGames
             return type.AssemblyQualifiedName;
         }
 
-        [SerializeField]
+        [System.Serializable]
         public class StringList
         {
             public List<string> Items = new List<string>();

@@ -454,7 +454,7 @@ namespace ES3Editor
 			// Init Type List
 			var tempTypes = new List<TypeListItem> ();
 
-			var assemblies = AppDomain.CurrentDomain.GetAssemblies().Where(assembly => !assembly.FullName.Contains("Editor") && assembly.FullName != "ES3" && !assembly.FullName.Contains("ES3")).OrderBy(assembly => assembly.GetName().Name).ToArray();
+			var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(assembly => !assembly.FullName.Contains("Editor") && assembly.FullName != "ES3" && !assembly.FullName.Contains("ES3")).OrderBy(assembly => assembly.GetName().Name).ToArray();
 
 			foreach (var assembly in assemblies)
 			{

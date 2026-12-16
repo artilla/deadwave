@@ -14,14 +14,13 @@ public class RemoteDebugServerFactory : MonoBehaviour
 #if UNITY_WSA
         var serverType = typeof(Hdg.RemoteDebugServer);
 #else
-        var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+        var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
 
         Type serverType = null;
         Type settingsType = null;
 
-        for (var i = 0; i < assemblies.Length; i++)
+        foreach (var asm in assemblies)
         {
-            var asm = assemblies[i];
             if (serverType == null)
                 serverType = asm.GetType("Hdg.RemoteDebugServer");
             if (settingsType == null)
@@ -34,7 +33,7 @@ public class RemoteDebugServerFactory : MonoBehaviour
             return;
 #endif
 
-        var server = FindObjectOfType(serverType);
+        var server = FindAnyObjectByType(serverType);
         if (server == null)
         {
             // If there is no server in the scene, then create one.

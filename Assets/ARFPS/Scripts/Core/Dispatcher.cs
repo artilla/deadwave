@@ -1,11 +1,11 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
 public class Dispatcher : MonoBehaviour
 {
+    static readonly Dictionary<(Type, string), MethodInfo> Methods = new Dictionary<(Type, string), MethodInfo>();
     Type thisType;
 
     protected virtual void Awake()
@@ -15,11 +15,15 @@ public class Dispatcher : MonoBehaviour
 
     public void Dispatch(string method, object[] parameters = null)
     {
-        Debug.Log("[Dispatch] method:" + method + ", o: " + parameters);
-        MethodInfo theMethod = thisType.GetMethod(method);
-        Debug.Log("thisType:" + thisType + " / theMethod:" + theMethod);
         try
         {
+            var key = (thisType ?? GetType(), method);
+            if (!Methods.TryGetValue(key, out var theMethod))
+            {
+                theMethod = key.Item1.GetMethod(method);
+                if (theMethod == null) throw new MissingMethodException(key.Item1.Name, method);
+                Methods.Add(key, theMethod);
+            }
             theMethod.Invoke(this, parameters);
         } catch(Exception e)
         {

@@ -31,6 +31,7 @@ public class LootManager : MonoBehaviour
         Ray ray = new Ray(transform.position + Vector3.up * 1.0f, Vector3.down);
         RaycastHit hit;
         float floorY = Constant.FLOORHEIGHT;
+        ARFPS.LevelManager.SyncBeforeQuery();
         if (Physics.Raycast(ray, out hit, 100)) {
             floorY = hit.point.y;
         }

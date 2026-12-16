@@ -127,10 +127,7 @@ namespace DeadWave
             // and facing in the right direction. 
             if (!_zombieStateMachine.useRootRotation)
 			{
-                // Generate a new Quaternion representing the rotation we should have
-                Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
-                // Smoothly rotate to that new rotation over time
-                _zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+                FaceDesiredVelocity(_slerpSpeed);
 
                 //Debug.Log("[ai] _zombieStateMachine.targetType: " + _zombieStateMachine.targetType + ", position: " + _zombieStateMachine.targetPosition);
                 //Vector3 targetPos = _zombieStateMachine.targetPosition;

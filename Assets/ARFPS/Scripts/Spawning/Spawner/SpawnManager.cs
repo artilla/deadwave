@@ -104,31 +104,17 @@ namespace ARFPS
 
         public List<SpawnField> PickRandomSpawnFields(int level, List<SpawnField> source)
         {
-            int count = level * 2;
-            System.Random rnd = new System.Random();
-            List<SpawnField> list = new List<SpawnField>();
-            if (level < 4)
+            int count = Math.Min(source.Count, level < 4 ? 3 : level < 10 ? 6 : level * 2);
+            var list = new List<SpawnField>(source);
+            if (level >= 10)
             {
-                list = source.GetRange(0,Mathf.Min(source.Count, 3));
-            }
-            else if (level < 10)
-            {
-                list = source.GetRange(0, Mathf.Min(source.Count, 6));
-            }
-            else
-            {
-                if(count < source.Count)
+                for (int i = 0; i < count; i++)
                 {
-                    for (int i = 0; i < count; i++)
-                    {
-                        list.Add(source[rnd.Next(source.Count)]);
-                    }
-                } else
-                {
-                    list = source;
+                    int j = UnityEngine.Random.Range(i, list.Count);
+                    (list[i], list[j]) = (list[j], list[i]);
                 }
-
             }
+            list.RemoveRange(count, list.Count - count);
             return list;
         }
 
@@ -323,7 +309,7 @@ namespace ARFPS
 
         public void SetSpawnCount(int level)
         {
-            int spawnCount = 5 * level + (int)(Math.Floor(Math.Log10(level)) * 10);
+            int spawnCount = DayRules.Target(level);
             //Debug.Log("[Spawn] SetSpawnCount level: " + level + ", spawnCount: " + spawnCount);
             for (int i = 0; i < spawners.Count; i++) {
                 if (IsDynamic && spawners[i] is SwarmSpawner swarm)

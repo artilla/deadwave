@@ -76,6 +76,33 @@ namespace SIS
 
         //representation of device's data in memory during the game
         private JSONNode gameData;
+        private bool loaded;
+        private bool pendingWrite;
+        public static bool Ready => instance && instance.loaded && !instance.pendingWrite;
+        public static string Inventory => instance.gameData["Inventory"].Value;
+
+        public static void CommitInventory(string snapshot, List<string> delivered)
+        {
+            if (!Ready) throw new InvalidOperationException("Wallet unavailable");
+            instance.gameData["Inventory"] = snapshot;
+            if (delivered != null)
+                foreach (var id in delivered) instance.gameData[playerKey].Remove(id);
+            Save();
+        }
+
+        internal static bool GrantCoins(string transaction, int amount)
+        {
+            if (!Ready || string.IsNullOrWhiteSpace(transaction) || amount <= 0) return false;
+            var data = instance.gameData;
+            if (data["Transactions"][transaction].Value == "1") return true;
+            int current = GetFunds("coins");
+            if (current > int.MaxValue - amount) throw new OverflowException("Wallet limit reached");
+            int balance = current + amount;
+            data["Transactions"][transaction].AsInt = 1;
+            data[currencyKey]["coins"].AsInt = balance;
+            Save();
+            return Ready;
+        }
 
 
 
@@ -86,7 +113,13 @@ namespace SIS
         {
             //Debug.Log("gameData: Init");
             instance = this;
-            InitDB();
+            try { InitDB(); }
+            catch (Exception error)
+            {
+                loaded = false;
+                gameData = new JSONClass();
+                SaveRecovery.Report(error, "Wallet unavailable. Unlock the device and retry. Purchases are paused.", Init);
+            }
         }
 
 
@@ -96,13 +129,16 @@ namespace SIS
             //create new JSON data
             gameData = new JSONClass();
 
-            //look up existing playerpref
-            if (!memoryOnly && PlayerPrefs.HasKey(prefsKey))
+            if (!memoryOnly)
             {
-                //read existing data string into memory
                 string data = Read();
-                if(!string.IsNullOrEmpty(data)) {
+                if (string.IsNullOrEmpty(data) && PlayerPrefs.HasKey(prefsKey))
+                    throw new InvalidOperationException("Empty legacy wallet");
+                if (!string.IsNullOrEmpty(data))
+                {
                     gameData = JSON.Parse(data);
+                    if (!(gameData is JSONClass) || !int.TryParse(gameData[currencyKey]["coins"].Value, out int coins) || coins < 0)
+                        throw new InvalidOperationException("Invalid wallet");
                 }
             }
             //delete legacy entries which were
@@ -196,7 +232,7 @@ namespace SIS
                 }
             }
 
-            //save modified data on the device
+            loaded = true;
             Save();
         }
 
@@ -338,7 +374,7 @@ namespace SIS
         /// This method checks user's funds for a virtual purchase. Returns true and
         /// substracts funds if they own enough virtual currency for the product price.
         /// </summary>
-        public static bool VerifyVirtualPurchase(IAPObject obj)
+        internal static bool DebitForPurchase(IAPObject obj)
         {
             //get a list of all currencies to check against
             Dictionary<string, int> curs = GetCurrencies();
@@ -347,7 +383,7 @@ namespace SIS
             for (int i = 0; i < obj.virtualPrice.Count; i++)
             {
                 IAPCurrency cur = obj.virtualPrice[i];
-                if (curs.ContainsKey(cur.name) && cur.amount > curs[cur.name])
+                if (!curs.ContainsKey(cur.name) || cur.amount < 0 || cur.amount > curs[cur.name])
                     return false;
             }
             
@@ -360,8 +396,7 @@ namespace SIS
                     instance.gameData[currencyKey][cur.name].AsInt -= cur.amount;
             }
 			
-            //verification succeeded
-			Save();
+            // The caller commits debit and grant together.
             return true;
         }
 
@@ -646,6 +681,9 @@ namespace SIS
         /// </summary>
         public static string Read()
         {
+            string current = LocalSave.ReadWallet();
+            if (current != null) return current;
+            if (!PlayerPrefs.HasKey(prefsKey)) return "";
             string str = PlayerPrefs.GetString(prefsKey);
             if (instance.encrypt) str = instance.Decrypt(str);
             return str;
@@ -658,19 +696,31 @@ namespace SIS
         /// </summary>
         public static void Save(string id = "")
         {
+            if (!instance.loaded || instance.pendingWrite) return;
             if (!instance.memoryOnly)
             {
-                //read data from memory and cache as string
-                string data = instance.gameData.ToString();
-                //encrypt string, if enabled
-                if (instance.encrypt)
-                    data = instance.Encrypt(data);
-                //store data into playerprefs
-                PlayerPrefs.SetString(prefsKey, data);
-                //save data on device
-                PlayerPrefs.Save();
+                try
+                {
+                    LocalSave.WriteWallet(instance.gameData.ToString());
+                    instance.pendingWrite = false;
+                    if (PlayerPrefs.HasKey(prefsKey))
+                    {
+                        PlayerPrefs.DeleteKey(prefsKey);
+                        PlayerPrefs.Save();
+                    }
+                }
+                catch (Exception error)
+                {
+                    instance.pendingWrite = true;
+                    SaveRecovery.Report(error, "Wallet not saved. Check free space and retry before leaving.", () =>
+                    {
+                        instance.pendingWrite = false;
+                        Save(id);
+                    });
+                    return;
+                }
             }
-            
+
             //notify subscribed scripts of data updates
             if (updatedDataEvent != null)
                 updatedDataEvent(id);

@@ -192,12 +192,95 @@ namespace DeadWave
 			get { return _screamChance; }
 		}
 
+        private void UpdateAnimatorInputs()
+        {
+            // Keep root motion and animation events at full rate. Only skip unchanged inputs.
+            var inputs = (speed: _speedOverride == -1f ? _speed : _speedOverride,
+                          feeding: _feeding, seeking: _seeking, attack: _attackType, state: (int)_currentStateType);
+            if (_hasDistantInputs && _lastInputs == inputs) return;
+            _animator.SetFloat(_speedHash, inputs.speed);
+            _animator.SetBool(_feedingHash, inputs.feeding);
+            _animator.SetInteger(_seekingHash, inputs.seeking);
+            _animator.SetInteger(_attackHash, inputs.attack);
+            _animator.SetInteger(_stateHash, inputs.state);
+            _lastInputs = inputs;
+            _hasDistantInputs = _distant;
+        }
+
+        // Only contact triggers are optional. Keep limb hitboxes and perception live.
+        private readonly List<Collider> _contactTriggers = new List<Collider>(3);
+        private readonly List<(SkinnedMeshRenderer renderer, Mesh near, Mesh far)> _meshLods =
+            new List<(SkinnedMeshRenderer, Mesh, Mesh)>(2);
+        private bool _distant;
+        private bool _hasDistantInputs;
+        private (float speed, bool feeding, int seeking, int attack, int state) _lastInputs;
+
+        private void CacheMeshLods()
+        {
+            if (!_zombieHandler || !ARZombieShooter.GameManager.instanceExists) return;
+            var config = ARZombieShooter.GameManager.GameConfig;
+            if (!config || !config.ZombieCollection) return;
+            foreach (var skin in GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var original = skin.sharedMesh;
+                if (!original) continue;
+                var lod = config.ZombieCollection.GetDistantMesh(original);
+                if (lod) _meshLods.Add((skin, original, lod));
+            }
+        }
+
+        private AnimatorUpdateMode _originalUpdateMode;
+
+        private void SetDistant(bool distant)
+        {
+            if (_distant == distant || (distant && !_animator)) return;
+            _distant = distant;
+            _hasDistantInputs = false;
+            foreach (var skin in _meshLods)
+            {
+                // Leave meshes replaced by other systems alone.
+                if (skin.renderer && skin.renderer.sharedMesh == (distant ? skin.near : skin.far))
+                    skin.renderer.sharedMesh = distant ? skin.far : skin.near;
+            }
+            if (distant) _originalUpdateMode = _animator.updateMode;
+            if (_animator && _originalUpdateMode == AnimatorUpdateMode.Fixed)
+                _animator.updateMode = distant ? AnimatorUpdateMode.Normal : _originalUpdateMode;
+
+            foreach (var trigger in _contactTriggers)
+                if (trigger) trigger.enabled = !distant;
+        }
+
+        private void UpdateDistance()
+        {
+            if (!_zombieHandler || !_animator || !_animator.enabled ||
+                _boneControlType != AIBoneControlType.Animated ||
+                (_currentStateType != AIStateType.Pursuit && _currentStateType != AIStateType.Idle &&
+                 _currentStateType != AIStateType.Patrol && _currentStateType != AIStateType.Alerted))
+            {
+                SetDistant(false);
+                return;
+            }
+
+            var player = ARZombieShooter.GameManager.instanceExists ? ARZombieShooter.GameManager.Player : null;
+            // Restore before melee range. Separate thresholds prevent toggling at the boundary.
+            SetDistant(player && (player.transform.position - _transform.position).sqrMagnitude >
+                (_distant ? 16f : 25f));
+        }
+
+        private void OnDisable() => SetDistant(false);
+
         #region Monobehavior
         protected override void Awake()
         {
 			base.Awake();
 			_health         = GetComponent<Health>();
 			_zombieHandler  = GetComponent<ZombieHandler>();
+            CacheMeshLods();
+            int contactLayer = LayerMask.NameToLayer("AI Damage Trigger");
+            foreach (var damage in GetComponentsInChildren<AIDamageTrigger>(true))
+                if (damage.gameObject.layer == contactLayer && damage.TryGetComponent<Collider>(out var trigger)
+                    && trigger.isTrigger && trigger.enabled)
+                    _contactTriggers.Add(trigger);
         }
 
 		protected override void Start()
@@ -258,15 +341,13 @@ namespace DeadWave
 		{
 			base.Update();
 
+            UpdateDistance();
+
 			// Decrease player prediction over time
 			_playerTrackingTimer -= Time.deltaTime;
 			if (_animator != null)
 			{
-				_animator.SetFloat  (_speedHash,    _speedOverride.Equals(-1.0f) ? _speed : _speedOverride);
-				_animator.SetBool   (_feedingHash,  _feeding);
-				_animator.SetInteger(_seekingHash,  _seeking);
-				_animator.SetInteger(_attackHash,   _attackType);
-				_animator.SetInteger(_stateHash,    (int)_currentStateType);
+                UpdateAnimatorInputs();
 				// Are we screaming or not
 				_isScreaming = IsLayerActive("Cinematic") ? 0.0f : _animator.GetFloat(_screamingHash);
 
@@ -524,6 +605,7 @@ namespace DeadWave
                         bodyPart.AddForce(force, ForceMode.Impulse);
                 }
 
+                SetDistant(false);
                 _boneControlType = AIBoneControlType.Ragdoll;
 
 				OnRagdoll.Invoke(this);
@@ -641,6 +723,7 @@ namespace DeadWave
 					Vector3 animatedToRagdoll = _ragdollHipPosition - _rootBone.position;
 					Vector3 newRootPosition = transform.position + animatedToRagdoll;
 
+					ARFPS.LevelManager.SyncBeforeQuery();
 					RaycastHit[] hits = Physics.RaycastAll(newRootPosition + (Vector3.up * 3), Vector3.down, float.MaxValue, _geometryLayers);
 					newRootPosition.y = float.MinValue;
 
@@ -716,6 +799,7 @@ namespace DeadWave
 				StopCoroutine(_reanimationCoroutine);
             }
 
+            SetDistant(false);
             base.ResetState(state);
 
 			_satisfaction           = 1.0f;

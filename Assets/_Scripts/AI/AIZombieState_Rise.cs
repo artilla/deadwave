@@ -34,6 +34,11 @@ namespace DeadWave
 			if (_zombieStateMachine == null)
 				return;
 
+			var animator = _zombieStateMachine.animator;
+			_riseLayerIndex = animator && animator.runtimeAnimatorController
+				? animator.GetLayerIndex("Cinematic") : -1;
+			if (_riseLayerIndex < 0) return;
+
 			// Configure State Machine
 			_zombieStateMachine.NavAgentControl(false, false);
 			_zombieStateMachine.speed = 0;
@@ -44,10 +49,6 @@ namespace DeadWave
 
 			// LHSG
 			_zombieStateMachine.TriggerCollider.enabled = false;
-
-			// Get layer index
-			if (_riseLayerIndex == -1)
-				_riseLayerIndex = _zombieStateMachine.animator.GetLayerIndex("Cinematic");
 
 			if ( _riseType == RiseType.None ) {
 				_riseType = (RiseType)UnityEngine.Random.Range(1, Enum.GetNames(typeof(RiseType)).Length);
@@ -72,13 +73,16 @@ namespace DeadWave
 		public override void OnExitState()
 		{
 			_riseType = RiseType.None;
+			if (_riseLayerIndex < 0) return;
 			_zombieStateMachine.animator.SetInteger(_riseHash, (int)_riseType);
 			_zombieStateMachine.SetLayerActive("Base Layer", true);
 		}
 
 		public override AIStateType OnUpdate()
 		{
-            if (_zombieStateMachine.animator.GetCurrentAnimatorStateInfo(_riseLayerIndex).normalizedTime >= 0.99f)
+            var animator = _zombieStateMachine.animator;
+            if (_riseLayerIndex < 0 || !animator || _riseLayerIndex >= animator.layerCount ||
+                animator.GetCurrentAnimatorStateInfo(_riseLayerIndex).normalizedTime >= 0.99f)
             {
 				return AIStateType.Idle;
 			} 

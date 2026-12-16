@@ -62,7 +62,7 @@ namespace SoftMasking {
         }
 
         static IEnumerable<IMaterialReplacer> CollectGlobalReplacers() {
-            return AppDomain.CurrentDomain.GetAssemblies()
+            return UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()
                 .SelectMany(x => x.GetTypesSafe())
                 .Where(t => IsMaterialReplacerType(t))
                 .Select(t => TryCreateInstance(t))

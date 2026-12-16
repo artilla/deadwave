@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 022a92e815a249f782506100bf30414c
+PluginImporter:
+  serializedVersion: 2
+  platformData:
+  - first:
+      Any:
+    second:
+      enabled: 0
+      settings: {}
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        CompileFlags:
+        FrameworkDependencies: StoreKit;
+  externalObjects: {}
+  userData:

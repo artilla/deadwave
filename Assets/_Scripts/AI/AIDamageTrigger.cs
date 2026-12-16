@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-using DeadWave;
+using ARFPS;
 
 namespace DeadWave
 {
@@ -15,6 +15,7 @@ namespace DeadWave
 		[SerializeField] bool   _doPainSound = true;
 
 		// Private Variables
+		Agent _agent;
 		AIStateMachine  _stateMachine = null;
 		Animator        _animator = null;
 
@@ -26,6 +27,7 @@ namespace DeadWave
 		void Start()
 		{
 			// Cache state machine and animator references
+			_agent = GetComponentInParent<Agent>();
 			_stateMachine = transform.root.GetComponentInChildren<AIStateMachine>();
 
 			if (_stateMachine != null)
@@ -72,7 +74,9 @@ namespace DeadWave
                 if( dispatcher )
                 {
 					//dispatcher.Dispatch("TakeDamage", (transform, damage : _damageAmount, damageSound: _doDamageSound && _firstContact, PainSound: _doPainSound));
-					dispatcher.Dispatch("TakeDamage", new object[] { transform, _damageAmount, _doDamageSound && _firstContact, _doPainSound });
+					// Preserve the prefab's relative contact damage, including weaker limbs.
+                    float scale = _agent ? DayRules.ContactScale(_agent.damage) : 1f;
+                    dispatcher.Dispatch("TakeDamage", new object[] { transform, _damageAmount * scale, _doDamageSound && _firstContact, _doPainSound });
 				}
 				_firstContact = false;
 			}

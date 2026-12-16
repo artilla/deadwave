@@ -26,8 +26,8 @@ namespace SkinnedDecals {
 		public bool allowOver65kVertices = false;
 
 		// combined mesh data
-		public Dictionary<Transform, int> boneToIndex = new Dictionary<Transform, int>();
-		public Dictionary<SkinnedMeshRenderer, Dictionary<int, int>> smrBoneweightToIndex = new Dictionary<SkinnedMeshRenderer, Dictionary<int, int>>();
+		[System.NonSerialized] public Dictionary<Transform, int> boneToIndex = new Dictionary<Transform, int>();
+		[System.NonSerialized] public Dictionary<SkinnedMeshRenderer, Dictionary<int, int>> smrBoneweightToIndex = new Dictionary<SkinnedMeshRenderer, Dictionary<int, int>>();
 		private List<Transform> allBones = new List<Transform>();
 		private List<Matrix4x4> allBindposes = new List<Matrix4x4>();
 		[System.NonSerialized] public Transform[] combinedBones;

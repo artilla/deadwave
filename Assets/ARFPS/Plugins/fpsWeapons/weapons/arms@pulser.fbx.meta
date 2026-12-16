@@ -1,170 +1,448 @@
 fileFormatVersion: 2
 guid: 29704a50c3e603f43ac81be8a6f8dd14
-timeCreated: 1448533859
-licenseType: Store
 ModelImporter:
-  serializedVersion: 19
-  fileIDToRecycleName:
-    100000: arms
-    100002: //RootNode
-    100004: clip
-    100006: Joint_3
-    100008: Joint_3_2
-    100010: Joint_4
-    100012: Joint_4_2
-    100014: Joint_4_3
-    100016: Joint_4_4
-    100018: Joint_4_5
-    100020: Joint_4_6
-    100022: Joint_4_7
-    100024: Joint_4_8
-    100026: L_arm
-    100028: L_arm_Pole
-    100030: L_elbow
-    100032: L_middle1
-    100034: L_middle2
-    100036: L_middle3
-    100038: L_pink1
-    100040: L_pink2
-    100042: L_pink3
-    100044: L_point1
-    100046: L_point2
-    100048: L_point3
-    100050: L_ring1
-    100052: L_ring2
-    100054: L_ring3
-    100056: L_thumb1
-    100058: L_thumb2
-    100060: L_thumb3
-    100062: L_wrist
-    100064: L_wrist_Goal
-    100066: pistol
-    100068: pulser
-    100070: R_arm
-    100072: R_arm_Pole
-    100074: R_elbow
-    100076: R_middle1
-    100078: R_middle2
-    100080: R_middle3
-    100082: R_pink1
-    100084: R_pink2
-    100086: R_pink3
-    100088: R_point1
-    100090: R_point2
-    100092: R_point3
-    100094: R_ring1
-    100096: R_ring2
-    100098: R_ring3
-    100100: R_thumb1
-    100102: R_thumb2
-    100104: R_thumb3
-    100106: R_wrist
-    100108: R_wrist_Goal
-    100110: root
-    100112: slide
-    100114: trigger
-    400000: arms
-    400002: //RootNode
-    400004: clip
-    400006: Joint_3
-    400008: Joint_3_2
-    400010: Joint_4
-    400012: Joint_4_2
-    400014: Joint_4_3
-    400016: Joint_4_4
-    400018: Joint_4_5
-    400020: Joint_4_6
-    400022: Joint_4_7
-    400024: Joint_4_8
-    400026: L_arm
-    400028: L_arm_Pole
-    400030: L_elbow
-    400032: L_middle1
-    400034: L_middle2
-    400036: L_middle3
-    400038: L_pink1
-    400040: L_pink2
-    400042: L_pink3
-    400044: L_point1
-    400046: L_point2
-    400048: L_point3
-    400050: L_ring1
-    400052: L_ring2
-    400054: L_ring3
-    400056: L_thumb1
-    400058: L_thumb2
-    400060: L_thumb3
-    400062: L_wrist
-    400064: L_wrist_Goal
-    400066: pistol
-    400068: pulser
-    400070: R_arm
-    400072: R_arm_Pole
-    400074: R_elbow
-    400076: R_middle1
-    400078: R_middle2
-    400080: R_middle3
-    400082: R_pink1
-    400084: R_pink2
-    400086: R_pink3
-    400088: R_point1
-    400090: R_point2
-    400092: R_point3
-    400094: R_ring1
-    400096: R_ring2
-    400098: R_ring3
-    400100: R_thumb1
-    400102: R_thumb2
-    400104: R_thumb3
-    400106: R_wrist
-    400108: R_wrist_Goal
-    400110: root
-    400112: slide
-    400114: trigger
-    2300000: clip
-    2300002: pistol
-    2300004: slide
-    2300006: trigger
-    3300000: clip
-    3300002: pistol
-    3300004: slide
-    3300006: trigger
-    4300000: pistol
-    4300002: trigger
-    4300004: slide
-    4300006: clip
-    4300008: arms
-    7400000: pulserFire
-    7400002: pulserReload
-    7400004: pulserReady
-    7400006: pulserhide
-    9500000: //RootNode
-    11100000: //RootNode
-    13700000: arms
+  serializedVersion: 24600
+  internalIDToNameTable:
+  - first:
+      1: 100000
+    second: arms
+  - first:
+      1: 100002
+    second: //RootNode
+  - first:
+      1: 100004
+    second: clip
+  - first:
+      1: 100006
+    second: Joint_3
+  - first:
+      1: 100008
+    second: Joint_3_2
+  - first:
+      1: 100010
+    second: Joint_4
+  - first:
+      1: 100012
+    second: Joint_4_2
+  - first:
+      1: 100014
+    second: Joint_4_3
+  - first:
+      1: 100016
+    second: Joint_4_4
+  - first:
+      1: 100018
+    second: Joint_4_5
+  - first:
+      1: 100020
+    second: Joint_4_6
+  - first:
+      1: 100022
+    second: Joint_4_7
+  - first:
+      1: 100024
+    second: Joint_4_8
+  - first:
+      1: 100026
+    second: L_arm
+  - first:
+      1: 100028
+    second: L_arm_Pole
+  - first:
+      1: 100030
+    second: L_elbow
+  - first:
+      1: 100032
+    second: L_middle1
+  - first:
+      1: 100034
+    second: L_middle2
+  - first:
+      1: 100036
+    second: L_middle3
+  - first:
+      1: 100038
+    second: L_pink1
+  - first:
+      1: 100040
+    second: L_pink2
+  - first:
+      1: 100042
+    second: L_pink3
+  - first:
+      1: 100044
+    second: L_point1
+  - first:
+      1: 100046
+    second: L_point2
+  - first:
+      1: 100048
+    second: L_point3
+  - first:
+      1: 100050
+    second: L_ring1
+  - first:
+      1: 100052
+    second: L_ring2
+  - first:
+      1: 100054
+    second: L_ring3
+  - first:
+      1: 100056
+    second: L_thumb1
+  - first:
+      1: 100058
+    second: L_thumb2
+  - first:
+      1: 100060
+    second: L_thumb3
+  - first:
+      1: 100062
+    second: L_wrist
+  - first:
+      1: 100064
+    second: L_wrist_Goal
+  - first:
+      1: 100066
+    second: pistol
+  - first:
+      1: 100068
+    second: pulser
+  - first:
+      1: 100070
+    second: R_arm
+  - first:
+      1: 100072
+    second: R_arm_Pole
+  - first:
+      1: 100074
+    second: R_elbow
+  - first:
+      1: 100076
+    second: R_middle1
+  - first:
+      1: 100078
+    second: R_middle2
+  - first:
+      1: 100080
+    second: R_middle3
+  - first:
+      1: 100082
+    second: R_pink1
+  - first:
+      1: 100084
+    second: R_pink2
+  - first:
+      1: 100086
+    second: R_pink3
+  - first:
+      1: 100088
+    second: R_point1
+  - first:
+      1: 100090
+    second: R_point2
+  - first:
+      1: 100092
+    second: R_point3
+  - first:
+      1: 100094
+    second: R_ring1
+  - first:
+      1: 100096
+    second: R_ring2
+  - first:
+      1: 100098
+    second: R_ring3
+  - first:
+      1: 100100
+    second: R_thumb1
+  - first:
+      1: 100102
+    second: R_thumb2
+  - first:
+      1: 100104
+    second: R_thumb3
+  - first:
+      1: 100106
+    second: R_wrist
+  - first:
+      1: 100108
+    second: R_wrist_Goal
+  - first:
+      1: 100110
+    second: root
+  - first:
+      1: 100112
+    second: slide
+  - first:
+      1: 100114
+    second: trigger
+  - first:
+      4: 400000
+    second: arms
+  - first:
+      4: 400002
+    second: //RootNode
+  - first:
+      4: 400004
+    second: clip
+  - first:
+      4: 400006
+    second: Joint_3
+  - first:
+      4: 400008
+    second: Joint_3_2
+  - first:
+      4: 400010
+    second: Joint_4
+  - first:
+      4: 400012
+    second: Joint_4_2
+  - first:
+      4: 400014
+    second: Joint_4_3
+  - first:
+      4: 400016
+    second: Joint_4_4
+  - first:
+      4: 400018
+    second: Joint_4_5
+  - first:
+      4: 400020
+    second: Joint_4_6
+  - first:
+      4: 400022
+    second: Joint_4_7
+  - first:
+      4: 400024
+    second: Joint_4_8
+  - first:
+      4: 400026
+    second: L_arm
+  - first:
+      4: 400028
+    second: L_arm_Pole
+  - first:
+      4: 400030
+    second: L_elbow
+  - first:
+      4: 400032
+    second: L_middle1
+  - first:
+      4: 400034
+    second: L_middle2
+  - first:
+      4: 400036
+    second: L_middle3
+  - first:
+      4: 400038
+    second: L_pink1
+  - first:
+      4: 400040
+    second: L_pink2
+  - first:
+      4: 400042
+    second: L_pink3
+  - first:
+      4: 400044
+    second: L_point1
+  - first:
+      4: 400046
+    second: L_point2
+  - first:
+      4: 400048
+    second: L_point3
+  - first:
+      4: 400050
+    second: L_ring1
+  - first:
+      4: 400052
+    second: L_ring2
+  - first:
+      4: 400054
+    second: L_ring3
+  - first:
+      4: 400056
+    second: L_thumb1
+  - first:
+      4: 400058
+    second: L_thumb2
+  - first:
+      4: 400060
+    second: L_thumb3
+  - first:
+      4: 400062
+    second: L_wrist
+  - first:
+      4: 400064
+    second: L_wrist_Goal
+  - first:
+      4: 400066
+    second: pistol
+  - first:
+      4: 400068
+    second: pulser
+  - first:
+      4: 400070
+    second: R_arm
+  - first:
+      4: 400072
+    second: R_arm_Pole
+  - first:
+      4: 400074
+    second: R_elbow
+  - first:
+      4: 400076
+    second: R_middle1
+  - first:
+      4: 400078
+    second: R_middle2
+  - first:
+      4: 400080
+    second: R_middle3
+  - first:
+      4: 400082
+    second: R_pink1
+  - first:
+      4: 400084
+    second: R_pink2
+  - first:
+      4: 400086
+    second: R_pink3
+  - first:
+      4: 400088
+    second: R_point1
+  - first:
+      4: 400090
+    second: R_point2
+  - first:
+      4: 400092
+    second: R_point3
+  - first:
+      4: 400094
+    second: R_ring1
+  - first:
+      4: 400096
+    second: R_ring2
+  - first:
+      4: 400098
+    second: R_ring3
+  - first:
+      4: 400100
+    second: R_thumb1
+  - first:
+      4: 400102
+    second: R_thumb2
+  - first:
+      4: 400104
+    second: R_thumb3
+  - first:
+      4: 400106
+    second: R_wrist
+  - first:
+      4: 400108
+    second: R_wrist_Goal
+  - first:
+      4: 400110
+    second: root
+  - first:
+      4: 400112
+    second: slide
+  - first:
+      4: 400114
+    second: trigger
+  - first:
+      23: 2300000
+    second: clip
+  - first:
+      23: 2300002
+    second: pistol
+  - first:
+      23: 2300004
+    second: slide
+  - first:
+      23: 2300006
+    second: trigger
+  - first:
+      33: 3300000
+    second: clip
+  - first:
+      33: 3300002
+    second: pistol
+  - first:
+      33: 3300004
+    second: slide
+  - first:
+      33: 3300006
+    second: trigger
+  - first:
+      43: 4300000
+    second: pistol
+  - first:
+      43: 4300002
+    second: trigger
+  - first:
+      43: 4300004
+    second: slide
+  - first:
+      43: 4300006
+    second: clip
+  - first:
+      43: 4300008
+    second: arms
+  - first:
+      74: 7400000
+    second: pulserFire
+  - first:
+      74: 7400002
+    second: pulserReload
+  - first:
+      74: 7400004
+    second: pulserReady
+  - first:
+      74: 7400006
+    second: pulserhide
+  - first:
+      95: 9500000
+    second: //RootNode
+  - first:
+      111: 11100000
+    second: //RootNode
+  - first:
+      137: 13700000
+    second: arms
+  externalObjects: {}
   materials:
-    importMaterials: 1
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
     resampleCurves: 1
     optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
     animationCompression: 0
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
     animationWrapMode: 1
     extraExposedTransformPaths: []
+    extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
       name: pulserFire
       takeName: Main
+      internalID: 0
       firstFrame: 0
       lastFrame: 9
       wrapMode: 1
@@ -183,7 +461,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -309,6 +587,7 @@ ModelImporter:
     - serializedVersion: 16
       name: pulserReload
       takeName: Main
+      internalID: 0
       firstFrame: 9
       lastFrame: 78
       wrapMode: 1
@@ -327,7 +606,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -453,6 +732,7 @@ ModelImporter:
     - serializedVersion: 16
       name: pulserReady
       takeName: Main
+      internalID: 0
       firstFrame: 90
       lastFrame: 127
       wrapMode: 1
@@ -471,7 +751,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -597,6 +877,7 @@ ModelImporter:
     - serializedVersion: 16
       name: pulserhide
       takeName: Main
+      internalID: 0
       firstFrame: 78
       lastFrame: 90
       wrapMode: 8
@@ -615,7 +896,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -744,25 +1025,57 @@ ModelImporter:
     globalScale: 1
     meshCompression: 0
     addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
     importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 1
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1
-    optimizeMeshForGPU: 1
     keepQuads: 0
     weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 1
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
     secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
     tangentImportMode: 4
+    normalCalculationMode: 0
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
   importAnimation: 1
-  copyAvatar: 0
   humanDescription:
+    serializedVersion: 3
     human: []
     skeleton: []
     armTwist: 0.5
@@ -772,12 +1085,21 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
+    globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 0
   lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 1
   humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
   additionalBone: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

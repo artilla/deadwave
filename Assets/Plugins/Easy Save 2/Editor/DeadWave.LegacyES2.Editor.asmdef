@@ -1,0 +1,7 @@
+{
+    "name": "DeadWave.LegacyES2.Editor",
+    "references": ["DeadWave.LegacyES2"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false,
+    "defineConstraints": ["DEADWAVE_ENABLE_LEGACY_ES2"]
+}

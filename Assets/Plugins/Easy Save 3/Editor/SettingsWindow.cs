@@ -79,7 +79,7 @@ namespace ES3Editor
                     {
                         EditorGUILayout.PrefixLabel("Use Global References", wideLabel);
 
-                        var symbols = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+                        var symbols = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup));
                         bool useGlobalReferences = !symbols.Contains("ES3GLOBAL_DISABLED");
                         if(EditorGUILayout.Toggle(useGlobalReferences) != useGlobalReferences)
                         {
@@ -91,7 +91,7 @@ namespace ES3Editor
                             if (useGlobalReferences)
                                 symbols = "ES3GLOBAL_DISABLED;" + symbols;
 
-                            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, symbols);
+                            PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup), symbols);
 
                             if(useGlobalReferences)
                                 EditorUtility.DisplayDialog("Global references disabled for build platform", "This will only disable Global References for this build platform. To disable it for other build platforms, open that platform in the Build Settings and uncheck this box again.", "Ok");

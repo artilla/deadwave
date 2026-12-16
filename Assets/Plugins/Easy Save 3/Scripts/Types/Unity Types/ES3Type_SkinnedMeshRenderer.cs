@@ -7,6 +7,8 @@ namespace ES3Types
 	public class ES3Type_SkinnedMeshRenderer : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
+		private static readonly System.Reflection.PropertyInfo legacyRealtimeLightmapScaleOffset = typeof(UnityEngine.Renderer).GetProperty("realtimeLightmapScaleOffset");
+		private static readonly System.Reflection.PropertyInfo legacyRealtimeLightmapIndex = typeof(UnityEngine.Renderer).GetProperty("realtimeLightmapIndex");
 
 		public ES3Type_SkinnedMeshRenderer() : base(typeof(UnityEngine.SkinnedMeshRenderer))
 		{
@@ -29,10 +31,12 @@ namespace ES3Types
 			writer.WriteProperty("receiveShadows", instance.receiveShadows, ES3Type_bool.Instance);
 			writer.WriteProperty("sharedMaterials", instance.sharedMaterials);
 			writer.WriteProperty("lightmapIndex", instance.lightmapIndex, ES3Type_int.Instance);
-			writer.WriteProperty("realtimeLightmapIndex", instance.realtimeLightmapIndex, ES3Type_int.Instance);
+			if (legacyRealtimeLightmapIndex?.CanRead == true)
+				writer.WriteProperty("realtimeLightmapIndex", legacyRealtimeLightmapIndex.GetValue(instance), ES3Type_int.Instance);
 			writer.WriteProperty("lightmapScaleOffset", instance.lightmapScaleOffset, ES3Type_Vector4.Instance);
 			writer.WriteProperty("motionVectorGenerationMode", instance.motionVectorGenerationMode);
-			writer.WriteProperty("realtimeLightmapScaleOffset", instance.realtimeLightmapScaleOffset, ES3Type_Vector4.Instance);
+			if (legacyRealtimeLightmapScaleOffset?.CanRead == true)
+				writer.WriteProperty("realtimeLightmapScaleOffset", legacyRealtimeLightmapScaleOffset.GetValue(instance), ES3Type_Vector4.Instance);
 			writer.WriteProperty("lightProbeUsage", instance.lightProbeUsage);
 			writer.WriteProperty("lightProbeProxyVolumeOverride", instance.lightProbeProxyVolumeOverride);
 			writer.WriteProperty("probeAnchor", instance.probeAnchor);
@@ -97,7 +101,9 @@ namespace ES3Types
 						instance.lightmapIndex = reader.Read<System.Int32>(ES3Type_int.Instance);
 						break;
 					case "realtimeLightmapIndex":
-						instance.realtimeLightmapIndex = reader.Read<System.Int32>(ES3Type_int.Instance);
+						if (legacyRealtimeLightmapIndex?.CanWrite == true)
+							legacyRealtimeLightmapIndex.SetValue(instance, reader.Read<System.Int32>(ES3Type_int.Instance));
+						else reader.Skip();
 						break;
 					case "lightmapScaleOffset":
 						instance.lightmapScaleOffset = reader.Read<UnityEngine.Vector4>(ES3Type_Vector4.Instance);
@@ -106,7 +112,9 @@ namespace ES3Types
 						instance.motionVectorGenerationMode = reader.Read<UnityEngine.MotionVectorGenerationMode>();
 						break;
 					case "realtimeLightmapScaleOffset":
-						instance.realtimeLightmapScaleOffset = reader.Read<UnityEngine.Vector4>(ES3Type_Vector4.Instance);
+						if (legacyRealtimeLightmapScaleOffset?.CanWrite == true)
+							legacyRealtimeLightmapScaleOffset.SetValue(instance, reader.Read<UnityEngine.Vector4>(ES3Type_Vector4.Instance));
+						else reader.Skip();
 						break;
 					case "lightProbeUsage":
 						instance.lightProbeUsage = reader.Read<UnityEngine.Rendering.LightProbeUsage>();

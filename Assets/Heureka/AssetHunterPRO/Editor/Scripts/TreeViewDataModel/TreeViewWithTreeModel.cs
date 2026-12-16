@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
+using IntTreeViewItem = UnityEditor.IMGUI.Controls.TreeViewItem<int>;
 using UnityEngine;
 
 namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
 {
 
-    internal class TreeViewItem<T> : TreeViewItem where T : TreeElement
+    internal class TreeViewItem<T> : IntTreeViewItem where T : TreeElement
     {
         //Data storage
         public T data { get; set; }
@@ -19,21 +20,21 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
         }
     }
 
-    internal class TreeViewWithTreeModel<T> : TreeView where T : TreeElement
+    internal class TreeViewWithTreeModel<T> : TreeView<int> where T : TreeElement
     {
         TreeModel<T> m_TreeModel;
-        protected readonly List<TreeViewItem> m_Rows = new List<TreeViewItem>(100);
+        protected readonly List<IntTreeViewItem> m_Rows = new List<IntTreeViewItem>(100);
         public event Action treeChanged;
 
         public TreeModel<T> treeModel { get { return m_TreeModel; } }
-        public event Action<IList<TreeViewItem>> beforeDroppingDraggedItems;
+        public event Action<IList<IntTreeViewItem>> beforeDroppingDraggedItems;
 
-        public TreeViewWithTreeModel(TreeViewState state, TreeModel<T> model) : base(state)
+        public TreeViewWithTreeModel(TreeViewState<int> state, TreeModel<T> model) : base(state)
         {
             Init(model);
         }
 
-        public TreeViewWithTreeModel(TreeViewState state, MultiColumnHeader multiColumnHeader, TreeModel<T> model)
+        public TreeViewWithTreeModel(TreeViewState<int> state, MultiColumnHeader multiColumnHeader, TreeModel<T> model)
             : base(state, multiColumnHeader)
         {
             Init(model);
@@ -53,13 +54,13 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
             Reload();
         }
 
-        protected override TreeViewItem BuildRoot()
+        protected override IntTreeViewItem BuildRoot()
         {
             int depthForHiddenRoot = -1;
             return new TreeViewItem<T>(m_TreeModel.root.id, depthForHiddenRoot, m_TreeModel.root.Name, m_TreeModel.root);
         }
 
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<IntTreeViewItem> BuildRows(IntTreeViewItem root)
         {
             if (m_TreeModel.root == null)
             {
@@ -91,7 +92,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
             return !string.IsNullOrEmpty(searchString);
         }
 
-        protected virtual void AddChildrenRecursive(T parent, int depth, IList<TreeViewItem> newRows)
+        protected virtual void AddChildrenRecursive(T parent, int depth, IList<IntTreeViewItem> newRows)
         {
             foreach (T child in parent.children)
             {
@@ -118,7 +119,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
             return (string.IsNullOrEmpty(searchString) || element.Name.IndexOf(searchString, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-        protected virtual void Search(T searchFromThis, string search, List<TreeViewItem> result, Func<T, string, bool> IsValidElement)
+        protected virtual void Search(T searchFromThis, string search, List<IntTreeViewItem> result, Func<T, string, bool> IsValidElement)
         {
             const int kItemDepth = 0; // tree is flattened when searching
 
@@ -145,7 +146,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
             SortSearchResult(result);
         }
 
-        protected virtual void SortSearchResult(List<TreeViewItem> rows)
+        protected virtual void SortSearchResult(List<IntTreeViewItem> rows)
         {
             rows.Sort((x, y) => EditorUtility.NaturalCompare(x.displayName, y.displayName)); // sort by displayName by default, can be overriden for multicolumn solutions
         }
@@ -186,7 +187,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
         protected override DragAndDropVisualMode HandleDragAndDrop(DragAndDropArgs args)
         {
             // Check if we can handle the current drag data (could be dragged in from other areas/windows in the editor)
-            var draggedRows = DragAndDrop.GetGenericData(k_GenericDragID) as List<TreeViewItem>;
+            var draggedRows = DragAndDrop.GetGenericData(k_GenericDragID) as List<IntTreeViewItem>;
             if (draggedRows == null)
                 return DragAndDropVisualMode.None;
 
@@ -218,7 +219,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
             }
         }
 
-        public virtual void OnDropDraggedElementsAtIndex(List<TreeViewItem> draggedRows, T parent, int insertIndex)
+        public virtual void OnDropDraggedElementsAtIndex(List<IntTreeViewItem> draggedRows, T parent, int insertIndex)
         {
             if (beforeDroppingDraggedItems != null)
                 beforeDroppingDraggedItems(draggedRows);
@@ -233,9 +234,9 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl
         }
 
 
-        bool ValidDrag(TreeViewItem parent, List<TreeViewItem> draggedItems)
+        bool ValidDrag(IntTreeViewItem parent, List<IntTreeViewItem> draggedItems)
         {
-            TreeViewItem currentParent = parent;
+            IntTreeViewItem currentParent = parent;
             while (currentParent != null)
             {
                 if (draggedItems.Contains(currentParent))

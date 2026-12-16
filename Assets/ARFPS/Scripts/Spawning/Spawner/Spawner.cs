@@ -68,7 +68,7 @@ public abstract class Spawner : MonoBehaviour
         do
         {
             index = Random.Range(0, spawnFields.Count);
-        } while (index == _lastIndex);
+        } while (spawnFields.Count > 1 && index == _lastIndex);
         _lastIndex = index;
         return spawnFields[_lastIndex].GetPosition();
     }

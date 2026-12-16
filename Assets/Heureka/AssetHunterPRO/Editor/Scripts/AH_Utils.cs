@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEngine;
 
 namespace HeurekaGames.AssetHunterPRO
@@ -185,10 +186,10 @@ namespace HeurekaGames.AssetHunterPRO
             List<Texture> buildTargetAssetDependencies = new List<Texture>();
 
             //Run through icons, splashscreens etc and include them as being used
-            Texture2D[] targetGroupIcons = PlayerSettings.GetIconsForTargetGroup(targetGroup);
+            Texture2D[] targetGroupIcons = PlayerSettings.GetIcons(NamedBuildTarget.FromBuildTargetGroup(targetGroup), IconKind.Any);
             List<Texture2D> additionalTargetGroupIcons = getAdditionalTargetAssets(targetGroup);
 
-            Texture2D[] unknownTargetGroupIcons = PlayerSettings.GetIconsForTargetGroup(BuildTargetGroup.Unknown);
+            Texture2D[] unknownTargetGroupIcons = PlayerSettings.GetIcons(NamedBuildTarget.Unknown, IconKind.Any);
 
             PlayerSettings.SplashScreenLogo[] splashLogos = PlayerSettings.SplashScreen.logos;
 
@@ -268,7 +269,8 @@ namespace HeurekaGames.AssetHunterPRO
                     }
                 case BuildTargetGroup.Switch:
                     {
-                        return PlayerSettings.Switch.icons.ToList();
+                        // Switch icons are included in the target group lookup above.
+                        break;
                     }
                 case BuildTargetGroup.tvOS:
                     {
@@ -281,7 +283,6 @@ namespace HeurekaGames.AssetHunterPRO
                 case BuildTargetGroup.WSA:
                     {
                         List<Texture2D> textures = new List<Texture2D>();
-                        textures.Add(AssetDatabase.LoadAssetAtPath<Texture2D>(PlayerSettings.WSA.packageLogo));
 
                         foreach (PlayerSettings.WSAImageType imageType in Enum.GetValues(typeof(PlayerSettings.WSAImageType)))
                         {

@@ -81,7 +81,7 @@ public class CompleteViewModel : ViewModel
                 else
                 {
                     this.Title.text = "Defeat";
-                    coins.text = "0";
+                    coins.text = ARZombieShooter.GameManager.PlayMode == ARZombieShooter.GamePlayMode.Survival ? _levelManager.LevelCoins.ToString() : "0";
                     this.ButtonNext.SetActive(false);
                     this.ButtonContinue.SetActive(true);
                 }

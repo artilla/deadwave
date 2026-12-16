@@ -347,6 +347,6 @@ Shader "Hidden/VacuumShaders/Advanced Dissolve/Standard/Specular_SM4"
     }
 
 
-    FallBack "VacuumShaders/Advanced Dissolve/VertexLit"
+    FallBack "VertexLit"
     CustomEditor "AdvancedDissolveShaderGUI"
 }

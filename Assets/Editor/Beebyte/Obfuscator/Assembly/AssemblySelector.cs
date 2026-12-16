@@ -116,17 +116,18 @@ namespace Beebyte.Obfuscator.Assembly
 
 		private static string GetCompiledAssemblyLocation(string suffix)
 		{
-            foreach (System.Reflection.Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (System.Reflection.Assembly assembly in UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies())
 			{
 				try
 				{
-					if (assembly.Location.Equals(string.Empty))
+					var path = assembly.GetLoadedAssemblyPath();
+					if (string.IsNullOrEmpty(path))
 					{
 						DisplayFailedAssemblyParseWarning(assembly);
 					}
-					else if (assembly.Location.EndsWith(suffix))
+					else if (path.EndsWith(suffix))
 					{
-						return assembly.Location.Replace('\\', '/');
+						return path.Replace('\\', '/');
 					}
 				}
 				catch (NotSupportedException)

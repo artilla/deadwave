@@ -45,10 +45,6 @@ namespace ARFPS
             MessageDispatcher.AddListener("OnUpdateInventory", OnUpdateInventory, true);
             // load
             LoadInventory();
-
-            UpdateInventory();
-
-            SaveInventory();
         }
 
         void Start()
@@ -76,22 +72,12 @@ namespace ARFPS
         {
             //Debug.Log("[IAP] [OnUpdateInventory]");
             UpdateInventory(true);
-            SaveInventory();
             Funds.Update();
         }
 
         private void UpdateInventory(bool OnUpdate = false)
         {
-            // GetAllPurchased() : purchased 또는 free
-            List<string> allPurchased = DBManager.GetAllPurchased(true);
-            //Debug.Log("[IAP][Awake] allPurchased: " + allPurchased.Count);
-            //foreach (string item in allPurchased)
-            //{
-            //    Debug.Log("[IAP] item: " + item);
-            //}
-
-            // bullet은 이것으로 얻어 올 수 없기 때문에 save를 따로 구현 해야한다.
-            List<string> selected = DBManager.GetSelectedGroup("Armory");
+            if (!inventoryLoaded || saveRetryPending || !DBManager.Ready) return;
             List<IAPObject> armoryInShop = IAPManager.GetPurchasedIAPObjectsInGroup("Armory");
             List<ItemID> weaponsInDB = GameManager.GameConfig.GetItemsByType(ItemType.Weapon);
             // purchased weapons을 db에서 확인하고 compartments/weapon에 추가
@@ -123,6 +109,7 @@ namespace ARFPS
             // 기존에 있는 ammo 이면 usage에 구매한 양만큼 더한다
             List<(string, int)> list = DBManager.GetAllPlayerData();
             List<ItemID> ammosInDB = GameManager.GameConfig.GetItemsByType(ItemType.Ammo);
+            var delivered = new List<string>();
             foreach (var item in list)
             {
                 //Debug.Log("[IAP] item: " + item);
@@ -147,12 +134,15 @@ namespace ARFPS
                     if (temp.Id == GameManager.GameConfig.grenadeAmmoId) {
                         _grenade.m_Value = temp.Usage;
                     }
-                    if (OnUpdate) {
-                        _grenade.Update();
-                        _weaponManager.UpdateWeaponAmmon(temp);
-                    }
-                    DBManager.RemovePlayerData(item.Item1);
+                    delivered.Add(item.Item1);
                 }
+            }
+            SaveInventory(delivered);
+            if (OnUpdate)
+            {
+                _grenade.Update();
+                foreach (var id in delivered)
+                    _weaponManager.UpdateWeaponAmmon(compartments.Find(entry => entry.Id == id));
             }
 
             Funds.m_Value = DBManager.GetFunds("coins");
@@ -359,8 +349,8 @@ namespace ARFPS
 
         internal void AddFunds(float value)
         {
-            Funds += value;
-            DBManager.SetFunds("coins", (int)Funds.m_Value);
+            Funds.m_Value = DBManager.IncreaseFunds("coins", (int)value);
+            Funds.Update();
         }
 
         internal void SubFunds(float value)
@@ -372,7 +362,8 @@ namespace ARFPS
 
         #region Private 
         private bool inventoryLoaded;
-        private void LoadInventory()
+        private bool saveRetryPending;
+        private void LoadInventory(bool reset = false)
         {
             void setConfig()
             {
@@ -403,34 +394,51 @@ namespace ARFPS
                 }
             };
 
-            //Debug.Log("[Inventory] Load");
+            Weapons.Clear();
+            Ammos.Clear();
             try
             {
-                compartments = ES3.KeyExists("PlayerInventory") ? ES3.Load<List<ItemInfo>>("PlayerInventory") : new List<ItemInfo>();
+                if (!DBManager.Ready) throw new InvalidOperationException("Wallet unavailable");
+                var snapshot = DBManager.Inventory;
+                if (reset) LocalSave.ArchiveInventory(snapshot);
+                compartments = reset ? new List<ItemInfo>() :
+                    !string.IsNullOrEmpty(snapshot) ? ES3.Deserialize<List<ItemInfo>>(Convert.FromBase64String(snapshot)) :
+                    ES3.KeyExists("PlayerInventory") ? ES3.Load<List<ItemInfo>>("PlayerInventory") : new List<ItemInfo>();
+                if (compartments == null || compartments.Exists(x => x == null || string.IsNullOrEmpty(x.Id)))
+                    throw new InvalidOperationException("Invalid inventory");
                 setConfig();
                 inventoryLoaded = true;
             }
             catch (Exception e)
             {
-                Debug.LogError(e);
+                inventoryLoaded = false;
+                Weapons.Clear();
+                Ammos.Clear();
                 compartments = new List<ItemInfo>();
-                setConfig();
+                SaveRecovery.Report(e, "Inventory unavailable. Pending purchases are held. Retry or reset inventory only.",
+                    () => LoadInventory(), DBManager.Ready ? () => LoadInventory(true) : null);
             }
-
             SetDefaultWeapon();
-
-            //Debug.Log("[Inventory] compartments: " + compartments.Count + ", Weapons: " + Weapons.Count + ", Ammos: " + Ammos.Count);
+            if (inventoryLoaded) UpdateInventory();
         }
 
-        private void SaveInventory()
+        private void SaveInventory(List<string> delivered = null)
         {
-            //Debug.Log("[Inventory] [Save] compartments: " + compartments.Count);
-            //foreach (var item in compartments)
-            //{
-            //    Debug.Log("[Inventory]" + item.Id + ", " + item.Usage);
-            //}
-            if (!inventoryLoaded) return;
-            ES3.Save<List<ItemInfo>>("PlayerInventory", compartments);
+            if (!inventoryLoaded || saveRetryPending) return;
+            try
+            {
+                var snapshot = Convert.ToBase64String(ES3.Serialize(compartments));
+                DBManager.CommitInventory(snapshot, delivered);
+            }
+            catch (Exception e)
+            {
+                saveRetryPending = true;
+                SaveRecovery.Report(e, "Could not save inventory. Pending purchases are held.", () =>
+                {
+                    saveRetryPending = false;
+                    SaveInventory(delivered);
+                });
+            }
         }
         #endregion
     }

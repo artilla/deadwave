@@ -279,7 +279,6 @@ namespace ARFPS
 
         void fire()
         {
-            Debug.Log("[fire]");
             if (!myanimation.isPlaying)
             {
                 float randomZ = Random.Range(-0.05f, -0.01f);

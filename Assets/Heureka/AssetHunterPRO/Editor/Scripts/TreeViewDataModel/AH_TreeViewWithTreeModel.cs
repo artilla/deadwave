@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
+using IntTreeViewItem = UnityEditor.IMGUI.Controls.TreeViewItem<int>;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -56,7 +57,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             SortOption.LevelRefs
         };
 
-        public static void TreeToList(TreeViewItem root, IList<TreeViewItem> result)
+        public static void TreeToList(IntTreeViewItem root, IList<IntTreeViewItem> result)
         {
             if (root == null)
                 throw new NullReferenceException("root");
@@ -68,13 +69,13 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             if (root.children == null)
                 return;
 
-            Stack<TreeViewItem> stack = new Stack<TreeViewItem>();
+            Stack<IntTreeViewItem> stack = new Stack<IntTreeViewItem>();
             for (int i = root.children.Count - 1; i >= 0; i--)
                 stack.Push(root.children[i]);
 
             while (stack.Count > 0)
             {
-                TreeViewItem current = stack.Pop();
+                IntTreeViewItem current = stack.Pop();
                 result.Add(current);
 
                 if (current.hasChildren && current.children[0] != null)
@@ -87,7 +88,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             }
         }
 
-        public AH_TreeViewWithTreeModel(TreeViewState state, MultiColumnHeader multicolumnHeader, TreeModel<AH_TreeviewElement> model) : base(state, multicolumnHeader, model)
+        public AH_TreeViewWithTreeModel(TreeViewState<int> state, MultiColumnHeader multicolumnHeader, TreeModel<AH_TreeviewElement> model) : base(state, multicolumnHeader, model)
         {
             Assert.AreEqual(m_SortOptions.Length, Enum.GetValues(typeof(MyColumns)).Length, "Ensure number of sort options are in sync with number of MyColumns enum values");
 
@@ -113,7 +114,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             return base.RequiresSorting() || ((AH_MultiColumnHeader)multiColumnHeader).mode == AH_MultiColumnHeader.Mode.SortedList;
         }
 
-        protected override void AddChildrenRecursive(AH_TreeviewElement parent, int depth, IList<TreeViewItem> newRows)
+        protected override void AddChildrenRecursive(AH_TreeviewElement parent, int depth, IList<IntTreeViewItem> newRows)
         {
             AH_MultiColumnHeader.AssetShowMode showMode = ((AH_MultiColumnHeader)multiColumnHeader).ShowMode;
 
@@ -162,7 +163,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
         }
         // Note we We only build the visible rows, only the backend has the full tree information. 
         // The treeview only creates info for the row list.
-        protected override IList<TreeViewItem> BuildRows(TreeViewItem root)
+        protected override IList<IntTreeViewItem> BuildRows(IntTreeViewItem root)
         {
             var rows = base.BuildRows(root);
             SortIfNeeded(root, rows);
@@ -175,7 +176,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             SortIfNeeded(rootItem, GetRows());
         }
 
-        void SortIfNeeded(TreeViewItem root, IList<TreeViewItem> rows)
+        void SortIfNeeded(IntTreeViewItem root, IList<IntTreeViewItem> rows)
         {
             if (rows.Count <= 1)
                 return;
@@ -238,7 +239,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
                         break;
                 }
             }
-            rootItem.children = orderedQuery.Cast<TreeViewItem>().ToList();
+            rootItem.children = orderedQuery.Cast<IntTreeViewItem>().ToList();
         }
 
         internal long GetCombinedUnusedSize()
@@ -420,7 +421,7 @@ namespace HeurekaGames.AssetHunterPRO.BaseTreeviewImpl.AssetTreeView
             treeviewSelectionInfo.SetSelection(this, selectedIds);
         }
 
-        protected override bool CanMultiSelect(TreeViewItem item)
+        protected override bool CanMultiSelect(IntTreeViewItem item)
         {
             return true;
         }

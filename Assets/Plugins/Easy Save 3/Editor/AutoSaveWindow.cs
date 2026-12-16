@@ -14,7 +14,7 @@ namespace ES3Editor
 		public ES3AutoSaveMgr mgr = null;
 
         private HierarchyItem[] hierarchy = null;
-        public HierarchyItem selected = null;
+        [System.NonSerialized] public HierarchyItem selected = null;
 
         private Vector2 hierarchyScrollPosition = Vector2.zero;
 

@@ -23,3 +23,36 @@ MonoBehaviour:
   - {fileID: 5424467727500154481, guid: 682aeed2ebfc646e5a5d1444e694b4e4, type: 3}
   - {fileID: 890099507371327610, guid: a89412bb8b4824f86be75efb8cb744b8, type: 3}
   - {fileID: 5139087298843252220, guid: f4d414afb01c0449d86804c1e9200edc, type: 3}
+  meshLods:
+  - original: {fileID: 4300002, guid: 6499d2b92729144c4993b8cf35b8d491, type: 3}
+    distant: {fileID: 4300000, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: 55822dab34c4d4d92a560677540d7a8b, type: 3}
+    distant: {fileID: -7668630794010846395, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: 10ab886e41d22471db27f102f273ffc0, type: 3}
+    distant: {fileID: 8373707192463785087, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300004, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: -776433688620477230, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300002, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: 861005686431902452, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300010, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: 4528768894158801298, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: 838602335930758538, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300014, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: -854436203343758327, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300008, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: 424118376133987694, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300012, guid: 9a4bb90ffa38145a8aef7c7ca79e0fd7, type: 3}
+    distant: {fileID: 2435667701735307687, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: 5d3d6bd21cefd4e3aa7d6e93ce186126, type: 3}
+    distant: {fileID: 6965626139095343615, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: eefd7bdd6d99f45e7b8e2e06386ae0b9, type: 3}
+    distant: {fileID: 5134652717032322572, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: db9060f0b418f4350af4971f5e37a722, type: 3}
+    distant: {fileID: 527198658374425584, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: caffa8e23c33f4d70b048824bf92cc39, type: 3}
+    distant: {fileID: -3226841947872096604, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300000, guid: 5abb46e2de46c486184fc0360e21653c, type: 3}
+    distant: {fileID: 2271306186895365115, guid: 77b94df537d904da591b5a1ca4499498, type: 2}
+  - original: {fileID: 4300004, guid: 5abb46e2de46c486184fc0360e21653c, type: 3}
+    distant: {fileID: 8548325809214642691, guid: 77b94df537d904da591b5a1ca4499498, type: 2}

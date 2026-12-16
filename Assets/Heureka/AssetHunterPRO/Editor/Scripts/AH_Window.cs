@@ -21,7 +21,7 @@ namespace HeurekaGames.AssetHunterPRO
         private static AH_Window m_window;
 
         [NonSerialized] bool m_Initialized;
-        [SerializeField] TreeViewState m_TreeViewState; // Serialized in the window layout file so it survives assembly reloading
+        [SerializeField] TreeViewState<int> m_TreeViewState; // Serialized in the window layout file so it survives assembly reloading
         [SerializeField] MultiColumnHeaderState m_MultiColumnHeaderState;
 
         internal static AH_BuildInfoManager GetBuildInfoManager()
@@ -392,7 +392,7 @@ namespace HeurekaGames.AssetHunterPRO
             {
                 // Check if it already exists (deserialized from window layout file or scriptable object)
                 if (m_TreeViewState == null)
-                    m_TreeViewState = new TreeViewState();
+                    m_TreeViewState = new TreeViewState<int>();
 
                 bool firstInit = m_MultiColumnHeaderState == null;
                 var headerState = AH_TreeViewWithTreeModel.CreateDefaultMultiColumnHeaderState(multiColumnTreeViewRect.width);

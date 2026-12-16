@@ -10,9 +10,9 @@ public class AlphaCheck : MonoBehaviour
 
 	private void OnEnable ()
 	{
-		if (!FindObjectOfType<AlphaRaycaster>())
+		if (!FindAnyObjectByType<AlphaRaycaster>())
 		{
-			var canvas = FindObjectOfType<Canvas>();
+			var canvas = FindAnyObjectByType<Canvas>();
 			if (!canvas) return;
 
 			var alphaCaster = canvas.gameObject.AddComponent<AlphaRaycaster>();

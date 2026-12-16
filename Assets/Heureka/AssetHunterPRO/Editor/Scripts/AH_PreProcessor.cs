@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEngine;
 
 public class AH_PreProcessor : MonoBehaviour
@@ -15,7 +16,8 @@ public class AH_PreProcessor : MonoBehaviour
     public static void AddDefineSymbols(string symbol, bool addDefine)
     {
 
-        string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+        var target = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+        string definesString = PlayerSettings.GetScriptingDefineSymbols(target);
 
         List<string> allDefines = definesString.Split(';').ToList();
 
@@ -32,8 +34,8 @@ public class AH_PreProcessor : MonoBehaviour
         }
 
         if (updateDefines)
-            PlayerSettings.SetScriptingDefineSymbolsForGroup(
-                EditorUserBuildSettings.selectedBuildTargetGroup,
+            PlayerSettings.SetScriptingDefineSymbols(
+                target,
                 string.Join(";", allDefines.ToArray()));
     }
 }

@@ -8,7 +8,7 @@ namespace ES3Editor
 	{
 		private SubWindow[] windows = null;
 
-		public SubWindow currentWindow;
+		[System.NonSerialized] public SubWindow currentWindow;
 
 		// Add menu named "My Window" to the Window menu
 		[MenuItem("Window/Easy Save 3...", false, 1000)]
@@ -166,6 +166,7 @@ namespace ES3Editor
 		}
 	}
 
+	[System.Serializable]
 	public abstract class SubWindow
 	{
 		public string name;

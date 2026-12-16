@@ -53,7 +53,9 @@ namespace ARFPS {
         {
             yield return new WaitForSeconds(delayToStart);
             int day = LevelManager.TimeController.currentDay;
-            for (int i = 0; i < swarmInstruction.count && !_stopSpawn;)
+            bool hold = DayRules.Objective(day) == Mission.Hold;
+            int pack = DayRules.Pack(day);
+            for (int i = 0; (hold || i < swarmInstruction.count) && !_stopSpawn;)
             {
                 if( !isPaused && LevelManager.instance.NumberOfEnemies < maxSpawn)
                 {
@@ -67,17 +69,13 @@ namespace ARFPS {
                         agent.Initialize();
                         i++;
                     }
-                    if (day > 3 && LevelManager.instance.NumberOfEnemies < minSpawn ) {
-                        yield return new WaitForSeconds(2);
-                    } else
-                    {
-                        if (delayToSpawn > 0) {
-                            yield return new WaitForSeconds(delayToSpawn);
-                        }
-                    }
-                } else {
-                    yield return new WaitForSeconds(5);
+                    if (!hold && i == swarmInstruction.count) break;
+                    float interval = day > 3 && LevelManager.instance.NumberOfEnemies < minSpawn
+                        ? Mathf.Min(2, delayToSpawn) : delayToSpawn;
+                    if (pack > 1) interval = i % pack == 0 ? interval * 1.5f : 0.55f;
+                    yield return new WaitForSeconds(interval);
                 }
+                else yield return new WaitForSeconds(0.5f);
             }
             if ( !_stopSpawn ) {
                 EndSpawn();

@@ -29,7 +29,7 @@ namespace SIS
         IAPManager script;
         //prefab object
         [SerializeField]
-        private static Object IAPPrefab;
+        private static GameObject IAPPrefab;
         //window reference
         private static IAPEditor iapEditor;
         //requirement wizard reference
@@ -80,7 +80,7 @@ namespace SIS
             //reconnect reference
             if (iapEditor == null) iapEditor = this;
             //get reference to the shop and cache it
-            shop = GameObject.FindObjectOfType(typeof(ShopManager)) as ShopManager;
+            shop = GameObject.FindAnyObjectByType(typeof(ShopManager)) as ShopManager;
 
             script = FindIAPManager();
 
@@ -111,7 +111,7 @@ namespace SIS
         {
             GameObject obj = Resources.Load("IAPManager") as GameObject;
 
-            if (obj != null && PrefabUtility.GetPrefabType(obj) == PrefabType.Prefab)
+            if (obj != null && PrefabUtility.IsPartOfPrefabAsset(obj))
             {
                 //try to get IAP Manager component and return it
                 IAPManager iap = obj.GetComponent(typeof(IAPManager)) as IAPManager;
@@ -791,9 +791,8 @@ namespace SIS
                 return;
             lastSave = System.DateTime.Now;
 
-            GameObject go = PrefabUtility.InstantiatePrefab(IAPPrefab) as GameObject;
-            PrefabUtility.ReplacePrefab(go, IAPPrefab);
-            DestroyImmediate(go);
+            EditorUtility.SetDirty(IAPPrefab.GetComponent<IAPManager>());
+            PrefabUtility.SavePrefabAsset(IAPPrefab);
         }
 
 

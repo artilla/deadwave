@@ -51,7 +51,7 @@ namespace SIS
         /// <summary>
         /// Instantiated shop items, ordered by their ID.
         /// </summary>
-        public Dictionary<string, IAPItem> IAPItems = new Dictionary<string, IAPItem>();
+        [System.NonSerialized] public Dictionary<string, IAPItem> IAPItems = new Dictionary<string, IAPItem>();
 
         /// <summary>
         /// Fired when selecting a shop item.

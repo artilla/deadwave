@@ -144,6 +144,7 @@ namespace ARFPS
         public virtual void UpdateKillCam()
         {
             //Debug.Log("UpdateKillCam");
+            ARFPS.LevelManager.SyncBeforeQuery();
             Collider[] collider = Physics.OverlapSphere(killCamera.position, radius);
             for (int i = 0; i < collider.Length; i++)
             {

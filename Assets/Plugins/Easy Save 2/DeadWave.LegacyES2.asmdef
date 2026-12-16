@@ -1,0 +1,5 @@
+{
+    "name": "DeadWave.LegacyES2",
+    "autoReferenced": false,
+    "defineConstraints": ["DEADWAVE_ENABLE_LEGACY_ES2"]
+}

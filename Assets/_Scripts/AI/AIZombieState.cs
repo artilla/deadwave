@@ -23,6 +23,19 @@ namespace DeadWave
 			_bodyPartLayer = LayerMask.NameToLayer("Enemy");
 		}
 
+        protected void FaceDesiredVelocity(float turnSpeed)
+        {
+            var agent = _zombieStateMachine.navAgent;
+            var velocity = agent.desiredVelocity;
+            if (velocity.sqrMagnitude < 1e-10f) return;
+            var root = _zombieStateMachine.transform;
+            var current = root.rotation;
+            var target = Quaternion.LookRotation(velocity);
+            // Avoid dirtying the entire collider hierarchy once aligned.
+            if (current != target)
+                root.rotation = Quaternion.Slerp(current, target, Time.deltaTime * turnSpeed);
+        }
+
 		public override void OnAnimatorUpdated()
 		{
 

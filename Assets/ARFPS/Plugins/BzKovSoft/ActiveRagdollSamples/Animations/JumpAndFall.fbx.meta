@@ -1,219 +1,601 @@
 fileFormatVersion: 2
 guid: 51dd2e4c869794f75a0df7d54b210214
 ModelImporter:
-  serializedVersion: 19
-  fileIDToRecycleName:
-    100000: Chest
-    100002: Geo_grp
-    100004: Head
-    100006: Hips
-    100008: //RootNode
-    100010: Jaw
-    100012: JawEND
-    100014: Le_Eye_Mesh
-    100016: LeftArm
-    100018: LeftCheek
-    100020: LeftEye
-    100022: LeftEyelidLower
-    100024: LeftEyelidUpper
-    100026: LeftFoot
-    100028: LeftForeArm
-    100030: LeftHand
-    100032: LeftHandIndex1
-    100034: LeftHandIndex2
-    100036: LeftHandIndex3
-    100038: LeftHandMiddle1
-    100040: LeftHandMiddle2
-    100042: LeftHandMiddle3
-    100044: LeftHandPinky1
-    100046: LeftHandPinky2
-    100048: LeftHandPinky3
-    100050: LeftHandRing1
-    100052: LeftHandRing2
-    100054: LeftHandRing3
-    100056: LeftHandThumb1
-    100058: LeftHandThumb2
-    100060: LeftHandThumb3
-    100062: LeftInnerBrow
-    100064: LeftIOuterBrow
-    100066: LeftLeg
-    100068: LeftLipCorner
-    100070: LeftLipLower
-    100072: LeftLipUpper
-    100074: LeftNostril
-    100076: LeftShoulder
-    100078: LeftToes
-    100080: LeftUpLeg
-    100082: Lw_Teeth_Mesh
-    100084: Neck
-    100086: Reference
-    100088: Ri_Eye_Mesh
-    100090: RightArm
-    100092: RightCheek
-    100094: RightEye
-    100096: RightEyelidLower
-    100098: RightEyelidUpper
-    100100: RightFoot
-    100102: RightForeArm
-    100104: RightHand
-    100106: RightHandIndex1
-    100108: RightHandIndex2
-    100110: RightHandIndex3
-    100112: RightHandMiddle1
-    100114: RightHandMiddle2
-    100116: RightHandMiddle3
-    100118: RightHandPinky1
-    100120: RightHandPinky2
-    100122: RightHandPinky3
-    100124: RightHandRing1
-    100126: RightHandRing2
-    100128: RightHandRing3
-    100130: RightHandThumb1
-    100132: RightHandThumb2
-    100134: RightHandThumb3
-    100136: RightInnerBrow
-    100138: RightIOuterBrow
-    100140: RightLeg
-    100142: RightLipCorner
-    100144: RightLipLower
-    100146: RightLipUpper
-    100148: RightNostril
-    100150: RightShoulder
-    100152: RightToes
-    100154: RightUpLeg
-    100156: Spine
-    100158: TongueBack
-    100160: TongueTip
-    100162: Tounge_Mesh
-    100164: Unity_Body_Mesh
-    100166: Up_Teeth_Mesh
-    400000: Chest
-    400002: Geo_grp
-    400004: Head
-    400006: Hips
-    400008: //RootNode
-    400010: Jaw
-    400012: JawEND
-    400014: Le_Eye_Mesh
-    400016: LeftArm
-    400018: LeftCheek
-    400020: LeftEye
-    400022: LeftEyelidLower
-    400024: LeftEyelidUpper
-    400026: LeftFoot
-    400028: LeftForeArm
-    400030: LeftHand
-    400032: LeftHandIndex1
-    400034: LeftHandIndex2
-    400036: LeftHandIndex3
-    400038: LeftHandMiddle1
-    400040: LeftHandMiddle2
-    400042: LeftHandMiddle3
-    400044: LeftHandPinky1
-    400046: LeftHandPinky2
-    400048: LeftHandPinky3
-    400050: LeftHandRing1
-    400052: LeftHandRing2
-    400054: LeftHandRing3
-    400056: LeftHandThumb1
-    400058: LeftHandThumb2
-    400060: LeftHandThumb3
-    400062: LeftInnerBrow
-    400064: LeftIOuterBrow
-    400066: LeftLeg
-    400068: LeftLipCorner
-    400070: LeftLipLower
-    400072: LeftLipUpper
-    400074: LeftNostril
-    400076: LeftShoulder
-    400078: LeftToes
-    400080: LeftUpLeg
-    400082: Lw_Teeth_Mesh
-    400084: Neck
-    400086: Reference
-    400088: Ri_Eye_Mesh
-    400090: RightArm
-    400092: RightCheek
-    400094: RightEye
-    400096: RightEyelidLower
-    400098: RightEyelidUpper
-    400100: RightFoot
-    400102: RightForeArm
-    400104: RightHand
-    400106: RightHandIndex1
-    400108: RightHandIndex2
-    400110: RightHandIndex3
-    400112: RightHandMiddle1
-    400114: RightHandMiddle2
-    400116: RightHandMiddle3
-    400118: RightHandPinky1
-    400120: RightHandPinky2
-    400122: RightHandPinky3
-    400124: RightHandRing1
-    400126: RightHandRing2
-    400128: RightHandRing3
-    400130: RightHandThumb1
-    400132: RightHandThumb2
-    400134: RightHandThumb3
-    400136: RightInnerBrow
-    400138: RightIOuterBrow
-    400140: RightLeg
-    400142: RightLipCorner
-    400144: RightLipLower
-    400146: RightLipUpper
-    400148: RightNostril
-    400150: RightShoulder
-    400152: RightToes
-    400154: RightUpLeg
-    400156: Spine
-    400158: TongueBack
-    400160: TongueTip
-    400162: Tounge_Mesh
-    400164: Unity_Body_Mesh
-    400166: Up_Teeth_Mesh
-    2300000: Le_Eye_Mesh
-    2300002: Ri_Eye_Mesh
-    3300000: Le_Eye_Mesh
-    3300002: Ri_Eye_Mesh
-    4300000: Le_Eye_Mesh
-    4300002: Ri_Eye_Mesh
-    4300004: Unity_Body_Mesh
-    4300006: Up_Teeth_Mesh
-    4300008: Lw_Teeth_Mesh
-    4300010: Tounge_Mesh
-    7400000: Jump Forward Left
-    7400002: Fall Left
-    7400004: Jump Forward Right
-    7400006: Fall Right
-    9500000: //RootNode
-    13700000: Lw_Teeth_Mesh
-    13700002: Tounge_Mesh
-    13700004: Unity_Body_Mesh
-    13700006: Up_Teeth_Mesh
+  serializedVersion: 24600
+  internalIDToNameTable:
+  - first:
+      1: 100000
+    second: Chest
+  - first:
+      1: 100002
+    second: Geo_grp
+  - first:
+      1: 100004
+    second: Head
+  - first:
+      1: 100006
+    second: Hips
+  - first:
+      1: 100008
+    second: //RootNode
+  - first:
+      1: 100010
+    second: Jaw
+  - first:
+      1: 100012
+    second: JawEND
+  - first:
+      1: 100014
+    second: Le_Eye_Mesh
+  - first:
+      1: 100016
+    second: LeftArm
+  - first:
+      1: 100018
+    second: LeftCheek
+  - first:
+      1: 100020
+    second: LeftEye
+  - first:
+      1: 100022
+    second: LeftEyelidLower
+  - first:
+      1: 100024
+    second: LeftEyelidUpper
+  - first:
+      1: 100026
+    second: LeftFoot
+  - first:
+      1: 100028
+    second: LeftForeArm
+  - first:
+      1: 100030
+    second: LeftHand
+  - first:
+      1: 100032
+    second: LeftHandIndex1
+  - first:
+      1: 100034
+    second: LeftHandIndex2
+  - first:
+      1: 100036
+    second: LeftHandIndex3
+  - first:
+      1: 100038
+    second: LeftHandMiddle1
+  - first:
+      1: 100040
+    second: LeftHandMiddle2
+  - first:
+      1: 100042
+    second: LeftHandMiddle3
+  - first:
+      1: 100044
+    second: LeftHandPinky1
+  - first:
+      1: 100046
+    second: LeftHandPinky2
+  - first:
+      1: 100048
+    second: LeftHandPinky3
+  - first:
+      1: 100050
+    second: LeftHandRing1
+  - first:
+      1: 100052
+    second: LeftHandRing2
+  - first:
+      1: 100054
+    second: LeftHandRing3
+  - first:
+      1: 100056
+    second: LeftHandThumb1
+  - first:
+      1: 100058
+    second: LeftHandThumb2
+  - first:
+      1: 100060
+    second: LeftHandThumb3
+  - first:
+      1: 100062
+    second: LeftInnerBrow
+  - first:
+      1: 100064
+    second: LeftIOuterBrow
+  - first:
+      1: 100066
+    second: LeftLeg
+  - first:
+      1: 100068
+    second: LeftLipCorner
+  - first:
+      1: 100070
+    second: LeftLipLower
+  - first:
+      1: 100072
+    second: LeftLipUpper
+  - first:
+      1: 100074
+    second: LeftNostril
+  - first:
+      1: 100076
+    second: LeftShoulder
+  - first:
+      1: 100078
+    second: LeftToes
+  - first:
+      1: 100080
+    second: LeftUpLeg
+  - first:
+      1: 100082
+    second: Lw_Teeth_Mesh
+  - first:
+      1: 100084
+    second: Neck
+  - first:
+      1: 100086
+    second: Reference
+  - first:
+      1: 100088
+    second: Ri_Eye_Mesh
+  - first:
+      1: 100090
+    second: RightArm
+  - first:
+      1: 100092
+    second: RightCheek
+  - first:
+      1: 100094
+    second: RightEye
+  - first:
+      1: 100096
+    second: RightEyelidLower
+  - first:
+      1: 100098
+    second: RightEyelidUpper
+  - first:
+      1: 100100
+    second: RightFoot
+  - first:
+      1: 100102
+    second: RightForeArm
+  - first:
+      1: 100104
+    second: RightHand
+  - first:
+      1: 100106
+    second: RightHandIndex1
+  - first:
+      1: 100108
+    second: RightHandIndex2
+  - first:
+      1: 100110
+    second: RightHandIndex3
+  - first:
+      1: 100112
+    second: RightHandMiddle1
+  - first:
+      1: 100114
+    second: RightHandMiddle2
+  - first:
+      1: 100116
+    second: RightHandMiddle3
+  - first:
+      1: 100118
+    second: RightHandPinky1
+  - first:
+      1: 100120
+    second: RightHandPinky2
+  - first:
+      1: 100122
+    second: RightHandPinky3
+  - first:
+      1: 100124
+    second: RightHandRing1
+  - first:
+      1: 100126
+    second: RightHandRing2
+  - first:
+      1: 100128
+    second: RightHandRing3
+  - first:
+      1: 100130
+    second: RightHandThumb1
+  - first:
+      1: 100132
+    second: RightHandThumb2
+  - first:
+      1: 100134
+    second: RightHandThumb3
+  - first:
+      1: 100136
+    second: RightInnerBrow
+  - first:
+      1: 100138
+    second: RightIOuterBrow
+  - first:
+      1: 100140
+    second: RightLeg
+  - first:
+      1: 100142
+    second: RightLipCorner
+  - first:
+      1: 100144
+    second: RightLipLower
+  - first:
+      1: 100146
+    second: RightLipUpper
+  - first:
+      1: 100148
+    second: RightNostril
+  - first:
+      1: 100150
+    second: RightShoulder
+  - first:
+      1: 100152
+    second: RightToes
+  - first:
+      1: 100154
+    second: RightUpLeg
+  - first:
+      1: 100156
+    second: Spine
+  - first:
+      1: 100158
+    second: TongueBack
+  - first:
+      1: 100160
+    second: TongueTip
+  - first:
+      1: 100162
+    second: Tounge_Mesh
+  - first:
+      1: 100164
+    second: Unity_Body_Mesh
+  - first:
+      1: 100166
+    second: Up_Teeth_Mesh
+  - first:
+      4: 400000
+    second: Chest
+  - first:
+      4: 400002
+    second: Geo_grp
+  - first:
+      4: 400004
+    second: Head
+  - first:
+      4: 400006
+    second: Hips
+  - first:
+      4: 400008
+    second: //RootNode
+  - first:
+      4: 400010
+    second: Jaw
+  - first:
+      4: 400012
+    second: JawEND
+  - first:
+      4: 400014
+    second: Le_Eye_Mesh
+  - first:
+      4: 400016
+    second: LeftArm
+  - first:
+      4: 400018
+    second: LeftCheek
+  - first:
+      4: 400020
+    second: LeftEye
+  - first:
+      4: 400022
+    second: LeftEyelidLower
+  - first:
+      4: 400024
+    second: LeftEyelidUpper
+  - first:
+      4: 400026
+    second: LeftFoot
+  - first:
+      4: 400028
+    second: LeftForeArm
+  - first:
+      4: 400030
+    second: LeftHand
+  - first:
+      4: 400032
+    second: LeftHandIndex1
+  - first:
+      4: 400034
+    second: LeftHandIndex2
+  - first:
+      4: 400036
+    second: LeftHandIndex3
+  - first:
+      4: 400038
+    second: LeftHandMiddle1
+  - first:
+      4: 400040
+    second: LeftHandMiddle2
+  - first:
+      4: 400042
+    second: LeftHandMiddle3
+  - first:
+      4: 400044
+    second: LeftHandPinky1
+  - first:
+      4: 400046
+    second: LeftHandPinky2
+  - first:
+      4: 400048
+    second: LeftHandPinky3
+  - first:
+      4: 400050
+    second: LeftHandRing1
+  - first:
+      4: 400052
+    second: LeftHandRing2
+  - first:
+      4: 400054
+    second: LeftHandRing3
+  - first:
+      4: 400056
+    second: LeftHandThumb1
+  - first:
+      4: 400058
+    second: LeftHandThumb2
+  - first:
+      4: 400060
+    second: LeftHandThumb3
+  - first:
+      4: 400062
+    second: LeftInnerBrow
+  - first:
+      4: 400064
+    second: LeftIOuterBrow
+  - first:
+      4: 400066
+    second: LeftLeg
+  - first:
+      4: 400068
+    second: LeftLipCorner
+  - first:
+      4: 400070
+    second: LeftLipLower
+  - first:
+      4: 400072
+    second: LeftLipUpper
+  - first:
+      4: 400074
+    second: LeftNostril
+  - first:
+      4: 400076
+    second: LeftShoulder
+  - first:
+      4: 400078
+    second: LeftToes
+  - first:
+      4: 400080
+    second: LeftUpLeg
+  - first:
+      4: 400082
+    second: Lw_Teeth_Mesh
+  - first:
+      4: 400084
+    second: Neck
+  - first:
+      4: 400086
+    second: Reference
+  - first:
+      4: 400088
+    second: Ri_Eye_Mesh
+  - first:
+      4: 400090
+    second: RightArm
+  - first:
+      4: 400092
+    second: RightCheek
+  - first:
+      4: 400094
+    second: RightEye
+  - first:
+      4: 400096
+    second: RightEyelidLower
+  - first:
+      4: 400098
+    second: RightEyelidUpper
+  - first:
+      4: 400100
+    second: RightFoot
+  - first:
+      4: 400102
+    second: RightForeArm
+  - first:
+      4: 400104
+    second: RightHand
+  - first:
+      4: 400106
+    second: RightHandIndex1
+  - first:
+      4: 400108
+    second: RightHandIndex2
+  - first:
+      4: 400110
+    second: RightHandIndex3
+  - first:
+      4: 400112
+    second: RightHandMiddle1
+  - first:
+      4: 400114
+    second: RightHandMiddle2
+  - first:
+      4: 400116
+    second: RightHandMiddle3
+  - first:
+      4: 400118
+    second: RightHandPinky1
+  - first:
+      4: 400120
+    second: RightHandPinky2
+  - first:
+      4: 400122
+    second: RightHandPinky3
+  - first:
+      4: 400124
+    second: RightHandRing1
+  - first:
+      4: 400126
+    second: RightHandRing2
+  - first:
+      4: 400128
+    second: RightHandRing3
+  - first:
+      4: 400130
+    second: RightHandThumb1
+  - first:
+      4: 400132
+    second: RightHandThumb2
+  - first:
+      4: 400134
+    second: RightHandThumb3
+  - first:
+      4: 400136
+    second: RightInnerBrow
+  - first:
+      4: 400138
+    second: RightIOuterBrow
+  - first:
+      4: 400140
+    second: RightLeg
+  - first:
+      4: 400142
+    second: RightLipCorner
+  - first:
+      4: 400144
+    second: RightLipLower
+  - first:
+      4: 400146
+    second: RightLipUpper
+  - first:
+      4: 400148
+    second: RightNostril
+  - first:
+      4: 400150
+    second: RightShoulder
+  - first:
+      4: 400152
+    second: RightToes
+  - first:
+      4: 400154
+    second: RightUpLeg
+  - first:
+      4: 400156
+    second: Spine
+  - first:
+      4: 400158
+    second: TongueBack
+  - first:
+      4: 400160
+    second: TongueTip
+  - first:
+      4: 400162
+    second: Tounge_Mesh
+  - first:
+      4: 400164
+    second: Unity_Body_Mesh
+  - first:
+      4: 400166
+    second: Up_Teeth_Mesh
+  - first:
+      23: 2300000
+    second: Le_Eye_Mesh
+  - first:
+      23: 2300002
+    second: Ri_Eye_Mesh
+  - first:
+      33: 3300000
+    second: Le_Eye_Mesh
+  - first:
+      33: 3300002
+    second: Ri_Eye_Mesh
+  - first:
+      43: 4300000
+    second: Le_Eye_Mesh
+  - first:
+      43: 4300002
+    second: Ri_Eye_Mesh
+  - first:
+      43: 4300004
+    second: Unity_Body_Mesh
+  - first:
+      43: 4300006
+    second: Up_Teeth_Mesh
+  - first:
+      43: 4300008
+    second: Lw_Teeth_Mesh
+  - first:
+      43: 4300010
+    second: Tounge_Mesh
+  - first:
+      74: 7400000
+    second: Jump Forward Left
+  - first:
+      74: 7400002
+    second: Fall Left
+  - first:
+      74: 7400004
+    second: Jump Forward Right
+  - first:
+      74: 7400006
+    second: Fall Right
+  - first:
+      95: 9500000
+    second: //RootNode
+  - first:
+      137: 13700000
+    second: Lw_Teeth_Mesh
+  - first:
+      137: 13700002
+    second: Tounge_Mesh
+  - first:
+      137: 13700004
+    second: Unity_Body_Mesh
+  - first:
+      137: 13700006
+    second: Up_Teeth_Mesh
+  externalObjects: {}
   materials:
-    importMaterials: 0
+    materialImportMode: 0
     materialName: 1
     materialSearch: 2
+    materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
-    resampleRotations: 1
+    resampleCurves: 1
     optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
     animationCompression: 1
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
     animationWrapMode: 0
     extraExposedTransformPaths: []
+    extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
       name: Jump Forward Left
       takeName: idle_jumpFwd_idle_tk01
+      internalID: 0
       firstFrame: 350
       lastFrame: 352
       wrapMode: 0
@@ -232,7 +614,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -410,6 +792,7 @@ ModelImporter:
     - serializedVersion: 16
       name: Fall Left
       takeName: idle_jumpFwd_idle_tk01
+      internalID: 0
       firstFrame: 355
       lastFrame: 357
       wrapMode: 0
@@ -428,7 +811,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 1
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -606,6 +989,7 @@ ModelImporter:
     - serializedVersion: 16
       name: Jump Forward Right
       takeName: idle_jumpFwd_idle_tk01
+      internalID: 0
       firstFrame: 350
       lastFrame: 352
       wrapMode: 0
@@ -624,7 +1008,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 1
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -802,6 +1186,7 @@ ModelImporter:
     - serializedVersion: 16
       name: Fall Right
       takeName: idle_jumpFwd_idle_tk01
+      internalID: 0
       firstFrame: 355
       lastFrame: 357
       wrapMode: 0
@@ -820,7 +1205,7 @@ ModelImporter:
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
       mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events: []
       transformMask:
@@ -1001,25 +1386,57 @@ ModelImporter:
     globalScale: 0.01
     meshCompression: 0
     addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
     importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 1
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1
-    optimizeMeshForGPU: 1
     keepQuads: 0
     weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 1
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
     secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 0
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
     tangentImportMode: 4
+    normalCalculationMode: 0
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
   importAnimation: 1
-  copyAvatar: 1
   humanDescription:
+    serializedVersion: 3
     human:
     - boneName: Hips
       humanName: Hips
@@ -1455,403 +1872,400 @@ ModelImporter:
         modified: 1
     skeleton:
     - name: Dude
+      parentName: 
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Reference
+      parentName: 
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: -0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Hips
+      parentName: 
       position: {x: 0, y: 0.963794, z: -0.023506777}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftUpLeg
+      parentName: 
       position: {x: -0.0754495, y: -0.045664012, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftLeg
+      parentName: 
       position: {x: -0.020550504, y: -0.40912998, z: 0.0071713664}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftFoot
+      parentName: 
       position: {x: -0.005153008, y: -0.4231559, z: -0.01203209}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftToes
+      parentName: 
       position: {x: -0.0074869916, y: -0.073167264, z: 0.14542714}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightUpLeg
+      parentName: 
       position: {x: 0.075449534, y: -0.045664012, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightLeg
+      parentName: 
       position: {x: 0.020550467, y: -0.40912998, z: 0.0071713664}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightFoot
+      parentName: 
       position: {x: 0.0051530004, y: -0.4231559, z: -0.01203209}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightToes
+      parentName: 
       position: {x: 0.007486999, y: -0.073167264, z: 0.14542751}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Spine
+      parentName: 
       position: {x: 0, y: 0.09226322, z: 0.015771333}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Chest
+      parentName: 
       position: {x: 0, y: 0.1625402, z: 0.02185072}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftShoulder
+      parentName: 
       position: {x: -0.038243614, y: 0.19217777, z: -0.017063087}
       rotation: {x: -0.014006709, y: -0.059506815, z: 0.2286899, w: 0.9715779}
       scale: {x: 1.0000002, y: 1, z: 0.9999999}
-      transformModified: 1
     - name: LeftArm
+      parentName: 
       position: {x: -0.083574615, y: 0.036097568, z: -0.000000018626451}
       rotation: {x: 0.009464391, y: 0.043691695, z: -0.22304243, w: 0.9737831}
       scale: {x: 0.99999964, y: 1, z: 1.0000002}
-      transformModified: 1
     - name: LeftForeArm
+      parentName: 
       position: {x: -0.2540493, y: 0.0000005805068, z: -0.0000000055879354}
       rotation: {x: -0.0006165203, y: 0.022078618, z: -0.016070234, w: 0.9996269}
       scale: {x: 1.0000001, y: 1, z: 0.9999999}
-      transformModified: 1
     - name: LeftHand
+      parentName: 
       position: {x: -0.24638945, y: -0.00000034129698, z: 0.0000000018626451}
       rotation: {x: 0.0000000029212965, y: -0.000000003801687, z: -0.021413565, w: 0.9997707}
       scale: {x: 0.9999999, y: 1, z: 1}
-      transformModified: 1
     - name: LeftHandIndex1
+      parentName: 
       position: {x: -0.0751258, y: -0.007840967, z: 0.03265267}
       rotation: {x: -0.0021189253, y: 0.08025743, z: 0.017538212, w: 0.99661756}
       scale: {x: 0.99999994, y: 1.0000002, z: 0.9999999}
-      transformModified: 1
     - name: LeftHandIndex2
+      parentName: 
       position: {x: -0.039797086, y: 0.000049509832, z: 0.0011857445}
       rotation: {x: 0.00050200766, y: 0.01547119, z: 0.040418364, w: 0.9990629}
       scale: {x: 1.0000002, y: 0.9999998, z: 1}
-      transformModified: 1
     - name: LeftHandIndex3
+      parentName: 
       position: {x: -0.027968556, y: -0.0000000069035195, z: -0.000000092666596}
       rotation: {x: -0.000000008847562, y: 3.3469394e-10, z: 0.000000036729023, w: 0.99999994}
       scale: {x: 1.0000001, y: 1, z: 1}
-      transformModified: 1
     - name: LeftHandMiddle1
+      parentName: 
       position: {x: -0.07602352, y: -0.0018850627, z: 0.010141219}
       rotation: {x: -0.0007688774, y: 0.033321083, z: 0.020907559, w: 0.9992257}
       scale: {x: 0.9999999, y: 1, z: 0.9999999}
-      transformModified: 1
     - name: LeftHandMiddle2
+      parentName: 
       position: {x: -0.04428071, y: 0.000004720692, z: -0.00042541884}
       rotation: {x: -0.0013621172, y: -0.019152654, z: 0.03788567, w: 0.9990976}
       scale: {x: 1.0000001, y: 1, z: 1.0000001}
-      transformModified: 1
     - name: LeftHandMiddle3
+      parentName: 
       position: {x: -0.033964813, y: 0.00000007694507, z: 0.000000011874363}
       rotation: {x: -3.492459e-10, y: -0.000000008411005, z: 0.0000000223481, w: 0.99999994}
       scale: {x: 1, y: 0.99999994, z: 0.99999994}
-      transformModified: 1
     - name: LeftHandPinky1
+      parentName: 
       position: {x: -0.06565989, y: -0.0078249555, z: -0.032251254}
       rotation: {x: -0.00091295235, y: 0.012161108, z: 0.021223268, w: 0.9997003}
       scale: {x: 0.99999994, y: 1.0000002, z: 0.9999999}
-      transformModified: 1
     - name: LeftHandPinky2
+      parentName: 
       position: {x: -0.030805517, y: -0.000031000694, z: -0.001448045}
       rotation: {x: -0.0001706278, y: -0.009661327, z: -0.005362401, w: 0.99993896}
       scale: {x: 0.9999999, y: 0.9999998, z: 1.0000001}
-      transformModified: 1
     - name: LeftHandPinky3
+      parentName: 
       position: {x: -0.023063913, y: -0.0000065816926, z: -0.000000010681106}
-      rotation: {x: 0.0000000010186334, y: -0.000000014840215, z: -0.000000017054832,
-        w: 0.99999994}
+      rotation: {x: 0.0000000010186334, y: -0.000000014840215, z: -0.000000017054832, w: 0.99999994}
       scale: {x: 0.99999994, y: 1.0000001, z: 1}
-      transformModified: 1
     - name: LeftHandRing1
+      parentName: 
       position: {x: -0.07030194, y: -0.0037451365, z: -0.011411785}
       rotation: {x: -0.00032409336, y: 0.011597986, z: 0.024738109, w: 0.9996266}
       scale: {x: 1.0000001, y: 1, z: 0.9999998}
-      transformModified: 1
     - name: LeftHandRing2
+      parentName: 
       position: {x: -0.043135617, y: -0.000020833411, z: -0.0022351884}
       rotation: {x: -0.001203247, y: -0.02311362, z: 0.04097965, w: 0.9988919}
       scale: {x: 0.9999998, y: 0.99999994, z: 1}
-      transformModified: 1
     - name: LeftHandRing3
+      parentName: 
       position: {x: -0.030835364, y: -0.00000021036658, z: -0.000000030035153}
       rotation: {x: 0, y: -1.0186338e-10, z: 0.000000037311096, w: 0.99999994}
       scale: {x: 0.99999994, y: 0.9999999, z: 0.99999994}
-      transformModified: 1
     - name: LeftHandThumb1
+      parentName: 
       position: {x: -0.01423125, y: -0.012377877, z: 0.025531664}
       rotation: {x: -0.0123115545, y: -0.008525583, z: 0.0125863515, w: 0.9998086}
       scale: {x: 1.0000002, y: 1, z: 1}
-      transformModified: 1
     - name: LeftHandThumb2
+      parentName: 
       position: {x: -0.016373957, y: -0.0052897916, z: 0.023491418}
       rotation: {x: -0.02606494, y: 0.09669044, z: 0.00360536, w: 0.99496657}
       scale: {x: 0.99999994, y: 1, z: 1}
-      transformModified: 1
     - name: LeftHandThumb3
+      parentName: 
       position: {x: -0.025459936, y: -0.007640036, z: 0.020833002}
       rotation: {x: 0.00000004505377, y: 3.0922814e-10, z: -0.000000007452337, w: 0.99999994}
       scale: {x: 0.99999994, y: 1, z: 1}
-      transformModified: 1
     - name: Neck
+      parentName: 
       position: {x: 0, y: 0.23572397, z: -0.032413255}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Head
+      parentName: 
       position: {x: 0, y: 0.10635579, z: 0.011326782}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Jaw
+      parentName: 
       position: {x: 0, y: 0.011126757, z: 0.010327542}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: JawEND
+      parentName: 
       position: {x: 0, y: -0.04828894, z: 0.071851715}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftLipCorner
+      parentName: 
       position: {x: -0.032843262, y: -0.016578794, z: 0.06612177}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftLipLower
+      parentName: 
       position: {x: -0.014250817, y: -0.021688819, z: 0.08224064}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightLipCorner
+      parentName: 
       position: {x: 0.03284, y: -0.016578794, z: 0.06611878}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightLipLower
+      parentName: 
       position: {x: 0.014250817, y: -0.021688819, z: 0.08223879}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: TongueBack
+      parentName: 
       position: {x: 0, y: -0.022869349, z: 0.010095408}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: TongueTip
+      parentName: 
       position: {x: 0, y: -0.0004094839, z: 0.028227301}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftCheek
+      parentName: 
       position: {x: -0.054244027, y: 0.033701897, z: 0.059430405}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftEye
+      parentName: 
       position: {x: -0.020848233, y: 0.08250272, z: 0.055427432}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Le_Eye_Mesh
+      parentName: 
       position: {x: -0.0016841161, y: 0.00040580748, z: 0.00531819}
       rotation: {x: 0, y: -0, z: -0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftEyelidLower
+      parentName: 
       position: {x: -0.035618965, y: 0.06507385, z: 0.07623475}
       rotation: {x: -0.034899496, y: 0, z: -0, w: 0.9993908}
       scale: {x: 1, y: 1.0000002, z: 1.0000002}
-      transformModified: 1
     - name: LeftEyelidUpper
+      parentName: 
       position: {x: -0.034406897, y: 0.10060811, z: 0.080205314}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftInnerBrow
+      parentName: 
       position: {x: -0.012062691, y: 0.118765235, z: 0.093466826}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftIOuterBrow
+      parentName: 
       position: {x: -0.05503987, y: 0.11482525, z: 0.061777405}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftLipUpper
+      parentName: 
       position: {x: -0.014501322, y: -0.0051118135, z: 0.09461885}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: LeftNostril
+      parentName: 
       position: {x: -0.0179, y: 0.026312828, z: 0.09086741}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightCheek
+      parentName: 
       position: {x: 0.054239996, y: 0.03370285, z: 0.059427395}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightEye
+      parentName: 
       position: {x: 0.020849999, y: 0.08250272, z: 0.055427395}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: Ri_Eye_Mesh
+      parentName: 
       position: {x: 0.0016618785, y: 0.00038345336, z: 0.0053166733}
       rotation: {x: 0, y: -0, z: -0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightEyelidLower
+      parentName: 
       position: {x: 0.035620008, y: 0.06507313, z: 0.07623743}
       rotation: {x: -0.034899496, y: 0, z: -0, w: 0.9993908}
       scale: {x: 1, y: 1.0000002, z: 1.0000002}
-      transformModified: 1
     - name: RightEyelidUpper
+      parentName: 
       position: {x: 0.03441, y: 0.10061276, z: 0.0802074}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightInnerBrow
+      parentName: 
       position: {x: 0.012062687, y: 0.118765235, z: 0.093466826}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightIOuterBrow
+      parentName: 
       position: {x: 0.055040002, y: 0.114822865, z: 0.061777405}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightLipUpper
+      parentName: 
       position: {x: 0.014501322, y: -0.0051071644, z: 0.094617404}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightNostril
+      parentName: 
       position: {x: 0.0179, y: 0.026308894, z: 0.090870626}
       rotation: {x: 0, y: 0, z: 0, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightShoulder
+      parentName: 
       position: {x: 0.03832854, y: 0.19217718, z: -0.017063094}
       rotation: {x: 0.22867198, y: 0.9715821, z: -0.014005678, w: -0.059507374}
       scale: {x: 1, y: 1, z: 0.9999999}
-      transformModified: 1
     - name: RightArm
+      parentName: 
       position: {x: -0.083575375, y: 0.036095932, z: -0.000000052154064}
       rotation: {x: -0.21105209, y: -0.9743941, z: 0.0173117, w: -0.07558774}
       scale: {x: 0.9999998, y: 1.0000001, z: 0.99999994}
-      transformModified: 1
     - name: RightForeArm
+      parentName: 
       position: {x: 0.25342855, y: 0.0060108006, z: -0.016704544}
       rotation: {x: -0.0006165177, y: 0.02207863, z: -0.016070243, w: 0.9996269}
       scale: {x: 1, y: 0.9999999, z: 0.99999994}
-      transformModified: 1
     - name: RightHand
+      parentName: 
       position: {x: 0.24537368, y: 0.021641938, z: 0.005550481}
       rotation: {x: -0.0000000022700983, y: -0.000000007146808, z: 0.021413686, w: 0.9997707}
       scale: {x: 1, y: 1.0000001, z: 0.99999994}
-      transformModified: 1
     - name: RightHandIndex1
+      parentName: 
       position: {x: 0.074769735, y: -0.0012428112, z: 0.034344517}
       rotation: {x: -0.0021189193, y: 0.08025744, z: 0.017538182, w: 0.99661756}
       scale: {x: 0.9999999, y: 0.99999994, z: 0.99999994}
-      transformModified: 1
     - name: RightHandIndex2
+      parentName: 
       position: {x: 0.037058238, y: 0.0007257232, z: 0.014538879}
       rotation: {x: -0.003324755, y: 0.015931323, z: 0.0606293, w: 0.9980276}
       scale: {x: 1.0000002, y: 0.9999999, z: 1.0000001}
-      transformModified: 1
     - name: RightHandIndex3
+      parentName: 
       position: {x: 0.02522507, y: -0.004966386, z: 0.011012184}
       rotation: {x: 0, y: 0.000000007479681, z: -8.731146e-11, w: 0.99999994}
       scale: {x: 1.0000001, y: 0.99999994, z: 1}
-      transformModified: 1
     - name: RightHandMiddle1
+      parentName: 
       position: {x: 0.075647615, y: 0.004791061, z: 0.0118531985}
       rotation: {x: -0.0007688719, y: 0.033321068, z: 0.020907527, w: 0.9992256}
       scale: {x: 1.0000001, y: 0.9999997, z: 1.0000001}
-      transformModified: 1
     - name: RightHandMiddle2
+      parentName: 
       position: {x: 0.043809388, y: 0.00019433464, z: 0.0064549367}
       rotation: {x: -0.0041304105, y: -0.03351153, z: 0.07612027, w: 0.9965268}
       scale: {x: 1, y: 1, z: 1.0000001}
-      transformModified: 1
     - name: RightHandMiddle3
+      parentName: 
       position: {x: 0.033072434, y: -0.007547414, z: 0.0016898494}
       rotation: {x: 0.0000000016880216, y: 8.258209e-10, z: 2.0918371e-11, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightHandPinky1
+      parentName: 
       position: {x: 0.06680322, y: -0.0019942687, z: -0.030756144}
       rotation: {x: 0.0031759774, y: -0.19200523, z: 0.04511171, w: 0.9803514}
       scale: {x: 1.0000002, y: 0.9999998, z: 1.0000001}
-      transformModified: 1
     - name: RightHandPinky2
+      parentName: 
       position: {x: 0.028531024, y: -0.0013968346, z: -0.011623872}
       rotation: {x: -0.00017062521, y: -0.009661326, z: -0.0053624026, w: 0.9999389}
       scale: {x: 0.9999999, y: 1, z: 1}
-      transformModified: 1
     - name: RightHandPinky3
+      parentName: 
       position: {x: 0.02142687, y: -0.00055392727, z: -0.008516633}
       rotation: {x: -0.0000000015133984, y: 2.819432e-11, z: 0.000000005791659, w: 0.99999994}
       scale: {x: 1, y: 1, z: 1}
-      transformModified: 1
     - name: RightHandRing1
+      parentName: 
       position: {x: 0.07059843, y: 0.0024572038, z: -0.00982147}
       rotation: {x: 0.0007107323, y: -0.054342538, z: 0.03494503, w: 0.99791044}
       scale: {x: 1, y: 0.9999997, z: 1}
-      transformModified: 1
     - name: RightHandRing2
+      parentName: 
       position: {x: 0.042887192, y: -0.0013757468, z: -0.0049458803}
       rotation: {x: 0.00048420732, y: -0.021290028, z: 0.06985935, w: 0.99732953}
       scale: {x: 1.0000001, y: 1, z: 1}
-      transformModified: 1
     - name: RightHandRing3
+      parentName: 
       position: {x: 0.029500648, y: -0.0076930844, z: -0.0046222587}
-      rotation: {x: -0.0000000025611362, y: -0.000000018539135, z: 0.000000022366287,
-        w: 0.99999994}
+      rotation: {x: -0.0000000025611362, y: -0.000000018539135, z: 0.000000022366287, w: 0.99999994}
       scale: {x: 0.99999994, y: 1.0000001, z: 1}
-      transformModified: 1
     - name: RightHandThumb1
+      parentName: 
       position: {x: 0.0146850115, y: -0.011104597, z: 0.025858093}
       rotation: {x: -0.012816428, y: -0.0032560644, z: 0.031459752, w: 0.9994175}
       scale: {x: 1.0000001, y: 0.99999994, z: 1.0000001}
-      transformModified: 1
     - name: RightHandThumb2
+      parentName: 
       position: {x: 0.01637413, y: -0.0052900026, z: 0.023491384}
       rotation: {x: -0.026065432, y: -0.09668788, z: -0.003604398, w: 0.9949668}
       scale: {x: 1.0000001, y: 1, z: 1}
-      transformModified: 1
     - name: RightHandThumb3
+      parentName: 
       position: {x: 0.02545992, y: -0.0076401876, z: 0.020832988}
-      rotation: {x: 0.000000012911297, y: -0.0000000012887535, z: -0.000000022352822,
-        w: 0.99999994}
+      rotation: {x: 0.000000012911297, y: -0.0000000012887535, z: -0.000000022352822, w: 0.99999994}
       scale: {x: 1.0000001, y: 1, z: 1}
-      transformModified: 1
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -1859,13 +2273,21 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
+    globalScale: 0.01
     rootMotionBoneName: 
     hasTranslationDoF: 0
-  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 9bde93922c5ea4196b87f9b5593da1dc,
-    type: 3}
+    hasExtraRoot: 0
+    skeletonHasParents: 0
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 9bde93922c5ea4196b87f9b5593da1dc, type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
   additionalBone: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

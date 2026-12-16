@@ -9087,9 +9087,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -12199,9 +12198,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -12951,9 +12949,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -17274,9 +17271,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22423,9 +22419,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -27344,7 +27339,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   arCamera: {fileID: 519420031}
-  rayRadus: 0.5
+  menuSounds: {fileID: 11400000, guid: 15dd3f993fa2e44bb81edbcaf30bdcdf, type: 2}
+  uiMixer: {fileID: 243875498303300022, guid: 385467c29c58044688defc0522688c10, type: 2}
   rayDistanceFromCamera: 10
   selectedMenu: {fileID: 0}
 --- !u!4 &1174078010
@@ -30314,7 +30310,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.86}
+  m_AnchoredPosition: {x: 0, y: 1.41}
   m_SizeDelta: {x: 2, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1307285866
@@ -31445,9 +31441,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114182616029323906, guid: a80ed8713357d4ff2acb23c2a833ca26,
-          type: 3}
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 1338737849}
+        m_MethodName: OnPlayGameClicked
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -40506,6 +40501,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: ZombieAA_AI
       objectReference: {fileID: 0}
+    - target: {fileID: 399540146853145075, guid: a89412bb8b4824f86be75efb8cb744b8,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1510760171684706883, guid: a89412bb8b4824f86be75efb8cb744b8,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -48595,7 +48595,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.86}
+  m_AnchoredPosition: {x: 0, y: 1.41}
   m_SizeDelta: {x: 2, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2052251870

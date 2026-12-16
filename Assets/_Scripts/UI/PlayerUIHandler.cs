@@ -15,6 +15,19 @@ public class PlayerUIHandler : ViewModel
     protected override void Awake()
     {
         base.Awake();
+        DBManager.updatedDataEvent += RefreshBalance;
+    }
+
+    protected override void OnDestroy()
+    {
+        DBManager.updatedDataEvent -= RefreshBalance;
+        base.OnDestroy();
+    }
+
+    void RefreshBalance(string id)
+    {
+        if (fundsText && DBManager.Ready)
+            fundsText.text = DBManager.GetFunds("coins").ToString();
     }
     
     protected override void OnGameStateChanged(IMessage rMessage)
@@ -23,10 +36,7 @@ public class PlayerUIHandler : ViewModel
         switch (state.Current)
         {
             case GameState.State.Normal:
-                if( fundsText )
-                {
-                    fundsText.text = DBManager.GetFunds("coins").ToString();
-                }
+                RefreshBalance(null);
                 FadeIn();
                 break;
             default:

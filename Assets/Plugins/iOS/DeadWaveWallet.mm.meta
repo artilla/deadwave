@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 563563e453f24e27b9c5888cb632ede7
+PluginImporter:
+  serializedVersion: 2
+  platformData:
+  - first:
+      Any:
+    second:
+      enabled: 0
+      settings: {}
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        CompileFlags: -fobjc-arc
+        FrameworkDependencies: Security;
+  externalObjects: {}
+  userData:

@@ -3,7 +3,7 @@ using System;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("type", "color", "intensity", "bounceIntensity", "shadows", "shadowStrength", "shadowResolution", "shadowCustomResolution", "shadowBias", "shadowNormalBias", "shadowNearPlane", "range", "spotAngle", "cookieSize", "cookie", "flare", "renderMode", "cullingMask", "areaSize", "lightmappingMode", "enabled", "hideFlags")]
+	[ES3PropertiesAttribute("type", "color", "intensity", "bounceIntensity", "shadows", "shadowStrength", "shadowResolution", "shadowCustomResolution", "shadowBias", "shadowNormalBias", "shadowNearPlane", "range", "spotAngle", "cookieSize", "cookieSize2D", "cookie", "flare", "renderMode", "cullingMask", "areaSize", "lightmappingMode", "enabled", "hideFlags")]
 	public class ES3Type_Light : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -30,7 +30,7 @@ namespace ES3Types
 			writer.WriteProperty("shadowNearPlane", instance.shadowNearPlane, ES3Type_float.Instance);
 			writer.WriteProperty("range", instance.range, ES3Type_float.Instance);
 			writer.WriteProperty("spotAngle", instance.spotAngle, ES3Type_float.Instance);
-			writer.WriteProperty("cookieSize", instance.cookieSize, ES3Type_float.Instance);
+			writer.WriteProperty("cookieSize2D", instance.cookieSize2D, ES3Type_Vector2.Instance);
 			writer.WriteProperty("cookie", instance.cookie, ES3Type_Texture2D.Instance);
 			writer.WriteProperty("flare", instance.flare, ES3Type_Texture2D.Instance);
 			writer.WriteProperty("renderMode", instance.renderMode);
@@ -87,7 +87,10 @@ namespace ES3Types
 						instance.spotAngle = reader.Read<System.Single>(ES3Type_float.Instance);
 						break;
 					case "cookieSize":
-						instance.cookieSize = reader.Read<System.Single>(ES3Type_float.Instance);
+						instance.cookieSize2D = UnityEngine.Vector2.one * reader.Read<System.Single>(ES3Type_float.Instance);
+						break;
+					case "cookieSize2D":
+						instance.cookieSize2D = reader.Read<UnityEngine.Vector2>(ES3Type_Vector2.Instance);
 						break;
 					case "cookie":
 						instance.cookie = reader.Read<UnityEngine.Texture>();

@@ -72,19 +72,7 @@ namespace ARFPS
                     yield return new WaitForSeconds(delayToSpawn);
                 }  else
                 {
-                    if (day < 10)
-                    {
-                        delayToCooling = 5;
-                    }
-                    if (day < 50)
-                    {
-                        delayToCooling = 4;
-                    }
-                    else
-                    {
-                        delayToCooling = 3;
-                    }
-                    //Debug.Log("[ai] delayToCooling isPaused : " + isPaused + ", enemy: " + LevelManager.instance.NumberOfEnemies + ", day: " + day);
+                    delayToCooling = DayRules.Cooldown(day);
                     yield return new WaitForSeconds(delayToCooling);
                 }
             } while (!_stopSpawn);

@@ -75,7 +75,7 @@ public abstract class CustomMaterialEditor : MaterialEditor
 			EditorGUI.BeginChangeCheck();
 
 			// Draw Non-toggleable values
-			for (int i = 0; i < ShaderUtil.GetPropertyCount(shader); i++)
+			for (int i = 0; i < shader.GetPropertyCount(); i++)
 			{
                 MaterialPropertyImpl(matObjArray, i, null);
             }
@@ -87,7 +87,7 @@ public abstract class CustomMaterialEditor : MaterialEditor
 
 				if (Toggles[s].Enabled)
 				{
-					for (int i = 0; i < ShaderUtil.GetPropertyCount(shader); i++)
+					for (int i = 0; i < shader.GetPropertyCount(); i++)
 					{
                         MaterialPropertyImpl(matObjArray, i, Toggles[s]);
                     }
@@ -122,7 +122,7 @@ public abstract class CustomMaterialEditor : MaterialEditor
     private void MaterialPropertyImpl(Object[] matObjArray, int propertyIndex, FeatureToggle currentToggle)
     {
         Material mat = (Material)matObjArray[0];
-        string propertyDescription = ShaderUtil.GetPropertyDescription(mat.shader, propertyIndex);
+        string propertyDescription = mat.shader.GetPropertyDescription(propertyIndex);
 
         // If current toggle is null, we only want to show properties that aren't already "owned" by a toggle,
         // so if it is owned by another toggle, then return.

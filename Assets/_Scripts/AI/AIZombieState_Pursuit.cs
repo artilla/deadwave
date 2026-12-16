@@ -151,10 +151,7 @@ namespace DeadWave
                 // SLowly update our rotation to match the nav agents desired rotation BUT only if we are not persuing the player and are really close to him
                 if (!_stateMachine.useRootRotation && !_zombieStateMachine.isTargetReached)
 				{
-                    // Generate a new Quaternion representing the rotation we should have
-                    Quaternion newRot = Quaternion.LookRotation(_zombieStateMachine.navAgent.desiredVelocity);
-					// Smoothly rotate to that new rotation over time
-					_zombieStateMachine.transform.rotation = Quaternion.Slerp(_zombieStateMachine.transform.rotation, newRot, Time.deltaTime * _slerpSpeed);
+                    FaceDesiredVelocity(_slerpSpeed);
 				}
 				else if (_zombieStateMachine.isTargetReached)
 				{

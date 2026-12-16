@@ -1,6 +1,6 @@
 ﻿using UnityEngine.Events;
 
-public class HSVChangedEvent : UnityEvent<float, float, float>
+[System.Serializable] public class HSVChangedEvent : UnityEvent<float, float, float>
 {
 
 }

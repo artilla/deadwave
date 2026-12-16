@@ -88,7 +88,7 @@ namespace UnityEngine.UI.Extensions
             get
             {
                 if (instance == null)
-                    instance = FindObjectOfType<ToolTip>();
+                    instance = FindAnyObjectByType<ToolTip>();
                 return instance;
             }
         }

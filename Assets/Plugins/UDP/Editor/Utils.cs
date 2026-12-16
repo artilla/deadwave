@@ -15,7 +15,7 @@ namespace UnityEngine.UDP.Editor
                 return m_TypeCache[name];
             }
 
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
 
             foreach (var assembly in assemblies)
             {

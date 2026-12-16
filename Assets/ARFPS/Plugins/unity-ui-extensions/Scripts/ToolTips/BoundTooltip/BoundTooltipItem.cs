@@ -46,7 +46,7 @@ namespace UnityEngine.UI.Extensions
             get
             {
                 if (instance == null)
-                    instance = GameObject.FindObjectOfType<BoundTooltipItem>();
+                    instance = GameObject.FindAnyObjectByType<BoundTooltipItem>();
                 return instance;
             }
         }

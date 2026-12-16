@@ -110,7 +110,7 @@ namespace SIS
             SetScriptingDefine(BuildTargetGroup.WebGL, webPluginNames, (int)webPlugin);
 
             BuildTargetGroup[] playfabTargets = new BuildTargetGroup[] { BuildTargetGroup.Android, BuildTargetGroup.iOS, BuildTargetGroup.tvOS,
-                                                                         BuildTargetGroup.Standalone, BuildTargetGroup.WebGL, BuildTargetGroup.Facebook };
+                                                                         BuildTargetGroup.Standalone, BuildTargetGroup.WebGL };
 
             for(int i = 0; i < playfabTargets.Length; i++)
                 SetScriptingDefine(playfabTargets[i], playfabPluginNames, (int)playfabPlugin);
@@ -119,7 +119,7 @@ namespace SIS
 
         void SetScriptingDefine(BuildTargetGroup target, string[] oldDefines, int newDefine)
         {
-            string str = PlayerSettings.GetScriptingDefineSymbolsForGroup(target);
+            string str = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(target));
             List<string> defs = new List<string>(str.Split(';'));
             if (defs.Count == 0 && !string.IsNullOrEmpty(str)) defs.Add(str);
 
@@ -136,13 +136,13 @@ namespace SIS
             for(int i = 0; i < defs.Count; i++)
                 str = defs[i] + ";" + str;
 
-            PlayerSettings.SetScriptingDefineSymbolsForGroup(target, str);
+            PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(target), str);
         }
 
 
         int FindScriptingDefineIndex(BuildTargetGroup group, string[] names)
         {
-            string str = PlayerSettings.GetScriptingDefineSymbolsForGroup(group);
+            string str = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(group));
 
             for (int i = 1; i < names.Length; i++)
             {

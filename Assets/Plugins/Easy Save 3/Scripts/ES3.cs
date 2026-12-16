@@ -453,7 +453,7 @@ public static class ES3
 				// Wait for it to load.
 			}
 
-			if (www.isNetworkError)
+			if (www.result == UnityEngine.Networking.UnityWebRequest.Result.ConnectionError)
 				throw new System.Exception(www.error);
 			else
 				return DownloadHandlerAudioClip.GetContent(www);

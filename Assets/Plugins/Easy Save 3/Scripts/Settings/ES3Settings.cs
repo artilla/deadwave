@@ -4,6 +4,7 @@ using ES3Internal;
 using UnityEditor;
 #endif
 
+[System.Serializable]
 public class ES3Settings : System.ICloneable
 {
 

@@ -71,8 +71,30 @@ public class ES3Postprocessor : UnityEditor.AssetModificationProcessor
 
     public static string[] OnWillSaveAssets(string[] paths)
     {
-        RefreshReferences();
+        // Importing a texture can invoke this hook before ES3Defaults is available.
+        // The settings getter creates an asset on a cache miss, which is illegal here.
+        if (AssetDatabase.IsAssetImportWorkerProcess()) return paths;
+        if (EditorApplication.isUpdating || !Resources.Load<ES3Defaults>("ES3/ES3Defaults"))
+            QueueRefresh();
+        else
+            RefreshReferences();
         return paths;
+    }
+
+    private static void QueueRefresh()
+    {
+        EditorApplication.delayCall -= RefreshAfterImport;
+        EditorApplication.delayCall += RefreshAfterImport;
+    }
+
+    private static void RefreshAfterImport()
+    {
+        if (EditorApplication.isUpdating || EditorApplication.isCompiling)
+        {
+            QueueRefresh();
+            return;
+        }
+        RefreshReferences();
     }
 
 #endregion

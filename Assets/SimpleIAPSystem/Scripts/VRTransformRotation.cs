@@ -30,7 +30,9 @@ namespace SIS
             eulerRotation.x = 0;
             eulerRotation.z = 0;
 			#if UNITY_2017_2_OR_NEWER
-            eulerRotation.y = InputTracking.GetLocalRotation(XRNode.Head).eulerAngles.y;
+            var head = InputDevices.GetDeviceAtXRNode(XRNode.Head);
+            if (!head.TryGetFeatureValue(CommonUsages.deviceRotation, out var rotation)) return;
+            eulerRotation.y = rotation.eulerAngles.y;
             #else
             eulerRotation.y = InputTracking.GetLocalRotation(VRNode.Head).eulerAngles.y;
             #endif

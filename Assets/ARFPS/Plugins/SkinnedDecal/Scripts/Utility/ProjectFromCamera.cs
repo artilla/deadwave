@@ -6,7 +6,7 @@ namespace SkinnedDecals {
 
 	public class ProjectFromCamera : MonoBehaviour {
 
-		private new Camera camera;
+		private Camera camera;
 		public SkinnedDecal decal;
 		public SkinnedDecalSystem[] skinnedDecalSystems;
 

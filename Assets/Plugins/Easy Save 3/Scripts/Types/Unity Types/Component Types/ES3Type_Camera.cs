@@ -7,6 +7,7 @@ namespace ES3Types
 	public class ES3Type_Camera : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
+		private static readonly System.Reflection.PropertyInfo legacyUseOcclusionCulling = typeof(UnityEngine.Camera).GetProperty("useOcclusionCulling");
 
 		public ES3Type_Camera() : base(typeof(UnityEngine.Camera))
 		{
@@ -44,7 +45,8 @@ namespace ES3Types
 			writer.WriteProperty("cameraType", instance.cameraType);
 			writer.WriteProperty("stereoTargetEye", instance.stereoTargetEye);
 			writer.WriteProperty("targetDisplay", instance.targetDisplay);
-			writer.WriteProperty("useOcclusionCulling", instance.useOcclusionCulling);
+			if (legacyUseOcclusionCulling?.CanRead == true)
+				writer.WriteProperty("useOcclusionCulling", legacyUseOcclusionCulling.GetValue(instance));
 			writer.WriteProperty("layerCullSpherical", instance.layerCullSpherical);
 			writer.WriteProperty("depthTextureMode", instance.depthTextureMode);
 			writer.WriteProperty("clearStencilAfterLightingPass", instance.clearStencilAfterLightingPass);
@@ -138,7 +140,9 @@ namespace ES3Types
 						instance.targetDisplay = reader.Read<System.Int32>();
 						break;
 					case "useOcclusionCulling":
-						instance.useOcclusionCulling = reader.Read<System.Boolean>();
+						if (legacyUseOcclusionCulling?.CanWrite == true)
+							legacyUseOcclusionCulling.SetValue(instance, reader.Read<System.Boolean>());
+						else reader.Skip();
 						break;
 					case "layerCullSpherical":
 						instance.layerCullSpherical = reader.Read<System.Boolean>();

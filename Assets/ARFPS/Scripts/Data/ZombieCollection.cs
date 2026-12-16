@@ -9,6 +9,22 @@ namespace ARFPS
     { 
         [SerializeField] private GameObject[] collection;
 
+        [Serializable]
+        private struct MeshPair
+        {
+            public Mesh original;
+            public Mesh distant;
+        }
+
+        [SerializeField] private MeshPair[] meshLods = Array.Empty<MeshPair>();
+
+        internal Mesh GetDistantMesh(Mesh original)
+        {
+            foreach (var pair in meshLods)
+                if (pair.original == original) return pair.distant;
+            return null;
+        }
+
         private int _lastIndex = -1;
 
         public GameObject[] Collection

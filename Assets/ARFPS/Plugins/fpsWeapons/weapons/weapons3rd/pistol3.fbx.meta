@@ -1,89 +1,212 @@
 fileFormatVersion: 2
 guid: 86859b6ad9d4b114287a986213914296
-timeCreated: 1459513165
-licenseType: Store
 ModelImporter:
-  serializedVersion: 19
-  fileIDToRecycleName:
-    100000: base
-    100002: base_2
-    100004: bullet
-    100006: bullet_2
-    100008: clip
-    100010: clip_2
-    100012: pistol1
-    100014: pistol2
-    100016: //RootNode
-    100018: slider
-    100020: slider_2
-    100022: trigger
-    100024: trigger_2
-    400000: base
-    400002: base_2
-    400004: bullet
-    400006: bullet_2
-    400008: clip
-    400010: clip_2
-    400012: pistol1
-    400014: pistol2
-    400016: //RootNode
-    400018: slider
-    400020: slider_2
-    400022: trigger
-    400024: trigger_2
-    2300000: base
-    2300002: base_2
-    2300004: bullet
-    2300006: bullet_2
-    2300008: clip
-    2300010: clip_2
-    2300012: slider
-    2300014: slider_2
-    2300016: trigger
-    2300018: trigger_2
-    3300000: base
-    3300002: base_2
-    3300004: bullet
-    3300006: bullet_2
-    3300008: clip
-    3300010: clip_2
-    3300012: slider
-    3300014: slider_2
-    3300016: trigger
-    3300018: trigger_2
-    4300000: base
-    4300002: slider
-    4300004: trigger
-    4300006: clip
-    4300008: bullet
-    4300010: base_2
-    4300012: slider_2
-    4300014: trigger_2
-    4300016: clip_2
-    4300018: bullet_2
-    7400000: Main
-    9500000: //RootNode
-    11100000: //RootNode
+  serializedVersion: 24600
+  internalIDToNameTable:
+  - first:
+      1: 100000
+    second: base
+  - first:
+      1: 100002
+    second: base_2
+  - first:
+      1: 100004
+    second: bullet
+  - first:
+      1: 100006
+    second: bullet_2
+  - first:
+      1: 100008
+    second: clip
+  - first:
+      1: 100010
+    second: clip_2
+  - first:
+      1: 100012
+    second: pistol1
+  - first:
+      1: 100014
+    second: pistol2
+  - first:
+      1: 100016
+    second: //RootNode
+  - first:
+      1: 100018
+    second: slider
+  - first:
+      1: 100020
+    second: slider_2
+  - first:
+      1: 100022
+    second: trigger
+  - first:
+      1: 100024
+    second: trigger_2
+  - first:
+      4: 400000
+    second: base
+  - first:
+      4: 400002
+    second: base_2
+  - first:
+      4: 400004
+    second: bullet
+  - first:
+      4: 400006
+    second: bullet_2
+  - first:
+      4: 400008
+    second: clip
+  - first:
+      4: 400010
+    second: clip_2
+  - first:
+      4: 400012
+    second: pistol1
+  - first:
+      4: 400014
+    second: pistol2
+  - first:
+      4: 400016
+    second: //RootNode
+  - first:
+      4: 400018
+    second: slider
+  - first:
+      4: 400020
+    second: slider_2
+  - first:
+      4: 400022
+    second: trigger
+  - first:
+      4: 400024
+    second: trigger_2
+  - first:
+      23: 2300000
+    second: base
+  - first:
+      23: 2300002
+    second: base_2
+  - first:
+      23: 2300004
+    second: bullet
+  - first:
+      23: 2300006
+    second: bullet_2
+  - first:
+      23: 2300008
+    second: clip
+  - first:
+      23: 2300010
+    second: clip_2
+  - first:
+      23: 2300012
+    second: slider
+  - first:
+      23: 2300014
+    second: slider_2
+  - first:
+      23: 2300016
+    second: trigger
+  - first:
+      23: 2300018
+    second: trigger_2
+  - first:
+      33: 3300000
+    second: base
+  - first:
+      33: 3300002
+    second: base_2
+  - first:
+      33: 3300004
+    second: bullet
+  - first:
+      33: 3300006
+    second: bullet_2
+  - first:
+      33: 3300008
+    second: clip
+  - first:
+      33: 3300010
+    second: clip_2
+  - first:
+      33: 3300012
+    second: slider
+  - first:
+      33: 3300014
+    second: slider_2
+  - first:
+      33: 3300016
+    second: trigger
+  - first:
+      33: 3300018
+    second: trigger_2
+  - first:
+      43: 4300000
+    second: base
+  - first:
+      43: 4300002
+    second: slider
+  - first:
+      43: 4300004
+    second: trigger
+  - first:
+      43: 4300006
+    second: clip
+  - first:
+      43: 4300008
+    second: bullet
+  - first:
+      43: 4300010
+    second: base_2
+  - first:
+      43: 4300012
+    second: slider_2
+  - first:
+      43: 4300014
+    second: trigger_2
+  - first:
+      43: 4300016
+    second: clip_2
+  - first:
+      43: 4300018
+    second: bullet_2
+  - first:
+      74: 7400000
+    second: Main
+  - first:
+      95: 9500000
+    second: //RootNode
+  - first:
+      111: 11100000
+    second: //RootNode
+  externalObjects: {}
   materials:
-    importMaterials: 1
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
-    resampleRotations: 1
+    resampleCurves: 1
     optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
     animationCompression: 1
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
     animationWrapMode: 0
     extraExposedTransformPaths: []
+    extraUserProperties: []
     clipAnimations: []
     isReadable: 1
   meshes:
@@ -91,25 +214,57 @@ ModelImporter:
     globalScale: 1
     meshCompression: 0
     addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
     importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 1
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1
-    optimizeMeshForGPU: 1
     keepQuads: 0
     weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 1
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
     secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
     secondaryUVPackMargin: 4
     useFileScale: 1
+    strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
     normalImportMode: 0
     tangentImportMode: 3
+    normalCalculationMode: 0
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 1
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
   importAnimation: 1
-  copyAvatar: 0
   humanDescription:
+    serializedVersion: 3
     human: []
     skeleton: []
     armTwist: 0.5
@@ -119,12 +274,21 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
+    globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 0
   lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 1
   humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
   additionalBone: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

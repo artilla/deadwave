@@ -67,6 +67,16 @@ namespace ARFPS
             Debug.DrawRay(transform.position, forward, Color.green);
         }
 
+        private void DispatchHit(Dispatcher target, Dispatcher shooter, float amount, Vector3 impulse,
+            RaycastHit hit, Vector3 direction)
+        {
+            if (target is ZombieHandler zombie)
+                zombie.OnHit(shooter, amount, impulse, hit, transform.position, transform.rotation, direction);
+            else
+                target.Dispatch("OnHit", new object[] { shooter, amount, impulse, hit,
+                    transform.position, transform.rotation, direction });
+        }
+
         public void fireMelee(Dispatcher shooter = null)
         {
             Vector3 fwrd = transform.forward;
@@ -74,6 +84,7 @@ namespace ARFPS
             Ray ray = new Ray(transform.position, fwrd);
             RaycastHit hit;
 
+            LevelManager.SyncBeforeQuery();
             if (Physics.Raycast(ray, out hit, 3f, mask))
             {
                 Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
@@ -84,9 +95,7 @@ namespace ARFPS
                     Vector3 _force = ray.direction * GetAttentuatedForce(hit.distance);
                     //Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
-                    damageHandler.Dispatch("OnHit",
-                        new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,
-                            ray.direction });
+                    DispatchHit(damageHandler, shooter, damage, _force, hit, ray.direction);
                 } else
                 {
                     if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(500 * fwrd, hit.point);
@@ -146,7 +155,8 @@ namespace ARFPS
 
         public void fire(Dispatcher shooter=null)
         {
-            Debug.Log("[raycastfire/fire]");
+            // All rays in this volley start from the same physics snapshot.
+            LevelManager.SyncBeforeQuery();
             for (int i = 0; i < projectilecount; i++)
             {
                 firebullet(shooter);
@@ -155,7 +165,6 @@ namespace ARFPS
 
         void firebullet(Dispatcher shooter)
         {
-            Debug.Log("firebullet");
             Vector3 fwrd = transform.forward;
 
             Vector3 camUp = transform.up;
@@ -184,9 +193,7 @@ namespace ARFPS
                     Vector3 _force  = ray.direction * GetAttentuatedForce(hit.distance);
                     //Debug.Log("[hit]: _force: " + _force + ", damage: " + damage);
                     //Debug.Break();
-                    damageHandler.Dispatch("OnHit",
-                        new object[] { shooter, damage, _force, hit, transform.position, transform.rotation,
-                            ray.direction });
+                    DispatchHit(damageHandler, shooter, damage, _force, hit, ray.direction);
                 }
                 else
                 {
