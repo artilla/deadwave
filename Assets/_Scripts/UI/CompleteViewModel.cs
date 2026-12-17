@@ -57,6 +57,7 @@ public class CompleteViewModel : ViewModel
         //Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current + ", Sub: " + state.Sub);
         if (state.Current == GameState.State.GameOver)
         {
+            WaveBadge.Apply(Title);
             // Shop에서 왔을 경우.
             if( state.Old == GameState.State.Paused )
             {

@@ -97,8 +97,7 @@ public class CustomIAPItem : MonoBehaviour
         {
             //purchases for real money have only one price value,
             //so we just use the first entry of the price label array
-            price.text = obj.realPrice;
-            _price = obj.realPrice;
+            RefreshPrice();
         }
         else if (obj.virtualPrice.Count > 0)
         {
@@ -122,6 +121,40 @@ public class CustomIAPItem : MonoBehaviour
     /// <summary>
     /// Set this item to 'purchased' state (true), or unpurchased state (false) for fake purchases.
     /// </summary>
+    public void RefreshPrice()
+    {
+#if UNITY_PURCHASING
+        _price = IAPManager.StorePrice(productId);
+#else
+        _price = null;
+#endif
+        if (price) SetAction(string.IsNullOrEmpty(_price) ? "..." : _price, false);
+        var button = GetComponentInChildren<Button>(true);
+        if (button)
+        {
+            button.interactable = !string.IsNullOrEmpty(_price);
+#if UNITY_PURCHASING
+            if (IAPManager.Busy) button.interactable = false;
+#endif
+        }
+        if (productId == DBManager.StarterProduct)
+        {
+            bool bonus = DBManager.StarterAvailable;
+            if (title) title.text = bonus ? "100 + 200" : _name;
+            if (desc) desc.text = bonus ? "First purchase only\n+ Aurora badge" : _desc;
+            if (!title && usage) usage.text = bonus ? "100 + 200" : _name;
+        }
+    }
+
+    public void SetAction(string label, bool inCoins)
+    {
+        price.text = label;
+        price.fontSize = label.Length > 9 ? 32 : 40;
+        var group = price.transform.parent.GetComponent<VerticalLayoutGroup>();
+        if (group) group.padding.left = inCoins ? 110 : 60;
+        foreach (Transform child in price.transform) child.gameObject.SetActive(inCoins);
+    }
+
     public void Purchased(bool state)
     {
         //in case we restored an old purchase on a
@@ -192,11 +225,11 @@ public class CustomIAPItem : MonoBehaviour
 
     IEnumerator ExecuteAfterTime(float time)
     {
-        yield return new WaitForSeconds(time);
-        vlg.SetLayoutVertical();
+        yield return new WaitForSecondsRealtime(time);
+        if (vlg) vlg.SetLayoutVertical();
         //vlg.enabled = false;
         //vlg.enabled = true;
-        StopCoroutine(ExecuteAfterTime(0.01f));
+
     }
 
     public void Deselect()

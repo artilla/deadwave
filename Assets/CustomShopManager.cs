@@ -29,6 +29,11 @@ public class CustomShopManager : MonoBehaviour
     public GameObject                           IAPArmory;
     public GameObject                           IAPItem;
 
+    private readonly Dictionary<string, CustomIAPItem> badges = new();
+    private int returnTab = -1;
+    private CustomIAPItem syncCard;
+    private CustomIAPItem rewardCard;
+    private Coroutine rewardRoutine;
     private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
     {
@@ -42,13 +47,22 @@ public class CustomShopManager : MonoBehaviour
 
     private void OnEnable()
     {
+        RewardedAdManager.AvailabilityChanged += RefreshReward;
+        rewardRoutine = StartCoroutine(PrepareReward());
         DBManager.updatedDataEvent += Refresh;
+        IAPManager.purchaseSucceededEvent += OnPaid;
+        RefreshOffers();
         IAPManager.purchaseFailedEvent += OnPurchaseFailed;
     }
 
     void OnDisable()
     {
+        RewardedAdManager.AvailabilityChanged -= RefreshReward;
+        if (rewardRoutine != null) StopCoroutine(rewardRoutine);
+        rewardRoutine = null;
         DBManager.updatedDataEvent -= Refresh;
+        IAPManager.purchaseSucceededEvent -= OnPaid;
+        returnTab = -1;
         IAPManager.purchaseFailedEvent -= OnPurchaseFailed;
     }
 
@@ -70,6 +84,9 @@ public class CustomShopManager : MonoBehaviour
             Destroy(child.gameObject);
         }
         IAPItems.Clear();
+        ItemList.Clear();
+        badges.Clear();
+        returnTab = -1;
 
         //loop over groups
         for (int i = 0; i < list.Count; i++)
@@ -107,12 +124,12 @@ public class CustomShopManager : MonoBehaviour
                 {
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(itemScrollView.transform, false);
-                    cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                    cell.transform.GetComponentInChildren<Button>(true).onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 } else if (group.name.Equals("IAP"))
                 {
                     cell = Instantiate(IAPItem);
                     cell.transform.SetParent(coinScrollView.transform, false);
-                    cell.transform.GetComponentInChildren<Button>().onClick.AddListener(delegate () { OnItemClicked(obj.id); });
+                    cell.transform.GetComponentInChildren<Button>(true).onClick.AddListener(delegate () { OnItemClicked(obj.id); });
                 }
                 cell.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
                 //rename item to force ordering as set in the IAP Settings editor
@@ -163,8 +180,115 @@ public class CustomShopManager : MonoBehaviour
             index += group.items.Count;
         }
 
+        rewardCard = ActionCard("+" + DBManager.RewardCoins + " Coins", "", RewardedAdManager.Show);
+        rewardCard.icon.sprite = IAPManager.GetIAPObject(DBManager.StarterProduct)?.icon;
+        rewardCard.icon.enabled = rewardCard.icon.sprite != null;
+        rewardCard.SetAction("Watch ad", false);
+        rewardCard.transform.SetSiblingIndex(1);
+        foreach (var name in WaveBadge.Styles.Keys)
+        {
+            var card = ActionCard(name, "Profile & results", () =>
+            {
+                if (!DBManager.EquipBadge(name) && DBManager.Ready && !SaveRecovery.Blocked)
+                    OpenCoins();
+            });
+            WaveBadge.Create(card.model.transform, name, 174);
+            badges.Add(name, card);
+        }
+#if UNITY_PURCHASING
+        syncCard = ActionCard("Sync", "Check unfinished purchases", IAPManager.SyncPending);
+        syncCard.SetAction("Check", false);
+        WaveBadge.Create(syncCard.model.transform, "Classic", 112);
+#endif
         //refresh all products initially
         RefreshAll();
+        RefreshOffers();
+    }
+
+    CustomIAPItem ActionCard(string name, string description, UnityEngine.Events.UnityAction click)
+    {
+        var card = Instantiate(IAPItem, coinScrollView.transform, false).GetComponent<CustomIAPItem>();
+        card.name = name;
+        card.SetUnlock(true);
+        card.icon.enabled = false;
+        if (card.title) card.title.text = name;
+        if (card.usage) card.usage.text = card.title ? "" : name;
+        card.desc.text = description;
+        card.GetComponentInChildren<Button>(true).onClick.AddListener(click);
+        return card;
+    }
+
+    public void SyncStatus(int count)
+    {
+        if (syncCard) syncCard.desc.text = count == 0 ? "No pending purchases" : "Checking orders";
+    }
+
+    void OnPaid(string id)
+    {
+        if (IAPManager.GetIAPObject(id)?.editorType != IAPType.Currency) return;
+        RefreshOffers();
+        if (syncCard) syncCard.desc.text = "Wallet updated";
+        var tabs = coinScrollView.GetComponentInParent<Michsky.UI.Frost.TopPanelManager>(true);
+        if (tabs && returnTab >= 0 && coinScrollView.transform.IsChildOf(tabs.panels[tabs.currentPanelIndex].transform))
+            tabs.PanelAnim(returnTab);
+        returnTab = -1;
+    }
+
+    public void OpenCoins(bool returnAfterPurchase = false)
+    {
+        var tabs = coinScrollView.GetComponentInParent<Michsky.UI.Frost.TopPanelManager>(true);
+        if (!tabs) return;
+        int index = tabs.panels.FindIndex(p => coinScrollView.transform.IsChildOf(p.transform));
+        if (index < 0) return;
+        if (tabs.currentPanelIndex != index) returnTab = returnAfterPurchase ? tabs.currentPanelIndex : -1;
+        tabs.PanelAnim(index);
+        var scroll = coinScrollView.GetComponentInParent<ScrollRect>(true);
+        if (scroll) { scroll.StopMovement(); scroll.verticalNormalizedPosition = 1; scroll.horizontalNormalizedPosition = 0; }
+        RefreshOffers();
+    }
+
+    IEnumerator PrepareReward()
+    {
+        // Panels fade out without disabling the manager.
+        var groups = coinScrollView.GetComponentsInParent<CanvasGroup>(true);
+        var delay = new WaitForSecondsRealtime(1);
+        while (isActiveAndEnabled)
+        {
+            if (rewardCard && coinScrollView.activeInHierarchy &&
+                !groups.Any(group => group && group.enabled && group.alpha <= 0f))
+            {
+                RewardedAdManager.Prepare();
+                RefreshReward();
+            }
+            yield return delay;
+        }
+    }
+
+    void RefreshReward()
+    {
+        if (!rewardCard) return;
+        bool available = RewardedAdManager.Available;
+        if (available)
+            rewardCard.desc.text = "Finish an ad\n" + DBManager.AdsRemaining + " left today";
+        rewardCard.gameObject.SetActive(available);
+    }
+
+    public void RefreshOffers()
+    {
+        if (!this) return;
+        RefreshReward();
+        foreach (var item in IAPItems.Values)
+            if (item && item._group == "IAP") item.RefreshPrice();
+        foreach (var pair in badges)
+        {
+            var card = pair.Value;
+            var name = pair.Key;
+            bool owned = DBManager.OwnsBadge(name);
+            card.gameObject.SetActive(name != "Aurora" || owned);
+            bool active = name == DBManager.ActiveBadge || (name == "Classic" && string.IsNullOrEmpty(DBManager.ActiveBadge));
+            card.SetAction(owned ? (active ? "Equipped" : "Equip") : WaveBadge.Styles[name].cost.ToString(), !owned);
+            card.GetComponentInChildren<Button>(true).interactable = !active;
+        }
     }
 
     public void RefreshAll()
@@ -201,6 +325,7 @@ public class CustomShopManager : MonoBehaviour
 
         RefreshFunds();
 
+        RefreshOffers();
         RefreshItem(id);
 
         RefreshItemList();
@@ -284,10 +409,10 @@ public class CustomShopManager : MonoBehaviour
     private void OnPurchaseFailed(string reason)
     {
         Debug.Log("reason : [" + reason + "]");
+        if (reason == "Insufficient funds.") { OpenCoins(true); return; }
         if (!_popupManager || reason == "UserCancelled") return;
         _popupManager.Show(reason switch
         {
-            "Insufficient funds." => "Not enough coins. Open Coins to get more.",
             "Product already owned." => "You already own this item.",
             "Purchase pending" => "Purchase pending. Check your balance before buying again.",
             "Product unavailable." => "This item is unavailable right now.",

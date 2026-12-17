@@ -39,6 +39,8 @@ public class ShopUIViewModel : ViewModel
                     }
                     // Show Shop UI
                     _topPanelHandler.Init();
+                    var shop = GetComponentInChildren<CustomShopManager>(true);
+                    if (shop) shop.OpenCoins();
                 }
                 break;
             default:

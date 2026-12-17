@@ -21,6 +21,7 @@ public class ProfileViewModel : MonoBehaviour
     void OnEnable()
     {
         DBManager.updatedDataEvent += UpdateValue;
+        if (DBManager.Ready) WaveBadge.Apply(profileName);
     }
 
     void OnDisable()
@@ -38,6 +39,7 @@ public class ProfileViewModel : MonoBehaviour
     void UpdateValue(string s)
     {
         int funds = DBManager.GetFunds("coins");
+        WaveBadge.Apply(profileName);
         coinValue.text = funds.ToString();
         score.text = GameManager.PlayerData.score.ToString();
 

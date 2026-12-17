@@ -21,13 +21,8 @@ namespace SIS
         {
             bool supportedPlatform = false;
 
-            #if UNITY_PURCHASING
-	            #if UNITY_ANDROID
-	                if (StandardPurchasingModule.Instance().appStore == AppStore.SamsungApps)
-	                    supportedPlatform = true;
-	            #elif UNITY_IOS
-	                supportedPlatform = true;
-	            #endif
+            #if UNITY_PURCHASING && UNITY_IOS
+                supportedPlatform = true;
             #endif
 
             gameObject.SetActive(supportedPlatform);

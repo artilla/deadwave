@@ -90,16 +90,82 @@ namespace SIS
             Save();
         }
 
-        internal static bool GrantCoins(string transaction, int amount)
+        internal const string StarterProduct = "deadwave_coins_100";
+        internal static bool StarterAvailable => Ready && instance.gameData["Transactions"].Count == 0;
+
+        internal const int RewardCoins = 20;
+        internal const int DailyAdLimit = 3;
+        static string RewardDay => DateTime.UtcNow.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+
+        internal static int AdsRemaining => Ready ? RemainingFor(RewardDay) : 0;
+
+        static int RemainingFor(string day)
         {
-            if (!Ready || string.IsNullOrWhiteSpace(transaction) || amount <= 0) return false;
+            var record = instance.gameData["RewardedAds"];
+            int order = string.CompareOrdinal(record["Day"].Value, day);
+            if (order > 0) return 0;
+            if (order < 0) return DailyAdLimit;
+            return Mathf.Clamp(DailyAdLimit - record["Count"].AsInt, 0, DailyAdLimit);
+        }
+
+        internal static void GrantAdCoins()
+        {
+            if (!Ready) return;
+            string day = RewardDay;
+            int remaining = RemainingFor(day);
+            if (remaining <= 0) return;
+
+            // The wallet and daily limit share a single write. Ads never mark a first purchase.
             var data = instance.gameData;
-            if (data["Transactions"][transaction].Value == "1") return true;
-            int current = GetFunds("coins");
-            if (current > int.MaxValue - amount) throw new OverflowException("Wallet limit reached");
-            int balance = current + amount;
-            data["Transactions"][transaction].AsInt = 1;
+            data[currencyKey]["coins"].AsInt = checked(GetFunds("coins") + RewardCoins);
+            data["RewardedAds"]["Day"] = day;
+            data["RewardedAds"]["Count"].AsInt = DailyAdLimit - remaining + 1;
+            Save();
+        }
+
+        internal static string ActiveBadge => Ready ? instance.gameData["ActiveBadge"].Value : "";
+        internal static bool OwnsBadge(string name) =>
+            Ready && (name == "Classic" || instance.gameData["Badges"][name].Value == "1");
+
+        internal static bool EquipBadge(string name)
+        {
+            if (!Ready || SaveRecovery.Blocked || !WaveBadge.Styles.TryGetValue(name, out var style)) return false;
+            if (!OwnsBadge(name))
+            {
+                int balance = GetFunds("coins");
+                if (style.cost <= 0 || balance < style.cost) return false;
+                instance.gameData[currencyKey]["coins"].AsInt = balance - style.cost;
+                instance.gameData["Badges"][name].AsInt = 1;
+            }
+            instance.gameData["ActiveBadge"] = name;
+            Save();
+            return Ready;
+        }
+
+        internal static bool GrantCoins(string transaction, IAPObject offer)
+        {
+            if (!Ready || string.IsNullOrWhiteSpace(transaction) || offer == null) return false;
+            var data = instance.gameData;
+            var previous = data["Transactions"][transaction].Value;
+            if (!string.IsNullOrEmpty(previous))
+            {
+                // Old wallets used 1 for every processed transaction.
+                if (previous != "1" && previous != offer.id) return false;
+                if (!instance.memoryOnly) Save();
+                return Ready;
+            }
+
+            bool starter = offer.id == StarterProduct && StarterAvailable;
+            int amount = offer.virtualPrice[0].amount;
+            if (amount <= 0) return false;
+            int balance = checked(GetFunds("coins") + amount + (starter ? 200 : 0));
+            data["Transactions"][transaction] = offer.id;
             data[currencyKey]["coins"].AsInt = balance;
+            if (starter)
+            {
+                data["Badges"]["Aurora"].AsInt = 1;
+                data["ActiveBadge"] = "Aurora";
+            }
             Save();
             return Ready;
         }

@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 5e822e06b4ec49bea15b4c5448c5c82b
+PluginImporter:
+  serializedVersion: 2
+  platformData:
+  - first:
+      Any:
+    second:
+      enabled: 0
+      settings: {}
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        CompileFlags: -fobjc-arc
+        FrameworkDependencies: AppTrackingTransparency;
+  externalObjects: {}
+  userData:

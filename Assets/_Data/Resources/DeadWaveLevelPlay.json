@@ -1,0 +1,12 @@
+{
+    "ios": {
+        "bundleId": "com.lhsg.game.deadwave",
+        "appKey": "2aa3924d5",
+        "rewardedAdUnitId": "lyhgbwnoya7v0zoq"
+    },
+    "android": {
+        "bundleId": "com.lhsg.deadwave",
+        "appKey": "2aa3997e5",
+        "rewardedAdUnitId": "ma1u92uprprxfpz2"
+    }
+}

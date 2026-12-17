@@ -75,6 +75,14 @@ internal static class LocalSave
     {
         string snapshot = Checksum(body) + ":" + body;
         Store(name, snapshot);
+        if (name == Wallet)
+        {
+            // Never acknowledge a paid order when only one copy was written.
+            Store(name + ".backup", snapshot);
+            if (Fetch(name) != snapshot || Fetch(name + ".backup") != snapshot)
+                throw new IOException("Wallet verification failed");
+            return;
+        }
         try { Store(name + ".backup", snapshot); }
         catch (Exception e) { Debug.LogWarning("Backup failed: " + e.Message); }
     }

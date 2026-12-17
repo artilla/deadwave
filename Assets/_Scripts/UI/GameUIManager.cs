@@ -132,7 +132,7 @@ namespace ARZombieShooter
         {
             if (DBManager.GetFunds("coins") < GameManager.GameConfig.ContinueFunds)
             {
-                _popupManager.Show("Not enough coins! \n Buy coins at Shop menu");
+                OnCoinsClicked();
             }
             else
             {
@@ -142,6 +142,7 @@ namespace ARZombieShooter
 
         public void OnCoinsClicked()
         {
+            if (stateMain == State.Paused && stateSub == SubState.Shop) return;
             SetState(State.Paused, SubState.Shop);
             //_gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }

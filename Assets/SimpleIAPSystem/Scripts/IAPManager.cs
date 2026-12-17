@@ -69,6 +69,14 @@ namespace SIS
         #if UNITY_PURCHASING
         public static StoreController controller;
         private bool catalogReady;
+        private bool checkoutOpen;
+        public static bool Busy => instance && (instance.checkoutOpen || instance.pending.Count > 0);
+
+        private void EndCheckout()
+        {
+            checkoutOpen = false;
+            CustomShopManager.GetInstance()?.RefreshOffers();
+        }
         private bool isRestoringTransactions = false;
         #endif
 
@@ -287,7 +295,7 @@ namespace SIS
             }
         }
 
-        private List<ProductDefinition> Catalog()
+        private static string StoreProductId(IAPObject item)
         {
 #if UNITY_IOS
             const string platform = "AppleAppStore";
@@ -298,21 +306,34 @@ namespace SIS
 #else
             const string platform = "";
 #endif
+            var alias = item.storeIDs.FirstOrDefault(entry => entry.store == platform && !string.IsNullOrEmpty(entry.id));
+            return alias?.id ?? item.id;
+        }
+
+        private List<ProductDefinition> Catalog()
+        {
             var definitions = new List<ProductDefinition>();
             foreach (var id in realIDs)
             {
                 var item = IAPObjects[id];
-                var alias = item.storeIDs.FirstOrDefault(entry => entry.store == platform && !string.IsNullOrEmpty(entry.id));
-                definitions.Add(new ProductDefinition(id, alias == null ? id : alias.id, item.type));
+                definitions.Add(new ProductDefinition(id, StoreProductId(item), item.type));
             }
             return definitions;
         }
 
         private void FetchCatalog() => controller.FetchProducts(Catalog());
 
+        public static string StorePrice(string id)
+        {
+            if (!instance || !instance.catalogReady || controller == null) return null;
+            var product = controller.GetProductById(id);
+            return product != null && product.availableToPurchase ? product.metadata.localizedPriceString : null;
+        }
+
         private void ProductsFetched(List<Product> products)
         {
             catalogReady = products.Count > 0;
+            CustomShopManager.GetInstance()?.RefreshOffers();
             if (validator && validator.shouldValidate(VerificationType.onStart)) validator.Validate();
             if (ShopManager.GetInstance()) ShopManager.OverwriteWithFetch(products.ToArray());
             controller.FetchPurchases();
@@ -321,22 +342,35 @@ namespace SIS
         private void ProductsFailed(ProductFetchFailed failure)
         {
             catalogReady = false;
+            CustomShopManager.GetInstance()?.RefreshOffers();
             OnPurchaseFailed("Product catalog unavailable.");
         }
 
         private void Disconnected(StoreConnectionFailureDescription failure)
         {
             catalogReady = false;
+            syncRequested = false;
+            EndCheckout();
             OnPurchaseFailed("Billing unavailable");
         }
 
         // The purchase service forwards outstanding orders to OnPurchasePending.
         private void PurchasesFetched(Orders orders)
         {
+            if (syncRequested)
+            {
+                syncRequested = false;
+                var shop = CustomShopManager.GetInstance();
+                if (shop) shop.SyncStatus(orders.PendingOrders.Count);
+            }
             if (isDebug) Debug.Log("IAP pending orders: " + orders.PendingOrders.Count);
         }
 
-        private void PurchaseDeferred(DeferredOrder order) => OnPurchaseFailed("Purchase pending");
+        private void PurchaseDeferred(DeferredOrder order)
+        {
+            EndCheckout();
+            OnPurchaseFailed("Purchase pending");
+        }
 
         private void PurchaseConfirmed(Order order)
         {
@@ -344,8 +378,16 @@ namespace SIS
             else if (isDebug) Debug.Log("IAP order confirmed.");
         }
 
-        private void PurchasesFailed(PurchasesFetchFailureDescription failure) => OnPurchaseFailed("Purchase history unavailable.");
-        private void PurchaseFailed(FailedOrder order) => OnPurchaseFailed(order.FailureReason.ToString());
+        private void PurchasesFailed(PurchasesFetchFailureDescription failure)
+        {
+            syncRequested = false;
+            OnPurchaseFailed("Purchase history unavailable.");
+        }
+        private void PurchaseFailed(FailedOrder order)
+        {
+            EndCheckout();
+            OnPurchaseFailed(order.FailureReason.ToString());
+        }
 
         private void ReleaseStore()
         {
@@ -425,7 +467,15 @@ namespace SIS
                 OnPurchaseFailed("Product unavailable.");
                 return;
             }
-            controller.PurchaseProduct(product);
+            if (Busy) return;
+            instance.checkoutOpen = true;
+            CustomShopManager.GetInstance()?.RefreshOffers();
+            try { controller.PurchaseProduct(product); }
+            catch (Exception)
+            {
+                instance.EndCheckout();
+                OnPurchaseFailed("Billing unavailable");
+            }
             #endif
         }
 		
@@ -481,17 +531,60 @@ namespace SIS
             if (definition == null || definition.type != ProductType.Consumable) return null;
             var offer = GetIAPObject(definition.id);
             if (offer == null || offer.editorType != IAPType.Currency ||
-                definition.storeSpecificId != offer.id || offer.virtualPrice.Count != 1 ||
+                definition.storeSpecificId != StoreProductId(offer) || offer.virtualPrice.Count != 1 ||
                 offer.virtualPrice[0].name != "coins" || offer.virtualPrice[0].amount <= 0) return null;
             return offer;
         }
 
+        public static void SyncPending()
+        {
+            if (!instance || instance.checkoutOpen) return;
+            instance.syncRequested = true;
+            if (controller == null) instance.Initialize();
+            else if (controller.GetConnectionState() == ConnectionState.Disconnected) instance.ConnectStore(controller);
+            else if (controller.GetConnectionState() == ConnectionState.Connected)
+            {
+                if (instance.catalogReady) controller.FetchPurchases();
+                else instance.FetchCatalog();
+            }
+        }
+
+        bool syncRequested;
+
+#if UNITY_ANDROID
+        private bool VerifyPlay(PendingOrder order, IAPObject offer)
+        {
+            try
+            {
+                var validator = new UnityEngine.Purchasing.Security.CrossPlatformValidator(
+                    Convert.FromBase64String(storeKeys.googleKey), Application.identifier);
+                var receipts = validator.Validate(order.Info.Receipt);
+                return receipts.Length == 1 &&
+                    receipts[0] is UnityEngine.Purchasing.Security.GooglePlayReceipt receipt &&
+                    receipt.packageName == Application.identifier &&
+                    receipt.productID == StoreProductId(offer) &&
+                    receipt.purchaseState == UnityEngine.Purchasing.Security.GooglePurchaseState.Purchased &&
+                    receipt.purchaseToken == order.Info.TransactionID;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("Play receipt rejected: " + error.GetType().Name);
+                return false;
+            }
+        }
+#endif
+
         private void ProcessPurchase(PendingOrder order)
         {
+            EndCheckout();
             var offer = CoinOffer(order);
             if (offer == null) { OnPurchaseFailed("Purchase pending"); return; }
             string transaction = order.Info.TransactionID;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (!VerifyPlay(order, offer)) { OnPurchaseFailed("Purchase pending"); return; }
+#endif
             if (!pending.Add(transaction)) return;
+            CustomShopManager.GetInstance()?.RefreshOffers();
 #if UNITY_IOS && !UNITY_EDITOR
             verifying.Add(transaction, (order, offer));
             DWVerifyCoins(transaction, offer.id, OnVerified);
@@ -515,6 +608,7 @@ namespace SIS
             if (verified != 1 || entry.order.Info.TransactionID != transaction)
             {
                 instance.pending.Remove(transaction);
+                CustomShopManager.GetInstance()?.RefreshOffers();
                 OnPurchaseFailed("Purchase pending");
                 return;
             }
@@ -531,12 +625,22 @@ namespace SIS
                     yield return null;
                     if (order.Info.TransactionID != transaction) yield break;
                 }
-                while (!DBManager.Ready || controller == null || !catalogReady ||
-                       !DBManager.GrantCoins(transaction, offer.virtualPrice[0].amount));
+                while (!DBManager.Ready || controller == null || !catalogReady);
+                if (!DBManager.GrantCoins(transaction, offer))
+                {
+                    if (DBManager.Ready) { OnPurchaseFailed("Purchase pending"); yield break; }
+                    // SaveRecovery retries the whole wallet, including the transaction.
+                    while (!DBManager.Ready) yield return null;
+                    if (!DBManager.GrantCoins(transaction, offer)) yield break;
+                }
                 controller.ConfirmPurchase(order);
                 purchaseSucceededEvent?.Invoke(offer.id);
             }
-            finally { pending.Remove(transaction); }
+            finally
+            {
+                pending.Remove(transaction);
+                CustomShopManager.GetInstance()?.RefreshOffers();
+            }
         }
         #endif
 

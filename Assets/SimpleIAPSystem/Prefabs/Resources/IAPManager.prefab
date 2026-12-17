@@ -46,13 +46,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   storeKeys:
-    googleKey: 
+    googleKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtlXiIxkm5D42wKwcvCj5WnVOueceVZ3N0KNd0qzZ+rsTwFSkQ6ggTU61k3zEVD8yiMXZTsDCWj4GCKXzoO/EnROkYEumMf5CeA86RVJ6HtNKmF8xZH1Z9RNW6HG8jdb+P8HZWbruMrgAY7gmKLycb2On/7PEKqtnwu8Xg1j+E0O1xo0rPB+M8/wGE8nlQ1L1tfIpUhZgMcTmIjvky5QmomVMsg6vwyUWt7Yivvo2DxMKrJ/KpGpdQxsii5dxhQCAil1T4pvOi5wgueXTyn1Mz/KtDZYzqB55ZYzCJGY360dsbAto2znp+KM9mp/IFr8Re1lPkTstkERLaSecz9oK+QIDAQAB
   IAPs:
   - id: 1580928792.4631859
     name: IAP
     items:
     - id: deadwave_coins_100
-      storeIDs: []
+      storeIDs:
+      - id: deadwave_coins100
+        store: GooglePlay
       type: 0
       refId: 
       title: Coins 100
@@ -72,11 +74,13 @@ MonoBehaviour:
       editorType: 1
       platformFoldout: 0
     - id: deadwave_coins_200
-      storeIDs: []
+      storeIDs:
+      - id: deadwave_coins200
+        store: GooglePlay
       type: 0
       refId: 
       title: Coins 210
-      description: 210 coins to unlock items((5% bonus)
+      description: 210 coins to unlock items (5% bonus)
       realPrice: $1.99
       fetch: 1
       icon: {fileID: 21300000, guid: d84fc91eaef14d14a8f21f8984c43d38, type: 3}
@@ -92,11 +96,13 @@ MonoBehaviour:
       editorType: 1
       platformFoldout: 0
     - id: deadwave_coins_500
-      storeIDs: []
+      storeIDs:
+      - id: deadwave_coins500
+        store: GooglePlay
       type: 0
       refId: 
       title: 'Coins 550 '
-      description: 550 coins to unlock items(10% bonus)
+      description: 550 coins to unlock items (10% bonus)
       realPrice: $4.99
       fetch: 1
       icon: {fileID: 21300000, guid: 6cfb1fdb188e1194fb01c6463cc715ba, type: 3}
@@ -112,11 +118,13 @@ MonoBehaviour:
       editorType: 1
       platformFoldout: 0
     - id: deadwave_coins_1000
-      storeIDs: []
+      storeIDs:
+      - id: deadwave_coins1000
+        store: GooglePlay
       type: 0
       refId: 
       title: 'Coins 1200 '
-      description: 1200 coins to unlock items(20% bonus)
+      description: 1200 coins to unlock items (20% bonus)
       realPrice: $9.99
       fetch: 1
       icon: {fileID: 21300000, guid: 6cfb1fdb188e1194fb01c6463cc715ba, type: 3}
@@ -132,11 +140,13 @@ MonoBehaviour:
       editorType: 1
       platformFoldout: 0
     - id: deadwave_coins_5000
-      storeIDs: []
+      storeIDs:
+      - id: deadwave_coins5000
+        store: GooglePlay
       type: 0
       refId: 
       title: 'Coins 7500 '
-      description: 7500 coins to unlock items(50% bonus)
+      description: 7500 coins to unlock items (50% bonus)
       realPrice: $49.99
       fetch: 1
       icon: {fileID: 21300000, guid: 3755fa2481534024fbe5dec0d651bd43, type: 3}
