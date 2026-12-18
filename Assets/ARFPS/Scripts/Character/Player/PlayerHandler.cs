@@ -140,19 +140,24 @@ namespace ARFPS
 #endif
         }
 
+        // Only an explicit choice in the results armory overrides an in-run weapon switch.
+        internal bool EquipPrimaryOnResume { private get; set; }
+
         void OnLevelStateChanged(LevelMessage message)
         {
-            //Debug.Log("[OnLevelStateChanged] " + message);
-            if( message == LevelMessage.Start )
+            if (message != LevelMessage.Start && message != LevelMessage.Continue) return;
+            if (m_WeaponManager.TrialWeapon) return;
+            if (m_Inventory.GetActiveIndex() == -1)
             {
-                // 맨처음 시작할 때만 선택해 준다 
-                if( m_Inventory.GetActiveIndex() == -1 ) {
-                    m_WeaponManager.SelectAvailableWeapon();
-                }
-                //else
-                //{
-                //    m_WeaponManager.ReselectWeapon();
-                //}
+                m_WeaponManager.SelectAvailableWeapon();
+                EquipPrimaryOnResume = false;
+            }
+            else if (EquipPrimaryOnResume)
+            {
+                int slot = m_Inventory.Weapons.FindIndex(w => w.Id == GameManager.PlayerData.primaryWeapon);
+                if (slot < 0) return;
+                m_WeaponManager.SelectWeapon(slot, true);
+                EquipPrimaryOnResume = false;
             }
         }
 

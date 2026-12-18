@@ -69,7 +69,9 @@ namespace DeadWave
                 case "trial_start": case "grenade_used": case "loot_collected": case "restart":
                 case "fast_retry": case "continue": case "win": case "loss": case "leave":
                 case "return_combat": case "shop_open": case "iap_attempt": case "iap_success":
-                case "trial_purchase": case "coin_earned": case "coin_spent":
+                case "trial_offer": case "trial_armory": case "trial_purchase": case "coin_shop":
+                case "iap_cancel": case "iap_failed": case "coin_earned": case "coin_spent":
+                case "ad_load": case "ad_ready": case "ad_load_failed":
                 case "ad_offer": case "ad_request": case "ad_start": case "ad_closed":
                 case "ad_failed": case "ad_complete": case "ad_granted": return true;
                 default: return false;

@@ -91,6 +91,9 @@ namespace SIS
         }
 
         internal const string StarterProduct = "deadwave_coins_100";
+        internal const int FirstPackBonus = 200;
+        internal static int PackCoins(IAPObject pack) =>
+            checked(pack.virtualPrice[0].amount + (StarterAvailable ? FirstPackBonus : 0));
         internal static bool StarterAvailable => Ready && instance.gameData["Transactions"].Count == 0;
 
         internal const int RewardCoins = 20;
@@ -158,11 +161,11 @@ namespace SIS
                 return Ready;
             }
 
-            bool starter = offer.id == StarterProduct && StarterAvailable;
-            int amount = offer.virtualPrice[0].amount;
-            if (amount <= 0) return false;
+            if (offer.editorType != IAPType.Currency || offer.virtualPrice.Count != 1 ||
+                offer.virtualPrice[0].name != "coins" || offer.virtualPrice[0].amount <= 0) return false;
+            bool starter = StarterAvailable;
             int previousBalance = GetFunds("coins");
-            int balance = checked(previousBalance + amount + (starter ? 200 : 0));
+            int balance = checked(previousBalance + PackCoins(offer));
             data["Transactions"][transaction] = offer.id;
             data[currencyKey]["coins"].AsInt = balance;
             if (starter)
@@ -174,7 +177,7 @@ namespace SIS
             // Replayed orders return above, before any new credit or event.
             if (Ready)
             {
-                DeadWave.PlayMetrics.Event("iap_success");
+                DeadWave.PlayMetrics.Event("iap_success", offer.virtualPrice[0].amount);
                 DeadWave.PlayMetrics.Event("coin_earned", balance - previousBalance);
             }
             return Ready;

@@ -137,12 +137,14 @@ public class CustomIAPItem : MonoBehaviour
             if (IAPManager.Busy) button.interactable = false;
 #endif
         }
-        if (productId == DBManager.StarterProduct)
+        var pack = IAPManager.GetIAPObject(productId);
+        if (pack?.editorType == IAPType.Currency)
         {
             bool bonus = DBManager.StarterAvailable;
-            if (title) title.text = bonus ? "100 + 200" : _name;
-            if (desc) desc.text = bonus ? "First purchase only\n+ Aurora badge" : _desc;
-            if (!title && usage) usage.text = bonus ? "100 + 200" : _name;
+            string label = bonus ? DBManager.PackCoins(pack) + " Coins" : _name;
+            if (title) title.text = label;
+            if (!title && usage) usage.text = label;
+            if (desc) desc.text = bonus ? $"Includes +{DBManager.FirstPackBonus} & Aurora\nFirst pack only" : _desc;
         }
     }
 

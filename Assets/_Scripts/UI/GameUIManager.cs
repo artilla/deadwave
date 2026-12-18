@@ -124,8 +124,13 @@ namespace ARZombieShooter
 
         public void OnShopReturnButton()
         {
+            bool returningToResult = _oldState == State.GameOver;
             SetState(_oldState, _oldSub);
-            MessageDispatcher.SendMessage(null, "OnUpdateInventory", null, EnumMessageDelay.NEXT_UPDATE);
+            // Results stay paused. Replace any loan before Next Day can start.
+            if (returningToResult)
+                MessageDispatcher.SendMessage(null, "OnUpdateInventory", null, 0);
+            else
+                MessageDispatcher.SendMessage(null, "OnUpdateInventory", null, EnumMessageDelay.NEXT_UPDATE);
         }
 
         public void OnContinueButton()
@@ -140,9 +145,14 @@ namespace ARZombieShooter
             }
         }
 
-        public void OnCoinsClicked()
+        internal string ShopWeapon { get; private set; }
+
+        public void OnCoinsClicked() => OpenShop(null);
+
+        internal void OpenShop(string weapon)
         {
             if (stateMain == State.Paused && stateSub == SubState.Shop) return;
+            ShopWeapon = weapon;
             SetState(State.Paused, SubState.Shop);
             //_gameManager.Player.GetComponent<PlayerHandler>().IncreaseCurrentAmmo();
         }

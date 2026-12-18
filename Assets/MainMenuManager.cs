@@ -44,6 +44,7 @@ public class MainMenuManager : Singleton<MainMenuManager>
         while (!GameManager.instanceExists || !GameManager.instance.CanPlay) yield return null;
         var game = GameManager.instance;
         DeadWave.PlayMetrics.MenuReady();
+        RewardedAdManager.Prepare();
         DeadWave.HuntOverlay.QuickStart(this, game.NextCampaignDay, game.CompletedLevel > 0);
     }
 

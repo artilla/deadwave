@@ -386,6 +386,8 @@ namespace SIS
         private void PurchaseFailed(FailedOrder order)
         {
             EndCheckout();
+            DeadWave.PlayMetrics.Event(order.FailureReason == PurchaseFailureReason.UserCancelled
+                ? "iap_cancel" : "iap_failed");
             OnPurchaseFailed(order.FailureReason.ToString());
         }
 
@@ -470,11 +472,12 @@ namespace SIS
             if (Busy) return;
             instance.checkoutOpen = true;
             CustomShopManager.GetInstance()?.RefreshOffers();
-            DeadWave.PlayMetrics.Event("iap_attempt");
+            DeadWave.PlayMetrics.Event("iap_attempt", obj.virtualPrice[0].amount);
             try { controller.PurchaseProduct(product); }
             catch (Exception)
             {
                 instance.EndCheckout();
+                DeadWave.PlayMetrics.Event("iap_failed");
                 OnPurchaseFailed("Billing unavailable");
             }
             #endif

@@ -21,7 +21,7 @@ public class CompleteViewModel : ViewModel
     RectTransform content, safe;
     RawImage art, shadow;
     Text mission, title, score, time, killed, coins, balance, restartLabel, nextLabel, price;
-    UnityEngine.UI.Button next, restart, revive;
+    UnityEngine.UI.Button next, restart, revive, trial;
     WaveBadge badge;
     Animator animator;
     Rect lastArea;
@@ -74,6 +74,16 @@ public class CompleteViewModel : ViewModel
         Write(RectAt(revive.transform, "Continue", Middle, -51, 0, 172, 64), fonts.caption, "CONTINUE", 29, Paper);
         fonts.Icon(revive.transform, Glyph.Coin, 52, 0, 33, Color.white);
         price = Write(RectAt(revive.transform, "Cost", Middle, 104, 0, 66, 64), fonts.caption, "", 29, Gold);
+
+        trial = ButtonAt("Trial armory", 880, 430, 518, 105, () =>
+        {
+            if (!DualPistolTrial.Active || !DualPistolTrial.Eligible) return;
+            PlayMetrics.Event("trial_armory");
+            ui.OpenShop(DualPistolTrial.WeaponId);
+        });
+        fonts.Icon(trial.transform, Glyph.Gun, -209, 0, 52, Gold);
+        Caption(trial, "DUAL PISTOLS  /  ARMORY", 29, Paper, 408).rectTransform.anchoredPosition = new Vector2(30, 0);
+        trial.gameObject.SetActive(false);
 
         // Campaign tips and survival revives share the secondary action slot.
         RetryTip = ButtonAt("Retry tip", 880, 565, 518, 94, null);
@@ -165,6 +175,8 @@ public class CompleteViewModel : ViewModel
                 FadeIn();
                 UpdateFunds(null);
                 UpdateBadge();
+                trial.gameObject.SetActive(trial.gameObject.activeSelf && DualPistolTrial.Eligible);
+                UpdateNextLabel(Store.Get<LevelManager>(Store.LevelManager));
                 return;
             }
             view.SetActive(true);
@@ -200,6 +212,12 @@ public class CompleteViewModel : ViewModel
             title.rectTransform.anchoredPosition.y);
     }
 
+    void UpdateNextLabel(LevelManager level)
+    {
+        nextLabel.text = level.CurrentLevel == 1 && DualPistolTrial.Eligible
+            ? "TRY DUAL PISTOLS" : "NEXT DAY";
+    }
+
     void ShowResult(bool won)
     {
         var level = Store.Get<LevelManager>(Store.LevelManager);
@@ -222,8 +240,10 @@ public class CompleteViewModel : ViewModel
         price.text = level.ContinueFunds.ToString();
         UpdateFunds(null);
         restartLabel.text = campaign && !won ? "TRY AGAIN" : "RESTART";
-        nextLabel.text = hasNext && level.CurrentLevel == 1 && DualPistolTrial.Eligible
-            ? "TRY DUAL PISTOLS" : "NEXT DAY";
+        UpdateNextLabel(level);
+        bool trialOffer = campaign && level.CurrentLevel == 2 && DualPistolTrial.Active && DualPistolTrial.Eligible;
+        trial.gameObject.SetActive(trialOffer);
+        if (trialOffer) PlayMetrics.Event("trial_offer");
         next.gameObject.SetActive(hasNext);
         revive.gameObject.SetActive(!won);
         Highlight(next, nextLabel, true);

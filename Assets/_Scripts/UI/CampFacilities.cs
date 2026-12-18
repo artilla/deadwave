@@ -57,7 +57,7 @@ namespace DeadWave
             gameObject.SetActive(false);
         }
 
-        internal void Open(Page next)
+        internal void Open(Page next, string weapon = null)
         {
             if (menu)
             {
@@ -67,7 +67,7 @@ namespace DeadWave
                 menu.uiCamera.SetActive(true);
             }
             gameObject.SetActive(true);
-            selected = GameManager.PlayerData.primaryWeapon;
+            selected = weapon ?? GameManager.PlayerData.primaryWeapon;
             offerSeen = false;
             Switch(next);
         }
@@ -107,7 +107,9 @@ namespace DeadWave
         void Switch(Page next, bool returnOnPayment = false)
         {
             SaveVolume();
+            if (next == Page.Coins && page == next && screen && screen.gameObject.activeSelf) return;
             returnPage = returnOnPayment ? page : (Page?)null;
+            if (next == Page.Coins) PlayMetrics.Event("coin_shop", (int)page);
             if (next != Page.Settings && (!screen || !screen.gameObject.activeSelf || page == Page.Settings))
                 PlayMetrics.Event("shop_open");
             page = next;
@@ -211,7 +213,7 @@ namespace DeadWave
             Label(store ? "SHOP" : page.ToString().ToUpperInvariant(),156,12,410,105,76,Paper,fonts.headline);
             bool showSettings = menu && !InSettings;
             int wallet = showSettings ? 1260 : 1360;
-            ButtonAt("Open coins",wallet,29,186,76,()=>Switch(Page.Coins));
+            ButtonAt("Open coins",wallet,29,186,76,()=>Switch(Page.Coins,page==Page.Armory));
             Coin(wallet+32,67,40);
             balance = Center(Funds.ToString(),wallet+54,38,92,56,34,Paper);
             Center("+",wallet+146,38,36,56,33,Gold);
@@ -297,6 +299,8 @@ namespace DeadWave
                 var equip = ButtonAt("Equip",1038,360,482,78,()=>{
                     GameManager.instance.SetPrimaryWeapon(item.id);
                     GameManager.SavePlayerData();
+                    if (!menu && GameManager.PlayerHandler)
+                        GameManager.PlayerHandler.EquipPrimaryOnResume = true;
                     Build();
                 },!primary);
                 equip.interactable = !primary;
@@ -306,33 +310,74 @@ namespace DeadWave
             int cost = item.virtualPrice[0].amount;
             ButtonAt("Unlock",1038,360,482,78,()=>Buy(item),true);
             SpriteAt(1,1077,399,38,Dark);
-            Label("UNLOCK",1110,360,191,78,32,Dark);
+            Label(cost>Funds?"GET COINS":"UNLOCK",1110,360,218,78,32,Dark);
             Coin(1379,399,39);
             Center(cost.ToString("N0"),1403,360,109,78,32,Dark);
             if (cost>Funds) Center((cost-Funds).ToString("N0")+" more coins needed",1038,443,482,45,24,Paper);
+        }
+
+        // Keep the choice stable as localized prices arrive. A missing price never
+        // silently switches a player to a more expensive pack.
+        static IAPObject FeaturedPack(List<IAPObject> packs, int needed)
+        {
+            IAPObject match = null;
+            foreach (var pack in packs)
+            {
+                int amount = DBManager.PackCoins(pack);
+                if (amount >= needed && (match == null || amount < DBManager.PackCoins(match)))
+                    match = pack;
+            }
+            return match ?? packs[0];
         }
 
         void Coins()
         {
             var list = Products("IAP");
             bool starter = DBManager.StarterAvailable;
-            var first = list.Find(p=>p.id==DBManager.StarterProduct);
-            Tag(starter?"FIRST PURCHASE":"COIN PACK",153);
-            var total = Label(starter?"100 <color=#FFC649>+ 200</color> COINS":"100 COINS",
-                82,181,820,132,112,Paper,fonts.headline);
-            total.supportRichText = true;
+            var goal = returnPage == Page.Armory ? Products("Armory").Find(p => p.id == selected) : null;
+            if (goal != null && DBManager.GetPurchase(goal.id) > 0) goal = null;
+            int needed = goal == null ? 0 : goal.virtualPrice[0].amount - Funds;
+            var first = FeaturedPack(list, needed);
+            int total = DBManager.PackCoins(first);
+            string packName = first.id switch {
+                "deadwave_coins_100" => "STARTER PACK",
+                "deadwave_coins_200" => "HUNTER PACK",
+                "deadwave_coins_500" => "SURVIVOR PACK",
+                "deadwave_coins_1000" => "ARSENAL PACK",
+                _ => "COIN PACK"
+            };
+            Tag(starter ? packName : "COIN PACK",153);
+            Label(total.ToString("N0")+" COINS",82,179,760,122,108,Paper,fonts.headline);
             if (starter)
             {
-                WaveBadge.Create(Box("Bonus",82,297,50,50),"Aurora",48);
-                Label("AURORA BADGE",144,295,220,52,28,Mint);
-                Label("INCLUDED",368,295,212,52,28,Paper);
+                WaveBadge.Create(Box("Bonus",82,294,54,54),"Aurora",52);
+                Label($"First pack only   /   +{DBManager.FirstPackBonus} coins & Aurora badge",151,286,665,39,26,Mint);
+                Label("Bonus included in all displayed totals",152,324,650,34,21,Paper,fonts.body);
             }
             Price(first,85,true,0);
-            int slot = 0;
-            foreach (var item in list)
+            if (goal != null)
             {
-                if (item == first) continue;
-                Price(item,460+275*slot,false,slot);
+                Paint(Box("Unlock goal",899,163,647,222),null,Dark);
+                Label(goal.title.Trim().ToUpperInvariant(),931,177,580,68,56,Paper,fonts.headline);
+                int cost = goal.virtualPrice[0].amount;
+                Label($"Unlock cost   /   {cost:N0} coins",933,247,568,42,27,Gold);
+                if (needed > 0)
+                {
+                    Label($"{needed:N0} more needed",933,287,575,39,26,Paper);
+                    if (total >= needed)
+                        Label($"After this pack   /   {Funds+total:N0} coins",933,329,575,41,26,Mint);
+                }
+                else
+                {
+                    ButtonAt("Return to weapon",931,299,578,65,()=>Switch(Page.Armory),true);
+                    Center("READY   /   VIEW IN ARMORY",931,299,578,65,26,Dark);
+                }
+            }
+            int slot = 0;
+            for (int i=0;i<list.Count;i++)
+            {
+                if (list[i] == first) continue;
+                Price(list[i],460+275*slot,false,Mathf.Max(0,i-1));
                 slot++;
             }
 #if UNITY_PURCHASING
@@ -378,7 +423,7 @@ namespace DeadWave
                 var pack = ButtonAt(item.id,x,502,260,198,()=>Buy(item));
                 pack.interactable = enabled;
                 SpriteAt(15+index,x+130,556,103);
-                Center(item.virtualPrice[0].amount.ToString("N0")+" COINS",x+5,591,250,44,32,Paper);
+                Center(DBManager.PackCoins(item).ToString("N0")+" COINS",x+5,591,250,44,32,Paper);
                 Paint(Box("Divider",x+25,644,210,1),null,Edge);
                 Center(value,x+10,648,240,49,26,enabled?Gold:Muted);
             }
@@ -465,6 +510,17 @@ namespace DeadWave
             if (page == Page.Coins && returnPage.HasValue && product.editorType == IAPType.Currency)
                 Switch(returnPage.Value);
             else Build();
+            if (product.editorType == IAPType.Currency && page == Page.Armory)
+            {
+                var target = Products("Armory").Find(p => p.id == selected);
+                if (target != null && DBManager.GetPurchase(selected) == 0)
+                {
+                    int missing = target.virtualPrice[0].amount - Funds;
+                    Notice(missing > 0 ? $"Wallet updated. {missing:N0} more coins needed."
+                        : $"Wallet updated. Tap Unlock to spend {target.virtualPrice[0].amount:N0} coins.");
+                    return;
+                }
+            }
             Notice(product.editorType == IAPType.Currency ? "Wallet updated" : product.title.Trim()+" acquired");
         }
 

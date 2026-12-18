@@ -56,6 +56,8 @@ public sealed class RewardedAdManager : MonoBehaviour
         ad.OnAdRewarded += Rewarded;
         instance = this;
         AvailabilityChanged?.Invoke();
+        // Initialization can finish after the menu has already appeared.
+        if (FindAnyObjectByType<MainMenuManager>()) Prepare();
     }
 
     static bool Eligible
@@ -71,11 +73,12 @@ public sealed class RewardedAdManager : MonoBehaviour
 
     internal static bool Available => Eligible && instance.ad.IsAdReady();
 
-    // Called only from the shop and eligible results, never during combat.
+    // Warm up once in camp. Only a visible shop or eligible result polls for retries.
     internal static void Prepare()
     {
         if (!Eligible || instance.loading || Time.unscaledTime < instance.retryAfter || Available) return;
         instance.loading = true;
+        PlayMetrics.Event("ad_load");
         try { instance.ad.LoadAd(); }
         catch (Exception error) { instance.BackOff(error.Message); }
     }
@@ -101,6 +104,7 @@ public sealed class RewardedAdManager : MonoBehaviour
     {
         loading = false;
         retryDelay = 5;
+        PlayMetrics.Event("ad_ready");
         AvailabilityChanged?.Invoke();
     }
 
@@ -121,6 +125,7 @@ public sealed class RewardedAdManager : MonoBehaviour
 
     void BackOff(string reason)
     {
+        if (loading) PlayMetrics.Event("ad_load_failed");
         loading = false;
         retryAfter = Time.unscaledTime + retryDelay;
         retryDelay = Math.Min(120, retryDelay * 2);

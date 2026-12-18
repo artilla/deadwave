@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using com.ootii.Messages;
 using Core;
+using ARZombieShooter;
 using DeadWave;
 using Michsky.UI.Frost;
 using UnityEngine;
@@ -36,7 +37,8 @@ public class ShopUIViewModel : ViewModel
                     if (state.Old == GameState.State.GameOver)
                     {
                         resultShop = ARFPS.LevelManager.instance.Guidance.ResultShop;
-                        resultShop.Open(CampFacilities.Page.Coins);
+                        var weapon = GameUIManager.instance.ShopWeapon;
+                        resultShop.Open(weapon == null ? CampFacilities.Page.Coins : CampFacilities.Page.Armory, weapon);
                         break;
                     }
                     _shopCamera.enabled = true;
