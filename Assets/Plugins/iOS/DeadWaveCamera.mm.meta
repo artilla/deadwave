@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: d205df16b0854958921807108135f454
+PluginImporter:
+  serializedVersion: 2
+  platformData:
+  - first:
+      Any:
+    second:
+      enabled: 0
+      settings: {}
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        CompileFlags: -fobjc-arc
+        FrameworkDependencies: AVFoundation;
+  externalObjects: {}
+  userData:

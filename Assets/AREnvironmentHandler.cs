@@ -14,6 +14,14 @@ public class AREnvironmentHandler : MonoBehaviour
     bool trackingPause;
     float nextAttempt;
 
+#if UNITY_IOS && !UNITY_EDITOR
+    // AVAuthorizationStatus. ARKit can use the camera even when Unity strips WebCam support.
+    enum CameraAccess { NotDetermined = 0, Restricted = 1, Denied = 2, Authorized = 3 }
+
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    static extern CameraAccess DWCameraAuthorizationStatus();
+#endif
+
     void Start()
     {
         if (Application.isEditor || !GameManager.IsAR) { enabled = false; return; }
@@ -78,6 +86,30 @@ public class AREnvironmentHandler : MonoBehaviour
         }
     }
 
+    static string PauseMessage()
+    {
+        if (ARSession.state == ARSessionState.Unsupported)
+            return "AR is unavailable on this device.";
+
+        const string settings = "Allow camera access in Settings to play.";
+#if UNITY_IOS && !UNITY_EDITOR
+        switch (DWCameraAuthorizationStatus())
+        {
+            case CameraAccess.Denied:
+                return settings;
+            case CameraAccess.Restricted:
+                return "Camera access is restricted on this device.";
+            case CameraAccess.Authorized:
+                break;
+            default:
+                return "Waiting for camera access.";
+        }
+#else
+        if (!Application.HasUserAuthorization(UserAuthorization.WebCam)) return settings;
+#endif
+        return "Tracking paused. Move slowly in a well-lit area.";
+    }
+
     void OnGUI()
     {
         if (!trackingPause || SaveRecovery.Blocked) return;
@@ -85,9 +117,7 @@ public class AREnvironmentHandler : MonoBehaviour
         float unit = Mathf.Min(safe.width / 420f, safe.height / 260f);
         var style = new GUIStyle(GUI.skin.box) {fontSize = (int)(17 * unit), alignment = TextAnchor.MiddleCenter, wordWrap = true};
         GUI.Box(new Rect(safe.center.x - 190 * unit, Screen.height - safe.center.y - 54 * unit, 380 * unit, 70 * unit),
-            ARSession.state == ARSessionState.Unsupported ? "AR is unavailable on this device." :
-            !Application.HasUserAuthorization(UserAuthorization.WebCam) ? "Allow camera access in Settings to play." :
-            "Tracking paused. Move slowly in a well-lit area.", style);
+            PauseMessage(), style);
         if (GUI.Button(new Rect(safe.center.x - 72 * unit, Screen.height - safe.center.y + 22 * unit, 144 * unit, 48 * unit),
             "Main menu", new GUIStyle(GUI.skin.button) {fontSize = (int)(17 * unit)}))
         {
