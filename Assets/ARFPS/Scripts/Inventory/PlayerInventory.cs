@@ -57,6 +57,7 @@ namespace ARFPS
         {
             foreach(var weapon in _weaponManager.Weapons)
             {
+                if (weapon == _weaponManager.TrialWeapon) continue;
                 ItemInfo item = compartments.Find(t => t.Id == weapon.m_WeaponID.RefId );
                 if (item != null)
                 {
@@ -92,6 +93,9 @@ namespace ARFPS
                     var temp = compartments.Find(t => t.Id == item.id);
                     if (temp == null)
                     {
+                        // A purchase made in the pause shop supersedes the loan.
+                        if (item.id == DualPistolTrial.WeaponId && _weaponManager.TrialWeapon)
+                            _weaponManager.SetTrial(false);
                         compartments.Add(new ItemInfo(weaponID));
                         Weapons.Add(weaponID);
                         added = true;
@@ -343,6 +347,7 @@ namespace ARFPS
 
         public void ModifyGrenade(int count)
         {
+            if (count < 0) DeadWave.PlayMetrics.Event("grenade_used");
             _grenade += count;
             SetAmmo(GameManager.GameConfig.grenadeAmmoId, _grenade.m_Value, false);
         }

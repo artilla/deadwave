@@ -35,6 +35,7 @@ namespace ARFPS
         {
             //Debug.Log("[StartSwarm]");
             yield return new WaitForSeconds(delayToStart);
+            bool first = true;
             do
             {
                 int day = LevelManager.TimeController.currentDay;
@@ -49,6 +50,8 @@ namespace ARFPS
                     {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
+                        if (first) DeadWave.PlayMetrics.FirstSpawn(go);
+                        first = false;
                     }
 
                     if (LevelManager.instance.NumberOfEnemies < minSpawn) {

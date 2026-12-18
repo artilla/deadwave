@@ -1,157 +1,232 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using com.ootii.Messages;
-using UnityEngine;
-using UnityEngine.UI;
-using Core;
 using ARFPS;
-using TMPro;
+using ARZombieShooter;
+using com.ootii.Messages;
+using Core;
+using DeadWave;
 using SIS;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using static DeadWave.MenuTypography;
 
 public class CompleteViewModel : ViewModel
 {
-    public TextMeshProUGUI  Title;
-    public TextMeshProUGUI  score;
-    public TextMeshProUGUI  time;
-    public TextMeshProUGUI  killed;
-    public TextMeshProUGUI  coins;
-    public TextMeshProUGUI  continueFunds;
-    public GameObject       ButtonContinue;
-    public GameObject       ButtonNext;
+    [SerializeField] MenuTypography fonts;
+    [SerializeField] Texture2D facilities, facilityIcons, facilityShade, police, shade;
 
-    public TextMeshProUGUI fundsText;
-    
-    private LevelManager    _levelManager;
-    private Animator        _animator;
+    static readonly Color Dark = new Color32(10, 21, 20, 255);
+    static readonly Color Edge = new Color32(185, 184, 163, 190);
+    static readonly Color Red = new Color32(255, 89, 66, 255);
+    const float Width = 1440, Height = 700;
+    RectTransform content, safe;
+    RawImage art, shadow;
+    Text mission, title, score, time, killed, coins, balance, restartLabel, nextLabel, price;
+    UnityEngine.UI.Button next, restart, revive;
+    WaveBadge badge;
+    Animator animator;
+    Rect lastArea;
+    Vector2 lastSize;
+
+    internal UnityEngine.UI.Button Reward { get; private set; }
+    internal UnityEngine.UI.Button RetryTip { get; private set; }
+
+    internal CampFacilities CreateShop(RectTransform parent)
+    {
+        var shop = Fill(parent, "Result shop").gameObject.AddComponent<CampFacilities>();
+        shop.SetupStore(fonts, facilities, facilityIcons, facilityShade, GameUIManager.instance.OnShopReturnButton);
+        return shop;
+    }
 
     protected override void Awake()
     {
         base.Awake();
-        _animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
+        var ui = GetComponentInParent<GameUIManager>();
+        art = Paint(Fill(view.transform, "Backdrop"), null, Color.white);
+        art.raycastTarget = true;
+        shadow = Paint(Fill(art.transform, "Shade"), null, Color.white);
+        safe = Fill(view.transform, "Safe area");
+        content = RectAt(safe, "After action", Middle, 0, 0, Width, Height);
+
+        for (int i = 0; i < 3; i++)
+            Paint(Box("Stripe", 44 + i * 15, 59, 9, 24), null, Gold).rectTransform.localRotation = Quaternion.Euler(0,0,-24);
+        mission = Label("Mission", 103, 45, 600, 52, 30, Gold);
+        title = Label("Result", 38, 94, 670, 151, 120, Paper, fonts.headline);
+        Paint(Box("Rule", 42, 252, 686, 2), null, Edge);
+        Paint(Box("Rule", 42, 252, 80, 4), null, Gold);
+        score = Stat("SCORE", 42, 280);
+        killed = Stat("KILLED", 398, 280);
+        time = Stat("TIME", 42, 410);
+        coins = Stat("COINS EARNED", 398, 410);
+        coins.color = Gold;
+
+        var wallet = ButtonAt("Funds", 1202, 37, 196, 76, ui.OnCoinsClicked);
+        fonts.Icon(wallet.transform, Glyph.Coin, -68, 0, 36, Color.white);
+        balance = Caption(wallet, "", 32, Paper, 104);
+        Write(RectAt(wallet.transform, "Add", Middle, 72, 0, 36, 50), fonts.body, "+", 32, Gold);
+
+        Caption(ButtonAt("ButtonHome", 42, 565, 220, 94, ui.OnHomeButton), "MAIN MENU");
+        restart = ButtonAt("ButtonRestart", 280, 565, 210, 94, ui.OnRestartButton);
+        restartLabel = Caption(restart, "RESTART");
+        next = ButtonAt("ButtonNext", 508, 565, 310, 94, ui.OnNextButton);
+        nextLabel = Caption(next, "NEXT DAY");
+        revive = ButtonAt("ButtonContinue", 508, 565, 310, 94, ui.OnContinueButton);
+        Write(RectAt(revive.transform, "Continue", Middle, -51, 0, 172, 64), fonts.caption, "CONTINUE", 29, Paper);
+        fonts.Icon(revive.transform, Glyph.Coin, 52, 0, 33, Color.white);
+        price = Write(RectAt(revive.transform, "Cost", Middle, 104, 0, 66, 64), fonts.caption, "", 29, Gold);
+
+        // Campaign tips and survival revives share the secondary action slot.
+        RetryTip = ButtonAt("Retry tip", 880, 565, 518, 94, null);
+        Caption(RetryTip, "SHOW TIP", 24);
+        Reward = ButtonAt("Result reward", 880, 565, 518, 94, null);
+        fonts.Icon(Reward.transform, Glyph.Play, -214, 0, 36, Gold);
+        Caption(Reward, "", 28, Gold, 414).rectTransform.anchoredPosition = new Vector2(19, 0);
     }
 
-    private void OnEnable()
+    RectTransform Box(string name, float x, float y, float w, float h) =>
+        RectAt(content, name, Middle, x + (w - Width)/2, (Height - h)/2 - y, w, h);
+
+    Text Label(string name, float x, float y, float w, float h, int size, Color color, Font font = null) =>
+        Write(Box(name, x, y, w, h), font ? font : fonts.caption, "", size, color, TextAnchor.MiddleLeft);
+
+    Text Stat(string label, int x, int y)
     {
-        DBManager.updatedDataEvent += UpdateFunds;
+        Label(label, x, y, 330, 38, 25, new Color32(200,207,202,255)).text = label;
+        return FitText(Label(label + " value", x, y + 30, 326, 82, 61, Paper));
     }
 
-    void OnDisable()
+    static Text FitText(Text text)
     {
-        DBManager.updatedDataEvent -= UpdateFunds;
+        text.horizontalOverflow = HorizontalWrapMode.Wrap;
+        text.verticalOverflow = VerticalWrapMode.Truncate;
+        text.resizeTextMaxSize = text.fontSize;
+        text.resizeTextMinSize = text.fontSize / 2;
+        text.resizeTextForBestFit = true;
+        return text;
     }
 
-
-    private void Start()
+    Text Caption(UnityEngine.UI.Button button, string text, int size = 30, Color? color = null, float width = 0)
     {
-        _levelManager = Store.Get<LevelManager>(Store.LevelManager);
+        var r = (RectTransform)button.transform;
+        return FitText(Write(RectAt(r, "Caption", Middle, 0, 0, width > 0 ? width : r.sizeDelta.x - 24,
+            r.sizeDelta.y - 8), fonts.caption, text, size, color ?? Paper));
     }
 
-    protected override void OnDestroy()
+    UnityEngine.UI.Button ButtonAt(string name, int x, int y, int w, int h, UnityAction action)
     {
-        base.OnDestroy();
+        var rect = Box(name, x, y, w, h);
+        var button = Control(rect, action);
+        rect.GetComponent<RawImage>().color = Edge;
+        button.targetGraphic.color = Dark;
+        var colors = button.colors;
+        colors.pressedColor = new Color(.74f, .62f, .45f);
+        button.colors = colors;
+        return button;
     }
 
-    protected override void OnGameStateChanged(IMessage rMessage)
+    static void Highlight(UnityEngine.UI.Button button, Text label, bool primary)
     {
-        GameState state = (GameState)rMessage.Data;
-        //Debug.Log("[CompleteViewModel] OnGameStateChanged: " + state.Current + ", Sub: " + state.Sub);
+        button.GetComponent<RawImage>().color = primary ? Paper : Edge;
+        button.targetGraphic.color = primary ? Gold : Dark;
+        label.color = primary ? Dark : Paper;
+    }
+
+    void LateUpdate()
+    {
+        if (!view.activeInHierarchy) return;
+        Fit();
+    }
+
+    void Fit()
+    {
+        var size = new Vector2(Screen.width, Screen.height);
+        Rect area = Screen.safeArea;
+        if (area.width <= 0 || area.height <= 0 || (lastArea == area && lastSize == size)) return;
+        lastSize = size;
+        lastArea = area;
+        safe.anchorMin = area.min / size;
+        safe.anchorMax = area.max / size;
+        var bounds = safe.rect;
+        content.localScale = Vector3.one * Mathf.Min(bounds.width / Width, bounds.height / Height);
+    }
+
+    void OnEnable() => DBManager.updatedDataEvent += UpdateFunds;
+    void OnDisable() => DBManager.updatedDataEvent -= UpdateFunds;
+    void UpdateFunds(string _) => balance.text = DBManager.GetFunds("coins").ToString();
+
+    protected override void OnGameStateChanged(IMessage message)
+    {
+        var state = (GameState)message.Data;
         if (state.Current == GameState.State.GameOver)
         {
-            WaveBadge.Apply(Title);
-            // Shop에서 왔을 경우.
-            if( state.Old == GameState.State.Paused )
+            if (state.Old == GameState.State.Paused)
             {
-                _animator.enabled = false;
+                animator.enabled = false;
                 FadeIn();
-            } else
-            {
-                if (this.canvasGroup && this.canvasGroup.alpha < 1)
-                {
-                    if (view) view.SetActive(true);
-                    _animator.enabled = true;
-                    _animator.Play("CanvasFadeIn");
-                }
-                UpdateModel();
-                if (state.Sub == GameState.SubState.Complete)
-                {
-                    this.Title.text = "Survived!";
-                    coins.text = _levelManager.LevelCoins.ToString();
-                    this.ButtonNext.SetActive(ARZombieShooter.GameManager.instance.HasNextLevel);
-                    this.ButtonContinue.SetActive(false);
-                }
-                else
-                {
-                    this.Title.text = "Defeat";
-                    coins.text = ARZombieShooter.GameManager.PlayMode == ARZombieShooter.GamePlayMode.Survival ? _levelManager.LevelCoins.ToString() : "0";
-                    this.ButtonNext.SetActive(false);
-                    this.ButtonContinue.SetActive(true);
-                }
+                UpdateFunds(null);
+                UpdateBadge();
+                return;
             }
-
-        } else if (state.Current == GameState.State.Paused && state.Sub == GameState.SubState.Shop)
-        {
-            _animator.enabled = false;
-            FadeOut();
-        } else
-        {
-            if (this.canvasGroup && this.canvasGroup.alpha > 0)
-            {
-                if (view) view.SetActive(false);
-                _animator.enabled = true;
-                _animator.Play("CanvasFadeOut");
-            }
+            view.SetActive(true);
+            Fit();
+            animator.enabled = true;
+            animator.Play("CanvasFadeIn");
+            ShowResult(state.Sub == GameState.SubState.Complete);
         }
-        //switch (state.Current)
-        //{
-        //    case GameState.State.GameOver:
-        //        if (this.canvasGroup && this.canvasGroup.alpha < 1)
-        //        {
-        //            _animator.Play("CanvasFadeIn");
-        //        }
-        //        UpdateModel();
-        //        if ( state.Sub == GameState.SubState.Complete )
-        //        {
-        //            this.Title.text = "Survived!";
-        //            coins.text = _levelManager.LevelCoins.ToString();
-        //            this.ButtonNext.SetActive(true);
-        //            this.ButtonContinue.SetActive(false);
-        //        } else
-        //        {
-        //            this.Title.text = "Defeat";
-        //            coins.text = "0";
-        //            this.ButtonNext.SetActive(false);
-        //            this.ButtonContinue.SetActive(true);
-        //        }
-        //        break;
-        //    case GameState.State.Paused:
-        //        if( state.Sub == GameState.SubState.Shop )
-        //        {
-        //            break;
-        //        }
-        //    default:
-        //        if (this.canvasGroup && this.canvasGroup.alpha > 0)
-        //        {
-        //            _animator.Play("CanvasFadeOut");
-        //        }
-        //        break;
-        //}
+        else if (state.Current == GameState.State.Paused && state.Sub == GameState.SubState.Shop)
+        {
+            animator.enabled = false;
+            FadeOut();
+        }
+        else if (view.activeSelf)
+        {
+            view.SetActive(false);
+            animator.enabled = true;
+            animator.Play("CanvasFadeOut");
+        }
     }
 
-    private void UpdateModel()
+    void UpdateBadge()
     {
-        score.text = _levelManager.LevelScore.ToString();
-        //string minutes = Mathf.Floor(_levelManager.LevelTime / 60).ToString("00");
-        //string seconds = (_levelManager.LevelTime % 60).ToString("00");
-        //time.text = string.Format("{0}:{1}", minutes, seconds);
-        time.text = _levelManager.GetLevelDate();
-        killed.text = _levelManager.LevelKilled.ToString();
-        this.continueFunds.text = _levelManager.ContinueFunds.ToString();
-
-        fundsText.text = DBManager.GetFunds("coins").ToString();
+        if (badge) Destroy(badge.gameObject);
+        string style = DBManager.ActiveBadge;
+        bool show = !string.IsNullOrEmpty(style) && style != "Classic" && WaveBadge.Styles.ContainsKey(style);
+        if (show)
+        {
+            badge = WaveBadge.Create(content, style, 102);
+            badge.rectTransform.anchoredPosition = new Vector2(94 - Width/2, Height/2 - 172);
+        }
+        title.rectTransform.anchoredPosition = new Vector2((show ? 162 : 38) + (title.rectTransform.sizeDelta.x - Width)/2,
+            title.rectTransform.anchoredPosition.y);
     }
 
-    private void UpdateFunds(string s)
+    void ShowResult(bool won)
     {
-        if( fundsText) fundsText.text = DBManager.GetFunds("coins").ToString();
+        var level = Store.Get<LevelManager>(Store.LevelManager);
+        bool campaign = GameManager.PlayMode == GamePlayMode.Story;
+        bool showTarget = !won && campaign && !level.Holding;
+        int target = showTarget ? DayRules.Target(level.CurrentLevel) : 0;
+        bool hasNext = won && GameManager.instance.HasNextLevel;
+        art.texture = won ? facilities : police;
+        shadow.texture = won ? facilityShade : shade;
+        art.uvRect = shadow.uvRect = won ? new Rect(0, 1f/3 + .003f, 1, 1f/3 - .006f) : new Rect(0,0,1,1);
+        mission.text = (campaign ? "CAMPAIGN" : "SURVIVAL") + $"   /   DAY {LevelManager.TimeController.currentDay:00}";
+        title.text = won ? "SURVIVED!" : showTarget && level.LevelKilled == target - 1 ? "SO CLOSE!" : "DEFEAT";
+        title.color = won ? Paper : Red;
+        UpdateBadge();
+        score.text = level.LevelScore.ToString();
+        killed.text = showTarget ? $"{level.LevelKilled} / {target}" : level.LevelKilled.ToString();
+        int seconds = (int)level.LevelTime;
+        time.text = $"{seconds / 60:00}:{seconds % 60:00}";
+        coins.text = won || !campaign ? level.LevelCoins.ToString() : "0";
+        price.text = level.ContinueFunds.ToString();
+        UpdateFunds(null);
+        restartLabel.text = campaign && !won ? "TRY AGAIN" : "RESTART";
+        nextLabel.text = hasNext && level.CurrentLevel == 1 && DualPistolTrial.Eligible
+            ? "TRY DUAL PISTOLS" : "NEXT DAY";
+        next.gameObject.SetActive(hasNext);
+        revive.gameObject.SetActive(!won);
+        Highlight(next, nextLabel, true);
+        Highlight(restart, restartLabel, !hasNext);
     }
 }

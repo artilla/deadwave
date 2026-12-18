@@ -10,8 +10,17 @@ public class ARSelectableMenu : MonoBehaviour
     private Animation pulse;
     private Graphic indicator;
 
+    RectTransform sign;
+    Vector3 normalSize;
+    public void BindSign(RectTransform face)
+    {
+        sign = face;
+        normalSize = sign.localScale;
+    }
+
     private void Start()
     {
+        if (sign) return;
         label = canvasComponent.GetComponentInChildren<TMP_Text>(true);
         if (label)
         {
@@ -33,6 +42,11 @@ public class ARSelectableMenu : MonoBehaviour
 
     public void ToggleCanvas(bool selected)
     {
+        if (sign)
+        {
+            sign.localScale = normalSize * (selected ? 1.045f : 1f);
+            return;
+        }
         if (!label)
         {
             canvasComponent.gameObject.SetActive(selected);

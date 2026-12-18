@@ -21,6 +21,8 @@ public class LootItem : Dispatcher
     // Start is called before the first frame update
     void Start()
     {
+        if (ARFPS.LevelManager.instanceExists)
+            ARFPS.LevelManager.instance.Guidance?.ShowLoot(transform);
         Ray ray = new Ray(transform.position + Vector3.up * 1.0f, Vector3.down);
         RaycastHit hit;
 

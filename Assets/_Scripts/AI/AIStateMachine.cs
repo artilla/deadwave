@@ -331,6 +331,14 @@ namespace DeadWave
 			}
 		}
 
+        // A new instance has no registered states until Start. ResetState alone
+        // cannot override the prefab's Rise state during that first frame.
+        internal void StartStanding()
+        {
+            if (_states.Count == 0 && _currentStateType == AIStateType.Rise)
+                _currentStateType = AIStateType.Idle;
+        }
+
 		public virtual void ResetState(AIStateType state)
 		{
 			_rootPositionRefCount   = 0;

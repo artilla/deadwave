@@ -83,6 +83,7 @@ namespace ARFPS {
                 return;
             }
 
+            if (damage > 0) DeadWave.PlayMetrics.FirstHit();
             HitEffect(hitBodyPart, hitParent, point, hitNormal, origin, rot, direction);
 
             if (_stateMachine) {
@@ -107,6 +108,7 @@ namespace ARFPS {
                 return;
             }
 
+            if (damage > 0) DeadWave.PlayMetrics.FirstHit();
             if (_stateMachine) {
                 _stateMachine.TakeDamage(hit.point, force, (int)damage, hit.rigidbody, this);
             } else {

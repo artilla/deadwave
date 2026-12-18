@@ -226,7 +226,16 @@ namespace ARFPS
         {
             // send message to GameUIManager
             m_KillCam.StartDeadBody();
-            yield return new WaitForSeconds(3);
+            if (_levelManager && GameManager.PlayMode == GamePlayMode.Story)
+            {
+                var guidance = _levelManager.Guidance;
+                guidance.OfferSkip();
+                float until = Time.time + 3f;
+                while (isDead && Time.time < until && !guidance.SkipRequested) yield return null;
+                if (!isDead) yield break;
+                guidance.HideSkip();
+            }
+            else yield return new WaitForSeconds(3);
             _levelManager?.OnPlayerDeath();
         }
 
@@ -322,6 +331,7 @@ namespace ARFPS
 
         public void OnPickUp(ItemType itemType, float value, string productId)
         {
+            if (_levelManager) _levelManager.Guidance?.Collected();
             //Debug.Log("[OnPickUp] " + itemType + ", " + value + ", " + productId);
             if ( itemType == ItemType.Hp )
             {

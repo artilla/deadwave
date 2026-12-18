@@ -63,6 +63,8 @@ namespace ARFPS
         private List<Agent>             _agents = new List<Agent>();
 
         public int                      _NumberOfEnemies;
+        internal bool FastRetry { get; private set; }
+        internal DeadWave.HuntOverlay Guidance { get; private set; }
 
         public static DayAndNightControl TimeController
         {
@@ -200,6 +202,7 @@ namespace ARFPS
                 }
             }
 
+            Guidance = DeadWave.HuntOverlay.ForCombat(this);
             StartLevel();
         }
 
@@ -240,9 +243,16 @@ namespace ARFPS
         /// Start the day chosen by GameManager.
         /// 
         /// </summary>
-        public void StartLevel()
+        public void StartLevel() => BeginLevel(false);
+
+        private void BeginLevel(bool fastRetry)
         {
+            FastRetry = fastRetry;
+            usedAdContinue = false;
             _currentLevel = Mathf.Max(1, _gameManager.CurrentLevel);
+            DualPistolTrial.SetForDay(GameManager.PlayMode == GamePlayMode.Story && _currentLevel == 2);
+            DeadWave.PlayMetrics.Begin(GameManager.PlayMode, _currentLevel, fastRetry);
+            Guidance.ResetAttempt();
             _creditedScore = _creditedKills = 0;
             _levelScore = 0;
             _levelCoins = GameManager.PlayMode == GamePlayMode.Story ? DayRules.StoryCoins(_currentLevel) : 0;
@@ -309,6 +319,7 @@ namespace ARFPS
         {
             _levelScore += score;
             _levelKilled++;
+            if (_levelKilled == 1) DeadWave.PlayMetrics.Event("first_kill");
             OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
         }
@@ -319,20 +330,37 @@ namespace ARFPS
 
         public void OnMainMenu()
         {
+            DeadWave.PlayMetrics.Leave();
+            DualPistolTrial.SetForDay(false);
             //Debug.Log("[Level] [OnMainMenu]");
             LevelMessageListener?.Invoke(LevelMessage.StopSpawn);
         }
 
         public void OnRestartLevel()
         {
+            bool fast = _levelState == LevelState.Lose && GameManager.PlayMode == GamePlayMode.Story;
+            DeadWave.PlayMetrics.Event("restart", _levelKilled);
             //Debug.Log("[Level] [OnRestartLevel]");
             LevelMessageListener?.Invoke(LevelMessage.StopSpawn);
             _playerHandler.Restart();
-            StartLevel();
+            BeginLevel(fast);
+        }
+
+        bool usedAdContinue;
+        internal bool CanContinueWithAd => !usedAdContinue && GameManager.PlayMode == GamePlayMode.Survival
+            && _levelState == LevelState.Lose;
+
+        internal void ContinueWithAd()
+        {
+            if (!CanContinueWithAd) return;
+            usedAdContinue = true;
+            OnContinueLevel();
         }
 
         public void OnContinueLevel()
         {
+            DeadWave.PlayMetrics.Continue();
+            Guidance.ResetAttempt();
             //Debug.Log("[Level] [OnContinueLevel] oldState: " + oldState);
             //Debug.Log("[Level] [OnContinueLevel] _agents.Count: " + _agents.Count);
             Vector3 position = _playerHandler.transform.position;
@@ -378,7 +406,11 @@ namespace ARFPS
         void HandleIntroState()
         {
             //Debug.Log("[Level] [HandleIntroState]");
-            if (!_debug_quickStart)
+            if (FastRetry)
+            {
+                RoutineLevelStart();
+            }
+            else if (!_debug_quickStart)
             {
                 string title = "Day " + _gameManager.CurrentLevel;
                 string desc = DayRules.Objective(_currentLevel) switch
@@ -387,6 +419,8 @@ namespace ARFPS
                     Mission.Rush => $"Rush! Clear {DayRules.Target(_currentLevel)} zombies",
                     _ => $"Clear {DayRules.Target(_currentLevel)} zombies"
                 };
+                if (DualPistolTrial.Active)
+                    desc = $"Dual Pistols trial  /  Clear {DayRules.Target(_currentLevel)} zombies";
                 if (GameManager.PlayMode == GamePlayMode.Survival) {
                     title = "Survival!";
                     desc = "Earn coins every 30s";
@@ -436,10 +470,14 @@ namespace ARFPS
                 spawnManager.SetSpawnCount(_currentLevel);
             }
             LevelMessageListener?.Invoke(LevelMessage.Start);
+            DeadWave.PlayMetrics.Combat();
+            Guidance.ShowMission();
         }
 
         void RoutineGameOver()
         {
+            Guidance.EndAttempt(_levelState == LevelState.Win);
+            DeadWave.PlayMetrics.End(_levelState == LevelState.Win, _levelKilled);
             if (GameManager.PlayMode == GamePlayMode.Survival)
             {
                 GameManager.PlayerData.survivalDay = Mathf.Max(GameManager.PlayerData.survivalDay,

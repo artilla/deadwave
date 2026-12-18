@@ -161,7 +161,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 2.7.3
+  bundleVersion: 2.7.4
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -188,10 +188,10 @@ PlayerSettings:
   buildNumber:
     Standalone: 0
     VisionOS: 0
-    iPhone: 28
+    iPhone: 29
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
-  AndroidBundleVersionCode: 100006
+  AndroidBundleVersionCode: 100007
   AndroidMinSdkVersion: 26
   AndroidTargetSdkVersion: 0
   AndroidCompileSdkVersion: 0

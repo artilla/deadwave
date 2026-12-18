@@ -235,12 +235,17 @@ namespace ARZombieShooter
 
         #region Binder Methods
 
+        internal bool CanPlay => canSave && !SaveRecovery.Blocked && SIS.DBManager.Ready && !enteringLevel;
+        internal int NextCampaignDay => Mathf.Min(_completedLevel + 1, _levelList.Count);
+        private bool enteringLevel;
+
         public void PlayGame(int playMode)
         {
-            if (!canSave || SaveRecovery.Blocked || !SIS.DBManager.Ready) return;
+            if (!CanPlay) return;
+            enteringLevel = true;
             _playMode = (GamePlayMode)playMode;
-            _currentLevel = _playMode == GamePlayMode.Story
-                ? Mathf.Min(_completedLevel + 1, _levelList.Count) : 1;
+            _currentLevel = _playMode == GamePlayMode.Story ? NextCampaignDay : 1;
+            DeadWave.PlayMetrics.SelectMode(_playMode, _currentLevel);
             LoadingScreenPro.LoadScene("LevelAR");
         }
 
@@ -378,6 +383,7 @@ namespace ARZombieShooter
         // called second
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (scene.name == "ARMainMenu" || scene.name == "LevelAR") enteringLevel = false;
             //Debug.Log("[GameManger] OnSceneLoaded: " + scene.name + ", " + mode);
             //Debug.Log("[GameManger] _levelManager: " + _levelManager);
             _levelManager = Store.Get<LevelManager>(Store.LevelManager);

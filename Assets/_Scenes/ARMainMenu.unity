@@ -31131,6 +31131,45 @@ MonoBehaviour:
   uiCamera: {fileID: 42399854}
   uiCanvas: {fileID: 1587072280}
   topPanleHandler: {fileID: 1338737848}
+  typography:
+    headline: {fileID: 12800000, guid: 251a382ea98f341b0907ac850e5f07af, type: 3}
+    caption: {fileID: 12800000, guid: aa074c83586bd4d47a9cbcd3a090449e, type: 3}
+    body: {fileID: 12800000, guid: b0fbc3755f4da44609ac25fccc652744, type: 3}
+    controls: {fileID: 2800000, guid: 7068207da9c848959d75ca182469e9e3, type: 3}
+  campaign: {fileID: 2800000, guid: 6739a5b6d6144b9cba5cf957dd8719e8, type: 3}
+  survival: {fileID: 2800000, guid: 2b619ff799e44772bd55d325ef517804, type: 3}
+  contact: {fileID: 2800000, guid: 20b6dee31335485c8616512cc2af1430, type: 3}
+  facilities: {fileID: 2800000, guid: 1277c567256f47e6abd2776b75ed74ed, type: 3}
+  facilityIcons: {fileID: 2800000, guid: c74631f99d7b4cfdace629b80a083855, type: 3}
+  facilityShade: {fileID: 2800000, guid: 5bcc0a52cfb447cba037fa500ec4d4a5, type: 3}
+  cast:
+  - {fileID: 150014, guid: 54285a74c79ea0242b149b75a380993b, type: 3}
+  - {fileID: 105836, guid: 20e15cf2f21959445887458343ddb5dc, type: 3}
+  - {fileID: 110376, guid: be58447f4349d4c4cb9d473929ff121c, type: 3}
+  - {fileID: 100002, guid: 55822dab34c4d4d92a560677540d7a8b, type: 3}
+  - {fileID: 102750, guid: 5320c32dda3a3fb4080fc1ee286a9c78, type: 3}
+  - {fileID: 169702, guid: 49cc64da328db1e4c8b2a171bc0a5e6a, type: 3}
+  - {fileID: 171576, guid: 4324754af1a360341a5e3415f8a15b1a, type: 3}
+  idles:
+  - {fileID: 7400000, guid: 111d6290c0d53c44aa5396c5d3c9d193, type: 3}
+  - {fileID: 7400000, guid: a336f8cf6d5b79645aa101152b35d84b, type: 2}
+  - {fileID: 7400000, guid: 34f0ef9054c84a9499b3f710ad5e9943, type: 2}
+  - {fileID: 7400000, guid: 5039e15c91a5b0e49873a7d7f28e4cee, type: 3}
+  - {fileID: 7400000, guid: 941bec00e6ae4234ca2ce22612565838, type: 3}
+  gestures:
+  - {fileID: 7400000, guid: 45436bc9e054b6d4f89ad67b8d110d88, type: 3}
+  - {fileID: 7400000, guid: cf9a789c1ff926b4397b1fe38bf3cd98, type: 3}
+  - {fileID: 7400000, guid: 30e6310f0067f2b42a9398eb7293583c, type: 3}
+  - {fileID: 7400000, guid: 19ffee81c599e914292e4bccbed33f8b, type: 3}
+  - {fileID: 7400000, guid: e4b3763889fa3fa41a3ef815a8f3a3db, type: 3}
+  - {fileID: 7400000, guid: a2e4495c5ef84184c80939065d8a2857, type: 3}
+  - {fileID: 7400000, guid: 3719336ed6b6c6948b70bea99817beb8, type: 3}
+  - {fileID: 4702752992916582895, guid: ff004898623474d159444917a7f1ac5b, type: 3}
+  - {fileID: 7400000, guid: b3a8823dd892b8942be5769f9458a89e, type: 2}
+  - {fileID: 7400000, guid: 852449f4fea7b454fb8aaffe6e2d5a0d, type: 2}
+  - {fileID: 8555901143724299382, guid: ff004898623474d159444917a7f1ac5b, type: 3}
+  - {fileID: 4721707300439849029, guid: ff004898623474d159444917a7f1ac5b, type: 3}
+  - {fileID: 1705243792800594088, guid: ff004898623474d159444917a7f1ac5b, type: 3}
 --- !u!114 &1338737850
 MonoBehaviour:
   m_ObjectHideFlags: 0

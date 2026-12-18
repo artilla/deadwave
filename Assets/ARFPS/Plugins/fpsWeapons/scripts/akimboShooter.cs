@@ -89,6 +89,28 @@ namespace ARFPS
 		//Animation                   myanimation;
 		GrenadeThrower              _grenadeThrower;
 
+		private bool onLoan;
+
+		// Loan rounds only live in this handler, never in the shared pistol inventory.
+		internal void SetLoan(bool enabled)
+		{
+			gameObject.SetActive(false);
+			onLoan = enabled;
+			m_CurrentAmmo.m_Value = enabled ? Mathf.Min(ClipSize, DualPistolTrial.Rounds) : 0;
+			m_Ammo.m_Value = enabled ? DualPistolTrial.Rounds - m_CurrentAmmo.m_Value : 0;
+		}
+
+		// Deactivation also stops any pending reload/throw coroutines. A switch
+		// back to the loan must remain playable without granting another clip.
+		void OnDisable()
+		{
+			if (!onLoan) return;
+			isreloading = retract = false;
+			canreload = canfire = canaim = true;
+			if (muzzle1) muzzle1.gameObject.SetActive(false);
+			if (muzzle2) muzzle2.gameObject.SetActive(false);
+		}
+
 		void Awake()
 		{
 			weaponfirer = rayfirer.GetComponent<raycastfire>();
@@ -230,8 +252,8 @@ namespace ARFPS
 		void onstart()
 		{
 			Debug.Log("[shooter] [onstart] isreloading: " + isreloading);
-			m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
-			if (m_CurrentAmmo.m_Value == 0)
+			if (!onLoan) m_Ammo.m_Value = inventory.GetWeaponAmmo(m_WeaponID.RefId);
+			if (!onLoan && m_CurrentAmmo.m_Value == 0)
 			{
 				m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value)));
 				m_Ammo.m_Value -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
@@ -402,10 +424,18 @@ namespace ARFPS
 
 			canaim = false;
 			yield return new WaitForSeconds(waitTime * .5f);
-			m_CurrentAmmo.Set(0 + (Mathf.Clamp(ClipSize, ClipSize - oldammo, m_Ammo.m_Value)));
-			m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
-
-            inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			if (onLoan)
+			{
+				int load = Mathf.Min(ClipSize - oldammo, (int)m_Ammo.m_Value);
+				m_CurrentAmmo.Set(oldammo + load);
+				m_Ammo -= load;
+			}
+			else
+			{
+				m_CurrentAmmo.Set(Mathf.Clamp(ClipSize, ClipSize - oldammo, m_Ammo.m_Value));
+				m_Ammo -= Mathf.Clamp(ClipSize, ClipSize, m_Ammo.m_Value);
+				inventory.UpdateCurrentWeaponAmmo(m_Ammo.m_Value);
+			}
             yield return new WaitForSeconds(waitTime * .5f);
 			isreloading = false;
 			canaim = true;

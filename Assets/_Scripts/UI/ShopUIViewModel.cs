@@ -13,6 +13,7 @@ public class ShopUIViewModel : ViewModel
     public Camera           _weaponCamera;
     public Camera           _shopCamera;
     private Animator        _animator;
+    CampFacilities resultShop;
 
 
     protected override void Awake()
@@ -32,6 +33,12 @@ public class ShopUIViewModel : ViewModel
                 {
                     _fpsCamera.enabled = false;
                     _weaponCamera.enabled = false;
+                    if (state.Old == GameState.State.GameOver)
+                    {
+                        resultShop = ARFPS.LevelManager.instance.Guidance.ResultShop;
+                        resultShop.Open(CampFacilities.Page.Coins);
+                        break;
+                    }
                     _shopCamera.enabled = true;
                     if (this.canvasGroup && this.canvasGroup.alpha < 1)
                     {
@@ -44,6 +51,11 @@ public class ShopUIViewModel : ViewModel
                 }
                 break;
             default:
+                if (resultShop)
+                {
+                    resultShop.Close();
+                    resultShop = null;
+                }
                 _fpsCamera.enabled = true;
                 _weaponCamera.enabled = true;
                 _shopCamera.enabled = false;

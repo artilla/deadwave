@@ -216,6 +216,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ec86b35201494c4ca27bc0bfd5672d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  typography:
+    headline: {fileID: 12800000, guid: 251a382ea98f341b0907ac850e5f07af, type: 3}
+    caption: {fileID: 12800000, guid: aa074c83586bd4d47a9cbcd3a090449e, type: 3}
+    body: {fileID: 12800000, guid: b0fbc3755f4da44609ac25fccc652744, type: 3}
+    controls: {fileID: 2800000, guid: 7068207da9c848959d75ca182469e9e3, type: 3}
+  backdrop: {fileID: 2800000, guid: c3ccd9f65b4741af93155e0cc7935d47, type: 3}
+  shade: {fileID: 2800000, guid: c267323ce0c94b89b2ec7c31219d0ec7, type: 3}
 --- !u!4 &238842494
 Transform:
   m_ObjectHideFlags: 0

@@ -108,19 +108,20 @@ namespace SIS
             return Mathf.Clamp(DailyAdLimit - record["Count"].AsInt, 0, DailyAdLimit);
         }
 
-        internal static void GrantAdCoins()
+        internal static bool TryGrantAdReward(bool coins)
         {
-            if (!Ready) return;
+            if (!Ready || SaveRecovery.Blocked) return false;
             string day = RewardDay;
             int remaining = RemainingFor(day);
-            if (remaining <= 0) return;
+            if (remaining <= 0) return false;
 
-            // The wallet and daily limit share a single write. Ads never mark a first purchase.
+            // Coin grants and revives share one UTC quota and one wallet write.
             var data = instance.gameData;
-            data[currencyKey]["coins"].AsInt = checked(GetFunds("coins") + RewardCoins);
+            if (coins) data[currencyKey]["coins"].AsInt = checked(GetFunds("coins") + RewardCoins);
             data["RewardedAds"]["Day"] = day;
             data["RewardedAds"]["Count"].AsInt = DailyAdLimit - remaining + 1;
             Save();
+            return true; // A failed disk write is retained by SaveRecovery until retried.
         }
 
         internal static string ActiveBadge => Ready ? instance.gameData["ActiveBadge"].Value : "";
@@ -130,7 +131,8 @@ namespace SIS
         internal static bool EquipBadge(string name)
         {
             if (!Ready || SaveRecovery.Blocked || !WaveBadge.Styles.TryGetValue(name, out var style)) return false;
-            if (!OwnsBadge(name))
+            bool buying = !OwnsBadge(name);
+            if (buying)
             {
                 int balance = GetFunds("coins");
                 if (style.cost <= 0 || balance < style.cost) return false;
@@ -139,6 +141,7 @@ namespace SIS
             }
             instance.gameData["ActiveBadge"] = name;
             Save();
+            if (Ready && buying) DeadWave.PlayMetrics.Event("coin_spent", style.cost);
             return Ready;
         }
 
@@ -158,7 +161,8 @@ namespace SIS
             bool starter = offer.id == StarterProduct && StarterAvailable;
             int amount = offer.virtualPrice[0].amount;
             if (amount <= 0) return false;
-            int balance = checked(GetFunds("coins") + amount + (starter ? 200 : 0));
+            int previousBalance = GetFunds("coins");
+            int balance = checked(previousBalance + amount + (starter ? 200 : 0));
             data["Transactions"][transaction] = offer.id;
             data[currencyKey]["coins"].AsInt = balance;
             if (starter)
@@ -167,6 +171,12 @@ namespace SIS
                 data["ActiveBadge"] = "Aurora";
             }
             Save();
+            // Replayed orders return above, before any new credit or event.
+            if (Ready)
+            {
+                DeadWave.PlayMetrics.Event("iap_success");
+                DeadWave.PlayMetrics.Event("coin_earned", balance - previousBalance);
+            }
             return Ready;
         }
 
@@ -520,10 +530,12 @@ namespace SIS
         /// </summary>
         public static void SetFunds(string currency, int value)
         {
+            int previous = currency == "coins" && Ready ? instance.gameData[currencyKey][currency].AsInt : value;
             //prior checks successfully passed, set currency value
             instance.gameData[currencyKey][currency].AsInt = value;
             //save modified data on the device
             Save();
+            if (Ready && previous > value) DeadWave.PlayMetrics.Event("coin_spent", previous - value);
         }
 
 
@@ -535,7 +547,8 @@ namespace SIS
         {
             //increase currency value
             JSONNode node = instance.gameData[currencyKey][currency];
-            int newValue = node.AsInt + value;
+            int previous = node.AsInt;
+            int newValue = previous + value;
 
             //don't allow currency below zero
             if (newValue < 0)
@@ -544,6 +557,11 @@ namespace SIS
             //save modified data on the device
             node.AsInt = newValue;
             Save();
+            if (Ready && currency == "coins")
+            {
+                if (newValue > previous) DeadWave.PlayMetrics.Event("coin_earned", newValue - previous);
+                if (newValue < previous) DeadWave.PlayMetrics.Event("coin_spent", previous - newValue);
+            }
             return newValue;
         }
 

@@ -470,6 +470,7 @@ namespace SIS
             if (Busy) return;
             instance.checkoutOpen = true;
             CustomShopManager.GetInstance()?.RefreshOffers();
+            DeadWave.PlayMetrics.Event("iap_attempt");
             try { controller.PurchaseProduct(product); }
             catch (Exception)
             {
@@ -509,6 +510,12 @@ namespace SIS
                 if (obj.type == ProductType.Consumable) DBManager.IncreasePlayerData(productId, obj.usageCount);
                 else DBManager.SetPurchase(obj.id);
                 if (!DBManager.Ready) return;
+                // The debit and item ownership have now been saved together.
+                foreach (var cost in obj.virtualPrice)
+                    if (cost.name == "coins" && cost.amount > 0)
+                        DeadWave.PlayMetrics.Event("coin_spent", cost.amount);
+                if (productId == ARFPS.DualPistolTrial.WeaponId && DeadWave.PlayMetrics.ObservedTrial)
+                    DeadWave.PlayMetrics.Event("trial_purchase");
                 purchaseSucceededEvent?.Invoke(productId);
             }
             else

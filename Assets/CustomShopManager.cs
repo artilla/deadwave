@@ -30,9 +30,11 @@ public class CustomShopManager : MonoBehaviour
     public GameObject                           IAPItem;
 
     private readonly Dictionary<string, CustomIAPItem> badges = new();
+    internal DeadWave.CampFacilities facilities;
     private int returnTab = -1;
     private CustomIAPItem syncCard;
     private CustomIAPItem rewardCard;
+    private bool shopOfferObserved;
     private Coroutine rewardRoutine;
     private static CustomShopManager instance;
     public static CustomShopManager GetInstance()
@@ -203,6 +205,8 @@ public class CustomShopManager : MonoBehaviour
         //refresh all products initially
         RefreshAll();
         RefreshOffers();
+        shopOfferObserved = false;
+        DeadWave.PlayMetrics.Event("shop_open");
     }
 
     CustomIAPItem ActionCard(string name, string description, UnityEngine.Events.UnityAction click)
@@ -220,6 +224,7 @@ public class CustomShopManager : MonoBehaviour
 
     public void SyncStatus(int count)
     {
+        if (facilities) facilities.SyncStatus(count);
         if (syncCard) syncCard.desc.text = count == 0 ? "No pending purchases" : "Checking orders";
     }
 
@@ -264,6 +269,25 @@ public class CustomShopManager : MonoBehaviour
         }
     }
 
+    // The shop can stay active while faded out, on another tab, or scrolled past the card.
+    void LateUpdate()
+    {
+        if (shopOfferObserved || !rewardCard || !rewardCard.price.isActiveAndEnabled) return;
+        var label = rewardCard.price;
+        var renderer = label.canvasRenderer;
+        if (renderer.cull || renderer.GetInheritedAlpha() <= 0f) return;
+        var scroll = label.GetComponentInParent<ScrollRect>();
+        if (scroll)
+        {
+            var viewport = scroll.viewport ? scroll.viewport : (RectTransform)scroll.transform;
+            var center = label.rectTransform.TransformPoint(label.rectTransform.rect.center);
+            if (!viewport.rect.Contains(viewport.InverseTransformPoint(center))) return;
+        }
+        if (!RewardedAdManager.Available) return;
+        shopOfferObserved = true;
+        RewardedAdManager.ObserveShopOffer();
+    }
+
     void RefreshReward()
     {
         if (!rewardCard) return;
@@ -276,6 +300,7 @@ public class CustomShopManager : MonoBehaviour
     public void RefreshOffers()
     {
         if (!this) return;
+        if (facilities) facilities.RefreshStore();
         RefreshReward();
         foreach (var item in IAPItems.Values)
             if (item && item._group == "IAP") item.RefreshPrice();
@@ -409,6 +434,7 @@ public class CustomShopManager : MonoBehaviour
     private void OnPurchaseFailed(string reason)
     {
         Debug.Log("reason : [" + reason + "]");
+        if (facilities && facilities.isActiveAndEnabled) { facilities.PurchaseFailed(reason); return; }
         if (reason == "Insufficient funds.") { OpenCoins(true); return; }
         if (!_popupManager || reason == "UserCancelled") return;
         _popupManager.Show(reason switch

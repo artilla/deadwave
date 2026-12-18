@@ -4,6 +4,31 @@ using UnityEngine;
 using ARFPS;
 using com.ootii.Messages;
 using System;
+using ARZombieShooter;
+using SIS;
+
+namespace ARFPS
+{
+    internal static class DualPistolTrial
+    {
+        internal const string WeaponId = "pistol3";
+        internal const int Rounds = 60;
+        internal static bool Eligible => DBManager.Ready && IAPManager.GetIAPObject(WeaponId) != null
+            && DBManager.GetPurchase(WeaponId) == 0;
+
+        private static WeaponManager Manager => GameManager.instanceExists && GameManager.Player
+            ? GameManager.Player.GetComponent<WeaponManager>() : null;
+
+        internal static bool Active => Manager?.TrialWeapon != null;
+
+        // Called on a fresh day/restart, never on Continue.
+        internal static void SetForDay(bool enabled)
+        {
+            var manager = Manager;
+            if (manager) manager.SetTrial(enabled && Eligible);
+        }
+    }
+}
 
 public enum WeaponType
 {
@@ -30,6 +55,9 @@ public class WeaponManager: MonoBehaviour {
     private PlayerInventory     m_Inventory;
     private PlayerHandler       m_PlayerHandler;
     private WeaponHandler       m_WeaponHandler;
+    private bool changing;
+    private ItemID beforeTrial;
+    internal akimboShooter TrialWeapon { get; private set; }
 
     private void Awake()
     {
@@ -47,6 +75,7 @@ public class WeaponManager: MonoBehaviour {
 
     public void SelectAvailableWeapon()
     {
+        if (TrialWeapon) return;
         m_Inventory.SortWeapons(Weapons);
         int index = m_Inventory.GetAvailableWeaponIndex(Weapons);
         if( index != -1 )
@@ -56,6 +85,59 @@ public class WeaponManager: MonoBehaviour {
         {
             SelectWeapon(0, true);
         }
+    }
+
+    internal void SetTrial(bool enabled)
+    {
+        if (!enabled && !TrialWeapon) return;
+        if (enabled && !TrialWeapon)
+        {
+            if (m_Inventory.Weapons.Count == 0 || m_Inventory.Weapons.Exists(w => w.Id == DualPistolTrial.WeaponId)) return;
+            var dual = Weapons.Find(w => w && w.m_WeaponID && w.m_WeaponID.Id == DualPistolTrial.WeaponId) as akimboShooter;
+            if (!dual) return;
+            if (m_WeaponHandler)
+                beforeTrial = m_WeaponHandler.m_WeaponID;
+            else
+            {
+                m_Inventory.SortWeapons(Weapons);
+                int index = m_Inventory.GetAvailableWeaponIndex(Weapons);
+                beforeTrial = m_Inventory.Weapons[Mathf.Max(index, 0)];
+            }
+            TrialWeapon = dual;
+            // Selectable for this day only. Never add a loan to the saved compartments.
+            m_Inventory.Weapons.Add(dual.m_WeaponID);
+        }
+
+        // A delayed switch must not equip an expired loan or use a stale slot.
+        bool interrupted = changing;
+        if (interrupted)
+        {
+            StopAllCoroutines();
+            changing = false;
+        }
+        var trial = TrialWeapon;
+        trial.SetLoan(enabled);
+        if (enabled)
+        {
+            int index = m_Inventory.Weapons.IndexOf(trial.m_WeaponID);
+            if (m_WeaponHandler == trial) Equip(index, trial, true);
+            else SelectWeapon(index, true);
+            return;
+        }
+
+        m_Inventory.Weapons.Remove(trial.m_WeaponID);
+        TrialWeapon = null;
+        var restore = m_WeaponHandler && m_WeaponHandler != trial
+            ? m_WeaponHandler.m_WeaponID : beforeTrial;
+        beforeTrial = null;
+        int slot = Mathf.Max(0, m_Inventory.Weapons.IndexOf(restore));
+        var handler = GetWeaponHandler(m_Inventory.Weapons[slot]);
+        if (!interrupted && m_WeaponHandler == handler && handler.gameObject.activeSelf)
+        {
+            m_Inventory.SelectWeapon(slot);
+            PublishWeapon(slot, true);
+        }
+        else Equip(slot, handler, true);
     }
 
     public void TakeInWeapon()
@@ -70,52 +152,53 @@ public class WeaponManager: MonoBehaviour {
 
     public void SelectWeapon(int index, bool refreshWeapons = false)
     {
-        if (m_Inventory.GetActiveIndex() != index)
-        {
-            StartCoroutine(ChangeWeapon(index, refreshWeapons));
-        }
-        else
-        {
-            //m_WeaponHandler.ActivateTakeOut();
-        }
+        if (changing || index < 0 || index >= m_Inventory.Weapons.Count) return;
+        if (m_Inventory.GetActiveIndex() != index) StartCoroutine(ChangeWeapon(index, refreshWeapons));
     }
 
     IEnumerator ChangeWeapon(int index, bool refreshWeapons = false)
     {
-        ItemID weapon = m_Inventory.SelectWeapon(index);
+        ItemID weapon = m_Inventory.Weapons[index];
         //int ammo = m_Inventory.GetWeaponAmmo(weapon.Id);
         WeaponHandler handler = GetWeaponHandler(weapon);
         //Debug.Log("[Inventory] index: " + index + ", weapon: " + weapon + ", handler:" + handler);
         if (weapon && handler)
         {
-            if (handler != m_WeaponHandler)
+            if (handler != m_WeaponHandler && m_WeaponHandler)
             {
-                if (m_WeaponHandler)
+                // Keep the previous slot selected until its reload can no longer
+                // write to the new weapon's reserve.
+                changing = true;
+                yield return m_WeaponHandler.Deactivate();
+                changing = false;
+                index = m_Inventory.Weapons.IndexOf(weapon);
+                if (index < 0) yield break;
+                // Normally pistol and dual share the same pool. For a loan leave
+                // both loaded magazines in place, even across repeated swaps.
+                if (m_WeaponHandler != TrialWeapon && handler != TrialWeapon)
                 {
-                    yield return m_WeaponHandler.Deactivate();
                     m_WeaponHandler.ReserveClip(m_Inventory);
+                    m_Inventory.SelectWeapon(index);
                     handler.RestoreClip(m_Inventory);
                 }
-                //Debug.Log("handler: " + handler.gameObject);
-                if (handler)
-                {
-                    m_WeaponHandler = handler;
-                    // set ammo, weapon 각자가 onStart에서
-                    m_WeaponHandler.ActivateTakeOut();
-                    m_WeaponHandler.Owner = m_PlayerHandler;
-                }
-
             }
-            if (refreshWeapons)
-            {                
-                MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, index), 0);
-            }
-            else
-            {
-                MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(null, index), 0);
-            }
+            Equip(index, handler, refreshWeapons);
         }
-        yield return null;
+    }
+
+    private void Equip(int index, WeaponHandler handler, bool refreshWeapons)
+    {
+        m_Inventory.SelectWeapon(index);
+        m_WeaponHandler = handler;
+        handler.Owner = m_PlayerHandler;
+        handler.ActivateTakeOut();
+        PublishWeapon(index, refreshWeapons);
+    }
+
+    private void PublishWeapon(int index, bool refreshWeapons)
+    {
+        MessageDispatcher.SendMessage(null, "Weapon",
+            new Tuple<List<ItemID>, int>(refreshWeapons ? m_Inventory.Weapons : null, index), 0);
     }
 
     private WeaponHandler GetWeaponHandler(ItemID weapon)
@@ -125,6 +208,7 @@ public class WeaponManager: MonoBehaviour {
 
     public void UpdateWeaponAmmon(ItemInfo item)
     {
+        if (!m_WeaponHandler || m_WeaponHandler == TrialWeapon) return;
         if (item.Id == m_WeaponHandler.m_WeaponID.RefId )
         {
             m_WeaponHandler.m_Ammo.Set(item.Usage);
@@ -134,14 +218,11 @@ public class WeaponManager: MonoBehaviour {
     public void UpdateWeapons()
     {
         m_Inventory.SortWeapons(Weapons);
+        if (!m_WeaponHandler) return;
         int idx = m_Inventory.Weapons.FindIndex(item => item.Id == m_WeaponHandler.m_WeaponID.Id);
-        if( m_Inventory.GetActiveIndex() == idx )
-        {
-            MessageDispatcher.SendMessage(null, "Weapon", new Tuple<List<ItemID>, int>(m_Inventory.Weapons, idx), 0);
-        } else
-        {
-            SelectWeapon(idx);
-        }
+        if (idx < 0) return;
+        m_Inventory.SelectWeapon(idx);
+        PublishWeapon(idx, true);
     }
 
     internal void SelectNextWeapon()
