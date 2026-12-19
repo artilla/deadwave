@@ -13,7 +13,7 @@ namespace DeadWave
         RenderTexture target;
         float yaw, pitch;
 
-        public void Show(GameObject prefab)
+        public void Show(GameObject prefab, int tier)
         {
             const int layer = 30;
             stage = new GameObject("Inspection stage").transform;
@@ -21,6 +21,7 @@ namespace DeadWave
             pivot = new GameObject("Turntable").transform;
             pivot.SetParent(stage, false);
             var model = Instantiate(prefab, pivot, false);
+            WeaponFinish.Apply(model, tier);
             if (model.TryGetComponent<RotateAxisObj>(out var spin)) spin.enabled = false;
             var meshes = model.GetComponentsInChildren<Renderer>();
             if (meshes.Length == 0) return;

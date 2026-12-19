@@ -10,6 +10,7 @@ public class SplashManager : MonoBehaviour
     [SerializeField] MenuTypography typography;
     [SerializeField] Texture2D backdrop, shade;
     RectTransform safe, progress;
+    CanvasScaler scaler;
     Text percent;
     AsyncOperation loading;
 
@@ -45,8 +46,10 @@ public class SplashManager : MonoBehaviour
     void Fit()
     {
         var screen = new Vector2(Mathf.Max(Screen.width, 1), Mathf.Max(Screen.height, 1));
-        safe.anchorMin = Screen.safeArea.min / screen;
-        safe.anchorMax = Screen.safeArea.max / screen;
+        var area = PortraitLayout.Safe;
+        scaler.referenceResolution = PortraitLayout.Active ? new Vector2(780,960) : new Vector2(1280,720);
+        safe.anchorMin = area.min / screen;
+        safe.anchorMax = area.max / screen;
         safe.offsetMin = safe.offsetMax = Vector2.zero;
     }
 
@@ -55,7 +58,7 @@ public class SplashManager : MonoBehaviour
         var canvas = new GameObject("AR safety", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
         canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.GetComponent<Canvas>().sortingOrder = 100;
-        var scaler = canvas.GetComponent<CanvasScaler>();
+        scaler = canvas.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1280, 720);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;

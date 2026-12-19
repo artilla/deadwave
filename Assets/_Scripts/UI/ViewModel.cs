@@ -42,6 +42,8 @@ public abstract class ViewModel : MonoBehaviour
 
     protected abstract void OnGameStateChanged(IMessage rMessage);
 
+    internal void HideForDeath() => FadeOut();
+
     protected virtual void FadeIn()
     {
         //Debug.Log(this.name + "[PauseViewModel] [FadeIn]");

@@ -40,6 +40,7 @@ namespace ARZombieShooter
 
         private GameManager                 _gameManager;
         private PopupViewModel              _popupManager;
+        DeadWave.CombatLayout layout;
 
         private State       _oldState;
         private SubState    _oldSub;
@@ -54,10 +55,13 @@ namespace ARZombieShooter
             if (instance == this)
             {
                 Store.Set<GameUIManager>(Store.GameUIManager, this);
+                layout = new DeadWave.CombatLayout(transform);
             }
 
             Time.timeScale = 1;
         }
+
+        void Update() => layout?.Refresh();
 
         void Start()
         {

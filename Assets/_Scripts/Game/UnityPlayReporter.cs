@@ -66,6 +66,13 @@ namespace DeadWave
                 case "session_start": case "menu_ready": case "mode_selected":
                 case "attempt_start": case "combat_start": case "ar_tracking": case "ar_interrupted": case "ar_waiting":
                 case "first_spawn": case "first_in_view": case "first_hit": case "first_kill":
+                case "rescue_start": case "rescue_saved": case "rescue_timeout": case "rescue_abandoned":
+                case "brute_start": case "brute_down": case "brute_survived": case "brute_abandoned":
+                case "armor_broken": case "armor_headshot": case "armor_blast":
+                case "mastery_pistol": case "mastery_dual": case "mastery_shotgun":
+                case "mastery_scar": case "mastery_minigun":
+                case "mastery_pistol_rank": case "mastery_dual_rank": case "mastery_shotgun_rank":
+                case "mastery_scar_rank": case "mastery_minigun_rank":
                 case "trial_start": case "grenade_used": case "loot_collected": case "restart":
                 case "fast_retry": case "continue": case "win": case "loss": case "leave":
                 case "return_combat": case "shop_open": case "iap_attempt": case "iap_success":

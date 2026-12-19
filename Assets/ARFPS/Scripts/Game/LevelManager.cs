@@ -53,6 +53,13 @@ namespace ARFPS
         private int                     _levelCoins;
         private int                     _levelKilled;
         private int _creditedScore, _creditedKills;
+        internal int Headshots { get; private set; }
+        internal int BestChain { get; private set; }
+        int headChain;
+        internal ZombieHandler PriorityTarget { get; private set; }
+        internal float RescueTime { get; private set; }
+        internal string FieldResult { get; private set; }
+        internal const int FieldBonus = 50;
         private float                   startTime;
         private float                   endTime;
         private bool                    _debug_quickStart = false;
@@ -250,6 +257,10 @@ namespace ARFPS
             FastRetry = fastRetry;
             usedAdContinue = false;
             _currentLevel = Mathf.Max(1, _gameManager.CurrentLevel);
+            Headshots = BestChain = headChain = 0;
+            PriorityTarget = null;
+            RescueTime = 0;
+            FieldResult = null;
             DualPistolTrial.SetForDay(GameManager.PlayMode == GamePlayMode.Story && _currentLevel == 2);
             DeadWave.PlayMetrics.Begin(GameManager.PlayMode, _currentLevel, fastRetry);
             Guidance.ResetAttempt();
@@ -315,10 +326,81 @@ namespace ARFPS
             ChangeLevelState(LevelState.Lose);
         }
 
-        public void HandlePlayerScore(int score)
+        // Use an existing spawn, so the side objective never increases the swarm cap.
+        internal void MarkThreat(ZombieHandler enemy)
         {
+            if (!enemy || PriorityTarget || FieldResult != null) return;
+            PriorityTarget = enemy;
+            if (_currentLevel == 4)
+            {
+                RescueTime = 10f;
+                DeadWave.PlayMetrics.Event("rescue_start", Mathf.CeilToInt(RescueTime));
+                Guidance?.FieldMessage("Save the caller  /  Kill the marked zombie");
+            }
+            else
+            {
+                enemy.EquipArmor();
+                DeadWave.PlayMetrics.Event("brute_start", enemy.Plates);
+            }
+        }
+
+        // A loss is resumable. Resolve an unfinished objective only when the attempt ends.
+        void CloseThreat(bool won)
+        {
+            if (!PriorityTarget) return;
+            if (_currentLevel == 4)
+                DeadWave.PlayMetrics.Event("rescue_abandoned", Mathf.CeilToInt(RescueTime));
+            else
+                DeadWave.PlayMetrics.Event(won ? "brute_survived" : "brute_abandoned", PriorityTarget.Plates);
+            PriorityTarget = null;
+            RescueTime = 0;
+        }
+
+        void Update()
+        {
+            if (RescueTime <= 0 || !PriorityTarget) return;
+            if ((_levelState == LevelState.SpawningEnemies || _levelState == LevelState.AllEnemiesSpawned)
+                && GameUIManager.instance && GameUIManager.instance.stateMain == Core.GameState.State.Normal)
+                AdvanceRescue(Time.deltaTime);
+        }
+
+        internal void AdvanceRescue(float seconds)
+        {
+            if (RescueTime <= 0) return;
+            RescueTime = Mathf.Max(0, RescueTime - seconds);
+            if (RescueTime > 0) return;
+            PriorityTarget = null;
+            FieldResult = "SIGNAL LOST";
+            DeadWave.PlayMetrics.Event("rescue_timeout");
+            Guidance?.FieldMessage("Signal lost  /  Clear the remaining zombies");
+        }
+
+        public void HandlePlayerScore(int score, ZombieHandler enemy = null, bool head = false, string weapon = null)
+        {
+            if (_levelState == LevelState.Win || _levelState == LevelState.Lose) return;
+            int mastery = 0;
+            if (head)
+            {
+                Headshots++;
+                BestChain = Mathf.Max(BestChain, ++headChain);
+                mastery = GameManager.PlayerData.RecordHeadshot(weapon);
+                DeadWave.PlayMetrics.Mastery(weapon, mastery);
+            }
+            else headChain = 0;
+            bool completed = enemy && enemy == PriorityTarget;
+            if (completed)
+            {
+                if (_currentLevel == 4) DeadWave.PlayMetrics.Event("rescue_saved", Mathf.CeilToInt(RescueTime));
+                else DeadWave.PlayMetrics.Event("brute_down", FieldBonus);
+                PriorityTarget = null;
+                RescueTime = 0;
+                FieldResult = _currentLevel == 4 ? "SURVIVOR SAFE" : "BRUTE DOWN";
+                score += FieldBonus;
+            }
             _levelScore += score;
             _levelKilled++;
+            if (completed) Guidance?.FieldMessage(FieldResult + "   /   +" + FieldBonus + " POINTS");
+            Guidance?.ConfirmKill(score, headChain, mastery, weapon);
             if (_levelKilled == 1) DeadWave.PlayMetrics.Event("first_kill");
             OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
             //MessageDispatcher.SendMessage("LevelManager", "OnScoreChanged", levelBinder.LevelScore, 0);
@@ -330,6 +412,7 @@ namespace ARFPS
 
         public void OnMainMenu()
         {
+            CloseThreat(false);
             DeadWave.PlayMetrics.Leave();
             DualPistolTrial.SetForDay(false);
             //Debug.Log("[Level] [OnMainMenu]");
@@ -338,6 +421,7 @@ namespace ARFPS
 
         public void OnRestartLevel()
         {
+            CloseThreat(false);
             bool fast = _levelState == LevelState.Lose && GameManager.PlayMode == GamePlayMode.Story;
             DeadWave.PlayMetrics.Event("restart", _levelKilled);
             //Debug.Log("[Level] [OnRestartLevel]");
@@ -359,6 +443,7 @@ namespace ARFPS
 
         public void OnContinueLevel()
         {
+            headChain = 0;
             DeadWave.PlayMetrics.Continue();
             Guidance.ResetAttempt();
             //Debug.Log("[Level] [OnContinueLevel] oldState: " + oldState);
@@ -368,6 +453,8 @@ namespace ARFPS
             int reaminCount = 5;
             if ((Holding || GameManager.PlayMode == GamePlayMode.Survival) && _agents.Count > reaminCount)
             {
+                // Keep the marked brute alive across a continue, even after the swarm grows.
+                if (PriorityTarget && _agents.Remove(PriorityTarget)) _agents.Insert(0, PriorityTarget);
                 var temp = _agents.GetRange(reaminCount, _agents.Count - reaminCount);
                 foreach (var agent in temp)
                 {
@@ -421,6 +508,8 @@ namespace ARFPS
                 };
                 if (DualPistolTrial.Active)
                     desc = $"Dual Pistols trial  /  Clear {DayRules.Target(_currentLevel)} zombies";
+                if (_currentLevel == 4) desc = "Clear 7  /  Rescue the radio caller";
+                if (_currentLevel == 5) desc = "Survive 30s  /  Armored brute";
                 if (GameManager.PlayMode == GamePlayMode.Survival) {
                     title = "Survival!";
                     desc = "Earn coins every 30s";
@@ -476,6 +565,7 @@ namespace ARFPS
 
         void RoutineGameOver()
         {
+            if (_levelState == LevelState.Win) CloseThreat(true);
             Guidance.EndAttempt(_levelState == LevelState.Win);
             DeadWave.PlayMetrics.End(_levelState == LevelState.Win, _levelKilled);
             if (GameManager.PlayMode == GamePlayMode.Survival)
@@ -527,6 +617,11 @@ namespace ARFPS
         /// </summary>
         public virtual void DecrementNumberOfEnemies(Agent agent)
         {
+            if (agent == PriorityTarget)
+            {
+                PriorityTarget = null;
+                RescueTime = 0;
+            }
             //HandleScore(agent.score);
             NumberOfEnemies--;
 

@@ -26,3 +26,67 @@ public static class DeadWaveBuild
 #endif
     }
 }
+
+// Also runs for Build Settings and external build scripts, not just the export menu.
+internal sealed class AndroidARBuildCheck : UnityEditor.Build.IPreprocessBuildWithReport,
+#if UNITY_ANDROID
+    UnityEditor.Android.IPostGenerateGradleAndroidProject,
+#endif
+    UnityEditor.Build.IPostprocessBuildWithReport
+{
+    public int callbackOrder => 0;
+
+#if UNITY_ANDROID
+    // Pause Android on loss of activity priority rather than waiting until onStop.
+    // Leave the editor and the other players' background settings alone.
+    public void OnPostGenerateGradleAndroidProject(string path)
+    {
+        var file = System.IO.Path.Combine(path, "src/main/AndroidManifest.xml");
+        var manifest = System.Xml.Linq.XDocument.Load(file);
+        System.Xml.Linq.XNamespace android = "http://schemas.android.com/apk/res/android";
+        var flag = manifest.Root.Element("application")?.Elements("meta-data")
+            .FirstOrDefault(e => (string)e.Attribute(android + "name") == "unity.run-without-focus");
+        if (flag == null) return;
+        flag.SetAttributeValue(android + "value", "false");
+        manifest.Save(file);
+    }
+#endif
+
+    public void OnPreprocessBuild(BuildReport report)
+    {
+        if (report.summary.platform == BuildTarget.Android) ValidateLoader();
+    }
+
+    internal static void ValidateLoader()
+    {
+        var xr = XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Android);
+        if (!xr || !xr.InitManagerOnStart || !xr.Manager ||
+            !xr.Manager.activeLoaders.OfType<UnityEngine.XR.ARCore.ARCoreLoader>().Any())
+            throw new UnityEditor.Build.BuildFailedException("Dead Wave requires the Android ARCore loader at startup.");
+    }
+
+    public void OnPostprocessBuild(BuildReport report)
+    {
+        if (report.summary.platform == BuildTarget.Android) ValidatePackage(report.summary.outputPath);
+    }
+
+    internal static void ValidatePackage(string output)
+    {
+        if (System.IO.Directory.Exists(output)) return; // Gradle export
+        bool bundle = output.EndsWith(".aab", StringComparison.OrdinalIgnoreCase);
+        using var zip = System.IO.Compression.ZipFile.OpenRead(output);
+        string root = bundle ? "base/" : "";
+        foreach (string lib in new[] { "libUnityARCore.so", "libarcore_sdk_c.so", "libarcore_sdk_jni.so" })
+            if (zip.GetEntry(root + "lib/arm64-v8a/" + lib) == null)
+                throw new UnityEditor.Build.BuildFailedException("Missing Android AR library: " + lib);
+        var manifest = zip.GetEntry(bundle ? "base/manifest/AndroidManifest.xml" : "AndroidManifest.xml");
+        if (manifest == null) throw new UnityEditor.Build.BuildFailedException("Missing Android manifest.");
+        // AAB protobuf strings use UTF-8. Binary APK XML can use UTF-8 or UTF-16LE.
+        using var input = manifest.Open();
+        using var bytes = new System.IO.MemoryStream();
+        input.CopyTo(bytes);
+        var text = System.Text.Encoding.UTF8.GetString(bytes.ToArray()).Replace("\0", "");
+        if (!text.Contains("android.permission.CAMERA"))
+            throw new UnityEditor.Build.BuildFailedException("Dead Wave requires android.permission.CAMERA.");
+    }
+}

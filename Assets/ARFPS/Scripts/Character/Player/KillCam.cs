@@ -28,30 +28,50 @@ namespace ARFPS
 
         private Vector3 _origin;
 
-        //private void Update()
-        //{
-        //    //if (_health.IsAlive)
-        //    //{
+        float authoredFov, deathTime;
+        Vector3 deathForward;
+        bool showingDeath;
 
-        //    //}
-        //    //else
-        //    //{
-        //    //    if (!isKillStarting)
-        //    //    {
-        //    //        StartKillCam();
-        //    //        isKillStarting = true;
-        //    //        StartCoroutine(CoUpdateKillCam());
-        //    //    }
-        //    //}
-        //    //if( Input.GetKeyDown(KeyCode.A) ) {
-        //    //    if (!isKillStarting)
-        //    //    {
-        //    //        StartKillCam();
-        //    //        isKillStarting = true;
-        //    //        StartCoroutine(CoUpdateKillCam());
-        //    //    }
-        //    //}
-        //}
+        void Awake()
+        {
+            if (!fpsCamera) return;
+            authoredFov = fpsCamera.fieldOfView;
+            FitCombatCamera();
+        }
+
+        void FitCombatCamera()
+        {
+            // Widen only the virtual combat layer. Leave the AR feed, weapon, and center ray alone.
+            float fov = authoredFov;
+            if (DeadWave.PortraitLayout.Active && Screen.width > 0)
+            {
+                float aspect = (float)Screen.width / Screen.height;
+                float vertical = UnityEngine.Camera.HorizontalToVerticalFieldOfView(51f, aspect);
+                fov = Mathf.Max(fov, Mathf.Min(95f, vertical));
+            }
+            if (!Mathf.Approximately(fpsCamera.fieldOfView, fov)) fpsCamera.fieldOfView = fov;
+        }
+
+        void LateUpdate()
+        {
+            if (!fpsCamera) return;
+            FitCombatCamera();
+            if (showingDeath) FrameFall();
+        }
+
+        void FrameFall()
+        {
+            float elapsed = Time.time - deathTime;
+            float fall = Mathf.SmoothStep(0, 1, elapsed / 1.5f);
+            float pullback = Mathf.SmoothStep(0, 1, elapsed / 3f);
+            var focus = bodyModel.transform.position + Vector3.up * Mathf.Lerp(.95f, .35f, fall);
+            // Leave space for the legs as the body falls across a narrow screen.
+            float distance = DeadWave.PortraitLayout.Active
+                ? 2.55f + 1.05f * pullback
+                : 1.65f + .55f * pullback;
+            var eye = focus - deathForward * distance + Vector3.up * (1.3f + 1.7f * pullback);
+            killCamera.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
+        }
 
         public void StartKillCam()
         {
@@ -63,32 +83,27 @@ namespace ARFPS
         {
             fpsCamera.enabled = false;
             weaponCamera.enabled = false;
-            killCamera.gameObject.SetActive(true);
             _origin = bodyModel.transform.position;
             bodyModel.SetActive(true);
-            //fpsModel.SetActive(false);
-            if( fpsModel )
-            {
-                //fpsModel.SetActive(false);
-                //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
-                //fpsModel.GetComponent<Collider>().enabled = false;
-            }
+            // This is a third-person shot. A tracked phone pose would overwrite it before render.
+            var tracking = killCamera.GetComponent<UnityEngine.SpatialTracking.TrackedPoseDriver>();
+            if (tracking) tracking.enabled = false;
+            deathForward = Vector3.ProjectOnPlane(fpsCamera.transform.forward, Vector3.up).normalized;
+            if (deathForward.sqrMagnitude < .01f) deathForward = Vector3.forward;
+            deathTime = Time.time;
+            showingDeath = true;
+            killCamera.gameObject.SetActive(true);
+            FrameFall();
         }
 
         public void ResetDeadBody()
         {
             killCamera.gameObject.SetActive(false);
             bodyModel.SetActive(false);
-            bodyModel.transform.position = _origin;
+            if (showingDeath) bodyModel.transform.position = _origin;
+            showingDeath = false;
             fpsCamera.enabled = true;
             weaponCamera.enabled = true;
-            if (fpsModel)
-            {
-                //fpsModel.SetActive(true);
-                //fpsModel.GetComponent<Rigidbody>().detectCollisions = false;
-                //fpsModel.GetComponent<Collider>().enabled = false;
-            }
-            
         }
 
         IEnumerator CoUpdateKillCam()

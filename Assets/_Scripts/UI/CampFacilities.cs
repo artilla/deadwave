@@ -21,7 +21,12 @@ namespace DeadWave
         MenuTypography fonts;
         Texture2D backgrounds, icons, shades;
         UnityAction back, privacy;
-        RectTransform screen, content;
+        RectTransform screen, content, frame, listBody, viewport;
+        bool portrait;
+        const float PortraitWidth = 840;
+        float headerHeight, listHeight;
+        ScrollRect scroll;
+        float scrollOffset;
         Text balance, status;
         RectTransform notice;
         Page page;
@@ -112,6 +117,7 @@ namespace DeadWave
             if (next == Page.Coins) PlayMetrics.Event("coin_shop", (int)page);
             if (next != Page.Settings && (!screen || !screen.gameObject.activeSelf || page == Page.Settings))
                 PlayMetrics.Event("shop_open");
+            scrollOffset = 0;
             page = next;
             Build();
         }
@@ -119,6 +125,7 @@ namespace DeadWave
         void Build()
         {
             Clear();
+            portrait = PortraitLayout.Active;
             refresh = false;
             screen = Fill(transform, "Facility");
             int strip = page == Page.Armory ? 0 : page == Page.Settings ? 2 : 1;
@@ -128,9 +135,11 @@ namespace DeadWave
             background.uvRect = new Rect(0,(2-strip)/3f+.003f,1,1f/3-.006f);
             Paint(Fill(art,"Shade"),shades,Color.white).uvRect =
                 new Rect(0,(2-strip)/3f+.002f,1,1f/3-.004f);
-            content = RectAt(screen, page.ToString(), Middle,0,0,1600,736);
+            frame = content = RectAt(screen, page.ToString(), Middle,0,0,1600,736);
+            origin = new Vector2(800,368);
+            if (portrait) PortraitHeader();
+            else Header();
             Fit();
-            Header();
             switch (page)
             {
                 case Page.Armory: Armory(); break;
@@ -144,22 +153,35 @@ namespace DeadWave
         void Fit()
         {
             var area = ((RectTransform)transform).rect;
-            float scale = Mathf.Min(area.width / 1600, area.height / 736);
-            content.localScale = Vector3.one * scale;
+            if (area.width <= 0 || area.height <= 0) return;
+            if (portrait)
+            {
+                float height = area.height * PortraitWidth / area.width;
+                frame.sizeDelta = new Vector2(PortraitWidth,height);
+                frame.localScale = Vector3.one * (area.width / PortraitWidth);
+                viewport.sizeDelta = new Vector2(PortraitWidth,Mathf.Max(1,height-headerHeight));
+                listBody.anchoredPosition = new Vector2(0,Mathf.Clamp(listBody.anchoredPosition.y,0,
+                    Mathf.Max(0,listHeight-viewport.rect.height)));
+            }
+            else frame.localScale = Vector3.one * Mathf.Min(area.width / 1600, area.height / 736);
             // Full bleed to the display edges, while actions stay inside the safe area.
             var art = (RectTransform)screen.GetChild(0);
             var root = (RectTransform)transform.parent.parent;
             art.sizeDelta = root.rect.size - area.size;
             art.position = root.TransformPoint(root.rect.center);
+            if (!portrait) return;
+            int strip = page == Page.Armory ? 0 : page == Page.Settings ? 2 : 1;
+            art.GetComponent<RawImage>().uvRect = PortraitLayout.Cover(backgrounds,
+                new Rect(0,(2-strip)/3f+.003f,1,1f/3-.006f),root.rect.width/root.rect.height);
         }
 
         void OnRectTransformDimensionsChange()
         {
-            if (content && screen && isActiveAndEnabled) Fit();
+            if (frame && screen && isActiveAndEnabled && (!portrait || viewport)) Fit();
         }
 
         RectTransform Box(string name, float x, float y, float width, float height) =>
-            RectAt(content, name, Middle, x + width/2 - 800, 368 - y - height/2, width, height);
+            RectAt(content, name, Middle, x + width/2 - origin.x, origin.y - y - height/2, width, height);
 
         Text Label(string text, float x, float y, float w, float h, int size, Color color,
             Font font = null, TextAnchor align = TextAnchor.MiddleLeft)
@@ -203,7 +225,69 @@ namespace DeadWave
             icon.uvRect = new Rect(index%5*.2f+.001f,.8f-index/5*.2f+.001f,.198f,.198f);
         }
 
-        void Coin(float x,float y,float size) => fonts.Icon(content,Glyph.Coin,x-800,368-y,size,Color.white);
+        void GlyphAt(Glyph glyph,float x,float y,float size,Color color) =>
+            fonts.Icon(content,glyph,x-origin.x,origin.y-y,size,color);
+
+        void Coin(float x,float y,float size) => GlyphAt(Glyph.Coin,x,y,size,Color.white);
+
+        // Each section uses the original local coordinates for its labels, art and hit targets.
+        // Moving them together preserves localized prices, button callbacks and icon alignment.
+        void Section(string name, float x, float y, float width, float height,
+            float left, float top, float scale = 1, bool fixedHeader = false)
+        {
+            if (!portrait) return;
+            var parent = fixedHeader ? frame : listBody;
+            content = RectAt(parent,name,Vector2.up,left + width*scale/2,-top-height*scale/2,width,height);
+            content.localScale = Vector3.one * scale;
+            origin = new Vector2(x+width/2,y+height/2);
+        }
+
+        Vector2 origin;
+        void PortraitHeader()
+        {
+            bool store = page != Page.Armory && page != Page.Settings;
+            headerHeight = store ? 242 : 132;
+            listHeight = page switch {
+                Page.Armory => 1510, Page.Settings => 1080,
+                Page.Coins => returnPage == Page.Armory ? 1640 : 1390,
+                _ => 1350
+            };
+            viewport = RectAt(frame,"Viewport",Vector2.up,0,-headerHeight,PortraitWidth,1);
+            viewport.pivot = Vector2.up;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            Paint(viewport,null,Color.clear).raycastTarget = true;
+            listBody = RectAt(viewport,"Inventory",Vector2.up,0,scrollOffset,PortraitWidth,listHeight);
+            listBody.pivot = Vector2.up;
+            scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = listBody;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 40;
+            Section("Navigation",0,0,840,headerHeight,0,0,1,true);
+            Paint(Box("Header",0,0,840,headerHeight),null,Ink);
+            ButtonAt("Back",20,14,96,96,back);
+            SpriteAt(0,68,62,56);
+            Label(store?"SHOP":page.ToString().ToUpperInvariant(),138,4,320,110,72,Paper,fonts.headline);
+            bool settings = menu && !InSettings;
+            int wallet = settings ? 474 : 588;
+            ButtonAt("Open coins",wallet,14,232,96,()=>Switch(Page.Coins,page==Page.Armory));
+            Coin(wallet+39,62,46);
+            balance = Center(Funds.ToString(),wallet+65,14,117,96,40,Paper);
+            Center("+",wallet+182,14,50,96,40,Gold);
+            if (settings)
+            {
+                ButtonAt("Open settings",724,14,96,96,()=>Switch(Page.Settings));
+                GlyphAt(Glyph.Settings,772,62,48,Paper);
+            }
+            if (!store) return;
+            foreach (Page tab in new[]{Page.Coins,Page.Items,Page.Badges,Page.Armory})
+            {
+                int x = 20+(tab==Page.Armory?3:(int)tab-1)*202;
+                ButtonAt("Tab "+tab,x,130,194,94,()=>Switch(tab),page==tab);
+                Center(tab.ToString().ToUpperInvariant(),x,130,194,94,32,page==tab?Dark:Paper);
+            }
+        }
 
         void Header()
         {
@@ -250,6 +334,7 @@ namespace DeadWave
             {
                 var weapon = list[i];
                 int x=55+i*301;
+                Section("Weapon",x,530,285,170,42+390*(i%2),836+224*(i/2),1.27f);
                 bool active = weapon == item;
                 var slot = ButtonAt("Select "+weapon.id,x,530,285,170,()=>{
                     if (selected == weapon.id) return;
@@ -274,6 +359,9 @@ namespace DeadWave
                     Center(weapon.virtualPrice[0].amount.ToString("N0"),x+112,660,85,33,23,Gold);
                 }
             }
+            int kills = GameManager.PlayerData.Headshots(item.id);
+            int tier = WeaponMastery.Tier(kills);
+            Section("Preview",105,139,853,340,28,18,.92f);
             var hero = Box("Inspect",105,139,853,340);
             Paint(hero,null,Color.clear).raycastTarget = true;
             foreach (int x in new[]{105,955})
@@ -283,16 +371,32 @@ namespace DeadWave
                     Paint(Box("Corner",x,y==139?y:y-21,3,24),null,Edge);
                 }
             if (GameManager.GameConfig.items.TryGetValue(item.id,out var weaponData) && weaponData.Model)
-                hero.gameObject.AddComponent<ArmoryPreview>().Show(weaponData.Model);
+                hero.gameObject.AddComponent<ArmoryPreview>().Show(weaponData.Model,tier);
             else SpriteAt(20+list.IndexOf(item),530,304,335);
 
+            Section("Details",1036,155,484,200,34,400,1.35f);
             Tag(item.id switch { "scar"=>"ASSAULT RIFLE","shotgun2"=>"PUMP ACTION","minigun"=>"HEAVY WEAPON",_=>"SIDEARM" },155,1037);
             Label(item.title.ToUpperInvariant(),1036,189,478,119,101,Paper,fonts.headline);
             string desc = item.id switch {
                 "pistol"=>"A battle-tested sidearm.", "pistol3"=>"Two pistols for rapid fire.",
                 "shotgun2"=>"A pump-action shotgun.", "scar"=>"A precise assault rifle.",
                 "minigun"=>"A powerful machine gun.", _=>item.description };
-            Label(desc,1038,295,480,48,22,Paper,fonts.body);
+            Label(desc,1038,286,480,37,22,Paper,fonts.body);
+            int goal = WeaponMastery.Goal(kills);
+            string progress = tier == 3 ? kills.ToString() : $"{kills}/{goal}";
+            Label($"{WeaponMastery.Rank(kills)}   /   {progress} HEADSHOTS",1038,321,480,32,20,Gold);
+            string reward = tier == 3 ? "GOLD    /    "+WeaponMastery.Title(item.id)
+                : $"NEXT    /    {WeaponMastery.Unlocked(goal,item.id)}";
+            Section("Mastery",105,482,853,36,28,348,.92f);
+            if (tier > 0)
+            {
+                var sight = Box("Precision sight",109,485,31,31).gameObject.AddComponent<PrecisionSight>();
+                sight.raycastTarget = false;
+                sight.color = tier == 3 ? Gold : Mint;
+                Label(tier == 1 ? "PRECISION SIGHT" : tier == 2 ? "COBALT  +  SIGHT" : "MASTER",147,482,265,36,20,sight.color);
+            }
+            Label(reward,415,482,542,36,21,tier == 3 ? Gold : Paper,null,TextAnchor.MiddleRight);
+            Section("Weapon action",1038,360,482,118,58,670,1.50f);
             if (DBManager.GetPurchase(item.id)>0)
             {
                 bool primary = item.id==GameManager.PlayerData.primaryWeapon;
@@ -346,6 +450,7 @@ namespace DeadWave
                 "deadwave_coins_1000" => "ARSENAL PACK",
                 _ => "COIN PACK"
             };
+            Section("Featured pack",82,153,760,210,36,20);
             Tag(starter ? packName : "COIN PACK",153);
             Label(total.ToString("N0")+" COINS",82,179,760,122,108,Paper,fonts.headline);
             if (starter)
@@ -354,9 +459,12 @@ namespace DeadWave
                 Label($"First pack only   /   +{DBManager.FirstPackBonus} coins & Aurora badge",151,286,665,39,26,Mint);
                 Label("Bonus included in all displayed totals",152,324,650,34,21,Paper,fonts.body);
             }
+            Section("Pack action",85,378,414,77,28,246,1.88f);
             Price(first,85,true,0);
+            int offset = goal != null ? 270 : 0;
             if (goal != null)
             {
+                Section("Goal",899,163,647,222,32,408,1.20f);
                 Paint(Box("Unlock goal",899,163,647,222),null,Dark);
                 Label(goal.title.Trim().ToUpperInvariant(),931,177,580,68,56,Paper,fonts.headline);
                 int cost = goal.virtualPrice[0].amount;
@@ -377,10 +485,12 @@ namespace DeadWave
             for (int i=0;i<list.Count;i++)
             {
                 if (list[i] == first) continue;
+                Section("Pack",460+275*slot,502,260,198,28+400*(slot%2),655+312*(slot/2)+offset,1.48f);
                 Price(list[i],460+275*slot,false,Mathf.Max(0,i-1));
                 slot++;
             }
 #if UNITY_PURCHASING
+            Section("Purchases",1274,424,272,64,202,1272+offset,1.6f);
             var sync = ButtonAt("Sync",1274,424,272,64,()=>{
                 Notice("Checking purchases...");
                 IAPManager.SyncPending();
@@ -389,13 +499,27 @@ namespace DeadWave
             SpriteAt(4,1308,456,29);
             Center("SYNC PURCHASES",1328,424,207,64,22,Paper);
 #endif
-            Paint(Box("Reward",55,502,389,198),null,new Color32(19,47,44,255));
-            Coin(105,552,40);
-            Label("+"+DBManager.RewardCoins,136,519,109,66,38,Paper);
-            remaining = Center("",236,522,202,61,22,Mint);
-            watch = ButtonAt("Watch ad",80,613,339,66,RewardedAdManager.Show);
-            SpriteAt(3,129,646,41,Mint);
-            adLabel = Center("",153,613,259,66,28,Mint);
+            Section("Ad",55,502,389,198,28,412+offset,1.13f);
+            if (portrait)
+            {
+                Paint(Box("Reward panel",55,502,694,198),null,new Color32(19,47,44,255));
+                Coin(103,564,44);
+                Label("+"+DBManager.RewardCoins,138,526,185,74,44,Paper);
+                remaining = Center("",72,604,275,66,27,Mint);
+                watch = ButtonAt("Watch ad",360,542,360,118,RewardedAdManager.Show);
+                SpriteAt(3,409,601,41,Mint);
+                adLabel = Center("",439,542,270,118,31,Mint);
+            }
+            else
+            {
+                Paint(Box("Reward",55,502,389,198),null,new Color32(19,47,44,255));
+                Coin(105,552,40);
+                Label("+"+DBManager.RewardCoins,136,519,109,66,38,Paper);
+                remaining = Center("",236,522,202,61,22,Mint);
+                watch = ButtonAt("Watch ad",80,613,339,66,RewardedAdManager.Show);
+                SpriteAt(3,129,646,41,Mint);
+                adLabel = Center("",153,613,259,66,28,Mint);
+            }
             nextAdCheck = 0;
             RefreshAd();
         }
@@ -442,6 +566,7 @@ namespace DeadWave
 
         void Items()
         {
+            Section("Supplies",83,165,750,154,30,20);
             Tag("SUPPLIES",165);
             Label("AMMO & GEAR",83,209,750,110,88,Paper,fonts.headline);
             var list = Products("Items");
@@ -449,6 +574,7 @@ namespace DeadWave
             {
                 int x = 55+i*301;
                 var item = list[i];
+                Section("Item",x,384,285,316,52+386*(i%2),187+381*(i/2),1.16f);
                 ButtonAt("Supply "+item.id,x,384,285,316,()=>Buy(item));
                 SpriteAt(10+i,x+143,480,150);
                 var title = item.id switch {
@@ -464,6 +590,7 @@ namespace DeadWave
 
         void Badges()
         {
+            Section("Profile",83,165,750,154,30,20);
             Tag("PROFILE & RESULTS",165);
             Label("WAVE BADGES",83,209,750,110,88,Paper,fonts.headline);
             int index=0;
@@ -475,6 +602,7 @@ namespace DeadWave
                 bool bonus = !owned && id=="Aurora";
                 if (bonus && !DBManager.StarterAvailable) continue;
                 int x=55+index++*251;
+                Section("Badge",x,384,235,316,84+396*((index-1)%2),187+381*((index-1)/2),1.16f);
                 var button = ButtonAt("Badge "+id,x,384,235,316,()=>{
                     if (bonus) { Switch(Page.Coins); return; }
                     if (DBManager.EquipBadge(id)) Build();
@@ -541,6 +669,7 @@ namespace DeadWave
         {
             if (!status)
             {
+                Section("Notification",412,105,776,48,32,headerHeight+4,1,true);
                 notice = Box("Message",412,105,776,48);
                 Paint(notice,null,Dark);
                 status = Center("",412,105,776,48,24,Paper);
@@ -568,11 +697,13 @@ namespace DeadWave
 
         void Settings()
         {
+            Section("Audio",86,150,705,35,38,48,1.08f);
             Tag("AUDIO",150);
             Paint(Box("Rule",246,168,545,1),null,Edge);
             AudioSlider(0,"MASTER VOLUME",mixer.masterSlider);
             AudioSlider(1,"SOUND EFFECTS",mixer.sfxSlider);
             AudioSlider(2,"MUSIC",mixer.musicSlider);
+            Section("Privacy",86,497,744,158,38,765,1.02f);
             Tag("PRIVACY",497);
             Paint(Box("Rule",277,515,514,1),null,Edge);
             SpriteAt(5,104,578,43);
@@ -587,16 +718,17 @@ namespace DeadWave
         void AudioSlider(int i,string title,Slider source)
         {
             int y=200+94*i;
+            Section("Volume",86,y,714,155,38,138+204*i,1.07f);
             SpriteAt(6+i,104,y+24,41);
             Label(title,142,y,495,48,29,Paper);
             var percent = Center(Mathf.RoundToInt(source.value*100)+"%",710,y,90,48,27,Gold);
-            var hit = Box(title,86,y+38,705,54);
+            var hit = Box(title,86,y+(portrait?52:38),705,portrait?106:54);
             Paint(hit,null,Color.clear).raycastTarget=true;
             var track = RectAt(hit,"Track",Middle,0,0,681,10);
             Paint(track,null,new Color32(82,90,85,255));
             var fill = Fill(track,"Level");
             Paint(fill,null,Gold);
-            var handle = RectAt(track,"Thumb",Middle,0,0,22,24);
+            var handle = RectAt(track,"Thumb",Middle,0,0,portrait?40:22,portrait?42:24);
             var thumb = Paint(handle,null,Paper);
             var core = Fill(handle,"Inset");
             core.sizeDelta = new Vector2(-6,-6);
@@ -630,9 +762,11 @@ namespace DeadWave
 
         void Update()
         {
+            if (portrait != PortraitLayout.Active) refresh = true;
             if (InSettings && sharing!=PlayMetrics.Sharing) refresh=true;
             if (refresh)
             {
+                scrollOffset = portrait && scroll ? listBody.anchoredPosition.y : 0;
                 string message = status ? status.text : null;
                 float until = statusUntil;
                 Build();

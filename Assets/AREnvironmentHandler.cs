@@ -116,9 +116,19 @@ public class AREnvironmentHandler : MonoBehaviour
         var safe = Screen.safeArea;
         float unit = Mathf.Min(safe.width / 420f, safe.height / 260f);
         var style = new GUIStyle(GUI.skin.box) {fontSize = (int)(17 * unit), alignment = TextAnchor.MiddleCenter, wordWrap = true};
-        GUI.Box(new Rect(safe.center.x - 190 * unit, Screen.height - safe.center.y - 54 * unit, 380 * unit, 70 * unit),
+        float y = Screen.height - safe.center.y;
+        if (DeadWave.PortraitLayout.Active)
+        {
+            // Keep the AR recovery prompt clear of the central mission title.
+            y += Mathf.Min(168 * unit,safe.height / 2 - 85 * unit);
+            var color = GUI.color;
+            GUI.color = new Color(.035f,.07f,.07f,.96f);
+            GUI.DrawTexture(new Rect(safe.center.x-194*unit,y-58*unit,388*unit,134*unit),Texture2D.whiteTexture);
+            GUI.color = color;
+        }
+        GUI.Box(new Rect(safe.center.x - 190 * unit, y - 54 * unit, 380 * unit, 70 * unit),
             PauseMessage(), style);
-        if (GUI.Button(new Rect(safe.center.x - 72 * unit, Screen.height - safe.center.y + 22 * unit, 144 * unit, 48 * unit),
+        if (GUI.Button(new Rect(safe.center.x - 72 * unit, y + 22 * unit, 144 * unit, 48 * unit),
             "Main menu", new GUIStyle(GUI.skin.button) {fontSize = (int)(17 * unit)}))
         {
             enabled = false;

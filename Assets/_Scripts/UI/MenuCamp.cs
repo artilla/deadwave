@@ -18,6 +18,9 @@ namespace DeadWave
         Transform campaign, survival;
         Text prompt;
         bool tracking;
+        Vector2 displaySize;
+        ScreenOrientation orientation;
+        int settleFrames;
         readonly Dictionary<string, Transform> props = new Dictionary<string, Transform>();
 
         internal void Arrange(MainMenuManager owner, GameObject[] cast, AnimationClip[] idle, AnimationClip[] actions)
@@ -201,6 +204,8 @@ namespace DeadWave
         public void Recenter()
         {
             // Set the pose once. Do not parent the camp to the phone during tracking.
+            displaySize = new Vector2(Screen.width, Screen.height);
+            orientation = Screen.orientation;
             var cam = view.transform;
             var rotation = Quaternion.LookRotation(cam.forward, Vector3.up);
             float height = 8 * Mathf.Tan(view.fieldOfView * .5f * Mathf.Deg2Rad);
@@ -212,6 +217,14 @@ namespace DeadWave
 
         void LateUpdate()
         {
+            // Wait for the AR camera projection to catch up with the rotated display.
+            if (displaySize != new Vector2(Screen.width, Screen.height) || orientation != Screen.orientation)
+            {
+                displaySize = new Vector2(Screen.width, Screen.height);
+                orientation = Screen.orientation;
+                settleFrames = 3;
+            }
+            if (settleFrames > 0 && --settleFrames == 0) Recenter();
             if (!tracking && ARSession.state == ARSessionState.SessionTracking)
             {
                 tracking = true;

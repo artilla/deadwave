@@ -50,7 +50,20 @@ public class LoadingScreenPro : LoadingScreenProBase {
 
     // -- INIT -----------------------------------------
 
+    CanvasScaler progressScaler;
+    Vector2 originalSize;
+
+    void LateUpdate() {
+        if (progressScaler)
+            progressScaler.referenceResolution = Screen.height > Screen.width
+                ? new Vector2(720,1024) : originalSize;
+    }
+
     protected override void Init() {
+        if (loadingCanvasGroup && gameObject.scene.name == "LoadingScene") {
+            progressScaler = loadingCanvasGroup.GetComponentInParent<CanvasScaler>(true);
+            if (progressScaler) originalSize = progressScaler.referenceResolution;
+        }
         if (doFade) { 
             fade = gameObject.AddComponent<CameraFade>();
             fade.Init();

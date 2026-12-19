@@ -15,6 +15,22 @@ namespace ARFPS {
         public GameObject           headshotEffect;
         public AudioClip            headshotClip;
         public int                  headshotScore = 5;
+        internal int Plates { get; private set; }
+        BruteArmor armor;
+        internal bool ArmorReady => Plates == 0 || (armor && armor.HasRendered);
+        internal bool HeadDetached => _dismanager && _dismanager.HeadDetached;
+        internal bool CanMakeContact(bool mouth) => !_deathHandled && _health && _health.IsAlive && (!mouth || !HeadDetached);
+        internal void EquipArmor()
+        {
+            if (!armor) armor = gameObject.AddComponent<BruteArmor>();
+            SetPlates(3);
+        }
+
+        void SetPlates(int count)
+        {
+            Plates = count;
+            if (armor) armor.Show(count);
+        }
         
         public SkinnedDecal[]       skinnedDecal;
         private SkinnedDecalSystem  _sds;
@@ -45,6 +61,7 @@ namespace ARFPS {
         // Pool을 이용할 경우 초기화를 여기서 해주어야 한다.
         public override void Initialize()
         {
+            SetPlates(0);
             base.Initialize();
             _deathHandled = false;
             _health.Fill(false);
@@ -57,6 +74,7 @@ namespace ARFPS {
         public override void Uninitialize(bool self)
         {
             // Pool을 사용하면 OnDestroy가 호출되지 않는다
+            SetPlates(0);
             if (_sds) _sds.Clear();
             if (_stateMachine) {
                 _stateMachine.Disable();
@@ -73,6 +91,27 @@ namespace ARFPS {
         }
 
         #region Dispatcher Methods
+        void CreditKill(Dispatcher shooter, bool head)
+        {
+            int points = score + (head ? headshotScore : 0);
+            if (shooter is PlayerHandler player)
+                player.CreditKill(this, points, head);
+            else
+                shooter?.Dispatch("OnEnemyKilled", new object[] { type, points });
+        }
+
+        // A direct head hit bypasses the plates. Blasts strip them without
+        // turning a grenade kill into a precision kill.
+        internal bool AbsorbHit(bool bypass, bool explosion = false)
+        {
+            if (Plates == 0) return false;
+            int before = Plates;
+            SetPlates(bypass ? 0 : Plates - 1);
+            if (Plates == 0)
+                PlayMetrics.Event(!bypass ? "armor_broken" : explosion ? "armor_blast" : "armor_headshot", before);
+            return !bypass;
+        }
+
         public void OnExplosion(Dispatcher dispatcher, float damage, Vector3 force,
                                 Transform hitBodyPart, Transform hitParent,
                                 Vector3 point, Vector3 hitNormal, Vector3 origin,
@@ -83,7 +122,11 @@ namespace ARFPS {
                 return;
             }
 
-            if (damage > 0) DeadWave.PlayMetrics.FirstHit();
+            if (damage > 0)
+            {
+                DeadWave.PlayMetrics.FirstHit();
+                AbsorbHit(true, explosion: true);
+            }
             HitEffect(hitBodyPart, hitParent, point, hitNormal, origin, rot, direction);
 
             if (_stateMachine) {
@@ -95,7 +138,7 @@ namespace ARFPS {
             if (!_health.IsAlive)
             {
                 //Debug.Log("SetTrigger/Dead");
-                dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
+                CreditKill(dispatcher, false);
                 HandleDead();
                 PlaySFX(States.dead);
             }
@@ -108,30 +151,41 @@ namespace ARFPS {
                 return;
             }
 
-            if (damage > 0) DeadWave.PlayMetrics.FirstHit();
+            bool head = !HeadDetached && hit.rigidbody && hit.rigidbody.CompareTag("Head");
+            if (damage > 0)
+            {
+                DeadWave.PlayMetrics.FirstHit();
+                if (AbsorbHit(head))
+                {
+                    if (sfx && sfx.Hit != null && sfx.Hit.Length > 0) PlaySFX(States.hit);
+                    return;
+                }
+            }
+            // Use the actual limb result. Only a lethal detachment consumes all remaining HP.
+            var body = hit.rigidbody;
+            if (head && damage > 0 && HandleHeadShot(hit, origin, direction))
+                damage = Mathf.Max(damage, _health.Value);
+
             if (_stateMachine) {
-                _stateMachine.TakeDamage(hit.point, force, (int)damage, hit.rigidbody, this);
+                _stateMachine.TakeDamage(hit.point, force, (int)damage, body, this);
             } else {
                 _health.ApplyDamage(damage);
             }
-            // dismembering 때문에 TakeDage가 먼저 
-            if (hit.rigidbody.CompareTag("Head")) {
-                HandleHeadShot(hit, origin, direction);
-            } else {
+            if (!head) {
                 HitEffect(hit.transform, hit.transform.parent, hit.point, hit.normal, origin, rot, direction);
             }
 
             if (!_health.IsAlive)
             {
                 //Debug.Log("SetTrigger/Dead");
-                dispatcher?.Dispatch("OnEnemyKilled", new object[] { this.type, this.score + this.headshotScore });
+                CreditKill(dispatcher, head);
                 HandleDead();
                 PlaySFX(States.dead);
             }
         }
         #endregion
 
-        public void HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
+        bool HandleHeadShot(RaycastHit hit, Vector3 origin, Vector3 direction)
         {
             if (headshotClip != null)
             {
@@ -152,15 +206,15 @@ namespace ARFPS {
             }
 
             GenericDismembering limbScript = hit.transform.GetComponent<GenericDismembering>();
-            if (limbScript) {
-                limbScript.LH_Damage(damageAmount, canDismember);
-            } else
+            if (limbScript && _dismanager && limbScript.mesh)
             {
-                if (_sds)
-                {
-                    _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
-                }
+                limbScript.manager = _dismanager;
+                limbScript.LH_Damage(damageAmount, canDismember);
+                return HeadDetached && limbScript.dieOnDismember;
             }
+            if (_sds && skinnedDecal != null && skinnedDecal.Length > 0)
+                _sds.CreateDecal(skinnedDecal[Random.Range(0, skinnedDecal.Length)], origin, direction, hit.normal);
+            return false;
         }
 
         // 3가지 효과:  Blood Splitter / Decal / Dismembering 

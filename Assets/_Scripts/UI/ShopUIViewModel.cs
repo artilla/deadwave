@@ -15,6 +15,31 @@ public class ShopUIViewModel : ViewModel
     public Camera           _shopCamera;
     private Animator        _animator;
     CampFacilities resultShop;
+    bool landscapeShop;
+
+    // A landscape session keeps the existing shop. If rotated mid-visit, transfer its tab
+    // to the responsive store, which can rotate back without losing a pending purchase.
+    void Update()
+    {
+        if (!landscapeShop || !PortraitLayout.Active) return;
+        var shop = GetComponentInChildren<CustomShopManager>(true);
+        var tab = CampFacilities.Page.Coins;
+        if (shop)
+        {
+            var tabs = shop.coinScrollView.GetComponentInParent<TopPanelManager>(true);
+            if (tabs && tabs.currentPanelIndex >= 0 && tabs.currentPanelIndex < tabs.panels.Count)
+            {
+                var panel = tabs.panels[tabs.currentPanelIndex].transform;
+                if (shop.weaponScrollView.transform.IsChildOf(panel)) tab = CampFacilities.Page.Armory;
+                else if (shop.itemScrollView.transform.IsChildOf(panel)) tab = CampFacilities.Page.Items;
+            }
+        }
+        landscapeShop = false;
+        _animator.Play("CanvasFadeOut");
+        _shopCamera.enabled = false;
+        resultShop = ARFPS.LevelManager.instance.Guidance.ResultShop;
+        resultShop.Open(tab);
+    }
 
 
     protected override void Awake()
@@ -34,13 +59,14 @@ public class ShopUIViewModel : ViewModel
                 {
                     _fpsCamera.enabled = false;
                     _weaponCamera.enabled = false;
-                    if (state.Old == GameState.State.GameOver)
+                    if (state.Old == GameState.State.GameOver || PortraitLayout.Active)
                     {
                         resultShop = ARFPS.LevelManager.instance.Guidance.ResultShop;
                         var weapon = GameUIManager.instance.ShopWeapon;
                         resultShop.Open(weapon == null ? CampFacilities.Page.Coins : CampFacilities.Page.Armory, weapon);
                         break;
                     }
+                    landscapeShop = true;
                     _shopCamera.enabled = true;
                     if (this.canvasGroup && this.canvasGroup.alpha < 1)
                     {
@@ -53,13 +79,16 @@ public class ShopUIViewModel : ViewModel
                 }
                 break;
             default:
+                landscapeShop = false;
                 if (resultShop)
                 {
                     resultShop.Close();
                     resultShop = null;
                 }
-                _fpsCamera.enabled = true;
-                _weaponCamera.enabled = true;
+                // Keep the last death frame behind the results fade until Restart or Continue.
+                bool defeated = state.Current == GameState.State.GameOver && state.Sub == GameState.SubState.Fail;
+                _fpsCamera.enabled = !defeated;
+                _weaponCamera.enabled = !defeated;
                 _shopCamera.enabled = false;
                 if (this.canvasGroup && this.canvasGroup.alpha > 0)
                 {

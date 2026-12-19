@@ -128,7 +128,7 @@ namespace DeadWave
 		public float        intelligence    { get { return _intelligence; } }
 		public float        satisfaction    { get { return _satisfaction; } set { _satisfaction = value; } }
 		public float        aggression      { get { return _aggression; } set { _aggression = value; } }
-		public int          attackType      { get { return _attackType; } set { _attackType = value; } }
+		public int          attackType      { get { return _zombieHandler && _zombieHandler.HeadDetached ? HandAttack(_attackType) : _attackType; } set { _attackType = value; } }
 		public bool         feeding         { get { return _feeding; } set { _feeding = value; } }
 		public int          seeking         { get { return _seeking; } set { _seeking = value; } }
 
@@ -192,11 +192,19 @@ namespace DeadWave
 			get { return _screamChance; }
 		}
 
+        // The controllers use 21..35 for neck bites and >80 for crawling bites / head strikes.
+        // Preserve the idle value and map only those ranges into the first hand attack.
+        internal static int HandAttack(int attack)
+        {
+            if (attack >= 21 && attack <= 35) return attack - 20;
+            return attack > 80 ? 1 : attack;
+        }
+
         private void UpdateAnimatorInputs()
         {
             // Keep root motion and animation events at full rate. Only skip unchanged inputs.
             var inputs = (speed: _speedOverride == -1f ? _speed : _speedOverride,
-                          feeding: _feeding, seeking: _seeking, attack: _attackType, state: (int)_currentStateType);
+                          feeding: _feeding, seeking: _seeking, attack: attackType, state: (int)_currentStateType);
             if (_hasDistantInputs && _lastInputs == inputs) return;
             _animator.SetFloat(_speedHash, inputs.speed);
             _animator.SetBool(_feedingHash, inputs.feeding);

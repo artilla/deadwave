@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using ARFPS;
 using ARZombieShooter;
@@ -20,6 +21,8 @@ namespace DeadWave
         string mode = "menu";
         int day, attempt, sessionDay;
         bool playing, hit, returned, optedIn;
+        // At most one opening and one closing snapshot per weapon per combat segment.
+        readonly Dictionary<string, (int first, int latest)> mastery = new();
         bool? tracking;
         double started, suspended = -1;
         Transform target, head;
@@ -61,6 +64,7 @@ namespace DeadWave
             }
             else
             {
+                current.mastery.Clear();
                 current.ClearTarget();
                 try
                 {
@@ -131,6 +135,7 @@ namespace DeadWave
         internal static void Begin(GamePlayMode mode, int day, bool fast)
         {
             if (!current) return;
+            current.FlushMastery();
             current.SetMode(mode, day);
             current.attempt++;
             current.hit = false;
@@ -208,8 +213,38 @@ namespace DeadWave
             Event("first_hit");
         }
 
+        // Only the five catalog IDs are mapped to actions. Never send an arbitrary item ID.
+        internal static void Mastery(string weapon, int total)
+        {
+            var s = current;
+            if (!s || !s.optedIn || !s.playing || total <= 0) return;
+            string action = weapon switch {
+                "pistol" => "mastery_pistol", "pistol3" => "mastery_dual",
+                "shotgun2" => "mastery_shotgun", "scar" => "mastery_scar",
+                "minigun" => "mastery_minigun", _ => null
+            };
+            if (action == null) return;
+            if (!s.mastery.TryGetValue(action, out var progress))
+            {
+                progress = (total, total);
+                Event(action, total);
+            }
+            else if (total <= progress.latest) return;
+            s.mastery[action] = (progress.first, total);
+            if (WeaponMastery.IsUnlock(total))
+                Event(action + "_rank", total);
+        }
+
+        void FlushMastery()
+        {
+            foreach (var entry in mastery)
+                if (entry.Value.latest != entry.Value.first) Event(entry.Key, entry.Value.latest);
+            mastery.Clear();
+        }
+
         internal static void End(bool win, int kills)
         {
+            if (current) current.FlushMastery();
             Event(win ? "win" : "loss", kills);
             if (current) current.playing = false;
         }
@@ -223,6 +258,7 @@ namespace DeadWave
         internal static void Leave()
         {
             if (!current) return;
+            current.FlushMastery();
             Event("leave");
             current.playing = false;
             current.ClearTarget();

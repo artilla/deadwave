@@ -30,6 +30,13 @@ namespace DeadWave
         float nextRewardCheck;
         int losses;
         TMP_Text hintText;
+        TMP_Text killText, threatText;
+        RectTransform killCard, threatCard;
+        CanvasGroup killFade;
+        Camera weaponView;
+        float killUntil;
+        int lastThreatValue;
+        const float KillSeconds = .85f;
         float hintUntil, nextDropCheck;
         // Live drops can survive the results screen and the next wave.
         readonly List<Transform> drops = new List<Transform>();
@@ -58,16 +65,31 @@ namespace DeadWave
             return ui;
         }
 
+        readonly PortraitLayout layout = new();
         void FitScreen()
         {
             Vector2 size = new Vector2(Screen.width, Screen.height);
-            Rect area = Screen.safeArea;
+            Rect area = PortraitLayout.Safe;
             if (size.x < 1 || size.y < 1 || (lastArea == area && lastSize == size)) return;
             lastSize = size;
             lastArea = area;
             safe.anchorMin = area.min / size;
             safe.anchorMax = area.max / size;
             safe.offsetMin = safe.offsetMax = Vector2.zero;
+            bool portrait = PortraitLayout.Active;
+            var scaler = GetComponent<CanvasScaler>();
+            scaler.referenceResolution = portrait ? new Vector2(800,960) : new Vector2(1280,720);
+            layout.Restore();
+            if (!portrait || !start || !menu || !menu.Camp) return;
+            var root = start.transform;
+            layout.Place(root.Find("Dead Wave"),Vector2.up,175,-74);
+            layout.Place(root.Find("Wallet"),Vector2.one,-239,-74,1.12f);
+            layout.Place(root.Find("Settings"),Vector2.one,-68,-74,1.12f);
+            var bottom = new Vector2(.5f,0);
+            layout.Place(root.Find("Mission"),bottom,0,228,1.34f);
+            layout.Place(root.Find("Armory"),bottom,-186,82,1.18f,283,92);
+            layout.Place(root.Find("Shop"),bottom,186,82,1.18f,283,92);
+            layout.Place(recenter.transform,new Vector2(.5f,1),0,-197,1.1f);
         }
 
         static RectTransform Box(Transform parent, string name, Vector2 anchor, float x, float y,
@@ -183,6 +205,8 @@ namespace DeadWave
                 _ => $"Eliminate {DayRules.Target(day)} zombies"
             };
             if (day == 2 && DualPistolTrial.Eligible) objective = "Dual Pistols trial";
+            if (day == 4) objective = "Clear 7  /  Radio rescue";
+            if (day == 5) objective = "Survive 30s  /  Brute";
             if (menu.Camp)
                 ui.BuildCamp(day, resume, objective);
             else
@@ -206,6 +230,8 @@ namespace DeadWave
                 menu.Facilities = facilities;
             }
             ui.BuildPrivacy();
+            ui.lastSize = Vector2.zero;
+            ui.FitScreen();
         }
 
         void BuildPrivacy()
@@ -254,6 +280,7 @@ namespace DeadWave
             ui.hint = strip.gameObject;
             Box(strip, "Accent", new Vector2(0,.5f), 3, 0, 6, 55, Gold);
             ui.hintText = Label(strip, "", 24, Color.white);
+            ui.BuildCombatFeedback();
             var button = Box(ui.safe, "Skip defeat", new Vector2(.5f,0), 0, 88, 275, 76, Ink);
             ui.skip = button.gameObject;
             Action(button, "SKIP   >", 26, Gold, () => ui.SkipRequested = true);
@@ -269,8 +296,88 @@ namespace DeadWave
             return ui;
         }
 
+        void BuildCombatFeedback()
+        {
+            // Both cards are visual only. Never intercept fire, look or reload touches.
+            killCard = Box(safe, "Kill confirmation", Vector2.one * .5f, 0, -72, 326, 35, Ink);
+            killFade = killCard.gameObject.AddComponent<CanvasGroup>();
+            killFade.blocksRaycasts = false;
+            killText = Label(killCard, "", 21, Gold);
+            threatCard = Box(safe, "Priority target", Vector2.one * .5f, 0, 0, 176, 34, Ink);
+            threatText = Label(threatCard, "", 20, Gold);
+            Box(threatCard, "Line", new Vector2(.5f, 0), 0, 1, 54, 3, Gold);
+            ClearFeedback();
+        }
+
+        void ClearFeedback()
+        {
+            killCard.gameObject.SetActive(false);
+            threatCard.gameObject.SetActive(false);
+            killUntil = 0;
+            lastThreatValue = -1;
+        }
+
+        internal void ConfirmKill(int points, int chain, int mastery, string weapon = null)
+        {
+            if (ended || skip.activeSelf) return;
+            string caption = chain == 0 ? "KILL" : chain == 1 ? "HEADSHOT" : $"HEADSHOT   /   STREAK {chain}";
+            killText.color = chain == 0 ? Color.white : Gold;
+            killText.text = $"{caption}    +{points}";
+            killUntil = Time.time + KillSeconds;
+            killFade.alpha = 1;
+            killCard.gameObject.SetActive(true);
+            if (WeaponMastery.IsUnlock(mastery))
+                FieldMessage(WeaponMastery.Rank(mastery) + "   /   " + WeaponMastery.Unlocked(mastery, weapon));
+        }
+
+        internal void FieldMessage(string message) => Tip(message, 2.4f);
+
+        void UpdateFeedback(bool active)
+        {
+            if (!active) { if (killUntil > 0 || threatCard.gameObject.activeSelf) ClearFeedback(); return; }
+            if (killCard.gameObject.activeSelf)
+            {
+                float left = killUntil - Time.time;
+                if (left <= 0) { killUntil = 0; killCard.gameObject.SetActive(false); }
+                else
+                {
+                    killFade.alpha = Mathf.Clamp01(left * 4f);
+                    killCard.anchoredPosition = new Vector2(0, -58 - 18 * left / KillSeconds);
+                    killCard.localScale = Vector3.one * (1f + .12f * Mathf.Clamp01(1f - (KillSeconds-left) * 8f));
+                }
+            }
+            var target = level.PriorityTarget;
+            if (target && !weaponView) weaponView = SwarmSpawner.PlayerCamera();
+            if (!target || !weaponView || !target.ArmorReady)
+            {
+                if (threatCard.gameObject.activeSelf) threatCard.gameObject.SetActive(false);
+                return;
+            }
+            bool rescue = level.RescueTime > 0;
+            int value = rescue ? Mathf.CeilToInt(level.RescueTime) : target.Plates;
+            if (value != lastThreatValue)
+            {
+                lastThreatValue = value;
+                threatText.text = rescue ? $"TARGET   {value}s" : value > 0 ? $"ARMOR   {value}/3" : "EXPOSED";
+                threatText.color = rescue && value <= 3 ? new Color32(255,132,96,255) : Gold;
+            }
+            var p = weaponView.WorldToScreenPoint(target.transform.position + Vector3.up * 2.1f);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(safe, p, null, out var point);
+            float x = safe.rect.width * .5f - 96;
+            float y = safe.rect.height * .5f - (PortraitLayout.Active ? 205 : 90);
+            if (p.z <= 0) point = new Vector2(-Mathf.Sign(point.x) * x, 0);
+            // Keep the center clear even while aiming directly at the marker.
+            if (Mathf.Abs(point.x) < 110) point.y = Mathf.Max(point.y, 68);
+            float tipY = safe.rect.height * .22f;
+            if (hint && hint.activeSelf && Mathf.Abs(point.x) < 384 && Mathf.Abs(point.y - tipY) < 52)
+                point.y = tipY + 52 <= y ? tipY + 52 : tipY - 52;
+            threatCard.anchoredPosition = new Vector2(Mathf.Clamp(point.x,-x,x), Mathf.Clamp(point.y,-y,y));
+            if (!threatCard.gameObject.activeSelf) threatCard.gameObject.SetActive(true);
+        }
+
         internal void ResetAttempt()
         {
+            ClearFeedback();
             help.SetActive(false);
             rewardButton.gameObject.SetActive(false);
             reward = null;
@@ -286,7 +393,9 @@ namespace DeadWave
         internal void ShowMission()
         {
             if (GameManager.PlayMode != GamePlayMode.Story) return;
-            if (level.FastRetry)
+            if (level.CurrentLevel == 4) Tip("Radio SOS  /  Watch for a marked zombie", 4f);
+            else if (level.CurrentLevel == 5) Tip("Brute  /  Aim for the head to bypass armor", 4f);
+            else if (level.FastRetry)
                 Tip($"DAY {level.CurrentLevel}   /   " + (level.Holding
                     ? $"Survive {DayRules.HoldSeconds(level.CurrentLevel)} seconds"
                     : $"Clear {DayRules.Target(level.CurrentLevel)} zombies"), 1.4f);
@@ -327,6 +436,7 @@ namespace DeadWave
 
         internal void OfferSkip()
         {
+            ClearFeedback();
             SkipRequested = false;
             hint.SetActive(false);
             skip.SetActive(true);
@@ -350,6 +460,7 @@ namespace DeadWave
 
         internal void EndAttempt(bool won)
         {
+            ClearFeedback();
             losses = won ? 0 : losses + 1;
             helpLabel.text = "SHOW TIP";
             ended = true;
@@ -443,6 +554,7 @@ namespace DeadWave
             }
             if (skip.activeSelf) return;
             bool active = Time.timeScale > 0 && GameUIManager.instance && GameUIManager.instance.stateMain == Core.GameState.State.Normal;
+            UpdateFeedback(active);
             if (hint.activeSelf && (!active || Time.time >= hintUntil)) hint.SetActive(false);
             if (!active || hint.activeSelf || mentionedLoot || drops.Count == 0 || Time.time < nextDropCheck) return;
             nextDropCheck = Time.time + .2f;

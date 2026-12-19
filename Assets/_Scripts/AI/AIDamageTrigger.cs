@@ -16,6 +16,17 @@ namespace DeadWave
 
 		// Private Variables
 		Agent _agent;
+        ZombieHandler _zombie;
+        bool _mouth;
+
+        bool CanContact()
+        {
+            if (_animator && (!_zombie || _zombie.CanMakeContact(_mouth))) return true;
+            _firstContact = false;
+            return false;
+        }
+
+        void OnDisable() => _firstContact = false;
 		AIStateMachine  _stateMachine = null;
 		Animator        _animator = null;
 
@@ -28,7 +39,9 @@ namespace DeadWave
 		{
 			// Cache state machine and animator references
 			_agent = GetComponentInParent<Agent>();
-			_stateMachine = transform.root.GetComponentInChildren<AIStateMachine>();
+			_zombie = _agent as ZombieHandler;
+            _mouth = _parameter == "Mouth";
+            _stateMachine = GetComponentInParent<AIStateMachine>();
 
 			if (_stateMachine != null)
 				_animator = _stateMachine.animator;
@@ -51,8 +64,8 @@ namespace DeadWave
 		void OnTriggerEnter(Collider col)
 		{
             //Debug.Log("[hit] [OnTriggerEnter] name: " + col.name + ", tag " + col.tag);
-            if (!_animator)
-				return;
+            if (!CanContact())
+                return;
 
 			if (col.gameObject.CompareTag("Player") && _animator.GetFloat(_parameterHash) > 0.9f)
 				_firstContact = true;
@@ -60,8 +73,8 @@ namespace DeadWave
 
 		void OnTriggerStay(Collider col)
 		{
-			if (!_animator)
-				return;
+			if (!CanContact())
+                return;
 
 			if( _stateMachine.boneControlType != AIBoneControlType.Animated ) {
 				return;

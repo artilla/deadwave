@@ -229,7 +229,12 @@ namespace ARFPS
 
         IEnumerator WaitForDeath()
         {
-            // send message to GameUIManager
+            var ui = GameUIManager.instance;
+            if (ui)
+            {
+                ui.GetComponentInChildren<PlayerUIHandler>(true)?.HideForDeath();
+                ui.GetComponentInChildren<InputUIHandler>(true)?.HideForDeath();
+            }
             m_KillCam.StartDeadBody();
             if (_levelManager && GameManager.PlayMode == GamePlayMode.Story)
             {
@@ -351,7 +356,14 @@ namespace ARFPS
             }
         }
 
-        // ZombileHandler/Dispatch("OnEnemyKilled")
+        internal void CreditKill(ZombieHandler enemy, int points, bool head)
+        {
+            string weapon = head && m_WeaponManager ? m_WeaponManager.ActiveId : null;
+            _levelManager?.HandlePlayerScore(points, enemy, head, weapon);
+            if (weapon != null && DeadWave.WeaponMastery.IsUnlock(GameManager.PlayerData.Headshots(weapon)))
+                m_WeaponManager.RefreshMastery();
+        }
+
         public void OnEnemyKilled(int type, int score)
         {
             //Debug.Log("[OnEnemyKilled] " + type + " " +  score + ", levelManager: " + _levelManager);

@@ -84,6 +84,7 @@ namespace Ungamed.Dismember {
 		[Tooltip("The sound to play when the model dies, this is skipped if the model have the head shot off")]
 		public AudioClip deathSound;
 		[HideInInspector] public bool isDead;
+        public bool HeadDetached { get; private set; }
 		private bool _canWalk;
 		[HideInInspector] public bool canWalk {
 			get {
@@ -186,6 +187,7 @@ namespace Ungamed.Dismember {
         // 각 bardy part에서 호출
 		public void LH_OnLimbDie(DAMAGETYPE dmgType, Transform placement, bool dieOnDismember)
 		{
+            if (dmgType == DAMAGETYPE.HEAD) HeadDetached = true;
 			if (advDismember)
 			{
 				advDismember.OnDismember(dmgType, placement, dieOnDismember);
@@ -233,6 +235,7 @@ namespace Ungamed.Dismember {
 		}
 
 		public void OnLimbDie(DAMAGETYPE dmgType, Transform placement, bool dieOnDismember) {
+            if (dmgType == DAMAGETYPE.HEAD) HeadDetached = true;
 			if (advDismember) {
 				advDismember.OnDismember (dmgType, placement, dieOnDismember);
 			} else {
@@ -280,13 +283,19 @@ namespace Ungamed.Dismember {
 		}
 		
 		public void Reset() {
-			if (isDead) { // we are respawning, so reset all limbs (so shot of limbs are restored and limb-health is back to normal)
+			if (isDead || HeadDetached) { // we are respawning, so reset all limbs (so shot of limbs are restored and limb-health is back to normal)
 				GenericDismembering[] allScripts = GetComponentsInChildren<GenericDismembering>();
 				for (int i = 0; i < allScripts.Length; i++) {
+                    if (!isDead && allScripts[i].bodyPart != DAMAGETYPE.HEAD) continue;
 					allScripts [i].DoRespawn ();
+                    // DoRespawn restores colliders but leaves the detached skin disabled.
+                    if (HeadDetached && allScripts[i].bodyPart == DAMAGETYPE.HEAD &&
+                        allScripts[i].mesh && allScripts[i].mesh.TryGetComponent<SkinnedMeshRenderer>(out var skin))
+                        skin.enabled = true;
 				}
 			}
-			health = initialHealth; // restore health
+			HeadDetached = false;
+            health = initialHealth; // restore health
 			isDead = false;
 			canWalk = true; // we haven't shot off any legs, yet :D
 			Rigidbody[] attachedBodies = GetComponentsInChildren<Rigidbody> ();

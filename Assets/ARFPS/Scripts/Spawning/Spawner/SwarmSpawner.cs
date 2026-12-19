@@ -105,7 +105,8 @@ namespace ARFPS {
             int day = LevelManager.TimeController.currentDay;
             bool opening = day >= 1 && day <= 3;
             yield return new WaitForSeconds(LevelManager.instance.FastRetry ? 0.5f : opening ? 1f : delayToStart);
-            Camera view = opening || LevelManager.instance.FastRetry ? PlayerCamera() : null;
+            bool specialDay = GameManager.PlayMode == GamePlayMode.Story && (day == 4 || day == 5);
+            Camera view = opening || specialDay || LevelManager.instance.FastRetry ? PlayerCamera() : null;
             Vector3 secondInPair = default;
             bool hold = DayRules.Objective(day) == Mission.Hold;
             int pack = DayRules.Pack(day);
@@ -115,8 +116,9 @@ namespace ARFPS {
                 {
                     GameObject prefab = swarmInstruction.prefab ? swarmInstruction.prefab : swarmInstruction.zombieCollection.GetRandom();
                     Vector3 position = GetSpawnPosition();
+                    bool marked = specialDay && i == (day == 4 ? 2 : 0);
                     bool first = i == 0 && (opening || LevelManager.instance.FastRetry);
-                    if (view && (first || day == 1))
+                    if (view && (first || marked || day == 1))
                     {
                         position = OpeningPosition(view, i, position.y);
                         // Allow a brief adjustment if the phone is still pointed at the floor.
@@ -139,15 +141,16 @@ namespace ARFPS {
                         }
                     }
                     else if (view && day == 3 && i == 1) position = secondInPair;
-                    var rotation = first && view
+                    var rotation = (first || marked) && view
                         ? Quaternion.LookRotation(Vector3.ProjectOnPlane(view.transform.position - position, Vector3.up))
                         : GetRandomRotation(position);
                     Transform go = PoolBoss.SpawnOutsidePool(prefab.transform, position, rotation);
                     if (go)
                     {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
-                        if (first) go.GetComponent<DeadWave.AIStateMachine>()?.StartStanding();
+                        if (first || marked) go.GetComponent<DeadWave.AIStateMachine>()?.StartStanding();
                         agent.Initialize();
+                        if (marked && agent is ZombieHandler zombie) LevelManager.instance.MarkThreat(zombie);
                         i++;
                         if (i == 1) DeadWave.PlayMetrics.FirstSpawn(go);
                     }

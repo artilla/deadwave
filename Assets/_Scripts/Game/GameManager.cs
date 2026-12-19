@@ -31,6 +31,17 @@ namespace ARZombieShooter
         public int      survivalKilled  = 0;
         public string   primaryWeapon   = "";
         public int      runCount        = 0;
+        public Dictionary<string, int> headshotKills = new Dictionary<string, int>();
+
+        public int Headshots(string weapon) =>
+            !string.IsNullOrEmpty(weapon) && headshotKills != null && headshotKills.TryGetValue(weapon, out int n) ? n : 0;
+
+        internal int RecordHeadshot(string weapon)
+        {
+            if (string.IsNullOrEmpty(weapon)) return 0;
+            headshotKills ??= new Dictionary<string, int>();
+            return headshotKills[weapon] = Headshots(weapon) + 1;
+        }
     }
 
     public enum GamePlayMode
@@ -232,6 +243,54 @@ namespace ARZombieShooter
         }
 
         #endregion
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // AR Foundation handles onPause/onResume. The camera can be preempted earlier,
+        // while the activity is still visible but no longer has window focus.
+        UnityEngine.XR.ARFoundation.ARSession suspendedSession;
+        bool activityPaused;
+        bool windowFocused;
+        int resumeAfterFrame;
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (instance != this) return;
+            windowFocused = focused;
+            if (!focused && !activityPaused) ReleaseCamera();
+            if (focused) resumeAfterFrame = Time.frameCount + 1;
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (instance != this) return;
+            activityPaused = paused;
+            if (!paused) resumeAfterFrame = Time.frameCount + 1;
+        }
+
+        void ReleaseCamera()
+        {
+            if (suspendedSession) return;
+            var session = UnityEngine.Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>();
+            // Do not take ownership of disabled sessions or cancel initial setup/permissions.
+            if (!session || !session.isActiveAndEnabled || session.subsystem == null || !session.subsystem.running) return;
+            suspendedSession = session;
+            session.enabled = false;
+            Debug.Log("[DW-AR] Session stopped on focus loss");
+        }
+
+        void Update()
+        {
+            // Pausing or switching scenes can invalidate the previous session. Only restart
+            // the instance we stopped, after the activity and its window are both back.
+            if (!suspendedSession || activityPaused || !windowFocused ||
+                !Application.isFocused || Time.frameCount <= resumeAfterFrame) return;
+            var session = suspendedSession;
+            suspendedSession = null;
+            if (session.enabled || !session.gameObject.activeInHierarchy) return;
+            session.enabled = true;
+            Debug.Log("[DW-AR] Session resumed after focus returned");
+        }
+#endif
 
         #region Binder Methods
 

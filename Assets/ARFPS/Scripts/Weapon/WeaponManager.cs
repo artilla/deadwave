@@ -58,6 +58,7 @@ public class WeaponManager: MonoBehaviour {
     private bool changing;
     private ItemID beforeTrial;
     internal akimboShooter TrialWeapon { get; private set; }
+    internal string ActiveId => m_WeaponHandler && m_WeaponHandler.m_WeaponID ? m_WeaponHandler.m_WeaponID.Id : null;
 
     private void Awake()
     {
@@ -186,12 +187,21 @@ public class WeaponManager: MonoBehaviour {
         }
     }
 
+    internal int ActiveTier { get; private set; }
+
+    internal void RefreshMastery()
+    {
+        ActiveTier = DeadWave.WeaponMastery.Tier(GameManager.PlayerData?.Headshots(ActiveId) ?? 0);
+        if (m_WeaponHandler) DeadWave.WeaponFinish.Apply(m_WeaponHandler.gameObject, ActiveTier);
+    }
+
     private void Equip(int index, WeaponHandler handler, bool refreshWeapons)
     {
         m_Inventory.SelectWeapon(index);
         m_WeaponHandler = handler;
         handler.Owner = m_PlayerHandler;
         handler.ActivateTakeOut();
+        RefreshMastery();
         PublishWeapon(index, refreshWeapons);
     }
 

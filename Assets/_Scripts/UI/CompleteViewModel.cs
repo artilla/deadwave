@@ -13,19 +13,23 @@ public class CompleteViewModel : ViewModel
 {
     [SerializeField] MenuTypography fonts;
     [SerializeField] Texture2D facilities, facilityIcons, facilityShade, police, shade;
+    internal MenuTypography Typography => fonts;
+    internal Texture2D PauseBackdrop => police;
 
     static readonly Color Dark = new Color32(10, 21, 20, 255);
     static readonly Color Edge = new Color32(185, 184, 163, 190);
     static readonly Color Red = new Color32(255, 89, 66, 255);
     const float Width = 1440, Height = 700;
     RectTransform content, safe;
-    RawImage art, shadow;
-    Text mission, title, score, time, killed, coins, balance, restartLabel, nextLabel, price;
+    RawImage art, shadow, contrast;
+    Text mission, title, score, time, killed, coins, balance, restartLabel, nextLabel, price, precision;
     UnityEngine.UI.Button next, restart, revive, trial;
     WaveBadge badge;
     Animator animator;
     Rect lastArea;
-    Vector2 lastSize;
+    Vector2 lastSize, lastBounds;
+    readonly PortraitLayout layout = new();
+    Rect backdropUV;
 
     internal UnityEngine.UI.Button Reward { get; private set; }
     internal UnityEngine.UI.Button RetryTip { get; private set; }
@@ -45,6 +49,8 @@ public class CompleteViewModel : ViewModel
         art = Paint(Fill(view.transform, "Backdrop"), null, Color.white);
         art.raycastTarget = true;
         shadow = Paint(Fill(art.transform, "Shade"), null, Color.white);
+        contrast = Paint(Fill(art.transform, "Portrait contrast"),null,new Color32(4,13,12,112));
+        contrast.enabled = PortraitLayout.Active;
         safe = Fill(view.transform, "Safe area");
         content = RectAt(safe, "After action", Middle, 0, 0, Width, Height);
 
@@ -59,6 +65,7 @@ public class CompleteViewModel : ViewModel
         time = Stat("TIME", 42, 410);
         coins = Stat("COINS EARNED", 398, 410);
         coins.color = Gold;
+        precision = FitText(Label("Precision",42,525,770,32,22,Gold));
 
         var wallet = ButtonAt("Funds", 1202, 37, 196, 76, ui.OnCoinsClicked);
         fonts.Icon(wallet.transform, Glyph.Coin, -68, 0, 36, Color.white);
@@ -150,14 +157,45 @@ public class CompleteViewModel : ViewModel
     void Fit()
     {
         var size = new Vector2(Screen.width, Screen.height);
-        Rect area = Screen.safeArea;
-        if (area.width <= 0 || area.height <= 0 || (lastArea == area && lastSize == size)) return;
+        Rect area = PortraitLayout.Safe;
+        if (area.width <= 0 || area.height <= 0 || (lastArea == area && lastSize == size && lastBounds == safe.rect.size)) return;
         lastSize = size;
         lastArea = area;
         safe.anchorMin = area.min / size;
         safe.anchorMax = area.max / size;
         var bounds = safe.rect;
-        content.localScale = Vector3.one * Mathf.Min(bounds.width / Width, bounds.height / Height);
+        lastBounds = bounds.size;
+        layout.Restore();
+        bool portrait = PortraitLayout.Active;
+        contrast.enabled = portrait;
+        float width = portrait ? 840 : Width, height = portrait ? 1320 : Height;
+        content.localScale = Vector3.one * Mathf.Min(bounds.width / width, bounds.height / height);
+        art.uvRect = PortraitLayout.Cover(art.texture,backdropUV,size.x / size.y);
+        if (portrait)
+        {
+            // Stats retain their two columns. Keep paid continue and free rewards on separate rows.
+            foreach (RectTransform child in content)
+            {
+                if (badge && child == badge.rectTransform) continue;
+                var p = child.anchoredPosition;
+                switch (child.name)
+                {
+                    case "Funds": layout.Place(child,Middle,259,588,1.15f); break;
+                    case "Stripe": layout.Place(child,Middle,p.x+326,588); break;
+                    case "Mission": layout.Place(child,Middle,-92,588,1,412,56); break;
+                    case "ButtonHome": layout.Place(child,Middle,-196,-564,1.12f,330,102); break;
+                    case "ButtonRestart": layout.Place(child,Middle,196,-564,1.12f,330,102); break;
+                    case "ButtonNext":
+                    case "ButtonContinue": layout.Place(child,Middle,0,-428,1.2f,635,96); break;
+                    case "Trial armory": layout.Place(child,Middle,0,-167,1.1f,690,104); break;
+                    case "Retry tip":
+                    case "Result reward": layout.Place(child,Middle,0,-298,1.14f,666,96); break;
+                    case "Precision": layout.Place(child,Middle,0,-48,1,760,84); break;
+                    default: layout.Place(child,Middle,p.x+324,p.y+286); break;
+                }
+            }
+        }
+        PositionBadge();
     }
 
     void OnEnable() => DBManager.updatedDataEvent += UpdateFunds;
@@ -201,13 +239,29 @@ public class CompleteViewModel : ViewModel
     void UpdateBadge()
     {
         if (badge) Destroy(badge.gameObject);
+        badge = null;
         string style = DBManager.ActiveBadge;
         bool show = !string.IsNullOrEmpty(style) && style != "Classic" && WaveBadge.Styles.ContainsKey(style);
         if (show)
         {
             badge = WaveBadge.Create(content, style, 102);
-            badge.rectTransform.anchoredPosition = new Vector2(94 - Width/2, Height/2 - 172);
         }
+        PositionBadge();
+    }
+
+    void PositionBadge()
+    {
+        bool show = badge;
+        if (PortraitLayout.Active)
+        {
+            if (show) badge.rectTransform.anchoredPosition = new Vector2(-320,464);
+            layout.Place(title.rectTransform,Middle,show ? 64 : 0,464,1,show ? 624 : 752,151);
+            FitText(title);
+            return;
+        }
+        title.resizeTextForBestFit = false;
+        title.horizontalOverflow = HorizontalWrapMode.Overflow;
+        title.verticalOverflow = VerticalWrapMode.Overflow;
         title.rectTransform.anchoredPosition = new Vector2((show ? 162 : 38) + (title.rectTransform.sizeDelta.x - Width)/2,
             title.rectTransform.anchoredPosition.y);
     }
@@ -227,12 +281,15 @@ public class CompleteViewModel : ViewModel
         bool hasNext = won && GameManager.instance.HasNextLevel;
         art.texture = won ? facilities : police;
         shadow.texture = won ? facilityShade : shade;
-        art.uvRect = shadow.uvRect = won ? new Rect(0, 1f/3 + .003f, 1, 1f/3 - .006f) : new Rect(0,0,1,1);
+        backdropUV = shadow.uvRect = won ? new Rect(0, 1f/3 + .003f, 1, 1f/3 - .006f) : new Rect(0,0,1,1);
+        art.uvRect = PortraitLayout.Cover(art.texture,backdropUV,(float)Screen.width / Screen.height);
         mission.text = (campaign ? "CAMPAIGN" : "SURVIVAL") + $"   /   DAY {LevelManager.TimeController.currentDay:00}";
         title.text = won ? "SURVIVED!" : showTarget && level.LevelKilled == target - 1 ? "SO CLOSE!" : "DEFEAT";
         title.color = won ? Paper : Red;
         UpdateBadge();
         score.text = level.LevelScore.ToString();
+        precision.text = $"HEADSHOTS  {level.Headshots}    /    BEST CHAIN  {level.BestChain}" +
+            (level.FieldResult == null ? "" : "    /    " + level.FieldResult);
         killed.text = showTarget ? $"{level.LevelKilled} / {target}" : level.LevelKilled.ToString();
         int seconds = (int)level.LevelTime;
         time.text = $"{seconds / 60:00}:{seconds % 60:00}";
