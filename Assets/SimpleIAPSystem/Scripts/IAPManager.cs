@@ -167,7 +167,12 @@ namespace SIS
 #if UNITY_PURCHASING
             //initialized already
             if (controller != null) return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Batch builds can run before the IAP editor's delayed BillingMode creation.
+            controller = UnityIAPServices.StoreController(UnityEngine.Purchasing.GooglePlay.Name);
+#else
             controller = UnityIAPServices.StoreController();
+#endif
             controller.OnProductsFetched += ProductsFetched;
             controller.OnProductsFetchFailed += ProductsFailed;
             controller.OnPurchasePending += ProcessPurchase;

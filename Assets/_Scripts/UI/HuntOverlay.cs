@@ -205,8 +205,7 @@ namespace DeadWave
                 _ => $"Eliminate {DayRules.Target(day)} zombies"
             };
             if (day == 2 && DualPistolTrial.Eligible) objective = "Dual Pistols trial";
-            if (day == 4) objective = "Clear 7  /  Radio rescue";
-            if (day == 5) objective = "Survive 30s  /  Brute";
+            if (DayRules.SideMission(day) != Threat.None) objective = DayRules.Brief(day);
             if (menu.Camp)
                 ui.BuildCamp(day, resume, objective);
             else
@@ -230,10 +229,15 @@ namespace DeadWave
                 menu.Facilities = facilities;
             }
             ui.BuildPrivacy();
+            // One neutral choice on returning to camp after a win. Never override a decision.
+            if (resume && menu.Camp && PlayMetrics.MayAsk && !SaveRecovery.Blocked)
+                ui.ShowPrivacy(true);
             ui.lastSize = Vector2.zero;
             ui.FitScreen();
         }
 
+        bool firstChoice;
+        TMP_Text privacyCancel;
         void BuildPrivacy()
         {
             var open = Box(safe, "Gameplay analytics", new Vector2(1, 0), -146, 52, 264, 64, Ink);
@@ -247,8 +251,11 @@ namespace DeadWave
             var panel = Box(shade, "Permission", Vector2.one * .5f, 0, 0, 720, 380, Ink);
             Label(Box(panel,"Title", Vector2.one * .5f,0,132,660,60), "GAMEPLAY ANALYTICS", 32, Gold);
             privacyInfo = Label(Box(panel,"Details",Vector2.one * .5f,0,18,648,164), "", 23, Color.white);
-            Action(Box(panel,"Cancel", Vector2.one * .5f,-171,-123,312,72,Color.white), "CANCEL", 24, Ink,
-                () => privacyDialog.SetActive(false));
+            privacyCancel = Action(Box(panel,"Cancel", Vector2.one * .5f,-171,-123,312,72,Color.white), "CANCEL", 24, Ink,
+                () => {
+                    if (firstChoice && PlayMetrics.MayAsk) PlayMetrics.SetSharing(false);
+                    privacyDialog.SetActive(false);
+                });
             privacyAction = Action(Box(panel,"Change sharing", Vector2.one * .5f,161,-123,339,72,Gold),
                 "", 23, Ink, () =>
                 {
@@ -262,12 +269,16 @@ namespace DeadWave
 
         void UpdateSharingText() => privacyLabel.text = PlayMetrics.Sharing ? "Share play stats  /  ON" : "Share play stats  /  OFF";
 
-        void ShowPrivacy()
+        void ShowPrivacy() => ShowPrivacy(false);
+
+        void ShowPrivacy(bool first)
         {
+            firstChoice = first;
+            privacyCancel.text = first ? "KEEP OFF" : "CANCEL";
             bool on = PlayMetrics.Sharing;
             privacyInfo.text = on
                 ? "Stop sharing gameplay stats with Unity Analytics? This clears the local event log and requests deletion of previously shared data."
-                : "Share play, shop, purchase and ad activity, timing, language, platform and app version with Unity Analytics using a random install ID. No images or room coordinates. Turn off here anytime.";
+                : "Share play, shop, purchase and ad activity, timing, language, platform and app version with Unity Analytics using a random install ID. No images or room coordinates. Optional. Change in Settings.";
             privacyAction.text = on ? "STOP & REQUEST DELETION" : "SHARE STATS";
             privacyDialog.SetActive(true);
         }
@@ -358,7 +369,7 @@ namespace DeadWave
             if (value != lastThreatValue)
             {
                 lastThreatValue = value;
-                threatText.text = rescue ? $"TARGET   {value}s" : value > 0 ? $"ARMOR   {value}/3" : "EXPOSED";
+                threatText.text = rescue ? (target.Plates > 0 ? $"ARMOR  {value}s" : $"TARGET   {value}s") : value > 0 ? $"ARMOR   {value}/3" : "EXPOSED";
                 threatText.color = rescue && value <= 3 ? new Color32(255,132,96,255) : Gold;
             }
             var p = weaponView.WorldToScreenPoint(target.transform.position + Vector3.up * 2.1f);
@@ -393,8 +404,10 @@ namespace DeadWave
         internal void ShowMission()
         {
             if (GameManager.PlayMode != GamePlayMode.Story) return;
-            if (level.CurrentLevel == 4) Tip("Radio SOS  /  Watch for a marked zombie", 4f);
-            else if (level.CurrentLevel == 5) Tip("Brute  /  Aim for the head to bypass armor", 4f);
+            int day = level.CurrentLevel;
+            if (DayRules.SideMission(day) == Threat.Intercept) Tip($"Intercept  /  Armored target in {DayRules.Deadline(day)}s", 4f);
+            else if (DayRules.SideMission(day) == Threat.Rescue) Tip("Radio SOS  /  Watch for a marked zombie", 4f);
+            else if (DayRules.SideMission(day) == Threat.Brute) Tip("Brute  /  Aim for the head to bypass armor", 4f);
             else if (level.FastRetry)
                 Tip($"DAY {level.CurrentLevel}   /   " + (level.Holding
                     ? $"Survive {DayRules.HoldSeconds(level.CurrentLevel)} seconds"
@@ -508,8 +521,8 @@ namespace DeadWave
             }
             if (Time.unscaledTime < nextRewardCheck) return;
             nextRewardCheck = Time.unscaledTime + .25f;
-            RewardedAdManager.Prepare();
-            bool visible = reward.Eligible && RewardedAdManager.Available;
+            RewardedAdManager.Prepare(reward.source);
+            bool visible = reward.Eligible && RewardedAdManager.ReadyFor(reward.source);
             if (visible && !rewardSeen)
             {
                 rewardButton.interactable = true;
@@ -539,7 +552,7 @@ namespace DeadWave
                     (menu.uiCamera.activeSelf && menu.topPanleHandler.currentPanelIndex == 1));
                 if (privacy.activeSelf != options) privacy.SetActive(options);
                 if (menu.Facilities && menu.Facilities.InSettings) return;
-                if (!options && privacyDialog.activeSelf) privacyDialog.SetActive(false);
+                if (!options && !(home && firstChoice) && privacyDialog.activeSelf) privacyDialog.SetActive(false);
                 return;
             }
             if (!level) return;

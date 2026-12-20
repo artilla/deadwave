@@ -4,10 +4,53 @@ namespace ARFPS
 {
     internal enum Mission { Clear, Rush, Hold }
 
+    internal enum Threat { None, Rescue, Brute, Intercept }
+
     internal static class DayRules
     {
         public static Mission Objective(int day) =>
             day % 5 == 0 ? Mission.Hold : day % 3 == 0 ? Mission.Rush : Mission.Clear;
+
+        // Use existing enemies only. The opening stays intact. Later rush waves can
+        // include a timed armored target that can be taken out with one headshot.
+        internal static Threat SideMission(int day)
+        {
+            if (day < 4) return Threat.None;
+            if (day % 5 == 0) return Threat.Brute;
+            if (day % 9 == 0) return Threat.Intercept;
+            if (day % 4 == 0) return Threat.Rescue;
+            return Threat.None;
+        }
+
+        internal static bool Timed(int day) => SideMission(day) is Threat.Rescue or Threat.Intercept;
+        internal static int Deadline(int day) => SideMission(day) switch {
+            Threat.Intercept => 14,
+            Threat.Rescue => Math.Max(7, 10 - day / 20),
+            _ => 0
+        };
+        internal static int MarkedSpawn(int day) => SideMission(day) switch {
+            Threat.Rescue => Math.Min(2 + day / 8 % 4, Target(day) - 1),
+            Threat.Brute => day == 5 ? 0 : day / 5 % 3,
+            Threat.Intercept => 2,
+            _ => -1
+        };
+        internal static int Bonus(int day) => day <= 5 || SideMission(day) == Threat.None ? 0 :
+            SideMission(day) == Threat.Intercept ? 15 : 10;
+
+        internal static string Brief(int day)
+        {
+            string objective = Objective(day) switch {
+                Mission.Hold => $"Survive {HoldSeconds(day)}s",
+                Mission.Rush => $"Rush {Target(day)}",
+                _ => $"Clear {Target(day)}"
+            };
+            return objective + (SideMission(day) switch {
+                Threat.Rescue => "  /  Radio rescue",
+                Threat.Intercept => "  /  Intercept",
+                Threat.Brute => "  /  Brute",
+                _ => ""
+            });
+        }
 
         public static int Target(int day) => Math.Min(65, 5 + ((day - 1) * 2 + 2) / 3);
         public static int HoldSeconds(int day) => 30 + Math.Min(30, day / 10 * 3);

@@ -15,6 +15,7 @@ namespace DeadWave
         const string FirstDay = "dw.firstPlayDay.v1";
         const string Journal = "play-events.jsonl";
         internal static bool Sharing => PlayerPrefs.GetInt(Preference, 0) == 1;
+        internal static bool MayAsk => !PlayerPrefs.HasKey(Preference);
         static PlayMetrics current;
         static bool observedTrial;
         internal static bool ObservedTrial => current && current.optedIn && observedTrial;

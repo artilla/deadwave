@@ -329,18 +329,20 @@ namespace ARFPS
         // Use an existing spawn, so the side objective never increases the swarm cap.
         internal void MarkThreat(ZombieHandler enemy)
         {
-            if (!enemy || PriorityTarget || FieldResult != null) return;
+            if (!enemy || PriorityTarget || FieldResult != null || GameManager.PlayMode != GamePlayMode.Story ||
+                DayRules.SideMission(_currentLevel) == Threat.None) return;
             PriorityTarget = enemy;
-            if (_currentLevel == 4)
+            bool intercept = DayRules.SideMission(_currentLevel) == Threat.Intercept;
+            if (DayRules.Timed(_currentLevel))
             {
-                RescueTime = 10f;
-                DeadWave.PlayMetrics.Event("rescue_start", Mathf.CeilToInt(RescueTime));
-                Guidance?.FieldMessage("Save the caller  /  Kill the marked zombie");
+                RescueTime = DayRules.Deadline(_currentLevel);
+                DeadWave.PlayMetrics.Event(intercept ? "intercept_start" : "rescue_start", Mathf.CeilToInt(RescueTime));
+                Guidance?.FieldMessage(intercept ? "Intercept  /  Headshot bypasses armor" : "Save the caller  /  Kill the marked zombie");
             }
-            else
+            if (intercept || !DayRules.Timed(_currentLevel))
             {
                 enemy.EquipArmor();
-                DeadWave.PlayMetrics.Event("brute_start", enemy.Plates);
+                if (!intercept) DeadWave.PlayMetrics.Event("brute_start", enemy.Plates);
             }
         }
 
@@ -348,8 +350,8 @@ namespace ARFPS
         void CloseThreat(bool won)
         {
             if (!PriorityTarget) return;
-            if (_currentLevel == 4)
-                DeadWave.PlayMetrics.Event("rescue_abandoned", Mathf.CeilToInt(RescueTime));
+            if (DayRules.Timed(_currentLevel))
+                DeadWave.PlayMetrics.Event(DayRules.SideMission(_currentLevel) == Threat.Intercept ? "intercept_abandoned" : "rescue_abandoned", Mathf.CeilToInt(RescueTime));
             else
                 DeadWave.PlayMetrics.Event(won ? "brute_survived" : "brute_abandoned", PriorityTarget.Plates);
             PriorityTarget = null;
@@ -370,9 +372,10 @@ namespace ARFPS
             RescueTime = Mathf.Max(0, RescueTime - seconds);
             if (RescueTime > 0) return;
             PriorityTarget = null;
-            FieldResult = "SIGNAL LOST";
-            DeadWave.PlayMetrics.Event("rescue_timeout");
-            Guidance?.FieldMessage("Signal lost  /  Clear the remaining zombies");
+            bool intercept = DayRules.SideMission(_currentLevel) == Threat.Intercept;
+            FieldResult = intercept ? "TARGET MISSED" : "SIGNAL LOST";
+            DeadWave.PlayMetrics.Event(intercept ? "intercept_timeout" : "rescue_timeout");
+            Guidance?.FieldMessage(FieldResult + "  /  Clear the remaining zombies");
         }
 
         public void HandlePlayerScore(int score, ZombieHandler enemy = null, bool head = false, string weapon = null)
@@ -390,11 +393,17 @@ namespace ARFPS
             bool completed = enemy && enemy == PriorityTarget;
             if (completed)
             {
-                if (_currentLevel == 4) DeadWave.PlayMetrics.Event("rescue_saved", Mathf.CeilToInt(RescueTime));
+                if (DayRules.Timed(_currentLevel))
+                    DeadWave.PlayMetrics.Event(DayRules.SideMission(_currentLevel) == Threat.Intercept ? "intercept_down" : "rescue_saved", Mathf.CeilToInt(RescueTime));
                 else DeadWave.PlayMetrics.Event("brute_down", FieldBonus);
                 PriorityTarget = null;
                 RescueTime = 0;
-                FieldResult = _currentLevel == 4 ? "SURVIVOR SAFE" : "BRUTE DOWN";
+                FieldResult = DayRules.SideMission(_currentLevel) switch {
+                    Threat.Rescue => "SURVIVOR SAFE",
+                    Threat.Intercept => "INTERCEPTED",
+                    _ => "BRUTE DOWN"
+                };
+                _levelCoins += DayRules.Bonus(_currentLevel); // Awarded only on campaign victory.
                 score += FieldBonus;
             }
             _levelScore += score;
@@ -508,8 +517,7 @@ namespace ARFPS
                 };
                 if (DualPistolTrial.Active)
                     desc = $"Dual Pistols trial  /  Clear {DayRules.Target(_currentLevel)} zombies";
-                if (_currentLevel == 4) desc = "Clear 7  /  Rescue the radio caller";
-                if (_currentLevel == 5) desc = "Survive 30s  /  Armored brute";
+                if (DayRules.SideMission(_currentLevel) != Threat.None) desc = DayRules.Brief(_currentLevel);
                 if (GameManager.PlayMode == GamePlayMode.Survival) {
                     title = "Survival!";
                     desc = "Earn coins every 30s";
@@ -586,6 +594,8 @@ namespace ARFPS
             {
                 _gameManager.SaveLevelData(_gameManager.CurrentLevel, _levelScore, _levelTime, _levelKilled);
                 DBManager.IncreaseFunds("coins", _levelCoins);
+                int bonus = _levelCoins - DayRules.StoryCoins(_currentLevel);
+                if (bonus > 0) DeadWave.PlayMetrics.Event("field_bonus", bonus);
                 LevelMessageListener?.Invoke(LevelMessage.Complete);
             }
             else

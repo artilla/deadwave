@@ -105,8 +105,8 @@ namespace ARFPS {
             int day = LevelManager.TimeController.currentDay;
             bool opening = day >= 1 && day <= 3;
             yield return new WaitForSeconds(LevelManager.instance.FastRetry ? 0.5f : opening ? 1f : delayToStart);
-            bool specialDay = GameManager.PlayMode == GamePlayMode.Story && (day == 4 || day == 5);
-            Camera view = opening || specialDay || LevelManager.instance.FastRetry ? PlayerCamera() : null;
+            int markedSpawn = GameManager.PlayMode == GamePlayMode.Story ? DayRules.MarkedSpawn(day) : -1;
+            Camera view = opening || markedSpawn >= 0 || LevelManager.instance.FastRetry ? PlayerCamera() : null;
             Vector3 secondInPair = default;
             bool hold = DayRules.Objective(day) == Mission.Hold;
             int pack = DayRules.Pack(day);
@@ -116,7 +116,7 @@ namespace ARFPS {
                 {
                     GameObject prefab = swarmInstruction.prefab ? swarmInstruction.prefab : swarmInstruction.zombieCollection.GetRandom();
                     Vector3 position = GetSpawnPosition();
-                    bool marked = specialDay && i == (day == 4 ? 2 : 0);
+                    bool marked = i == markedSpawn;
                     bool first = i == 0 && (opening || LevelManager.instance.FastRetry);
                     if (view && (first || marked || day == 1))
                     {

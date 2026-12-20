@@ -67,16 +67,18 @@ public sealed class RewardedAdManager : MonoBehaviour
 #if UNITY_PURCHASING
             if (IAPManager.Busy) return false;
 #endif
-            return instance && instance.active == null && DBManager.AdsRemaining > 0 && !SaveRecovery.Blocked;
+            return instance && instance.active == null && !SaveRecovery.Blocked;
         }
     }
 
-    internal static bool Available => Eligible && instance.ad.IsAdReady();
+    internal static bool Available => ReadyFor(Placement.Shop);
+    internal static bool ReadyFor(Placement source) => Eligible && DBManager.Remaining(source) > 0 && instance.ad.IsAdReady();
 
     // Warm up once in camp. Only a visible shop or eligible result polls for retries.
-    internal static void Prepare()
+    internal static void Prepare(Placement source = Placement.Shop)
     {
-        if (!Eligible || instance.loading || Time.unscaledTime < instance.retryAfter || Available) return;
+        if (!Eligible || instance.loading || Time.unscaledTime < instance.retryAfter ||
+            DBManager.Remaining(source) == 0 || instance.ad.IsAdReady()) return;
         instance.loading = true;
         PlayMetrics.Event("ad_load");
         try { instance.ad.LoadAd(); }
@@ -88,7 +90,7 @@ public sealed class RewardedAdManager : MonoBehaviour
 
     internal static void Show(Offer offer)
     {
-        if (!offer.Eligible || !Available)
+        if (!offer.Eligible || !ReadyFor(offer.source))
         {
             AvailabilityChanged?.Invoke();
             return;
@@ -183,11 +185,12 @@ public sealed class RewardedAdManager : MonoBehaviour
             yield return new WaitUntil(() => DBManager.Ready && !SaveRecovery.Blocked);
         bool coins = offer.source != Placement.Revive;
         // Late callbacks may credit a victory, but must never revive a different run.
-        if (offer.claimed || (!coins && !offer.Eligible) || !DBManager.TryGrantAdReward(coins)) yield break;
+        if (offer.claimed || (!coins && !offer.Eligible) || !DBManager.TryGrantAdReward(offer.source)) yield break;
         offer.claimed = true;
         if (!DBManager.Ready)
             yield return new WaitUntil(() => DBManager.Ready);
         offer.Track("ad_granted");
+        if (DBManager.Remaining(offer.source) == 0) offer.Track("ad_limit");
         if (coins) PlayMetrics.Event("coin_earned", DBManager.RewardCoins);
         if (offer.valid == null || offer.valid()) offer.granted?.Invoke();
         AvailabilityChanged?.Invoke();

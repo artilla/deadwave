@@ -22,12 +22,16 @@ namespace SIS
     /// Makes use of the JSON format and simple encryption. You should only modify below
     /// values once (if necessary at all), thus they aren't public.
     /// </summary>
-    public class DBManager : MonoBehaviour
+    public partial class DBManager : MonoBehaviour
     {
         /// <summary>
         /// The name of the playerpref key on the device.
         /// <summary>
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+        public const string prefsKey = "dwtest.data";
+#else
         public const string prefsKey = "data";
+#endif
 
         /// <summary>
         /// The prefix for storing receipt keys on the device.
@@ -94,37 +98,87 @@ namespace SIS
         internal const int FirstPackBonus = 200;
         internal static int PackCoins(IAPObject pack) =>
             checked(pack.virtualPrice[0].amount + (StarterAvailable ? FirstPackBonus : 0));
-        internal static bool StarterAvailable => Ready && instance.gameData["Transactions"].Count == 0;
+        internal static bool StarterAvailable => Ready &&
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            instance.gameData["TestOrders"].Count == 0 &&
+#endif
+            instance.gameData["Transactions"].Count == 0;
 
         internal const int RewardCoins = 20;
-        internal const int DailyAdLimit = 3;
+        // Keep the original three shop grants. Results have their own smaller
+        // budgets, with a total ceiling to avoid promotions after every battle.
+        internal const int DailyAdLimit = 5;
+        internal static int LimitFor(RewardedAdManager.Placement placement) => placement switch
+        {
+            RewardedAdManager.Placement.Shop => 3,
+            RewardedAdManager.Placement.Victory => 2,
+            RewardedAdManager.Placement.Revive => 1,
+            _ => 0
+        };
         static string RewardDay => DateTime.UtcNow.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
 
-        internal static int AdsRemaining => Ready ? RemainingFor(RewardDay) : 0;
+        internal static int AdsRemaining => Remaining(RewardedAdManager.Placement.Shop);
+        internal static int Remaining(RewardedAdManager.Placement source) =>
+            Ready ? RemainingFor(instance.gameData["RewardedAds"], RewardDay, source) : 0;
 
-        static int RemainingFor(string day)
+        static int Used(JSONNode record, RewardedAdManager.Placement source)
         {
-            var record = instance.gameData["RewardedAds"];
-            int order = string.CompareOrdinal(record["Day"].Value, day);
-            if (order > 0) return 0;
-            if (order < 0) return DailyAdLimit;
-            return Mathf.Clamp(DailyAdLimit - record["Count"].AsInt, 0, DailyAdLimit);
+            // Old builds did not split placements. Charge existing grants to the
+            // shop on migration, even if the first new reward is a revive.
+            if (source == RewardedAdManager.Placement.Shop && string.IsNullOrEmpty(record["Shop"].Value))
+                return record["Count"].AsInt;
+            return record[source.ToString()].AsInt;
         }
 
-        internal static bool TryGrantAdReward(bool coins)
+        internal static int RemainingFor(JSONNode record, string day, RewardedAdManager.Placement source)
+        {
+            int order = string.CompareOrdinal(record["Day"].Value, day);
+            if (order > 0) return 0;
+            if (order < 0) return LimitFor(source);
+            int left = DailyAdLimit - Mathf.Clamp(record["Count"].AsInt, 0, DailyAdLimit);
+            return Mathf.Clamp(LimitFor(source) - Mathf.Clamp(Used(record, source), 0, DailyAdLimit), 0, left);
+        }
+
+        internal static bool TryGrantAdReward(RewardedAdManager.Placement source)
         {
             if (!Ready || SaveRecovery.Blocked) return false;
             string day = RewardDay;
-            int remaining = RemainingFor(day);
-            if (remaining <= 0) return false;
-
-            // Coin grants and revives share one UTC quota and one wallet write.
             var data = instance.gameData;
-            if (coins) data[currencyKey]["coins"].AsInt = checked(GetFunds("coins") + RewardCoins);
-            data["RewardedAds"]["Day"] = day;
-            data["RewardedAds"]["Count"].AsInt = DailyAdLimit - remaining + 1;
+            var record = data["RewardedAds"];
+            if (RemainingFor(record, day, source) <= 0) return false;
+            if (record["Day"].Value != day)
+            {
+                record = new JSONClass();
+                record["Day"] = day;
+                data["RewardedAds"] = record;
+            }
+            if (source != RewardedAdManager.Placement.Revive)
+                data[currencyKey]["coins"].AsInt = checked(GetFunds("coins") + RewardCoins);
+            record["Shop"].AsInt = Used(record, RewardedAdManager.Placement.Shop);
+            record[source.ToString()].AsInt = Used(record, source) + 1;
+            record["Count"].AsInt = record["Count"].AsInt + 1;
             Save();
             return true; // A failed disk write is retained by SaveRecovery until retried.
+        }
+
+        internal const int PulsePrice = 120;
+        internal static long PulseUntil => Ready && long.TryParse(instance.gameData["PulseUntil"].Value, out long until) ? until : 0;
+        internal static int PulseDays => (int)Math.Ceiling(Math.Max(0, PulseUntil - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400d);
+
+        internal static bool BuyPulse()
+        {
+            if (!Ready || SaveRecovery.Blocked || PulseDays > 0 || GetFunds("coins") < PulsePrice) return false;
+            var data = instance.gameData;
+            data[currencyKey]["coins"].AsInt = GetFunds("coins") - PulsePrice;
+            data["PulseUntil"] = DateTimeOffset.UtcNow.AddDays(7).ToUnixTimeSeconds().ToString();
+            if (string.IsNullOrEmpty(ActiveBadge)) data["ActiveBadge"] = "Classic";
+            Save();
+            if (Ready)
+            {
+                DeadWave.PlayMetrics.Event("badge_pulse", PulsePrice);
+                DeadWave.PlayMetrics.Event("coin_spent", PulsePrice);
+            }
+            return Ready;
         }
 
         internal static string ActiveBadge => Ready ? instance.gameData["ActiveBadge"].Value : "";
@@ -144,7 +198,11 @@ namespace SIS
             }
             instance.gameData["ActiveBadge"] = name;
             Save();
-            if (Ready && buying) DeadWave.PlayMetrics.Event("coin_spent", style.cost);
+            if (Ready && buying)
+            {
+                DeadWave.PlayMetrics.Event("badge_unlock", style.cost);
+                DeadWave.PlayMetrics.Event("coin_spent", style.cost);
+            }
             return Ready;
         }
 
@@ -152,6 +210,11 @@ namespace SIS
         {
             if (!Ready || string.IsNullOrWhiteSpace(transaction) || offer == null) return false;
             var data = instance.gameData;
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            string digest = OrderKey(transaction);
+            var known = data["TestOrders"][digest].Value;
+            if (!string.IsNullOrEmpty(known)) return known == offer.id;
+#endif
             var previous = data["Transactions"][transaction].Value;
             if (!string.IsNullOrEmpty(previous))
             {
@@ -166,6 +229,10 @@ namespace SIS
             bool starter = StarterAvailable;
             int previousBalance = GetFunds("coins");
             int balance = checked(previousBalance + PackCoins(offer));
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            data["TestOrders"][digest] = offer.id;
+            data["TestPaid"].AsInt = checked(data["TestPaid"].AsInt + offer.virtualPrice[0].amount);
+#endif
             data["Transactions"][transaction] = offer.id;
             data[currencyKey]["coins"].AsInt = balance;
             if (starter)
@@ -177,7 +244,9 @@ namespace SIS
             // Replayed orders return above, before any new credit or event.
             if (Ready)
             {
+                // All three values are coin counts, never localized prices or proceeds.
                 DeadWave.PlayMetrics.Event("iap_success", offer.virtualPrice[0].amount);
+                DeadWave.PlayMetrics.Event(starter ? "first_pack" : "repeat_pack", offer.virtualPrice[0].amount);
                 DeadWave.PlayMetrics.Event("coin_earned", balance - previousBalance);
             }
             return Ready;
@@ -784,6 +853,11 @@ namespace SIS
         public static void Save(string id = "")
         {
             if (!instance.loaded || instance.pendingWrite) return;
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            // Spend free rewards and promotional coins before the sandbox purchase balance.
+            if (instance.gameData["TestPaid"].AsInt > GetFunds("coins"))
+                instance.gameData["TestPaid"].AsInt = Math.Max(0, GetFunds("coins"));
+#endif
             if (!instance.memoryOnly)
             {
                 try

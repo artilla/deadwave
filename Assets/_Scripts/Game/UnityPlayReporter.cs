@@ -77,6 +77,9 @@ namespace DeadWave
                 case "fast_retry": case "continue": case "win": case "loss": case "leave":
                 case "return_combat": case "shop_open": case "iap_attempt": case "iap_success":
                 case "trial_offer": case "trial_armory": case "trial_purchase": case "coin_shop":
+                case "first_pack": case "repeat_pack": case "badge_unlock": case "badge_pulse":
+                case "field_bonus": case "ad_limit":
+                case "intercept_start": case "intercept_abandoned": case "intercept_timeout": case "intercept_down":
                 case "iap_cancel": case "iap_failed": case "coin_earned": case "coin_spent":
                 case "ad_load": case "ad_ready": case "ad_load_failed":
                 case "ad_offer": case "ad_request": case "ad_start": case "ad_closed":
@@ -189,6 +192,8 @@ namespace DeadWave
                         await Task.Delay(2000, exit);
                         if (consented && owner == user) status = await Post(payload);
                     }
+                    if (status != 204 && consented && owner == user)
+                        Debug.LogWarning($"Play metrics {(custom ? "gameplay" : "session")} upload failed (HTTP {status}).");
                     if (status == 204 && owner == user && (string)batch[0]["eventName"] == "newPlayer")
                     {
                         PlayerPrefs.DeleteKey(FirstKey);

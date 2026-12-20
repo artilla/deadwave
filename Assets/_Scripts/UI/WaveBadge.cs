@@ -14,10 +14,17 @@ public sealed class WaveBadge : MaskableGraphic
         ["Ember"] = (350, new Color32(255, 128, 78, 255), 5),
         ["Frost"] = (900, new Color32(92, 201, 255, 255), 6),
         ["Eclipse"] = (2400, new Color32(202, 147, 255, 255), 10),
-        ["Crown"] = (5000, new Color32(255, 207, 80, 255), 12)
+        ["Crown"] = (5000, new Color32(255, 207, 80, 255), 12),
+        ["Nova"] = (1200, new Color32(255, 116, 186, 255), 6),
+        ["Viper"] = (1800, new Color32(165, 248, 112, 255), 3),
+        ["Tide"] = (3200, new Color32(61, 221, 243, 255), 9)
     };
 
     int rays;
+    string emblem;
+    bool pulse;
+    float nextCheck;
+    internal bool previewPulse;
     Color baseColor;
     TMP_Text label;
 
@@ -55,6 +62,13 @@ public sealed class WaveBadge : MaskableGraphic
 
     void LateUpdate()
     {
+        if (Time.unscaledTime >= nextCheck)
+        {
+            nextCheck = Time.unscaledTime + 1f;
+            pulse = previewPulse || DBManager.PulseDays > 0;
+        }
+        var scale = pulse ? 1f + .085f * Mathf.Sin(Time.unscaledTime * 3f) : 1f;
+        rectTransform.localScale = Vector3.one * scale;
         if (!label || label.textInfo.characterCount == 0) return;
         var bounds = label.textBounds;
         float size = Mathf.Max(1, bounds.size.y * 1.15f);
@@ -64,6 +78,7 @@ public sealed class WaveBadge : MaskableGraphic
 
     void SetStyle(string style)
     {
+        emblem = style;
         var data = Styles[style];
         color = data.tint;
         rays = data.rays;
@@ -87,6 +102,27 @@ public sealed class WaveBadge : MaskableGraphic
                 mesh.AddTriangle(a, b, a + 1);
                 mesh.AddTriangle(a + 1, b, b + 1);
             }
+        }
+        if (emblem == "Nova")
+        {
+            Ring(12, 1, .47f, .72f, color);
+            Ring(12, .55f, .29f, .55f, Color.white);
+            Ring(6, .2f, .17f, 0, color);
+            return;
+        }
+        if (emblem == "Viper")
+        {
+            Ring(6, 1, .65f, .82f, color);
+            Ring(6, .73f, .4f, .66f, color);
+            Ring(4, .36f, .09f, 0, Color.white);
+            return;
+        }
+        if (emblem == "Tide")
+        {
+            Ring(36, 1, .97f, .91f, color);
+            Ring(18, .82f, .62f, .74f, color);
+            Ring(18, .43f, .32f, .6f, Color.white);
+            return;
         }
         Ring(8, 1, .88f, .94f, color);
         Ring(rays * 2, .79f, .43f, .66f, color);

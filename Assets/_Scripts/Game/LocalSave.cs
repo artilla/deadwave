@@ -7,8 +7,13 @@ using UnityEngine;
 // balance with an old list of outstanding deliveries.
 internal static class LocalSave
 {
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+    const string Wallet = "wallet.dwtest.v1";
+    const string Progress = "progress.dwtest.v1";
+#else
     const string Wallet = "wallet.v1";
     const string Progress = "progress.v1";
+#endif
     public static string ReadWallet() => Read(Wallet);
     public static void WriteWallet(string json) => Write(Wallet, json);
     public static T LoadProgress<T>(Func<T> legacy)

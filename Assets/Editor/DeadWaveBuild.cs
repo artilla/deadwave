@@ -54,7 +54,17 @@ internal sealed class AndroidARBuildCheck : UnityEditor.Build.IPreprocessBuildWi
 
     public void OnPreprocessBuild(BuildReport report)
     {
-        if (report.summary.platform == BuildTarget.Android) ValidateLoader();
+        if (report.summary.platform != BuildTarget.Android) return;
+        ValidateLoader();
+        var billing = Resources.Load<TextAsset>("BillingMode");
+        if (!billing || JsonUtility.FromJson<BillingSelection>(billing.text)?.androidStore != "GooglePlay")
+            throw new UnityEditor.Build.BuildFailedException("Dead Wave requires GooglePlay in Resources/BillingMode.json.");
+    }
+
+    [Serializable]
+    sealed class BillingSelection
+    {
+        public string androidStore = null;
     }
 
     internal static void ValidateLoader()
@@ -86,6 +96,8 @@ internal sealed class AndroidARBuildCheck : UnityEditor.Build.IPreprocessBuildWi
         using var bytes = new System.IO.MemoryStream();
         input.CopyTo(bytes);
         var text = System.Text.Encoding.UTF8.GetString(bytes.ToArray()).Replace("\0", "");
+        if (!text.Contains("com.android.vending.BILLING") || !text.Contains("com.android.billingclient.api.ProxyBillingActivity"))
+            throw new UnityEditor.Build.BuildFailedException("Missing Google Play Billing in Android package.");
         if (!text.Contains("android.permission.CAMERA"))
             throw new UnityEditor.Build.BuildFailedException("Dead Wave requires android.permission.CAMERA.");
     }

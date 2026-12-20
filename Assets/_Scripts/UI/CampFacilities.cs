@@ -32,12 +32,18 @@ namespace DeadWave
         Page page;
         Page? returnPage;
         string selected;
-        bool offerSeen, refresh, dirtyAudio, sharing;
+        bool offerSeen, refresh, dirtyAudio, sharing, extraBadges, confirmPulse;
+        int displayedPulseDays;
+        float nextPulseCheck;
         SettingAudioManager mixer;
         float nextAdCheck, statusUntil;
         Button watch;
         Text adLabel, remaining;
 
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+        bool testBusy, signedIn;
+        string accountMessage;
+#endif
         internal bool InSettings => isActiveAndEnabled && page == Page.Settings;
         static int Funds => DBManager.GetFunds("coins");
         static List<IAPObject> Products(string group) =>
@@ -119,6 +125,8 @@ namespace DeadWave
                 PlayMetrics.Event("shop_open");
             scrollOffset = 0;
             page = next;
+            if (next != Page.Badges) extraBadges = false;
+            confirmPulse = false;
             Build();
         }
 
@@ -248,10 +256,13 @@ namespace DeadWave
             bool store = page != Page.Armory && page != Page.Settings;
             headerHeight = store ? 242 : 132;
             listHeight = page switch {
-                Page.Armory => 1510, Page.Settings => 1080,
+                Page.Armory => 1510, Page.Settings => 1080, Page.Badges => 1510,
                 Page.Coins => returnPage == Page.Armory ? 1640 : 1390,
                 _ => 1350
             };
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            if (page == Page.Settings) listHeight = 1480;
+#endif
             viewport = RectAt(frame,"Viewport",Vector2.up,0,-headerHeight,PortraitWidth,1);
             viewport.pivot = Vector2.up;
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -443,28 +454,26 @@ namespace DeadWave
             int needed = goal == null ? 0 : goal.virtualPrice[0].amount - Funds;
             var first = FeaturedPack(list, needed);
             int total = DBManager.PackCoins(first);
-            string packName = first.id switch {
-                "deadwave_coins_100" => "STARTER PACK",
-                "deadwave_coins_200" => "HUNTER PACK",
-                "deadwave_coins_500" => "SURVIVOR PACK",
-                "deadwave_coins_1000" => "ARSENAL PACK",
-                _ => "COIN PACK"
-            };
-            Section("Featured pack",82,153,760,210,36,20);
-            Tag(starter ? packName : "COIN PACK",153);
-            Label(total.ToString("N0")+" COINS",82,179,760,122,108,Paper,fonts.headline);
+            // Keep the amount, coin artwork and store price together, even when the
+            // armory selects a different pack to cover the missing balance.
+            Section("Featured coin pack",55,148,784,330,28,20);
+            Paint(Box("Pack rim",55,148,784,330),null,Gold);
+            Paint(Box("Pack panel",58,151,778,324),null,Dark);
+            Paint(Box("Coin backdrop",76,169,220,191),null,new Color32(25,39,33,255));
+            SpriteAt(15+Mathf.Clamp(list.IndexOf(first)-1,0,3),186,264,234);
+            Tag(starter ? "FIRST COIN PACK" : "COIN PACK",starter ? 166 : 185,324);
+            Label(total.ToString("N0")+" COINS",320,starter ? 199 : 219,500,106,80,Paper);
             if (starter)
             {
-                WaveBadge.Create(Box("Bonus",82,294,54,54),"Aurora",52);
-                Label($"First pack only   /   +{DBManager.FirstPackBonus} coins & Aurora badge",151,286,665,39,26,Mint);
-                Label("Bonus included in all displayed totals",152,324,650,34,21,Paper,fonts.body);
+                WaveBadge.Create(Box("Aurora",320,304,52,52),"Aurora",50);
+                Label($"{total-DBManager.FirstPackBonus:N0} + {DBManager.FirstPackBonus} bonus  /  Aurora badge",
+                    382,301,438,58,24,Mint);
             }
-            Section("Pack action",85,378,414,77,28,246,1.88f);
-            Price(first,85,true,0);
+            Price(first,76,true,0);
             int offset = goal != null ? 270 : 0;
             if (goal != null)
             {
-                Section("Goal",899,163,647,222,32,408,1.20f);
+                Section("Goal",899,163,647,222,32,371,1.20f);
                 Paint(Box("Unlock goal",899,163,647,222),null,Dark);
                 Label(goal.title.Trim().ToUpperInvariant(),931,177,580,68,56,Paper,fonts.headline);
                 int cost = goal.virtualPrice[0].amount;
@@ -485,12 +494,12 @@ namespace DeadWave
             for (int i=0;i<list.Count;i++)
             {
                 if (list[i] == first) continue;
-                Section("Pack",460+275*slot,502,260,198,28+400*(slot%2),655+312*(slot/2)+offset,1.48f);
+                Section("Pack",460+275*slot,502,260,198,28+400*(slot%2),615+312*(slot/2)+offset,1.48f);
                 Price(list[i],460+275*slot,false,Mathf.Max(0,i-1));
                 slot++;
             }
 #if UNITY_PURCHASING
-            Section("Purchases",1274,424,272,64,202,1272+offset,1.6f);
+            Section("Purchases",1274,424,272,64,202,1232+offset,1.6f);
             var sync = ButtonAt("Sync",1274,424,272,64,()=>{
                 Notice("Checking purchases...");
                 IAPManager.SyncPending();
@@ -499,7 +508,7 @@ namespace DeadWave
             SpriteAt(4,1308,456,29);
             Center("SYNC PURCHASES",1328,424,207,64,22,Paper);
 #endif
-            Section("Ad",55,502,389,198,28,412+offset,1.13f);
+            Section("Ad",55,502,389,198,28,371+offset,1.13f);
             if (portrait)
             {
                 Paint(Box("Reward panel",55,502,694,198),null,new Color32(19,47,44,255));
@@ -536,11 +545,13 @@ namespace DeadWave
             string value = enabled ? price : busy ? "PENDING" : "UNAVAILABLE";
             if (featured)
             {
-                var get = ButtonAt(item.id,x,378,414,77,()=>Buy(item),enabled);
+                var get = ButtonAt(item.id,x,377,742,80,()=>Buy(item),enabled);
                 get.interactable = enabled;
-                Center("GET PACK",x+11,378,174,77,31,enabled?Dark:Muted);
-                Paint(Box("Divider",x+194,397,2,40),null,enabled?Dark:Edge);
-                Center(value,x+205,378,197,77,29,enabled?Dark:Muted);
+                var ink = enabled ? Dark : Muted;
+                GlyphAt(Glyph.Bag,x+52,417,39,ink);
+                Center("BUY "+DBManager.PackCoins(item).ToString("N0")+" COINS",x+82,377,342,80,34,ink);
+                Paint(Box("Divider",x+443,396,2,42),null,enabled?Dark:Edge);
+                Center(value,x+455,377,277,80,34,ink);
             }
             else
             {
@@ -593,16 +604,23 @@ namespace DeadWave
             Section("Profile",83,165,750,154,30,20);
             Tag("PROFILE & RESULTS",165);
             Label("WAVE BADGES",83,209,750,110,88,Paper,fonts.headline);
+            Section("Collections", 923,214,610,84,30,177,1.25f);
+            ButtonAt("Core badges",923,214,294,84,()=>Collection(false),!extraBadges);
+            Center("ORIGINAL",923,214,294,84,29,extraBadges?Paper:Dark);
+            ButtonAt("Signal badges",1233,214,300,84,()=>Collection(true),extraBadges);
+            Center("SIGNAL",1233,214,300,84,29,extraBadges?Dark:Paper);
+            displayedPulseDays = DBManager.PulseDays;
             int index=0;
             foreach (var pair in WaveBadge.Styles)
             {
                 string id = pair.Key;
+                if ((id is "Nova" or "Tide" or "Viper") != extraBadges) continue;
                 bool owned = DBManager.OwnsBadge(id);
                 bool active = id==DBManager.ActiveBadge || (id=="Classic" && string.IsNullOrEmpty(DBManager.ActiveBadge));
                 bool bonus = !owned && id=="Aurora";
                 if (bonus && !DBManager.StarterAvailable) continue;
                 int x=55+index++*251;
-                Section("Badge",x,384,235,316,84+396*((index-1)%2),187+381*((index-1)/2),1.16f);
+                Section("Badge",x,384,235,316,84+396*((index-1)%2),310+381*((index-1)/2),1.16f);
                 var button = ButtonAt("Badge "+id,x,384,235,316,()=>{
                     if (bonus) { Switch(Page.Coins); return; }
                     if (DBManager.EquipBadge(id)) Build();
@@ -619,6 +637,49 @@ namespace DeadWave
                     Center(pair.Value.cost.ToString("N0"),x+85,630,98,47,26,Gold);
                 }
             }
+            if (!extraBadges) return;
+            // A non-renewing cosmetic effect. Show the duration and cost before spending.
+            Section("Pulse pass",824,384,702,316,34,1074,1.09f);
+            Paint(Box("Glow",824,384,702,316),null,Dark);
+            WaveBadge.Create(Box("Preview",851,413,116,116),
+                string.IsNullOrEmpty(DBManager.ActiveBadge) ? "Classic" : DBManager.ActiveBadge,116).previewPulse=true;
+            Label("BADGE PULSE",995,402,510,63,40,Paper);
+            Label("Animate your badge for 7 days. No auto-renewal.",995,464,494,78,24,Muted,fonts.body);
+            if (displayedPulseDays>0)
+            {
+                Center($"ACTIVE  /  {displayedPulseDays}D LEFT",858,566,630,96,30,Mint);
+                return;
+            }
+            if (confirmPulse)
+            {
+                ButtonAt("Keep coins",850,566,210,96,()=>{ confirmPulse=false; Build(); });
+                Center("CANCEL",850,566,210,96,26,Paper);
+                ButtonAt("Apply pulse",1072,566,425,96,BuyPulse,true);
+                Center($"SPEND {DBManager.PulsePrice} COINS",1072,566,425,96,29,Dark);
+            }
+            else
+            {
+                ButtonAt("Preview pulse",850,566,647,96,()=>{ confirmPulse=true; Build(); });
+                Center($"7 DAYS  /  {DBManager.PulsePrice} COINS",850,566,647,96,30,Gold);
+            }
+        }
+
+        void Collection(bool signal)
+        {
+            extraBadges=signal;
+            confirmPulse=false;
+            scrollOffset=0;
+            Build();
+        }
+
+        void BuyPulse()
+        {
+            confirmPulse=false;
+            if (!DBManager.Ready || SaveRecovery.Blocked) { Notice("Restore your save before purchasing."); return; }
+            if (Funds < DBManager.PulsePrice) { Switch(Page.Coins,true); return; }
+            if (!DBManager.BuyPulse()) { Notice("Check your balance and try again."); return; }
+            Build();
+            Notice("Badge pulse active for 7 days");
         }
 
         void Buy(IAPObject item)
@@ -713,7 +774,29 @@ namespace DeadWave
             Paint(Box("Switch",sharing?733:661,556,46,45),null,sharing?Dark:Paper);
             Center(sharing?"ON":"OFF",sharing?652:711,544,76,69,24,sharing?Dark:Paper);
             Label("Unity Analytics · No images or room coordinates.",86,606,744,44,20,Muted,fonts.body);
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            AccountPanel();
+#endif
         }
+
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+        void AccountPanel()
+        {
+            testBusy = TestCoinAccount.Busy;
+            signedIn = TestCoinAccount.Connected;
+            accountMessage = TestCoinAccount.Status;
+            Section("Test account",870,166,655,436,38,978,1.15f);
+            Paint(Box("Test account panel",870,166,655,412),null,Dark);
+            Tag("TEST WALLET",191,900);
+            Label(accountMessage,900,239,595,90,25,Paper,fonts.body);
+            ButtonAt("Unity account",900,348,595,78,TestCoinAccount.Toggle,true).interactable=!testBusy;
+            Center(testBusy?"PLEASE WAIT":signedIn?"SIGN OUT":"SIGN IN WITH UNITY",900,348,595,78,30,Dark);
+            ButtonAt("Backup",900,456,287,79,()=>TestCoinAccount.Transfer(false)).interactable=signedIn&&!testBusy;
+            ButtonAt("Restore",1208,456,287,79,()=>TestCoinAccount.Transfer(true)).interactable=signedIn&&!testBusy;
+            Center("BACK UP",900,456,287,79,27,signedIn?Gold:Muted);
+            Center("RESTORE",1208,456,287,79,27,signedIn?Gold:Muted);
+        }
+#endif
 
         void AudioSlider(int i,string title,Slider source)
         {
@@ -764,6 +847,15 @@ namespace DeadWave
         {
             if (portrait != PortraitLayout.Active) refresh = true;
             if (InSettings && sharing!=PlayMetrics.Sharing) refresh=true;
+#if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
+            if (InSettings && (testBusy!=TestCoinAccount.Busy || signedIn!=TestCoinAccount.Connected ||
+                accountMessage!=TestCoinAccount.Status)) refresh=true;
+#endif
+            if (page==Page.Badges && extraBadges && Time.unscaledTime>=nextPulseCheck)
+            {
+                nextPulseCheck=Time.unscaledTime+1;
+                if (DBManager.PulseDays!=displayedPulseDays) refresh=true;
+            }
             if (refresh)
             {
                 scrollOffset = portrait && scroll ? listBody.anchoredPosition.y : 0;
