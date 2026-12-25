@@ -29,11 +29,16 @@ namespace ARFPS
         private Vector3 _origin;
 
         float authoredFov, deathTime;
-        Vector3 deathForward;
-        bool showingDeath;
+        Vector3 deathForward, weaponEye;
+        bool showingDeath, weaponFitted;
 
         void Awake()
         {
+            if (weaponCamera)
+            {
+                weaponEye = weaponCamera.transform.localPosition;
+                FitWeaponCamera(DeadWave.PortraitLayout.Active, Screen.width, Screen.height);
+            }
             if (!fpsCamera) return;
             authoredFov = fpsCamera.fieldOfView;
             FitCombatCamera();
@@ -41,7 +46,7 @@ namespace ARFPS
 
         void FitCombatCamera()
         {
-            // Widen only the virtual combat layer. Leave the AR feed, weapon, and center ray alone.
+            // Widen only the virtual combat layer. Leave the AR feed and center ray alone.
             float fov = authoredFov;
             if (DeadWave.PortraitLayout.Active && Screen.width > 0)
             {
@@ -52,8 +57,33 @@ namespace ARFPS
             if (!Mathf.Approximately(fpsCamera.fieldOfView, fov)) fpsCamera.fieldOfView = fov;
         }
 
+        // Weapon scripts ease weaponCamera.fieldOfView toward their own landscape value every frame.
+        // Keep that value theirs and override only the projection, after they have run.
+        void FitWeaponCamera(bool portrait, float width, float height)
+        {
+            if (!portrait || width <= 0)
+            {
+                if (!weaponFitted) return;
+                weaponFitted = false;
+                weaponCamera.ResetProjectionMatrix();
+                weaponCamera.transform.localPosition = weaponEye;
+                return;
+            }
+            weaponFitted = true;
+            // The authored angle now spans the narrow side, so a weapon keeps its landscape size on screen.
+            float aspect = width / height;
+            float vertical = UnityEngine.Camera.HorizontalToVerticalFieldOfView(weaponCamera.fieldOfView, aspect);
+            weaponCamera.projectionMatrix = Matrix4x4.Perspective(vertical, aspect,
+                weaponCamera.nearClipPlane, weaponCamera.farClipPlane);
+            // Tall screens see below the authored frame. Raise the eye until the open sleeve ends stay
+            // under the bottom edge (the shotgun arm needs the most). Barrels still point at the reticle.
+            float lift = .1f * Mathf.Max(0, height / width - 1.6f);
+            weaponCamera.transform.localPosition = weaponEye + Vector3.up * lift;
+        }
+
         void LateUpdate()
         {
+            if (weaponCamera) FitWeaponCamera(DeadWave.PortraitLayout.Active, Screen.width, Screen.height);
             if (!fpsCamera) return;
             FitCombatCamera();
             if (showingDeath) FrameFall();
