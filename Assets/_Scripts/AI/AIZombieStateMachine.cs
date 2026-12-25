@@ -534,8 +534,9 @@ namespace DeadWave
 					angle = AIState.FindSignedAngle(vecToHit, transform.forward);
 				}
 
+				// Without a body part, react like an arm hit: no directional head or torso flinch.
 				int hitType = 0;
-				if (bodyPart.gameObject.CompareTag("Head"))
+				if (bodyPart != null && bodyPart.gameObject.CompareTag("Head"))
 				{
 					if (angle < -10 || hitDirection == -1) hitType = 1;
 					else
@@ -544,7 +545,7 @@ namespace DeadWave
 						hitType = 2;
 				}
 				else
-				if (bodyPart.gameObject.CompareTag("Body")) // bodyPart.gameObject.CompareTag("Arm") || 
+				if (bodyPart != null && bodyPart.gameObject.CompareTag("Body")) // bodyPart.gameObject.CompareTag("Arm") || 
 				{
 					if (angle < -20 || hitDirection == -1) hitType = 4;
 					else

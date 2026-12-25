@@ -46,11 +46,16 @@ public class explosionForce : MonoBehaviour {
         {
             int index = rnd.Next(0, colliders.Length);
             Collider hit = colliders[index];
+            // An earlier pick in this blast may have blown the limb off. Its colliders are
+            // off now and no longer report a rigidbody.
+            if (!hit || !hit.enabled) continue;
             Vector3 direction = explosionPos - hit.transform.position;
             float proximity = direction.magnitude;
             float effect = 1 - (proximity / radius);
 
             Dispatcher damageHandler = hit.transform.GetComponentInParent<Dispatcher>();
+            // Loot and the player are dispatchers too, but only zombies take blast damage.
+            if (damageHandler && !(damageHandler is ARFPS.ZombieHandler)) continue;
             Debug.Log("[hit]: damageHandler: " + damageHandler + ", hit.transform: " + hit.transform);
             if (damageHandler)
             {
