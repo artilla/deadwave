@@ -94,8 +94,8 @@ public class PopupViewModel : ViewModel
         if (_dialog)
         {
             _dialog.SetActive(true);
-            _title.text = title;
-            _desc.text = desc;
+            DeadWave.GameText.Set(_title, title);
+            DeadWave.GameText.Set(_desc, desc);
             FadeIn();
             StartCoroutine(_RoutineClose(action, showTime));
         }

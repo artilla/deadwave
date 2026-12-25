@@ -24,6 +24,9 @@ public class CompleteViewModel : ViewModel
     RawImage art, shadow, contrast;
     Text mission, title, score, time, killed, coins, balance, restartLabel, nextLabel, price, precision;
     UnityEngine.UI.Button next, restart, revive, trial;
+    UnityEngine.UI.Button weekly;
+    UnityEngine.UI.Button selfie;
+    Text weeklyLabel;
     WaveBadge badge;
     Animator animator;
     Rect lastArea;
@@ -73,7 +76,11 @@ public class CompleteViewModel : ViewModel
         Write(RectAt(wallet.transform, "Add", Middle, 72, 0, 36, 50), fonts.body, "+", 32, Gold);
 
         Caption(ButtonAt("ButtonHome", 42, 565, 220, 94, ui.OnHomeButton), "MAIN MENU");
-        restart = ButtonAt("ButtonRestart", 280, 565, 210, 94, ui.OnRestartButton);
+        restart = ButtonAt("ButtonRestart", 280, 565, 210, 94, () =>
+        {
+            if (WeeklySurvival.Playing) WeeklyPanel.Open(fonts);
+            else ui.OnRestartButton();
+        });
         restartLabel = Caption(restart, "RESTART");
         next = ButtonAt("ButtonNext", 508, 565, 310, 94, ui.OnNextButton);
         nextLabel = Caption(next, "NEXT DAY");
@@ -91,11 +98,19 @@ public class CompleteViewModel : ViewModel
         fonts.Icon(trial.transform, Glyph.Gun, -209, 0, 52, Gold);
         Caption(trial, "DUAL PISTOLS  /  ARMORY", 29, Paper, 408).rectTransform.anchoredPosition = new Vector2(30, 0);
         trial.gameObject.SetActive(false);
+        selfie = ButtonAt("ZED selfie", 880, 307, 518, 94, () => ZombieSelfie.OpenResult(fonts));
+        var selfieLabel = Caption(selfie, "SELFIE", 31, Gold);
+        selfieLabel.rectTransform.anchorMin = Vector2.zero;
+        selfieLabel.rectTransform.anchorMax = Vector2.one;
+        selfieLabel.rectTransform.sizeDelta = new Vector2(-12,-8);
 
         // Campaign tips and survival revives share the secondary action slot.
         RetryTip = ButtonAt("Retry tip", 880, 565, 518, 94, null);
         Caption(RetryTip, "SHOW TIP", 24);
         Reward = ButtonAt("Result reward", 880, 565, 518, 94, null);
+        weekly = ButtonAt("Weekly standings", 880, 400, 518, 134, () => WeeklyPanel.Open(fonts));
+        weeklyLabel = Caption(weekly, "", 26, Gold);
+        weekly.gameObject.SetActive(false);
         fonts.Icon(Reward.transform, Glyph.Play, -214, 0, 36, Gold);
         Caption(Reward, "", 28, Gold, 414).rectTransform.anchoredPosition = new Vector2(19, 0);
     }
@@ -108,7 +123,7 @@ public class CompleteViewModel : ViewModel
 
     Text Stat(string label, int x, int y)
     {
-        Label(label, x, y, 330, 38, 25, new Color32(200,207,202,255)).text = label;
+        GameText.Set(Label(label, x, y, 330, 38, 25, new Color32(200,207,202,255)), label);
         return FitText(Label(label + " value", x, y + 30, 326, 82, 61, Paper));
     }
 
@@ -187,7 +202,12 @@ public class CompleteViewModel : ViewModel
                     case "ButtonRestart": layout.Place(child,Middle,196,-564,1.12f,330,102); break;
                     case "ButtonNext":
                     case "ButtonContinue": layout.Place(child,Middle,0,-428,1.2f,635,96); break;
-                    case "Trial armory": layout.Place(child,Middle,0,-167,1.1f,690,104); break;
+                    case "Trial armory": layout.Place(child,Middle,124,-167,.89f,552,110); break;
+                    case "ZED selfie":
+                        if (trial.gameObject.activeSelf) layout.Place(child,Middle,-265,-167,1,226,99);
+                        else layout.Place(child,Middle,0,-167,1.1f,665,99);
+                        break;
+                    case "Weekly standings": layout.Place(child,Middle,0,-167,1,730,118); break;
                     case "Retry tip":
                     case "Result reward": layout.Place(child,Middle,0,-298,1.14f,666,96); break;
                     case "Precision": layout.Place(child,Middle,0,-48,1,760,84); break;
@@ -198,8 +218,27 @@ public class CompleteViewModel : ViewModel
         PositionBadge();
     }
 
-    void OnEnable() => DBManager.updatedDataEvent += UpdateFunds;
-    void OnDisable() => DBManager.updatedDataEvent -= UpdateFunds;
+    void OnEnable()
+    {
+        DBManager.updatedDataEvent += UpdateFunds;
+        WeeklySurvival.Changed += UpdateWeekly;
+    }
+    void OnDisable()
+    {
+        DBManager.updatedDataEvent -= UpdateFunds;
+        WeeklySurvival.Changed -= UpdateWeekly;
+    }
+    void UpdateWeekly()
+    {
+        if (!weekly) return;
+        weekly.gameObject.SetActive(WeeklySurvival.Playing);
+        if (!WeeklySurvival.Playing) return;
+        var b = WeeklySurvival.Current;
+        GameText.Set(weeklyLabel, GameText.Get(WeeklySurvival.NewBest ? "NEW BEST" : "ONE LIFE") + "   " + WeeklySurvival.LastScore +
+            "\n" + (!string.IsNullOrEmpty(WeeklySurvival.Notice) ? GameText.Get(WeeklySurvival.Notice) :
+                WeeklySurvival.Unlocked != 0 ? WeeklyPanel.UnlockMessage(WeeklySurvival.Unlocked) :
+                b?.Rank > 0 ? WeeklyPanel.Summary(b) : GameText.Get("WEEKLY STANDINGS  >")));
+    }
     void UpdateFunds(string _) => balance.text = DBManager.GetFunds("coins").ToString();
 
     protected override void OnGameStateChanged(IMessage message)
@@ -259,7 +298,7 @@ public class CompleteViewModel : ViewModel
             FitText(title);
             return;
         }
-        title.resizeTextForBestFit = false;
+        title.resizeTextForBestFit = GameText.Localized;
         title.horizontalOverflow = HorizontalWrapMode.Overflow;
         title.verticalOverflow = VerticalWrapMode.Overflow;
         title.rectTransform.anchoredPosition = new Vector2((show ? 162 : 38) + (title.rectTransform.sizeDelta.x - Width)/2,
@@ -268,14 +307,25 @@ public class CompleteViewModel : ViewModel
 
     void UpdateNextLabel(LevelManager level)
     {
-        nextLabel.text = level.CurrentLevel == 1 && DualPistolTrial.Eligible
-            ? "TRY DUAL PISTOLS" : "NEXT DAY";
+        int day = level.CurrentLevel + 1;
+        GameText.Set(nextLabel, NextObjective(day, day == 2 && DualPistolTrial.Eligible));
+    }
+
+    internal static string NextObjective(int day, bool dualTrial)
+    {
+        return dualTrial
+            ? GameText.Get("TRY DUAL PISTOLS") + "\n" + GameText.Format("{0} FREE ROUNDS", DualPistolTrial.Rounds)
+            : GameText.Format("START DAY {0}", day.ToString("00")) + "\n" + DayRules.Brief(day);
     }
 
     void ShowResult(bool won)
     {
         var level = Store.Get<LevelManager>(Store.LevelManager);
         bool campaign = GameManager.PlayMode == GamePlayMode.Story;
+        selfie.gameObject.SetActive(!WeeklySurvival.Playing);
+        if (!WeeklySurvival.Playing)
+            ZombieSelfie.Remember(campaign ? level.CurrentLevel : LevelManager.TimeController.currentDay,
+                level.LevelKilled, level.Headshots, won);
         bool showTarget = !won && campaign && !level.Holding;
         int target = showTarget ? DayRules.Target(level.CurrentLevel) : 0;
         bool hasNext = won && GameManager.instance.HasNextLevel;
@@ -283,26 +333,31 @@ public class CompleteViewModel : ViewModel
         shadow.texture = won ? facilityShade : shade;
         backdropUV = shadow.uvRect = won ? new Rect(0, 1f/3 + .003f, 1, 1f/3 - .006f) : new Rect(0,0,1,1);
         art.uvRect = PortraitLayout.Cover(art.texture,backdropUV,(float)Screen.width / Screen.height);
-        mission.text = (campaign ? "CAMPAIGN" : "SURVIVAL") + $"   /   DAY {LevelManager.TimeController.currentDay:00}";
-        title.text = won ? "SURVIVED!" : showTarget && level.LevelKilled == target - 1 ? "SO CLOSE!" : "DEFEAT";
+        GameText.Set(mission, WeeklySurvival.Playing ? "WEEKLY SURVIVAL" :
+            GameText.Pair(campaign ? "CAMPAIGN" : "SURVIVAL", GameText.Format("DAY {0}", LevelManager.TimeController.currentDay.ToString("00"))));
+        GameText.Set(title, won ? "SURVIVED!" : showTarget && level.LevelKilled == target - 1 ? "SO CLOSE!" : "DEFEAT");
         title.color = won ? Paper : Red;
         UpdateBadge();
-        score.text = level.LevelScore.ToString();
-        precision.text = $"HEADSHOTS  {level.Headshots}    /    BEST CHAIN  {level.BestChain}" +
-            (level.FieldResult == null ? "" : "    /    " + level.FieldResult);
+        score.text = (WeeklySurvival.Playing ? WeeklySurvival.LastScore : level.LevelScore).ToString();
+        string stats = GameText.Pair(GameText.Format("HEADSHOTS  {0}", level.Headshots),
+            GameText.Format("BEST CHAIN  {0}", level.BestChain));
+        GameText.Set(precision, level.FieldResult == null ? stats : GameText.Pair(stats, level.FieldResult));
         killed.text = showTarget ? $"{level.LevelKilled} / {target}" : level.LevelKilled.ToString();
         int seconds = (int)level.LevelTime;
         time.text = $"{seconds / 60:00}:{seconds % 60:00}";
         coins.text = won || !campaign ? level.LevelCoins.ToString() : "0";
         price.text = level.ContinueFunds.ToString();
         UpdateFunds(null);
-        restartLabel.text = campaign && !won ? "TRY AGAIN" : "RESTART";
+        UpdateWeekly();
+        GameText.Set(restartLabel, WeeklySurvival.Playing ? "WEEKLY  >" : campaign && !won ? "TRY AGAIN" : "RESTART");
         UpdateNextLabel(level);
         bool trialOffer = campaign && level.CurrentLevel == 2 && DualPistolTrial.Active && DualPistolTrial.Eligible;
         trial.gameObject.SetActive(trialOffer);
+        lastSize = Vector2.zero;
+        Fit();
         if (trialOffer) PlayMetrics.Event("trial_offer");
         next.gameObject.SetActive(hasNext);
-        revive.gameObject.SetActive(!won);
+        revive.gameObject.SetActive(!won && !WeeklySurvival.Playing);
         Highlight(next, nextLabel, true);
         Highlight(restart, restartLabel, !hasNext);
     }

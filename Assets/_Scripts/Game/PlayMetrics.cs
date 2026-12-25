@@ -129,7 +129,7 @@ namespace DeadWave
 
         void SetMode(GamePlayMode selected, int stage)
         {
-            mode = selected == GamePlayMode.Story ? "campaign" : "survival";
+            mode = selected == GamePlayMode.Story ? "campaign" : WeeklySurvival.Playing ? "weekly" : "survival";
             day = stage;
         }
 
@@ -272,7 +272,7 @@ namespace DeadWave
             int elapsed = (int)((Time.realtimeSinceStartupAsDouble - s.started) * 1000);
             if (action == "trial_start") observedTrial = true;
             // A reporting failure must never interrupt a purchase, reward or resume.
-            try { UnityPlayReporter.Send(action, s.mode, s.day, value, elapsed); }
+            try { UnityPlayReporter.Send(action, action.StartsWith("weekly_",StringComparison.Ordinal) ? "weekly" : s.mode, s.day, value, elapsed); }
             catch (Exception) { Debug.LogWarning("Play metrics unavailable."); }
             // A bounded, locally readable record also works in the Editor without network traffic.
             try

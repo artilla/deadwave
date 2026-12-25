@@ -16,7 +16,7 @@ public class FP_Button : MonoBehaviour
     private CanvasGroup canvasGroup;
     private EventTrigger eventTrigger;
     private Vector2 touchInput, prevDelta, dragInput;
-    private Vector2 defaultPos, targetPos;
+    private Vector2 pressOrigin, targetPos;
     private RectTransform rect;
 
     void Start()
@@ -24,7 +24,6 @@ public class FP_Button : MonoBehaviour
         canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = defaultAlpha;
         rect = GetComponent<RectTransform>();
-        defaultPos = rect.anchoredPosition;
         SetupListeners();
     }
 
@@ -48,19 +47,25 @@ public class FP_Button : MonoBehaviour
         else
             canvasGroup.alpha = defaultAlpha;
 
-        if(Dynamic)
+        if (Dynamic && isPressed)
         {
-            if (isPressed)
-            {
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(myCanvas.transform as RectTransform, dragInput,
-                    myCanvas.worldCamera, out targetPos);
-
-                rect.position = myCanvas.transform.TransformPoint(targetPos);
-            }
-            else
-                rect.anchoredPosition = defaultPos;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(myCanvas.transform as RectTransform, dragInput,
+                myCanvas.worldCamera, out targetPos);
+            rect.position = myCanvas.transform.TransformPoint(targetPos);
         }
     }
+
+    // Only a live drag owns the position. The layout owns it between presses.
+    public void CancelDrag()
+    {
+        if (!Dynamic || !isPressed) return;
+        rect.anchoredPosition = pressOrigin;
+        isPressed = clicked = false;
+        touchInput = prevDelta = dragInput = Vector2.zero;
+        canvasGroup.alpha = defaultAlpha;
+    }
+
+    void OnDisable() => CancelDrag();
 
     //Setup events listeners;
     void SetupListeners()
@@ -72,6 +77,7 @@ public class FP_Button : MonoBehaviour
         {
             var evData = (PointerEventData)data;
             data.Use();
+            if (Dynamic && !isPressed) pressOrigin = rect.anchoredPosition;
             isPressed = true;
             toggle = !toggle;
             prevDelta = dragInput = evData.position;
@@ -86,7 +92,7 @@ public class FP_Button : MonoBehaviour
         {
             var evData = (PointerEventData)data;
             data.Use();
-            dragInput = evData.position;
+            if (isPressed) dragInput = evData.position;
         });
 
         eventTrigger.triggers.Add(new EventTrigger.Entry { callback = b, eventID = EventTriggerType.Drag });
@@ -95,6 +101,8 @@ public class FP_Button : MonoBehaviour
         var c = new EventTrigger.TriggerEvent();
         c.AddListener(data =>
         {
+            if (Dynamic && !isPressed) return;
+            if (Dynamic) rect.anchoredPosition = pressOrigin;
             touchInput = Vector2.zero;
             isPressed = false;
             StartCoroutine("WasReleased");

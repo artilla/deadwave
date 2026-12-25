@@ -139,6 +139,7 @@ public class LootManager : MonoBehaviour
 
     public void OnLoot()
     {
+        if (DeadWave.WeeklySurvival.Playing) return;
         float rnd = Random.value;
         float drop = dropRate;
         //if (GameApp.GetInstance().GetGameState().Avatar == AvatarType.Nerd)

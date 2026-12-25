@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 5fa3cdc3c18b4efbb66b5382a77cf340
+PluginImporter:
+  serializedVersion: 2
+  platformData:
+  - first:
+      Any:
+    second:
+      enabled: 0
+      settings: {}
+  - first:
+      iPhone: iOS
+    second:
+      enabled: 1
+      settings:
+        CompileFlags: -fobjc-arc
+        FrameworkDependencies: GameKit;
+  externalObjects: {}
+  userData:

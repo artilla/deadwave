@@ -1,0 +1,75 @@
+package com.lhsg.deadwave;
+
+import android.app.Activity;
+import android.os.SystemClock;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.gms.games.GamesSignInClient;
+import com.google.android.gms.games.PlayGames;
+import com.google.android.gms.games.leaderboard.LeaderboardVariant;
+
+public final class WeeklyGames {
+    private static final String BOARD = "CggIo6Gc01QQAhAA";
+    // Server bit order follows WeeklyPanel.Titles. The service IDs are not sequential.
+    private static final String[] AWARDS = {
+        "CggIo6Gc01QQAhAB", "CggIo6Gc01QQAhAC", "CggIo6Gc01QQAhAD",
+        "CggIo6Gc01QQAhAE", "CggIo6Gc01QQAhAF", "CggIo6Gc01QQAhAG",
+        "CggIo6Gc01QQAhAH", "CggIo6Gc01QQAhAM", "CggIo6Gc01QQAhAK",
+        "CggIo6Gc01QQAhAJ", "CggIo6Gc01QQAhAL", "CggIo6Gc01QQAhAI"
+    };
+
+    public static volatile int status;
+    private static int generation;
+    public static void report(Activity activity, int best, int unlocks, boolean connect, int remaining, String owner, boolean live) {
+        if (activity == null || owner == null || remaining < 5) return;
+        long deadline = SystemClock.elapsedRealtime() + (remaining - 3L) * 1000L;
+        activity.runOnUiThread(() -> {
+            int seq = ++generation;
+            SharedPreferences store = activity.getSharedPreferences(live ? "DWWeekly.live" : "DWWeekly",0);
+            String key = "owner." + owner;
+            status = 0;
+            if (!connect && !store.contains(key)) return;
+            status = 1;
+            try {
+                GamesSignInClient auth = PlayGames.getGamesSignInClient(activity);
+                (connect ? auth.signIn() : auth.isAuthenticated()).onSuccessTask(result -> {
+                    if (!result.isAuthenticated()) throw new IllegalStateException();
+                    return PlayGames.getPlayersClient(activity).getCurrentPlayer();
+                }).onSuccessTask(player -> {
+                    if (seq!=generation || activity.isDestroyed() || activity.isFinishing() ||
+                        SystemClock.elapsedRealtime()>=deadline) throw new IllegalStateException();
+                    String id=player.getPlayerId();
+                    if (id==null || id.isEmpty()) throw new IllegalStateException();
+                    String reverse="native."+id;
+                    if (!id.equals(store.getString(key,id)) || !owner.equals(store.getString(reverse,owner))) {
+                        status=-2;
+                        throw new IllegalStateException();
+                    }
+                    if (connect) store.edit().putString(key,id).putString(reverse,owner).apply();
+                    ArrayList<Task<?>> calls=new ArrayList<>();
+                    if (best>0) calls.add(PlayGames.getLeaderboardsClient(activity).submitScoreImmediate(BOARD,best));
+                    for (int i=0;i<AWARDS.length;i++)
+                        if ((unlocks & (1<<i))!=0)
+                            calls.add(PlayGames.getAchievementsClient(activity).unlockImmediate(AWARDS[i]));
+                    return Tasks.whenAll(calls);
+                }).addOnCompleteListener(result -> {
+                    if(seq!=generation || status==-2) return;
+                    status=result.isSuccessful()?2:-1;
+                    // Only a manual sync reads the native board back. A stale or
+                    // unavailable read must not overwrite the submission outcome.
+                    if (status==2 && connect && best>0 && !activity.isDestroyed() && !activity.isFinishing()) {
+                        PlayGames.getLeaderboardsClient(activity).loadCurrentPlayerLeaderboardScore(
+                            BOARD, LeaderboardVariant.TIME_SPAN_WEEKLY, LeaderboardVariant.COLLECTION_PUBLIC)
+                            .addOnSuccessListener(score -> {
+                                if (seq==generation && SystemClock.elapsedRealtime()<deadline &&
+                                    score!=null && !score.isStale() && score.get()!=null && score.get().getRawScore()>=best)
+                                    status=3;
+                            });
+                    }
+                });
+            } catch (RuntimeException error) { status=-1; }
+        });
+    }
+}

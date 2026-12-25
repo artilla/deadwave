@@ -7,6 +7,7 @@ using ARZombieShooter;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.Events;
 using SIS;
+using DeadWave;
 
 namespace ARFPS
 {
@@ -327,6 +328,16 @@ namespace ARFPS
         }
 
         // Use an existing spawn, so the side objective never increases the swarm cap.
+        internal void WeeklySpawn(ZombieHandler enemy,int index)
+        {
+            if (!enemy || !DeadWave.WeeklySurvival.Playing) return;
+            if (DeadWave.WeeklySurvival.Mode == 3 && index % 3 == 0) enemy.EquipArmor();
+            if (DeadWave.WeeklySurvival.Mode != 5 || index % 5 != 0 || PriorityTarget) return;
+            PriorityTarget = enemy;
+            RescueTime = 10;
+            Guidance?.FieldMessage(GameText.Get("Eliminate the target in 10s for ammo"));
+        }
+
         internal void MarkThreat(ZombieHandler enemy)
         {
             if (!enemy || PriorityTarget || FieldResult != null || GameManager.PlayMode != GamePlayMode.Story ||
@@ -372,10 +383,15 @@ namespace ARFPS
             RescueTime = Mathf.Max(0, RescueTime - seconds);
             if (RescueTime > 0) return;
             PriorityTarget = null;
+            if (DeadWave.WeeklySurvival.Playing)
+            {
+                Guidance?.FieldMessage(GameText.Get("SIGNAL LOST"));
+                return;
+            }
             bool intercept = DayRules.SideMission(_currentLevel) == Threat.Intercept;
             FieldResult = intercept ? "TARGET MISSED" : "SIGNAL LOST";
             DeadWave.PlayMetrics.Event(intercept ? "intercept_timeout" : "rescue_timeout");
-            Guidance?.FieldMessage(FieldResult + "  /  Clear the remaining zombies");
+            Guidance?.FieldMessage(GameText.Pair(FieldResult, "Clear the remaining zombies"));
         }
 
         public void HandlePlayerScore(int score, ZombieHandler enemy = null, bool head = false, string weapon = null)
@@ -390,7 +406,16 @@ namespace ARFPS
                 DeadWave.PlayMetrics.Mastery(weapon, mastery);
             }
             else headChain = 0;
+            bool weekly = DeadWave.WeeklySurvival.Playing;
             bool completed = enemy && enemy == PriorityTarget;
+            if (completed && weekly)
+            {
+                PriorityTarget = null;
+                RescueTime = 0;
+                GameManager.PlayerHandler.IncreaseCurrentAmmo();
+                Guidance?.FieldMessage(GameText.Get("RESCUED   /   +100 ROUNDS"));
+                completed = false;
+            }
             if (completed)
             {
                 if (DayRules.Timed(_currentLevel))
@@ -406,9 +431,10 @@ namespace ARFPS
                 _levelCoins += DayRules.Bonus(_currentLevel); // Awarded only on campaign victory.
                 score += FieldBonus;
             }
+            if (weekly) score = DeadWave.WeeklySurvival.RecordKill(head,Time.time-startTime);
             _levelScore += score;
             _levelKilled++;
-            if (completed) Guidance?.FieldMessage(FieldResult + "   /   +" + FieldBonus + " POINTS");
+            if (completed) Guidance?.FieldMessage(GameText.Pair(FieldResult, GameText.Format("+{0} POINTS", FieldBonus)));
             Guidance?.ConfirmKill(score, headChain, mastery, weapon);
             if (_levelKilled == 1) DeadWave.PlayMetrics.Event("first_kill");
             OnScoreChanged?.Invoke(_levelScore, _levelKilled); // if need to update ui
@@ -421,6 +447,9 @@ namespace ARFPS
 
         public void OnMainMenu()
         {
+            if (DeadWave.WeeklySurvival.Playing)
+                DeadWave.WeeklySurvival.End(_levelKilled,Headshots,BestChain,Time.time-startTime);
+            DeadWave.WeeklySurvival.Leave();
             CloseThreat(false);
             DeadWave.PlayMetrics.Leave();
             DualPistolTrial.SetForDay(false);
@@ -440,7 +469,7 @@ namespace ARFPS
         }
 
         bool usedAdContinue;
-        internal bool CanContinueWithAd => !usedAdContinue && GameManager.PlayMode == GamePlayMode.Survival
+        internal bool CanContinueWithAd => !usedAdContinue && !DeadWave.WeeklySurvival.Playing && GameManager.PlayMode == GamePlayMode.Survival
             && _levelState == LevelState.Lose;
 
         internal void ContinueWithAd()
@@ -508,19 +537,19 @@ namespace ARFPS
             }
             else if (!_debug_quickStart)
             {
-                string title = "Day " + _gameManager.CurrentLevel;
+                string title = GameText.Format("Day {0}", _gameManager.CurrentLevel);
                 string desc = DayRules.Objective(_currentLevel) switch
                 {
-                    Mission.Hold => $"Hold out for {DayRules.HoldSeconds(_currentLevel)}s",
-                    Mission.Rush => $"Rush! Clear {DayRules.Target(_currentLevel)} zombies",
-                    _ => $"Clear {DayRules.Target(_currentLevel)} zombies"
+                    Mission.Hold => GameText.Format("Hold out for {0}s", DayRules.HoldSeconds(_currentLevel)),
+                    Mission.Rush => GameText.Format("Rush! Clear {0} zombies", DayRules.Target(_currentLevel)),
+                    _ => GameText.Format("Clear {0} zombies", DayRules.Target(_currentLevel))
                 };
                 if (DualPistolTrial.Active)
-                    desc = $"Dual Pistols trial  /  Clear {DayRules.Target(_currentLevel)} zombies";
+                    desc = GameText.Pair("Dual Pistols trial", GameText.Format("Clear {0} zombies", DayRules.Target(_currentLevel)));
                 if (DayRules.SideMission(_currentLevel) != Threat.None) desc = DayRules.Brief(_currentLevel);
                 if (GameManager.PlayMode == GamePlayMode.Survival) {
-                    title = "Survival!";
-                    desc = "Earn coins every 30s";
+                    title = DeadWave.WeeklySurvival.Playing ? "Weekly Survival" : "Survival!";
+                    desc = DeadWave.WeeklySurvival.Playing ? DeadWave.WeeklySurvival.Brief : "Earn coins every 30s";
                 }
                 GameUIManager.ShowDialog(title, desc, RoutineLevelStart);
             } else {
@@ -578,6 +607,7 @@ namespace ARFPS
             DeadWave.PlayMetrics.End(_levelState == LevelState.Win, _levelKilled);
             if (GameManager.PlayMode == GamePlayMode.Survival)
             {
+                DeadWave.WeeklySurvival.End(_levelKilled, Headshots, BestChain, _levelTime);
                 GameManager.PlayerData.survivalDay = Mathf.Max(GameManager.PlayerData.survivalDay,
                     _timeController.currentDay + _timeController.currentTime);
                 GameManager.PlayerData.survivalKilled = Mathf.Max(GameManager.PlayerData.survivalKilled, _levelKilled);

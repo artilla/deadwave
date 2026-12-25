@@ -1,0 +1,231 @@
+package com.lhsg.deadwave;
+
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.ClipData;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import androidx.core.content.FileProvider;
+import com.google.android.gms.tasks.Tasks;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.face.Face;
+import com.google.mlkit.vision.face.FaceDetection;
+import com.google.mlkit.vision.face.FaceDetector;
+import com.google.mlkit.vision.face.FaceDetectorOptions;
+import com.google.mlkit.vision.segmentation.*;
+import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions;
+import com.unity3d.player.UnityPlayer;
+import java.io.*;
+import java.nio.*;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.*;
+
+public final class Selfie {
+    public static final class Photos extends FileProvider {}
+
+    // Unity resolves this class and invokes every JNI method on its main thread.
+    // Both on-device detectors process the same frame on the preview worker.
+    public static final class Matte {
+        private final ExecutorService worker = Executors.newSingleThreadExecutor();
+        private Future<byte[]> pending;
+        private Segmenter detector;
+        private FaceDetector faces;
+        private int[] color;
+        private Bitmap bitmap;
+
+        public void submit(byte[] rgba, int width, int height) {
+            if (pending != null) throw new IllegalStateException("Frame still in flight");
+            pending = worker.submit(() -> segment(rgba, width, height));
+        }
+
+        public boolean ready() { return pending != null && pending.isDone(); }
+
+        public byte[] take() {
+            if (!ready()) throw new IllegalStateException("No completed mask");
+            try { return pending.get(); }
+            catch (Exception e) { return new byte[0]; }
+            finally { pending = null; }
+        }
+
+        // A person-shaped object can produce a large segmentation mask by itself.
+        // Require the central half of a visible face to lie inside that mask.
+        // Both ML Kit results still use top-left coordinates at this point.
+        private static boolean containsFace(List<Face> candidates, ByteBuffer mask, int w, int h) {
+            for (Face face : candidates) {
+                Rect box=face.getBoundingBox();
+                if (!box.intersect(0,0,w,h) || box.width()<48 || box.height()<48) continue;
+                box.inset(box.width()/4,box.height()/4);
+                int inside=0;
+                for (int y=box.top; y<box.bottom; y++)
+                    for (int x=box.left; x<box.right; x++)
+                        if (mask.getFloat((y*w+x)*4)>.82f) inside++;
+                if (inside*4>=box.width()*box.height()*3) return true;
+            }
+            return false;
+        }
+
+        // Unity's first scanline is the bottom one. Flip both the input and the mask.
+        private byte[] segment(byte[] rgba, int w, int h) throws Exception {
+            if (detector == null) {
+                detector = Segmentation.getClient(new SelfieSegmenterOptions.Builder()
+                    .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build());
+                faces = FaceDetection.getClient(new FaceDetectorOptions.Builder()
+                    .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST).build());
+                color = new int[w*h];
+                bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            }
+            for (int y=0; y<h; y++) for (int x=0; x<w; x++) {
+                int k=((h-y-1)*w+x)*4;
+                color[y*w+x]=0xff000000 | (rgba[k]&255)<<16 | (rgba[k+1]&255)<<8 | (rgba[k+2]&255);
+            }
+            bitmap.setPixels(color, 0, w, 0, 0, w, h);
+            InputImage frame=InputImage.fromBitmap(bitmap,0);
+            List<Face> candidates=Tasks.await(faces.process(frame),4,TimeUnit.SECONDS);
+            // No face is an ordinary empty frame, not an inference or camera failure.
+            byte[] alpha=new byte[w*h];
+            if (candidates.isEmpty()) return alpha;
+            SegmentationMask mask=Tasks.await(detector.process(frame),4,TimeUnit.SECONDS);
+            if (mask.getWidth()!=w || mask.getHeight()!=h) return new byte[0];
+            ByteBuffer buf=mask.getBuffer().order(ByteOrder.nativeOrder());
+            buf.rewind();
+            if (!containsFace(candidates,buf,w,h)) return alpha;
+            for (int y=h-1; y>=0; y--) for (int x=0; x<w; x++)
+                alpha[y*w+x]=(byte)Math.max(0,Math.min(255,Math.round(255*buf.getFloat())));
+            return alpha;
+        }
+
+        public void close() {
+            // Release on the same queue, after inference, even if Unity already left the view.
+            worker.execute(() -> {
+                if (detector != null) detector.close();
+                if (faces != null) faces.close();
+                bitmap = null;
+                color = null;
+                detector = null;
+                faces = null;
+            });
+            worker.shutdown();
+        }
+    }
+
+    private static void done(String receiver,String status) {
+        UnityPlayer.UnitySendMessage(receiver,"OnPhotoResult",status);
+    }
+
+    private static void write(ContentResolver resolver, Uri uri, byte[] png) throws IOException {
+        try (OutputStream out=resolver.openOutputStream(uri,"w")) {
+            if (out == null) throw new IOException("No writable photo stream");
+            out.write(png);
+        }
+    }
+
+    // App-owned MediaStore rows need no access to the user's existing photo library.
+    @android.annotation.TargetApi(29)
+    private static void savePhoto(ContentResolver resolver, byte[] png, String name) throws IOException {
+        ContentValues row=new ContentValues();
+        row.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+        row.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+        row.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES+"/Dead Wave");
+        row.put(MediaStore.Images.Media.IS_PENDING, 1);
+        Uri uri=resolver.insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),row);
+        if (uri == null) throw new IOException("Unable to create photo");
+        boolean published=false;
+        try {
+            write(resolver,uri,png);
+            row.clear();
+            row.put(MediaStore.Images.Media.IS_PENDING,0);
+            if (resolver.update(uri,row,null,null)!=1) throw new IOException("Unable to publish photo");
+            published=true;
+        } finally {
+            if (!published) resolver.delete(uri,null,null);
+        }
+    }
+
+    private static void sharePhoto(Activity host, byte[] png, String receiver) throws IOException {
+        File root=new File(host.getCacheDir(),"lastselfie");
+        if (!root.isDirectory() && !root.mkdirs()) throw new IOException("Cannot create cache");
+        File[] older=root.listFiles();
+        if (older!=null) for (File file:older)
+            if (file.lastModified()<System.currentTimeMillis()-3600000L) file.delete();
+        File file=new File(root,"ZED-"+UUID.randomUUID()+".png");
+        try {
+            try (OutputStream stream=new FileOutputStream(file)) { stream.write(png); }
+            Uri uri=FileProvider.getUriForFile(host,host.getPackageName()+".lastselfie",file);
+            Intent send=new Intent(Intent.ACTION_SEND).setType("image/png")
+                .putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            send.setClipData(ClipData.newRawUri("Dead Wave",uri));
+            host.runOnUiThread(()->{
+                try {
+                    if (host.isFinishing() || host.isDestroyed()) throw new IllegalStateException();
+                    host.startActivity(Intent.createChooser(send,"Dead Wave"));
+                    done(receiver,"closed");
+                } catch (Exception e) { file.delete(); done(receiver,"failed"); }
+            });
+        } catch (Exception e) { file.delete(); throw e; }
+    }
+
+    public static void exportPhoto(byte[] png, boolean share, String receiver) {
+        Activity host=UnityPlayer.currentActivity;
+        if (host==null || png==null || png.length==0) { done(receiver,"failed"); return; }
+        String name="DeadWave-ZED-"+System.currentTimeMillis()+".png";
+        if (share || Build.VERSION.SDK_INT>=29) {
+            new Thread(()->{
+                try {
+                    if (share) { sharePhoto(host,png,receiver); return; }
+                    savePhoto(host.getContentResolver(),png,name);
+                    done(receiver,"saved");
+                } catch (Exception e) { done(receiver,"failed"); }
+            },"DeadWavePhoto").start();
+            return;
+        }
+        // Android 8–9: keep the system picker instead of asking for broad storage permission.
+        host.runOnUiThread(()->{
+            try {
+                Save dialog=new Save();
+                dialog.target=receiver;
+                dialog.data=png;
+                dialog.name=name;
+                host.getFragmentManager().beginTransaction().add(dialog,"dwLastSelfie").commit();
+            } catch (Exception e) { done(receiver,"failed"); }
+        });
+    }
+
+    public static final class Save extends Fragment {
+        byte[] data;
+        String target, name;
+        @Override public void onCreate(android.os.Bundle state) {
+            super.onCreate(state);
+            if (data==null) { remove(); return; }
+            setRetainInstance(true);
+            Intent request=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/png").putExtra(Intent.EXTRA_TITLE,name);
+            try { startActivityForResult(request,31); }
+            catch (Exception e) { done(target,"failed"); remove(); }
+        }
+        void remove() { getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss(); }
+        @Override public void onActivityResult(int code,int result,Intent response) {
+            if (code!=31) return;
+            if (result!=Activity.RESULT_OK || response==null || response.getData()==null) done(target,"closed");
+            else {
+                ContentResolver resolver=getActivity().getContentResolver();
+                Uri uri=response.getData();
+                byte[] png=data;
+                String receiver=target;
+                new Thread(()->{
+                    try { write(resolver,uri,png); done(receiver,"saved"); }
+                    catch (Exception e) { done(receiver,"failed"); }
+                },"DeadWavePhoto").start();
+            }
+            data=null;
+            remove();
+        }
+    }
+}

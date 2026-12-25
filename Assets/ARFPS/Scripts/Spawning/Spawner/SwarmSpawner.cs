@@ -152,7 +152,12 @@ namespace ARFPS {
                         agent.Initialize();
                         if (marked && agent is ZombieHandler zombie) LevelManager.instance.MarkThreat(zombie);
                         i++;
-                        if (i == 1) DeadWave.PlayMetrics.FirstSpawn(go);
+                        if (i == 1)
+                        {
+                            DeadWave.PlayMetrics.FirstSpawn(go);
+                            if (day == 1 && GameManager.PlayMode == GamePlayMode.Story)
+                                LevelManager.instance.Guidance?.GuideFirstTarget(view, go, ChestHeight);
+                        }
                     }
                     if (!hold && i == swarmInstruction.count) break;
                     float interval = day > 3 && LevelManager.instance.NumberOfEnemies < minSpawn

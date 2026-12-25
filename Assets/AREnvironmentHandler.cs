@@ -31,6 +31,7 @@ public class AREnvironmentHandler : MonoBehaviour
 
     void LateUpdate()
     {
+        if (DeadWave.ZombieSelfie.Showing) return;
         if (SaveRecovery.Blocked) return;
         bool tracking = ARSession.state == ARSessionState.SessionTracking;
         if (!tracking)
@@ -112,10 +113,11 @@ public class AREnvironmentHandler : MonoBehaviour
 
     void OnGUI()
     {
-        if (!trackingPause || SaveRecovery.Blocked) return;
+        if (!trackingPause || SaveRecovery.Blocked || DeadWave.ZombieSelfie.Showing) return;
         var safe = Screen.safeArea;
         float unit = Mathf.Min(safe.width / 420f, safe.height / 260f);
-        var style = new GUIStyle(GUI.skin.box) {fontSize = (int)(17 * unit), alignment = TextAnchor.MiddleCenter, wordWrap = true};
+        var font = DeadWave.GameText.Arabic ? DeadWave.GameText.ArabicFont : GUI.skin.font;
+        var style = new GUIStyle(GUI.skin.box) {font = font, fontSize = (int)((DeadWave.GameText.Localized ? 15 : 17) * unit), alignment = TextAnchor.MiddleCenter, wordWrap = true};
         float y = Screen.height - safe.center.y;
         if (DeadWave.PortraitLayout.Active)
         {
@@ -127,9 +129,9 @@ public class AREnvironmentHandler : MonoBehaviour
             GUI.color = color;
         }
         GUI.Box(new Rect(safe.center.x - 190 * unit, y - 54 * unit, 380 * unit, 70 * unit),
-            PauseMessage(), style);
+            DeadWave.GameText.Get(PauseMessage()), style);
         if (GUI.Button(new Rect(safe.center.x - 72 * unit, y + 22 * unit, 144 * unit, 48 * unit),
-            "Main menu", new GUIStyle(GUI.skin.button) {fontSize = (int)(17 * unit)}))
+            DeadWave.GameText.Get("Main menu"), new GUIStyle(GUI.skin.button) {font = font, fontSize = style.fontSize}))
         {
             enabled = false;
             Time.timeScale = 1;

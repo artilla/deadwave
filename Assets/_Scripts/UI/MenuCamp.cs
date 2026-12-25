@@ -17,6 +17,7 @@ namespace DeadWave
         Camera view;
         Transform campaign, survival;
         Text prompt;
+        ZedPortrait zed;
         bool tracking;
         Vector2 displaySize;
         ScreenOrientation orientation;
@@ -98,6 +99,9 @@ namespace DeadWave
             foreach (var actor in GetComponentsInChildren<Animator>())
                 if (actor.isHuman) Contact(actor.transform.localPosition.x, actor.transform.localPosition.z, 1.5f, 1.1f);
             PlaceFeedingPair();
+            zed = new ZedPortrait(null);
+            zed.InCamp(transform);
+            Contact(2.05f,BarricadeZ+1.20f,1.04f,.83f);
             campaign = Sign(true);
             survival = Sign(false);
             props.Clear();
@@ -194,9 +198,9 @@ namespace DeadWave
 
         public void SetDay(int day, bool resume)
         {
-            prompt.text = (resume ? "CONTINUE" : "START") + $" DAY {day:00}";
+            GameText.Set(prompt, GameText.Format(resume ? "CONTINUE DAY {0}" : "START DAY {0}", day.ToString("00")));
             prompt.resizeTextForBestFit = true;
-            prompt.resizeTextMinSize = 32;
+            prompt.resizeTextMinSize = GameText.Localized ? 20 : 32;
             prompt.resizeTextMaxSize = 49;
             prompt.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
@@ -215,8 +219,12 @@ namespace DeadWave
             transform.localScale = Vector3.one * scale;
         }
 
+        void OnDestroy() => zed?.Dispose();
+
         void LateUpdate()
         {
+            if (ZombieSelfie.Showing) return;
+            zed?.LookAtPlayer(Time.unscaledTime);
             // Wait for the AR camera projection to catch up with the rotated display.
             if (displaySize != new Vector2(Screen.width, Screen.height) || orientation != Screen.orientation)
             {

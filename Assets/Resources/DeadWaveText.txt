@@ -1,0 +1,328 @@
+CAMPAIGN|CAMPANHA|CAMPAÑA|ﺔﻠﻤﺤﻟﺍ
+SURVIVAL|SOBREVIVÊNCIA|SUPERVIVENCIA|ﺀﺎﻘﺒﻟﺍ
+PLAY ENDLESS|SEM FIM|SIN FIN|ﺔﻳﺎﻬﻧ ﻼﺑ ﺐﻌﻟ
+DAY {0}|DIA {0}|DÍA {0}|{0} ﻡﻮﻴﻟﺍ
+Day {0}|Dia {0}|Día {0}|{0} ﻡﻮﻴﻟﺍ
+START DAY {0}|INICIAR DIA {0}|INICIAR DÍA {0}|{0} ﻡﻮﻴﻟﺍ ﺃﺪﺑﺍ
+CONTINUE DAY {0}|RETOMAR DIA {0}|SEGUIR DÍA {0}|{0} ﻡﻮﻴﻟﺍ ﻊﺑﺎﺗ
+CENTER MENU|CENTRAR MENU|CENTRAR MENÚ|ﺔﻤﺋﺎﻘﻟﺍ ﻂﻴﺳﻮﺗ
+START HUNT   >|INICIAR CAÇA   >|EMPEZAR CAZA   >|ﺪﻴﺼﻟﺍ ﺃﺪﺑﺍ
+RESUME HUNT   >|RETOMAR CAÇA   >|SEGUIR CAZA   >|ﺪﻴﺼﻟﺍ ﻊﺑﺎﺗ
+CLEAR|ELIMINAÇÃO|LIMPIEZA|ﺀﺎﻀﻘﻟﺍ
+HOLD|RESISTÊNCIA|RESISTENCIA|ﺩﻮﻤﺼﻟﺍ
+RUSH|ATAQUE|ASALTO|ﻡﻮﺠﻫ
+Eliminate {0} zombies|Elimine {0} zumbis|Elimina {0} zombis|ﻲﺒﻣﻭﺯ {0} ﻰﻠﻋ ﺾﻗﺍ
+Survive {0} seconds|Sobreviva por {0} s|Sobrevive {0} s|ﺔﻴﻧﺎﺛ {0} ﺪﻤﺻﺍ
+Rush  /  {0} zombies|Ataque de {0} zumbis|Asalto de {0} zombis|ﻲﺒﻣﻭﺯ {0} ﻦﻣ ﻡﻮﺠﻫ
+Survive {0}s|Resista {0} s|Resiste {0} s|ﺔﻴﻧﺎﺛ {0} ﺪﻤﺻﺍ
+Rush {0}|Ataque de {0}|Asalto de {0}|{0} ﻡﻮﺠﻫ
+Clear {0}|Elimine {0}|Elimina {0}|{0} ﻰﻠﻋ ﺾﻗﺍ
+Radio rescue|Resgate|Rescate|ﺫﺎﻘﻧﺇ
+Intercept|Interceptação|Intercepción|ﺽﺍﺮﺘﻋﺍ
+Brute|Brutamontes|Bruto|ﻕﻼﻤﻌﻟﺍ
+Dual Pistols trial|Teste duas pistolas|Prueba dos pistolas|ﻦﻴﺳﺪﺴﻣ ﺏﺮﺟ
+Dual Pistols   /   {0} free rounds this stage|Duas pistolas com {0} balas grátis nesta fase|Dos pistolas con {0} balas gratis en esta fase|ﺔﻠﺣﺮﻤﻟﺍ ﻩﺬﻬﻟ ﺔﻴﻧﺎﺠﻣ ﺔﻘﻠﻃ {0} ﻊﻣ ﻥﺎﺳﺪﺴﻣ
+Tap the grenade when the pair closes in|Toque na granada quando os dois se aproximarem|Toca la granada cuando se acerquen los dos|ﻦﻴﻨﺛﻻﺍ ﺏﺍﺮﺘﻗﺍ ﺪﻨﻋ ﺔﻠﺒﻨﻘﻟﺍ ﻰﻠﻋ ﻂﻐﺿﺍ
+Center the zombie, then tap fire|Centralize o zumbi e toque em atirar|Centra al zombi y pulsa disparar|ﺭﺎﻨﻟﺍ ﻕﻼﻃﻹ ﻂﻐﺿﺍ ﻢﺛ ﻒﺼﺘﻨﻤﻟﺍ ﻲﻓ ﻲﺒﻣﻭﺰﻟﺍ ﻊﺿ
+Tap fire to shoot|Toque no botão de tiro|Pulsa el botón de disparo|ﺭﺎﻨﻟﺍ ﻕﻼﻃﺇ ﺭﺯ ﻰﻠﻋ ﻂﻐﺿﺍ
+Turn slowly to find the zombie|Vire devagar até ver o zumbi|Gira despacio hasta ver al zombi|ﻲﺒﻣﻭﺰﻟﺍ ﻯﺮﺗ ﻰﺘﺣ ﺀﻂﺒﺑ ﺭﺪﺘﺳﺍ
+Hold your phone level to see the zombie|Aponte o celular para a frente para ver o zumbi|Apunta el móvil al frente para ver al zombi|ﻲﺒﻣﻭﺰﻟﺍ ﻯﺮﺘﻟ ﻡﺎﻣﻸﻟ ﻒﺗﺎﻬﻟﺍ ﻪﺟﻭ
+Shoot the supply drop to collect it|Atire na caixa para coletar os suprimentos|Dispara a la caja para recoger suministros|ﻪﻌﻤﺠﻟ ﺕﺍﺩﺍﺪﻣﻹﺍ ﻕﻭﺪﻨﺻ ﻰﻠﻋ ﺭﺎﻨﻟﺍ ﻖﻠﻃﺃ
+Aim for the head. Fire in short bursts.|Mire na cabeça e dê rajadas curtas.|Apunta a la cabeza y dispara ráfagas cortas.|ﺓﺮﻴﺼﻗ ﺕﺎﻘﺷﺭ ﻖﻠﻃﺃﻭ ﺱﺃﺮﻟﺍ ﻮﺤﻧ ﺏﻮﺻ
+Wait for the pair, then tap the grenade.|Espere a dupla e toque na granada.|Espera a los dos y toca la granada.|ﺔﻠﺒﻨﻘﻟﺍ ﻰﻠﻋ ﻂﻐﺿﺍ ﻢﺛ ﻦﻴﻨﺛﻻﺍ ﺮﻈﺘﻧﺍ
+Line up the crosshair, then tap fire.|Alinhe a mira e toque em atirar.|Alinea la mira y pulsa disparar.|ﺭﺎﻨﻟﺍ ﻖﻠﻃﺃ ﻢﺛ ﺮﺼﺒﻟﺍ ﻰﻣﺮﻣ ﻲﻓ ﻑﺪﻬﻟﺍ ﻊﺿ
+Radio SOS  /  Watch for a marked zombie|SOS por rádio. Procure o zumbi marcado|SOS por radio. Busca al zombi marcado|ﺩﺪﺤﻤﻟﺍ ﻲﺒﻣﻭﺰﻟﺍ ﻦﻋ ﺚﺤﺑﺍ .ﺔﺛﺎﻐﺘﺳﺍ ﺀﺍﺪﻧ
+Brute  /  Aim for the head to bypass armor|Brutamontes. Mire na cabeça para evitar a armadura|Bruto. Apunta a la cabeza para evitar la armadura|ﻉﺭﺪﻟﺍ ﺯﻭﺎﺠﺘﻟ ﻕﻼﻤﻌﻟﺍ ﺱﺃﺭ ﻮﺤﻧ ﺏﻮﺻ
+Intercept  /  Armored target in {0}s|Elimine o alvo blindado em {0} s|Elimina al objetivo blindado en {0} s|ﺔﻴﻧﺎﺛ {0} ﻝﻼﺧ ﻉﺭﺪﻤﻟﺍ ﻑﺪﻬﻟﺍ ﻰﻠﻋ ﺾﻗﺍ
+Intercept  /  Headshot bypasses armor|Um tiro na cabeça ignora a armadura|Un tiro a la cabeza evita la armadura|ﻉﺭﺪﻟﺍ ﺯﻭﺎﺠﺘﺗ ﺱﺃﺮﻟﺍ ﺔﺑﺎﺻﺇ
+Save the caller  /  Kill the marked zombie|Salve o sobrevivente. Elimine o alvo|Salva al superviviente. Elimina al objetivo|ﺩﺪﺤﻤﻟﺍ ﻲﺒﻣﻭﺰﻟﺍ ﻞﺘﻘﺑ ﺚﻴﻐﺘﺴﻤﻟﺍ ﺬﻘﻧﺃ
+Clear the remaining zombies|Elimine os zumbis restantes|Elimina a los zombis restantes|ﻦﻴﻘﺒﺘﻤﻟﺍ ﻲﺒﻣﻭﺰﻟﺍ ﻰﻠﻋ ﺾﻗﺍ
+Clear {0} zombies|Elimine {0} zumbis|Elimina {0} zombis|ﻲﺒﻣﻭﺯ {0} ﻰﻠﻋ ﺾﻗﺍ
++{0} POINTS|+{0} PONTOS|+{0} PUNTOS|+{0} ﻁﺎﻘﻧ
+Midnight|Meia-noite|Medianoche|ﻞﻴﻠﻟﺍ ﻒﺼﺘﻨﻣ
+Morning|Manhã|Mañana|ﺡﺎﺒﺻ
+Mid Noon|Meio-dia|Mediodía|ﺮﻬﻇ
+Evening|Entardecer|Atardecer|ﺀﺎﺴﻣ
+Night|Noite|Noche|ﻞﻴﻟ
+KILL|ABATE|BAJA|ﻞﺘﻗ
+HEADSHOT|TIRO NA CABEÇA|TIRO A LA CABEZA|ﺱﺃﺭ ﺔﺑﺎﺻﺇ
+STREAK {0}|SÉRIE {0}|RACHA {0}|{0} ﺔﻠﺴﻠﺳ
+ARMOR  {0}s|ARMADURA  {0} s|ARMADURA  {0} s|ﺙ {0} ﻉﺭﺩ
+TARGET   {0}s|ALVO  {0} s|OBJETIVO  {0} s|ﺙ {0} ﻑﺪﻬﻟﺍ
+ARMOR   {0}/3|ARMADURA  {0}/3|ARMADURA  {0}/3|{0}/3 ﻉﺭﺩ
+EXPOSED|EXPOSTO|EXPUESTO|ﻑﻮﺸﻜﻣ
+SURVIVOR SAFE|RESGATE FEITO|RESCATE LOGRADO|ﺫﺎﻘﻧﻹﺍ ﻢﺗ
+INTERCEPTED|INTERCEPTADO|INTERCEPTADO|ﺽﺍﺮﺘﻋﻻﺍ ﻢﺗ
+BRUTE DOWN|BRUTO ABATIDO|BRUTO ABATIDO|ﻕﻼﻤﻌﻟﺍ ﻂﻘﺳ
+TARGET MISSED|ALVO PERDIDO|OBJETIVO PERDIDO|ﻑﺪﻬﻟﺍ ﺕﺎﻓ
+SIGNAL LOST|SEM SINAL|SIN SEÑAL|ﻝﺎﺼﺗﻻﺍ ﻊﻄﻘﻧﺍ
+PAUSED|PAUSA|PAUSA|ﺖﻗﺆﻣ ﻑﺎﻘﻳﺇ
+RESUME|VOLTAR|SEGUIR|ﺔﻌﺑﺎﺘﻣ
+MAIN MENU|MENU INICIAL|MENÚ PRINCIPAL|ﺔﻴﺴﻴﺋﺮﻟﺍ ﺔﻤﺋﺎﻘﻟﺍ
+EXIT GAME|SAIR DO JOGO|SALIR DEL JUEGO|ﺔﺒﻌﻠﻟﺍ ﻦﻣ ﺝﻭﺮﺨﻟﺍ
+SKIP   >|PULAR   >|OMITIR   >|ﻲﻄﺨﺗ
+SURVIVED!|SOBREVIVEU!|¡A SALVO!|!ﺕﻮﺠﻧ
+SO CLOSE!|QUASE!|¡CASI!|!ﺢﺠﻨﺗ ﺕﺪﻛ
+DEFEAT|DERROTA|DERROTA|ﺔﻤﻳﺰﻫ
+SCORE|PONTOS|PUNTOS|ﻁﺎﻘﻨﻟﺍ
+KILLED|ABATES|BAJAS|ﻰﻠﺘﻘﻟﺍ
+TIME|TEMPO|TIEMPO|ﺖﻗﻮﻟﺍ
+COINS EARNED|MOEDAS GANHAS|MONEDAS GANADAS|ﺔﺒﺴﺘﻜﻤﻟﺍ ﺕﻼﻤﻌﻟﺍ
+HEADSHOTS  {0}|TIROS NA CABEÇA  {0}|TIROS A LA CABEZA  {0}|{0} ﺱﺃﺮﻟﺍ ﺕﺎﺑﺎﺻﺇ
+BEST CHAIN  {0}|MELHOR SÉRIE  {0}|MEJOR RACHA  {0}|{0} ﺔﻠﺴﻠﺳ ﻞﻀﻓﺃ
+CONTINUE|CONTINUAR|CONTINUAR|ﺔﻌﺑﺎﺘﻣ
+RESTART|REINICIAR|REINICIAR|ﺓﺩﺎﻋﺇ
+TRY AGAIN|TENTAR DE NOVO|REINTENTAR|ﺍﺩﺪﺠﻣ ﻝﻭﺎﺣ
+NEXT DAY|PRÓXIMO DIA|SIGUIENTE DÍA|ﻲﻟﺎﺘﻟﺍ ﻡﻮﻴﻟﺍ
+TRY DUAL PISTOLS|TESTE DUAS PISTOLAS|PRUEBA DOS PISTOLAS|ﻦﻴﺳﺪﺴﻣ ﺏﺮﺟ
+{0} FREE ROUNDS|{0} BALAS GRÁTIS|{0} BALAS GRATIS|ﺔﻴﻧﺎﺠﻣ ﺔﻘﻠﻃ {0}
+DUAL PISTOLS  /  ARMORY|DUAS PISTOLAS NO ARSENAL|DOS PISTOLAS EN EL ARSENAL|ﺔﻧﺎﺳﺮﺘﻟﺍ ﻲﻓ ﻥﺎﺳﺪﺴﻣ
+SHOW TIP|VER DICA|VER CONSEJO|ﺢﻴﻤﻠﺗ ﺽﺮﻋ
++{0} BONUS COINS ADDED|+{0} MOEDAS EXTRAS|+{0} MONEDAS EXTRA|ﺓﺄﻓﺎﻜﻣ ﺔﻠﻤﻋ {0} ﺔﻓﺎﺿﺇ ﺖﻤﺗ
+WATCH AD   /   +{0} COINS|VER ANÚNCIO   /   +{0} MOEDAS|VER ANUNCIO   /   +{0} MONEDAS|ﺔﻠﻤﻋ {0} ﻰﻠﻋ ﻞﺼﺤﺘﻟ ﺎﻧﻼﻋﺇ ﺪﻫﺎﺷ
+WATCH AD   /   CONTINUE FREE|VER ANÚNCIO PARA CONTINUAR GRÁTIS|VER ANUNCIO PARA SEGUIR GRATIS|ﺎﻧﺎﺠﻣ ﺔﻌﺑﺎﺘﻤﻠﻟ ﺎﻧﻼﻋﺇ ﺪﻫﺎﺷ
+SHOP|LOJA|TIENDA|ﺮﺠﺘﻤﻟﺍ
+ARMORY|ARSENAL|ARSENAL|ﺔﻧﺎﺳﺮﺘﻟﺍ
+ITEMS|ITENS|OBJETOS|ﺕﺍﻭﺩﻷﺍ
+BADGES|EMBLEMAS|INSIGNIAS|ﺕﺍﺭﺎﺸﻟﺍ
+COINS|MOEDAS|MONEDAS|ﺕﻼﻤﻌﻟﺍ
+FIRST COIN PACK|1º PACOTE DE MOEDAS|PRIMER LOTE DE MONEDAS|ﻰﻟﻭﻷﺍ ﺕﻼﻤﻌﻟﺍ ﺔﻣﺰﺣ
+COIN PACK|PACOTE DE MOEDAS|LOTE DE MONEDAS|ﺕﻼﻤﻋ ﺔﻣﺰﺣ
+{0} COINS|{0} MOEDAS|{0} MONEDAS|ﺔﻠﻤﻋ {0}
+BUY {0} COINS|COMPRAR {0} MOEDAS|COMPRAR {0} MONEDAS|ﺔﻠﻤﻋ {0} ﺀﺍﺮﺷ
+{0} + {1} bonus  /  Aurora badge|{0} + {1} extras e emblema Aurora|{0} + {1} extra e insignia Aurora|ﻖﻔﺸﻟﺍ ﺓﺭﺎﺷﻭ ﺔﻴﻓﺎﺿﺇ {1} ﻊﻣ {0}
+PENDING|PENDENTE|PENDIENTE|ﺭﺎﻈﺘﻧﻻﺍ ﺪﻴﻗ
+UNAVAILABLE|INDISPONÍVEL|NO DISPONIBLE|ﺡﺎﺘﻣ ﺮﻴﻏ
+Unlock cost   /   {0} coins|Desbloqueio por {0} moedas|Desbloqueo por {0} monedas|ﺔﻠﻤﻋ {0} ﺢﺘﻔﻟﺍ ﺔﻔﻠﻜﺗ
+{0} more needed|Faltam {0}|Faltan {0}|ﺔﻴﻓﺎﺿﺇ {0} ﻰﻟﺇ ﺝﺎﺘﺤﺗ
+{0} more coins needed|Faltam {0} moedas|Faltan {0} monedas|ﺔﻴﻓﺎﺿﺇ ﺔﻠﻤﻋ {0} ﻰﻟﺇ ﺝﺎﺘﺤﺗ
+After this pack   /   {0} coins|Após a compra, {0} moedas|Tras la compra, {0} monedas|ﺔﻠﻤﻋ {0} ﺀﺍﺮﺸﻟﺍ ﺪﻌﺑ
+READY   /   VIEW IN ARMORY|PRONTO   /   VER NO ARSENAL|LISTO   /   VER EN EL ARSENAL|ﺔﻧﺎﺳﺮﺘﻟﺍ ﻲﻓ ﺽﺮﻌﻠﻟ ﺰﻫﺎﺟ
+GET COINS|OBTER MOEDAS|CONSEGUIR MONEDAS|ﺕﻼﻤﻋ ﻰﻠﻋ ﻞﺼﺣﺍ
+UNLOCK|DESBLOQUEAR|DESBLOQUEAR|ﺢﺘﻓ
+SYNC PURCHASES|SINCRONIZAR COMPRAS|SINCRONIZAR COMPRAS|ﺕﺎﻳﺮﺘﺸﻤﻟﺍ ﺔﻨﻣﺍﺰﻣ
+WATCH AD|VER ANÚNCIO|VER ANUNCIO|ﺎﻧﻼﻋﺇ ﺪﻫﺎﺷ
+DAILY LIMIT|LIMITE DIÁRIO|LÍMITE DIARIO|ﻲﻣﻮﻴﻟﺍ ﺪﺤﻟﺍ
+NOT READY|AGUARDE|NO DISPONIBLE|ﺰﻫﺎﺟ ﺮﻴﻏ
+{0} LEFT TODAY|RESTAM {0} HOJE|QUEDAN {0} HOY|{0} ﻡﻮﻴﻟﺍ ﻲﻘﺒﺘﻤﻟﺍ
+Checking purchases...|Verificando compras...|Verificando compras...|ﺕﺎﻳﺮﺘﺸﻤﻟﺍ ﻦﻣ ﻖﻘﺤﺘﻟﺍ ﺭﺎﺟ
+No pending purchases|Nenhuma compra pendente|No hay compras pendientes|ﺔﻘﻠﻌﻣ ﺕﺎﻳﺮﺘﺸﻣ ﺪﺟﻮﺗ ﻻ
+Checking orders|Verificando pedidos|Verificando pedidos|ﺕﺎﺒﻠﻄﻟﺍ ﻦﻣ ﻖﻘﺤﺘﻟﺍ ﺭﺎﺟ
+Wallet updated|Saldo atualizado|Saldo actualizado|ﺪﻴﺻﺮﻟﺍ ﺚﻳﺪﺤﺗ ﻢﺗ
+Wallet updated. {0} more coins needed.|Saldo atualizado. Faltam {0} moedas.|Saldo actualizado. Faltan {0} monedas.|ﺔﻴﻓﺎﺿﺇ ﺔﻠﻤﻋ {0} ﻰﻟﺇ ﺝﺎﺘﺤﺗ .ﺪﻴﺻﺮﻟﺍ ﺚﻳﺪﺤﺗ ﻢﺗ
+Wallet updated. Tap Unlock to spend {0} coins.|Saldo atualizado. Toque em Desbloquear para gastar {0} moedas.|Saldo actualizado. Toca Desbloquear para gastar {0} monedas.|ﺔﻠﻤﻋ {0} ﻕﺎﻔﻧﻹ ﺢﺘﻓ ﻰﻠﻋ ﻂﻐﺿﺍ .ﺪﻴﺻﺮﻟﺍ ﺚﻳﺪﺤﺗ ﻢﺗ
+{0} acquired|Compra feita. {0}|Compra realizada. {0}|{0} ﻰﻠﻋ ﺖﻠﺼﺣ
+You already own this item.|Você já tem este item.|Ya tienes este objeto.|ﻞﻌﻔﻟﺎﺑ ﺮﺼﻨﻌﻟﺍ ﺍﺬﻫ ﻚﻠﻤﺗ
+Purchase pending. Check your balance before buying again.|Compra pendente. Confira o saldo antes de comprar de novo.|Compra pendiente. Revisa el saldo antes de volver a comprar.|ﺍﺩﺪﺠﻣ ﺀﺍﺮﺸﻟﺍ ﻞﺒﻗ ﻙﺪﻴﺻﺭ ﻦﻣ ﻖﻘﺤﺗ .ﻖﻠﻌﻣ ﺀﺍﺮﺸﻟﺍ
+This item is unavailable right now.|Este item está indisponível.|Este objeto no está disponible.|ﺎﻴﻟﺎﺣ ﺡﺎﺘﻣ ﺮﻴﻏ ﺮﺼﻨﻌﻟﺍ
+Restore your save before purchasing.|Restaure o jogo salvo antes de comprar.|Restaura tu partida antes de comprar.|ﺀﺍﺮﺸﻟﺍ ﻞﺒﻗ ﺔﺒﻌﻠﻟﺍ ﺕﺎﻧﺎﻴﺑ ﺪﻌﺘﺳﺍ
+Purchase failed. Check your connection and try again.|Falha na compra. Confira a conexão e tente de novo.|Error de compra. Revisa la conexión y reintenta.|ﺍﺩﺪﺠﻣ ﻝﻭﺎﺣﻭ ﻝﺎﺼﺗﻻﺍ ﻦﻣ ﻖﻘﺤﺗ .ﺀﺍﺮﺸﻟﺍ ﺭﺬﻌﺗ
+Check your balance and try again.|Confira o saldo e tente de novo.|Revisa el saldo y vuelve a intentarlo.|ﺍﺩﺪﺠﻣ ﻝﻭﺎﺣﻭ ﻙﺪﻴﺻﺭ ﻦﻣ ﻖﻘﺤﺗ
+SUPPLIES|SUPRIMENTOS|SUMINISTROS|ﺕﺍﺩﺍﺪﻣﻹﺍ
+AMMO & GEAR|MUNIÇÃO E EQUIPAMENTO|MUNICIÓN Y EQUIPO|ﺩﺎﺘﻌﻟﺍﻭ ﺓﺮﻴﺧﺬﻟﺍ
+PISTOL AMMO|MUNIÇÃO DE PISTOLA|BALAS DE PISTOLA|ﺱﺪﺴﻤﻟﺍ ﺓﺮﻴﺧﺫ
+SHOTGUN AMMO|CARTUCHOS|CARTUCHOS|ﺔﻴﻗﺪﻨﺒﻟﺍ ﺓﺮﻴﺧﺫ
+RIFLE AMMO|MUNIÇÃO DE FUZIL|BALAS DE FUSIL|ﺵﺎﺷﺮﻟﺍ ﺓﺮﻴﺧﺫ
+MINIGUN AMMO|MUNIÇÃO DE MINIGUN|BALAS DE MINIGUN|ﻊﻓﺪﻤﻟﺍ ﺓﺮﻴﺧﺫ
+GRENADE|GRANADA|GRANADA|ﺔﻠﺒﻨﻗ
+PROFILE & RESULTS|PERFIL E RESULTADOS|PERFIL Y RESULTADOS|ﺞﺋﺎﺘﻨﻟﺍﻭ ﻒﻠﻤﻟﺍ
+WAVE BADGES|EMBLEMAS DE ONDA|INSIGNIAS DE OLEADA|ﺔﺟﻮﻤﻟﺍ ﺕﺍﺭﺎﺷ
+ORIGINAL|ORIGINAL|ORIGINAL|ﻲﻠﺻﺃ
+SIGNAL|SINAL|SEÑAL|ﺓﺭﺎﺷﺇ
+FIRST PACK|1º PACOTE|PRIMER LOTE|ﻰﻟﻭﻷﺍ ﺔﻣﺰﺤﻟﺍ
+EQUIPPED|EM USO|EQUIPADA|ﺰﻬﺠﻣ
+EQUIP|EQUIPAR|EQUIPAR|ﺰﻴﻬﺠﺗ
+BADGE PULSE|EMBLEMA PULSANTE|PULSO DE INSIGNIA|ﺓﺭﺎﺸﻟﺍ ﺾﺒﻧ
+Animate your badge for 7 days. No auto-renewal.|Anime seu emblema por 7 dias. Sem renovação automática.|Anima tu insignia 7 días. Sin renovación automática.|ﻲﺋﺎﻘﻠﺗ ﺪﻳﺪﺠﺗ ﻥﻭﺩ ﻡﺎﻳﺃ 7 ﺓﺪﻤﻟ ﻚﺗﺭﺎﺷ ﻙﺮﺣ
+ACTIVE  /  {0}D LEFT|ATIVO POR MAIS {0} DIAS|ACTIVO POR {0} DÍAS MÁS|ﻲﻓﺎﺿﺇ ﻡﻮﻳ {0} ﺓﺪﻤﻟ ﻂﺸﻧ
+SPEND {0} COINS|GASTAR {0} MOEDAS|GASTAR {0} MONEDAS|ﺔﻠﻤﻋ {0} ﻕﺎﻔﻧﺇ
+7 DAYS  /  {0} COINS|7 DIAS POR {0} MOEDAS|7 DÍAS POR {0} MONEDAS|ﺔﻠﻤﻋ {0} ﻞﺑﺎﻘﻣ ﻡﺎﻳﺃ 7
+Badge pulse active for 7 days|Emblema pulsante ativo por 7 dias|Pulso activo durante 7 días|ﻡﺎﻳﺃ 7 ﺓﺪﻤﻟ ﺓﺭﺎﺸﻟﺍ ﺾﺒﻧ ﻞﻴﻌﻔﺗ ﻢﺗ
+SIDEARM|ARMA CURTA|ARMA CORTA|ﻲﺒﻧﺎﺟ ﺡﻼﺳ
+ASSAULT RIFLE|FUZIL DE ASSALTO|FUSIL DE ASALTO|ﺔﻴﻣﻮﺠﻫ ﺔﻴﻗﺪﻨﺑ
+PUMP ACTION|AÇÃO POR BOMBA|DE CORREDERA|ﻱﻭﺪﻳ ﻢﻴﻘﻠﺗ
+HEAVY WEAPON|ARMA PESADA|ARMA PESADA|ﻞﻴﻘﺛ ﺡﻼﺳ
+PISTOL|PISTOLA|PISTOLA|ﺱﺪﺴﻣ
+DUAL PISTOLS|DUAS PISTOLAS|DOS PISTOLAS|ﻥﺎﺳﺪﺴﻣ
+SHOTGUN|ESCOPETA|ESCOPETA|ﺔﻴﻗﺪﻨﺑ
+MINIGUN|MINIGUN|MINIGUN|ﺵﺎﺷﺭ ﻊﻓﺪﻣ
+A battle-tested sidearm.|Pistola testada em combate.|Pistola probada en combate.|ﻝﺎﺘﻘﻟﺍ ﻲﻓ ﺏﺮﺠﻣ ﺱﺪﺴﻣ
+Two pistols for rapid fire.|Duas pistolas para disparos rápidos.|Dos pistolas para disparos rápidos.|ﺔﻋﺮﺴﺑ ﺭﺎﻨﻟﺍ ﻕﻼﻃﻹ ﻥﺎﺳﺪﺴﻣ
+A pump-action shotgun.|Escopeta de repetição.|Escopeta de corredera.|ﻱﻭﺪﻳ ﻢﻴﻘﻠﺘﺑ ﺔﻴﻗﺪﻨﺑ
+A precise assault rifle.|Fuzil de assalto preciso.|Fusil de asalto preciso.|ﺔﻘﻴﻗﺩ ﺔﻴﻣﻮﺠﻫ ﺔﻴﻗﺪﻨﺑ
+A powerful machine gun.|Metralhadora potente.|Ametralladora potente.|ﻱﻮﻗ ﺵﺎﺷﺭ
+PRIMARY WEAPON|ARMA PRINCIPAL|ARMA PRINCIPAL|ﻲﺴﻴﺋﺮﻟﺍ ﺡﻼﺴﻟﺍ
+SET PRIMARY|USAR COMO PRINCIPAL|USAR COMO PRINCIPAL|ﻲﺴﻴﺋﺭ ﺡﻼﺴﻛ ﻦﻴﻴﻌﺗ
+ROOKIE|NOVATO|NOVATO|ﺉﺪﺘﺒﻣ
+SHARPSHOOTER|ATIRADOR|TIRADOR|ﺹﺎﻨﻗ
+EXPERT|ESPECIALISTA|EXPERTO|ﺮﻴﺒﺧ
+MASTER|MESTRE|MAESTRO|ﻑﺮﺘﺤﻣ
+{0} HEADSHOTS|{0} TIROS NA CABEÇA|{0} TIROS A LA CABEZA|ﺱﺃﺭ ﺔﺑﺎﺻﺇ {0}
+NEXT|A SEGUIR|SIGUIENTE|ﻲﻟﺎﺘﻟﺍ
+PRECISION SIGHT|MIRA DE PRECISÃO|MIRA DE PRECISIÓN|ﻖﻴﻗﺩ ﺭﺎﻈﻨﻣ
+COBALT  +  SIGHT|COBALTO E MIRA|COBALTO Y MIRA|ﺭﺎﻈﻨﻣﻭ ﺖﻟﺎﺑﻮﻛ
+COBALT FINISH|ACABAMENTO COBALTO|ACABADO COBALTO|ﺖﻟﺎﺑﻮﻜﻟﺍ ﺀﻼﻃ
+GOLD|OURO|ORO|ﻲﺒﻫﺫ
+SETTINGS|AJUSTES|AJUSTES|ﺕﺍﺩﺍﺪﻋﻹﺍ
+AUDIO|ÁUDIO|AUDIO|ﺕﻮﺼﻟﺍ
+MASTER VOLUME|VOLUME GERAL|VOLUMEN GENERAL|ﺕﻮﺼﻟﺍ ﻯﻮﺘﺴﻣ
+MUSIC|MÚSICA|MÚSICA|ﻰﻘﻴﺳﻮﻤﻟﺍ
+SOUND EFFECTS|EFEITOS SONOROS|EFECTOS DE SONIDO|ﺔﻴﺗﻮﺼﻟﺍ ﺕﺍﺮﺛﺆﻤﻟﺍ
+PRIVACY|PRIVACIDADE|PRIVACIDAD|ﺔﻴﺻﻮﺼﺨﻟﺍ
+SHARE GAMEPLAY STATS|COMPARTILHAR ESTATÍSTICAS|COMPARTIR ESTADÍSTICAS|ﺐﻌﻠﻟﺍ ﺕﺎﻴﺋﺎﺼﺣﺇ ﺔﻛﺭﺎﺸﻣ
+ON|SIM|SÍ|ﻢﻌﻧ
+OFF|NÃO|NO|ﻻ
+Unity Analytics · No images or room coordinates.|Unity Analytics sem imagens nem coordenadas do ambiente.|Unity Analytics sin imágenes ni coordenadas de la sala.|ﺔﻓﺮﻐﻟﺍ ﺕﺎﻴﺛﺍﺪﺣﺇ ﻭﺃ ﺭﻮﺻ ﻥﻭﺩ Unity Analytics
+GAMEPLAY ANALYTICS|ANÁLISE DE JOGO|ANÁLISIS DEL JUEGO|ﺐﻌﻠﻟﺍ ﻞﻴﻠﺤﺗ
+Share play stats  /  ON|Estatísticas ativadas|Estadísticas activadas|ﺔﻠﻌﻔﻣ ﺔﻛﺭﺎﺸﻤﻟﺍ
+Share play stats  /  OFF|Estatísticas desativadas|Estadísticas desactivadas|ﺔﻠﻄﻌﻣ ﺔﻛﺭﺎﺸﻤﻟﺍ
+KEEP OFF|MANTER DESATIVADO|MANTENER DESACTIVADO|ﺔﻠﻄﻌﻣ ﺔﻛﺭﺎﺸﻤﻟﺍ ﺀﺎﻘﺑﺇ
+CANCEL|CANCELAR|CANCELAR|ﺀﺎﻐﻟﺇ
+STOP & REQUEST DELETION|PARAR E PEDIR EXCLUSÃO|PARAR Y PEDIR BORRADO|ﻑﺬﺤﻟﺍ ﺐﻠﻃﻭ ﻑﺎﻘﻳﺇ
+SHARE STATS|COMPARTILHAR|COMPARTIR|ﺕﺎﻴﺋﺎﺼﺣﻹﺍ ﺔﻛﺭﺎﺸﻣ
+Stop sharing gameplay stats with Unity Analytics? This clears the local event log and requests deletion of previously shared data.|Parar de compartilhar dados com o Unity Analytics? O registro local será apagado e a exclusão dos dados já enviados será solicitada.|¿Dejar de compartir estadísticas con Unity Analytics? Se borrará el registro local y se solicitará la eliminación de los datos ya enviados.|؟Unity Analytics ﻊﻣ ﺔﻛﺭﺎﺸﻤﻟﺍ ﻑﺎﻘﻳﺇ ﺪﻳﺮﺗ ﻞﻫ\nﻲﻠﺤﻤﻟﺍ ﺙﺍﺪﺣﻷﺍ ﻞﺠﺳ ﺢﺴﻣ ﻢﺘﻴﺳ\nﺎﻘﺑﺎﺳ ﺎﻬﺘﻛﺭﺎﺷ ﻲﺘﻟﺍ ﺕﺎﻧﺎﻴﺒﻟﺍ ﻑﺬﺣ ﺐﻠﻃﻭ
+Share play, shop, purchase and ad activity, timing, language, platform and app version with Unity Analytics using a random install ID. No images or room coordinates. Optional. Change in Settings.|Compartilhe atividade de jogo, loja, compras e anúncios, horários, idioma, plataforma e versão com Unity Analytics usando um ID de instalação aleatório. Sem imagens ou coordenadas do ambiente. Opcional. Altere em Ajustes.|Comparte actividad de juego, tienda, compras y anuncios, horarios, idioma, plataforma y versión con Unity Analytics mediante un ID de instalación aleatorio. Sin imágenes ni coordenadas de la sala. Opcional. Cambia en Ajustes.|ﺕﺎﻧﻼﻋﻹﺍﻭ ﺕﺎﻳﺮﺘﺸﻤﻟﺍﻭ ﺮﺠﺘﻤﻟﺍﻭ ﺐﻌﻠﻟﺍ ﻁﺎﺸﻧ ﻙﺭﺎﺷ\nﻖﻴﺒﻄﺘﻟﺍ ﺭﺍﺪﺻﺇﻭ ﺔﺼﻨﻤﻟﺍﻭ ﺔﻐﻠﻟﺍﻭ ﺖﻴﻗﻮﺘﻟﺍﻭ\nﻲﺋﺍﻮﺸﻋ ﺖﻴﺒﺜﺗ ﻑﺮﻌﻤﺑ Unity Analytics ﻊﻣ\nﺔﻓﺮﻐﻟﺍ ﺕﺎﻴﺛﺍﺪﺣﺇ ﻭﺃ ﺭﻮﺻ ﻥﻭﺩ\nﺕﺍﺩﺍﺪﻋﻹﺍ ﻲﻓ ﺎﻫﺮﻴﻴﻐﺗ ﻦﻜﻤﻳﻭ ﺔﻳﺭﺎﻴﺘﺧﺍ ﺔﻛﺭﺎﺸﻤﻟﺍ
+PRIMARY|PRINCIPAL|PRINCIPAL|ﻲﺴﻴﺋﺮﻟﺍ
+OWNED|ADQUIRIDO|EN PROPIEDAD|ﻙﻮﻠﻤﻣ
+Survival!|Sobrevivência!|¡Supervivencia!|!ﺀﺎﻘﺒﻟﺍ
+Earn coins every 30s|Ganhe moedas a cada 30 s|Gana monedas cada 30 s|ﺔﻴﻧﺎﺛ 30 ﻞﻛ ﺕﻼﻤﻋ ﺐﺴﻛﺍ
+Hold out for {0}s|Resista por {0} s|Resiste {0} s|ﺔﻴﻧﺎﺛ {0} ﺪﻤﺻﺍ
+Rush! Clear {0} zombies|Ataque! Elimine {0} zumbis|¡Asalto! Elimina {0} zombis|ﻲﺒﻣﻭﺯ {0} ﻰﻠﻋ ﺾﻗﺍ !ﻡﻮﺠﻫ
+DEADEYE|MIRA CERTA|OJO DE ÁGUILA|ﺮﻘﺼﻟﺍ ﻦﻴﻋ
+GUNSLINGER|PISTOLEIRO|PISTOLERO|ﺕﺎﺳﺪﺴﻤﻟﺍ
+BREACHER|INVASOR|ASALTANTE|ﻢﺤﺘﻘﻤﻟﺍ
+MARKSMAN|ATIRADOR DE ELITE|FRANCOTIRADOR|ﻲﻣﺍﺮﻟﺍ
+JUGGERNAUT|IMPARÁVEL|IMPARABLE|ﺮﻣﺪﻤﻟﺍ
+WEEKLY|SEMANAL|SEMANAL|ﻲﻋﻮﺒﺳﺃ
+WEEKLY  >|SEMANAL  >|SEMANAL  >|<  ﻲﻋﻮﺒﺳﺃ
+WEEKLY STANDINGS  >|CLASSIFICAÇÃO  >|CLASIFICACIÓN  >|<  ﺐﻴﺗﺮﺘﻟﺍ
+WEEKLY SURVIVAL|SOBREVIVÊNCIA SEMANAL|SUPERVIVENCIA SEMANAL|ﻲﻋﻮﺒﺳﻷﺍ ﺀﺎﻘﺒﻟﺍ
+Weekly Survival|Sobrevivência semanal|Supervivencia semanal|ﻲﻋﻮﺒﺳﻷﺍ ﺀﺎﻘﺒﻟﺍ
+RANKS|RANKING|PUESTOS|ﺐﻴﺗﺮﺘﻟﺍ
+ACHIEVEMENTS|CONQUISTAS|LOGROS|ﺕﺍﺯﺎﺠﻧﻹﺍ
+REWARDS|PRÊMIOS|PREMIOS|ﺕﺂﻓﺎﻜﻤﻟﺍ
+PROFILE|PERFIL|PERFIL|ﻒﻠﻤﻟﺍ
+REFRESH|ATUALIZAR|ACTUALIZAR|ﺚﻳﺪﺤﺗ
+UNRANKED   /   GET ONE KILL|SEM RANK   /   ELIMINE UM|SIN RANGO   /   ELIMINA A UNO|ﺍﺪﺣﺍﻭ ﻞﺘﻗﺍ   /   ﺐﻴﺗﺮﺗ ﻼﺑ
+#1   /   NEXT BEST {0}|#1   /   META {0}|#1   /   META {0}|{0} ﻑﺪﻬﻟﺍ   /   ﻝﻭﻷﺍ
+#{0}   /   TOP {1}%   /   TARGET {2}|#{0}   /   TOP {1}%   /   META {2}|#{0}   /   TOP {1}%   /   META {2}|{2} ﻑﺪﻬﻟﺍ   /   %{1} ﻞﻀﻓﺃ   /   {0}#
+ENDS IN   {0}D  {1}H  {2}M|FALTAM   {0}D  {1}H  {2}M|QUEDAN   {0}D  {1}H  {2}M|ﺩ{2}  ﺱ{1}  ﻱ{0}   ﻲﻘﺒﺘﻤﻟﺍ
+REFRESH FOR CURRENT WEEK|ATUALIZE PARA ESTA SEMANA|ACTUALIZA PARA ESTA SEMANA|ﻲﻟﺎﺤﻟﺍ ﻉﻮﺒﺳﻷﺍ ﺽﺮﻌﻟ ﺙﺪﺣ
+LOADING STANDINGS...|CARREGANDO RANKING...|CARGANDO POSICIONES...|...ﺐﻴﺗﺮﺘﻟﺍ ﻞﻴﻤﺤﺗ
+RANKINGS UNAVAILABLE|RANKING INDISPONÍVEL|CLASIFICACIÓN NO DISPONIBLE|ﺡﺎﺘﻣ ﺮﻴﻏ ﺐﻴﺗﺮﺘﻟﺍ
+Campaign and regular Survival remain available offline.|Campanha e Sobrevivência funcionam offline.|Puedes jugar a Campaña y Supervivencia sin conexión.|ﻝﺎﺼﺗﺍ ﻥﻭﺩ ﻥﺎﺣﺎﺘﻣ ﻱﺩﺎﻌﻟﺍ ﺀﺎﻘﺒﻟﺍﻭ ﺔﻠﻤﺤﻟﺍ
+PLAY WEEKLY|JOGAR SEMANAL|JUGAR SEMANAL|ﻲﻋﻮﺒﺳﻷﺍ ﻱﺪﺤﺘﻟﺍ ﺐﻌﻟﺍ
+PLAY AGAIN|JOGAR DE NOVO|JUGAR DE NUEVO|ﺍﺩﺪﺠﻣ ﺐﻌﻟﺍ
++10 KILL   /   +{0} HEADSHOT|+10 ABATE   /   +{0} NA CABEÇA|+10 BAJA   /   +{0} A LA CABEZA|ﺱﺃﺭ ﺔﺑﺎﺻﺇ {0}+   /   ﻞﺘﻗ 10+
+BEST  {0}|RECORDE  {0}|RÉCORD  {0}|{0}  ﻞﻀﻓﻷﺍ
+{0} PLAYERS|{0} JOGADORES|{0} JUGADORES|ﺐﻋﻻ {0}
+NEAR ME|PERTO DE MIM|CERCA DE MÍ|ﻲﺒﻴﺗﺮﺗ ﻝﻮﺣ
+SET THIS WEEK'S FIRST SCORE|FAÇA O PRIMEIRO PONTO DA SEMANA|LOGRA LA PRIMERA MARCA SEMANAL|ﻉﻮﺒﺳﻸﻟ ﺔﺠﻴﺘﻧ ﻝﻭﺃ ﻞﺠﺳ
+YOU|VOCÊ|TÚ|ﺖﻧﺃ
+FIRST STAND|PRIMEIRA LUTA|PRIMER COMBATE|ﻰﻟﻭﻷﺍ ﺔﻬﺟﺍﻮﻤﻟﺍ
+HORDE HUNTER|CAÇA-HORDAS|CAZAHORDAS|ﺩﻮﺸﺤﻟﺍ ﺩﺎﻴﺻ
+FIVE IN A ROW|CINCO SEGUIDOS|CINCO SEGUIDOS|ﺕﺎﻴﻟﺎﺘﺘﻣ ﺲﻤﺧ
+CENTURY|CENTENA|CENTENA|ﺔﺌﻤﻟﺍ
+BACK FOR MORE|DE VOLTA|DE VUELTA|ﺪﻳﺰﻤﻠﻟ ﺕﺪﻋ
+PERSONAL BEST|RECORDE PESSOAL|RÉCORD PERSONAL|ﻲﺼﺨﺷ ﻢﻗﺭ
+VETERAN|VETERANO|VETERANO|ﻡﺮﻀﺨﻣ
+RISING STAR|REVELAÇÃO|ESTRELLA EMERGENTE|ﺪﻋﺎﺻ ﻢﺠﻧ
+ELITE SURVIVOR|SOBREVIVENTE DE ELITE|SUPERVIVIENTE DE ÉLITE|ﺔﺒﺨﻨﻟﺍ ﻦﻣ ﺝﺎﻧ
+CHAMPION|CAMPEÃO|CAMPEÓN|ﻞﻄﺒﻟﺍ
+LEGEND|LENDA|LEYENDA|ﺓﺭﻮﻄﺳﺃ
+SURVIVOR|SOBREVIVENTE|SUPERVIVIENTE|ﺝﺎﻧ
+UNLOCKED|DESBLOQUEADO|DESBLOQUEADO|ﺢﺘﻔﻟﺍ ﻢﺗ
+KILLS|ABATES|BAJAS|ﻰﻠﺘﻗ
+HEADSHOTS|TIROS NA CABEÇA|TIROS A LA CABEZA|ﺱﺃﺮﻟﺍ ﺕﺎﺑﺎﺻﺇ
+HEADSHOT STREAK|SÉRIE NA CABEÇA|RACHA A LA CABEZA|ﺔﻴﻟﺎﺘﺘﻣ ﺱﺃﺭ ﺕﺎﺑﺎﺻﺇ
+DAYS|DIAS|DÍAS|ﻡﺎﻳﺃ
+RECORDS|RECORDES|RÉCORDS|ﺔﻴﺳﺎﻴﻗ ﻡﺎﻗﺭﺃ
+WEEKS|SEMANAS|SEMANAS|ﻊﻴﺑﺎﺳﺃ
+TOTAL KILLS|TOTAL DE ABATES|BAJAS TOTALES|ﻰﻠﺘﻘﻟﺍ ﻉﻮﻤﺠﻣ
+EARNED|CONQUISTADO|LOGRADO|ﺐﺴﺘﻜﻣ
+NAME ON YOUR NEXT BEST|NOME NO PRÓXIMO RECORDE|NOMBRE EN TU PRÓXIMO RÉCORD|ﻚﻤﻗﺭ ﻢﻴﻄﺤﺗ ﺪﻨﻋ ﻢﺳﻻﺍ
+UNITY LINKED|UNITY VINCULADA|UNITY VINCULADO|Unity ﻂﺑﺭ ﻢﺗ
+GUEST|VISITANTE|INVITADO|ﻒﻴﺿ
+LINK UNITY|VINCULAR UNITY|VINCULAR UNITY|Unity ﻂﺑﺭ
+RESTORE|RECUPERAR|RECUPERAR|ﺓﺩﺎﻌﺘﺳﺍ
+RETURN|VOLTAR|VOLVER|ﺓﺩﻮﻌﻟﺍ
+Restore weekly records. Coins stay on this device.|Recupere recordes semanais. As moedas ficam neste aparelho.|Recupera marcas semanales. Las monedas quedan en este dispositivo.|.ﺯﺎﻬﺠﻟﺍ ﺍﺬﻫ ﻰﻠﻋ ﺕﻼﻤﻌﻟﺍ ﻰﻘﺒﺗ .ﻉﻮﺒﺳﻷﺍ ﺞﺋﺎﺘﻧ ﺪﻌﺘﺳﺍ
+PERSONAL GOALS|METAS PESSOAIS|METAS PERSONALES|ﺔﻴﺼﺨﺷ ﻑﺍﺪﻫﺃ
+RANK PRIZES|POR POSIÇÃO|POR PUESTO|ﺐﻴﺗﺮﺘﻟﺍ ﺰﺋﺍﻮﺟ
+CLAIM  +{0}|RECEBER  +{0}|COBRAR  +{0}|{0}+  ﻢﻠﺘﺳﺍ
+NO REWARD|SEM PRÊMIO|SIN PREMIO|ﺓﺄﻓﺎﻜﻣ ﻻ
+50+ PTS   /   PODIUM: 30 PLAYERS & 200 PTS|50+ PTS   /   PÓDIO COM 30 JOGADORES E 200 PTS|50+ PTS   /   PODIO CON 30 JUGADORES Y 200 PTS|ﺔﻄﻘﻧ 200ﻭ ﺎﺒﻋﻻ 30 ﺐﻠﻄﺘﺗ ﺔﺼﻨﻤﻟﺍ   /   ﺔﻄﻘﻧ 50
+{0} / 3 DAYS|{0} / 3 DIAS|{0} / 3 DÍAS|ﻡﺎﻳﺃ {0} / 3
++{0} COINS|+{0} MOEDAS|+{0} MONEDAS|ﺔﻠﻤﻋ {0}+
+LAST WEEK   /   #{0} OF {1}|SEMANA PASSADA   /   #{0} DE {1}|SEMANA ANTERIOR   /   #{0} DE {1}|{1} ﻦﻣ {0}#   /   ﻲﺿﺎﻤﻟﺍ ﻉﻮﺒﺳﻷﺍ
+NO ENTRY|SEM REGISTRO|SIN MARCA|ﺔﻛﺭﺎﺸﻣ ﻻ
+HEADSHOT +10|NA CABEÇA +10|A LA CABEZA +10|10+ ﺱﺃﺮﻟﺍ ﺔﺑﺎﺻﺇ
+ARMOR|ARMADURA|ARMADURA|ﻉﺭﺩ
+LAST 24 ROUNDS|24 BALAS FINAIS|ÚLTIMAS 24 BALAS|ﺔﻘﻠﻃ 24 ﺮﺧﺁ
+RESCUE|RESGATE|RESCATE|ﺫﺎﻘﻧﺇ
+Eliminate the target in 10s for ammo|Elimine o alvo em 10s para receber munição|Elimina al objetivo en 10s para ganar munición|ﺓﺮﻴﺧﺬﻟﺍ ﻰﻠﻋ ﻝﻮﺼﺤﻠﻟ ﻥﺍﻮﺛ 10 ﻝﻼﺧ ﻑﺪﻬﻟﺍ ﻞﺘﻗﺍ
+No refills|Sem reposição|Sin reposición|ﺩﺍﺪﻣﺇ ﻥﻭﺩ
+240 rounds|240 balas|240 balas|ﺔﻘﻠﻃ 240
+ONE LIFE|UMA VIDA|UNA VIDA|ﺓﺪﺣﺍﻭ ﺓﺎﻴﺣ
+FINISH SYNC FIRST|TERMINE A SINCRONIZAÇÃO|TERMINA LA SINCRONIZACIÓN|ﺔﻨﻣﺍﺰﻤﻟﺍ ﻞﻤﻛﺃ
+SIGN-IN FAILED|FALHA NO LOGIN|ERROR DE ACCESO|ﻝﻮﺧﺪﻟﺍ ﻞﺸﻓ
+CONNECTING...|CONECTANDO...|CONECTANDO...|...ﻝﺎﺼﺗﻻﺍ ﺭﺎﺟ
+NETWORK UNAVAILABLE   /   RETRY|SEM REDE   /   TENTE DE NOVO|SIN RED   /   REINTENTA|ﺔﻟﻭﺎﺤﻤﻟﺍ ﺪﻋﺃ   /   ﻝﺎﺼﺗﺍ ﻥﻭﺩ
+RUN EXPIRED   /   PLAY AGAIN|PARTIDA EXPIRADA   /   JOGUE DE NOVO|PARTIDA CADUCADA   /   JUEGA DE NUEVO|ﺍﺩﺪﺠﻣ ﺐﻌﻟﺍ   /   ﺔﻟﻮﺠﻟﺍ ﺖﻬﺘﻧﺍ
+NEW WEEK   /   PLAY AGAIN|NOVA SEMANA   /   JOGUE DE NOVO|NUEVA SEMANA   /   JUEGA DE NUEVO|ﺍﺩﺪﺠﻣ ﺐﻌﻟﺍ   /   ﺪﻳﺪﺟ ﻉﻮﺒﺳﺃ
+ONE KILL TO QUALIFY|UM ABATE PARA ENTRAR|UNA BAJA PARA CLASIFICAR|ﻞﻫﺄﺘﻠﻟ ﺍﺪﺣﺍﻭ ﻞﺘﻗﺍ
+CHECK YOUR SAVE|CONFIRA O JOGO SALVO|REVISA TU PARTIDA|ﻆﻔﺤﻟﺍ ﻦﻣ ﻖﻘﺤﺗ
+SHOP CLOSED DURING WEEKLY|LOJA FECHADA NA PARTIDA SEMANAL|TIENDA CERRADA EN EL DESAFÍO|ﻱﺪﺤﺘﻟﺍ ﺀﺎﻨﺛﺃ ﻖﻠﻐﻣ ﺮﺠﺘﻤﻟﺍ
+RESCUED   /   +100 ROUNDS|RESGATE   /   +100 BALAS|RESCATE   /   +100 BALAS|ﺔﻘﻠﻃ 100+   /   ﺫﺎﻘﻧﺇ
+NEW BEST|NOVO RECORDE|NUEVO RÉCORD|ﺪﻳﺪﺟ ﻢﻗﺭ
+SYNCED|SINCRONIZADO|SINCRONIZADO|ﺔﻨﻣﺍﺰﻤﻟﺍ ﺖﻤﺗ
+SYNC PENDING|SINCRONIZAÇÃO PENDENTE|SINCRONIZACIÓN PENDIENTE|ﺔﻘﻠﻌﻣ ﺔﻨﻣﺍﺰﻤﻟﺍ
+ACCOUNT MISMATCH|CONTA DIFERENTE|CUENTA DISTINTA|ﻒﻠﺘﺨﻣ ﺏﺎﺴﺤﻟﺍ
+BACK|VOLTAR|VOLVER|ﻉﻮﺟﺭ
+RETRY|TENTAR DE NOVO|REINTENTAR|ﺔﻟﻭﺎﺤﻤﻟﺍ ﺓﺩﺎﻋﺇ
+BACK UP|FAZER BACKUP|GUARDAR COPIA|ﻲﻃﺎﻴﺘﺣﺍ ﺦﺴﻧ
+LOCKED|BLOQUEADO|BLOQUEADO|ﻞﻔﻘﻣ
+TOP 10|TOP 10|TOP 10|10 ﻞﻀﻓﺃ
+TOP 10%|TOP 10%|TOP 10%|٪10 ﻞﻀﻓﺃ
+TOP 30%|TOP 30%|TOP 30%|٪30 ﻞﻀﻓﺃ
+SCORE VERIFIED|PONTUAÇÃO CONFIRMADA|PUNTUACIÓN CONFIRMADA|ﺔﺠﻴﺘﻨﻟﺍ ﺪﻴﻛﺄﺗ ﻢﺗ
+SELFIE|SELFIE|SELFIE|ﻲﻔﻠﻴﺳ
+VIRTUAL CAMP|ACAMPAMENTO VIRTUAL|CAMPAMENTO VIRTUAL|ﻲﺿﺍﺮﺘﻓﻻﺍ ﺮﻜﺴﻌﻤﻟﺍ
+BEHIND YOU|ATRÁS DE VOCÊ|DETRÁS DE TI|ﻚﻔﻠﺧ
+Starting camera...|Iniciando a câmera...|Iniciando la cámara...|...ﺍﺮﻴﻣﺎﻜﻟﺍ ﻞﻴﻐﺸﺗ ﺭﺎﺟ
+3 SEC|3 S|3 S|ﻥﺍﻮﺛ 3
+CAMP|ACAMPAMENTO|CAMPAMENTO|ﺮﻜﺴﻌﻤﻟﺍ
+POSE|POSE|POSE|ﺔﻴﻌﺿﻮﻟﺍ
+AUTO|AUTO|AUTO|ﻲﺋﺎﻘﻠﺗ
+SHHH!|PSIU!|¡SHHH!|!ﺲﺴﻫ
+CROOKED V|V TORTO|V INCLINADA|ﺮﺼﻨﻟﺍ ﺔﻣﻼﻋ
+SNAP BACK|CONTRA-CLIQUE|FOTO DE VUELTA|ﺔﻟﺩﺎﺒﺘﻣ ﺓﺭﻮﺻ
+NEXT AT DAY 03|NOVA POSE NO DIA 03|OTRA POSE EL DÍA 03|03 ﻡﻮﻴﻟﺍ ﻲﻓ ﺓﺪﻳﺪﺟ ﺔﻴﻌﺿﻭ
+Allow camera access in Settings.|Permita o uso da câmera nos ajustes.|Permite el acceso a la cámara en ajustes.|.ﺕﺍﺩﺍﺪﻋﻹﺍ ﻲﻓ ﺍﺮﻴﻣﺎﻜﻟﺍ ﻡﺍﺪﺨﺘﺳﺎﺑ ﺢﻤﺳﺍ
+Camera unavailable.|Câmera indisponível.|Cámara no disponible.|.ﺔﺣﺎﺘﻣ ﺮﻴﻏ ﺍﺮﻴﻣﺎﻜﻟﺍ
+No front camera found.|Câmera frontal não encontrada.|No se encontró la cámara frontal.|.ﺔﻴﻣﺎﻣﺃ ﺍﺮﻴﻣﺎﻛ ﻰﻠﻋ ﺭﻮﺜﻌﻟﺍ ﻢﺘﻳ ﻢﻟ
+CAMERA PAUSED|CÂMERA EM PAUSA|CÁMARA EN PAUSA|ﺎﺘﻗﺆﻣ ﺔﻔﻗﻮﺘﻣ ﺍﺮﻴﻣﺎﻜﻟﺍ
+Look at the lens!|Olhe para a câmera!|¡Mira a la cámara!|!ﺔﺳﺪﻌﻟﺍ ﻰﻟﺇ ﺮﻈﻧﺍ
+Camera or cutout unavailable.|Não foi possível abrir a câmera ou separar o fundo.|No se pudo abrir la cámara o quitar el fondo.|.ﺔﻴﻔﻠﺨﻟﺍ ﺔﻟﺍﺯﺇ ﻭﺃ ﺍﺮﻴﻣﺎﻜﻟﺍ ﻞﻴﻐﺸﺗ ﺭﺬﻌﺗ
+Check the light and try again.|Confira a iluminação e tente de novo.|Comprueba la iluminación e inténtalo de nuevo.|.ﺍﺩﺪﺠﻣ ﻝﻭﺎﺣﻭ ﺓﺀﺎﺿﻹﺍ ﻦﻣ ﻖﻘﺤﺗ
+Step into the light. Keep your face visible.|Ilumine bem o rosto e mantenha-o à vista.|Busca buena luz y mantén la cara visible.|.ﺍﺮﻫﺎﻇ ﻚﻬﺟﻭ ﻖﺑﺃﻭ ﺀﺎﻀﻣ ﻥﺎﻜﻣ ﻰﻟﺇ ﻞﻘﺘﻧﺍ
+ZED will move around you.|ZED vai se posicionar ao seu lado.|ZED se colocará a tu lado.|.ﻚﺒﻧﺎﺠﺑ ﺪﻳﺯ ﻒﻘﻴﺳ
+LAST SELFIE|ÚLTIMA SELFIE|ÚLTIMA SELFIE|ﻲﻔﻠﻴﺳ ﺮﺧﺁ
+DONE|CONCLUIR|LISTO|ﻢﺗ
+SURVIVOR ID|CRACHÁ|CREDENCIAL|ﻲﺟﺎﻨﻟﺍ ﺔﻗﺎﻄﺑ
+PHOTO ONLY|SÓ FOTO|SOLO FOTO|ﻂﻘﻓ ﺓﺭﻮﺼﻟﺍ
+SAVE PHOTO|SALVAR FOTO|GUARDAR FOTO|ﺓﺭﻮﺼﻟﺍ ﻆﻔﺣ
+RETAKE|NOVA FOTO|REPETIR|ﺮﻳﻮﺼﺘﻟﺍ ﺓﺩﺎﻋﺇ
+SHARE|COMPARTILHAR|COMPARTIR|ﺔﻛﺭﺎﺸﻣ
+Preparing photo...|Preparando a foto...|Preparando la foto...|...ﺓﺭﻮﺼﻟﺍ ﺰﻴﻬﺠﺗ ﺭﺎﺟ
+PHOTO SAVED|FOTO SALVA|FOTO GUARDADA|ﺓﺭﻮﺼﻟﺍ ﻆﻔﺣ ﻢﺗ
+Allow saving in Settings.|Permita salvar fotos nos ajustes.|Permite guardar fotos en ajustes.|.ﺕﺍﺩﺍﺪﻋﻹﺍ ﻲﻓ ﺭﻮﺼﻟﺍ ﻆﻔﺤﺑ ﺢﻤﺳﺍ
+Could not export photo.|Não foi possível exportar a foto.|No se pudo exportar la foto.|.ﺓﺭﻮﺼﻟﺍ ﺮﻳﺪﺼﺗ ﺭﺬﻌﺗ
+BASE CAMP|ACAMPAMENTO BASE|CAMPAMENTO BASE|ﻲﺴﻴﺋﺮﻟﺍ ﺮﻜﺴﻌﻤﻟﺍ
+{0} KILLS     /     {1} HEADSHOTS|{0} ABATES   /   {1} TIROS NA CABEÇA|{0} BAJAS   /   {1} TIROS A LA CABEZA|ﺱﺃﺮﻟﺍ ﻲﻓ ﺕﺎﺑﺎﺻﺇ {1}   /   ﻰﻠﺘﻗ {0}
+AR is unavailable on this device.|Este aparelho não oferece realidade aumentada.|La realidad aumentada no está disponible en este dispositivo.|.ﺯﺎﻬﺠﻟﺍ ﺍﺬﻫ ﻰﻠﻋ ﺡﺎﺘﻣ ﺮﻴﻏ ﺯﺰﻌﻤﻟﺍ ﻊﻗﺍﻮﻟﺍ
+Allow camera access in Settings to play.|Permita o uso da câmera nos ajustes para jogar.|Permite el acceso a la cámara en ajustes para jugar.|.ﺐﻌﻠﻟ ﺕﺍﺩﺍﺪﻋﻹﺍ ﻲﻓ ﺍﺮﻴﻣﺎﻜﻟﺍ ﻡﺍﺪﺨﺘﺳﺎﺑ ﺢﻤﺳﺍ
+Camera access is restricted on this device.|O acesso à câmera está restrito neste aparelho.|El acceso a la cámara está restringido en este dispositivo.|.ﺯﺎﻬﺠﻟﺍ ﺍﺬﻫ ﻰﻠﻋ ﺪﻴﻘﻣ ﺍﺮﻴﻣﺎﻜﻟﺍ ﻰﻟﺇ ﻝﻮﺻﻮﻟﺍ
+Waiting for camera access.|Aguardando acesso à câmera.|Esperando acceso a la cámara.|.ﺍﺮﻴﻣﺎﻜﻟﺍ ﻡﺍﺪﺨﺘﺳﺍ ﻥﺫﺇ ﺭﺎﻈﺘﻧﺎﺑ
+Tracking paused. Move slowly in a well-lit area.|Rastreamento em pausa. Mova o celular devagar em um local bem iluminado.|Seguimiento en pausa. Mueve el móvil despacio en un lugar bien iluminado.|.ﺓﺀﺎﺿﻹﺍ ﺪﻴﺟ ﻥﺎﻜﻣ ﻲﻓ ﺀﻂﺒﺑ ﻒﺗﺎﻬﻟﺍ ﻙﺮﺣ .ﺎﺘﻗﺆﻣ ﻊﺒﺘﺘﻟﺍ ﻒﻗﻮﺗ
+Main menu|Menu principal|Menú principal|ﺔﻴﺴﻴﺋﺮﻟﺍ ﺔﻤﺋﺎﻘﻟﺍ

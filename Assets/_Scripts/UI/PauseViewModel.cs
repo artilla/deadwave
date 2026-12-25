@@ -65,7 +65,7 @@ public class PauseViewModel : ViewModel
         canvasGroup.interactable = canvasGroup.blocksRaycasts = visible;
         if (!visible) return;
         string mode = GameManager.PlayMode == GamePlayMode.Story ? "CAMPAIGN" : "SURVIVAL";
-        mission.text = $"{mode}   /   DAY {LevelManager.TimeController.currentDay:00}";
+        GameText.Set(mission, GameText.Pair(mode, GameText.Format("DAY {0}", LevelManager.TimeController.currentDay.ToString("00"))));
         Fit();
     }
 

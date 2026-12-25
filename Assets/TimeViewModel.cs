@@ -1,4 +1,5 @@
 ﻿using ARFPS;
+using DeadWave;
 using TMPro;
 using UnityEngine;
 
@@ -31,14 +32,14 @@ public class TimeViewModel : MonoBehaviour
         {
             if (_currentDay != _timeController.currentDay && dayText)
             {
-                dayText.text = "Day " + _timeController.currentDay.ToString();
+                GameText.Set(dayText, GameText.Format("Day {0}", _timeController.currentDay));
                 _currentDay = _timeController.currentDay;
                 _displayed = -1;
             }
             if (ARZombieShooter.GameManager.PlayMode == ARZombieShooter.GamePlayMode.Survival)
             {
-                string phase = _timeController.timeOfDay;
-                if (timeText.text != phase) timeText.text = phase;
+                string phase = GameText.Get(_timeController.timeOfDay);
+                if (timeText.text != phase) GameText.Set(timeText, phase);
                 _displayed = -1;
                 return;
             }

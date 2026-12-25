@@ -155,6 +155,12 @@ namespace ARZombieShooter
 
         internal void OpenShop(string weapon)
         {
+            if (DeadWave.WeeklySurvival.Playing)
+            {
+                DeadWave.PlayMetrics.Event("weekly_shop_blocked");
+                LevelManager.instance?.Guidance?.FieldMessage(DeadWave.GameText.Get("SHOP CLOSED DURING WEEKLY"));
+                return;
+            }
             if (stateMain == State.Paused && stateSub == SubState.Shop) return;
             ShopWeapon = weapon;
             SetState(State.Paused, SubState.Shop);

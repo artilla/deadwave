@@ -189,6 +189,7 @@ public class CustomShopManager : MonoBehaviour
         rewardCard.transform.SetSiblingIndex(1);
         foreach (var name in WaveBadge.Styles.Keys)
         {
+            if (name is "Laurel" or "Comet") continue; // Weekly rewards never have a store price.
             var card = ActionCard(name, "Profile & results", () =>
             {
                 if (!DBManager.EquipBadge(name) && DBManager.Ready && !SaveRecovery.Blocked)

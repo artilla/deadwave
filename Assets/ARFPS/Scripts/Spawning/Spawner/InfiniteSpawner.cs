@@ -34,7 +34,9 @@ namespace ARFPS
         IEnumerator StartSwarm()
         {
             //Debug.Log("[StartSwarm]");
-            yield return new WaitForSeconds(delayToStart);
+            int index = 0;
+            bool weekly = DeadWave.WeeklySurvival.Playing;
+            yield return new WaitForSeconds(weekly ? 3 : delayToStart);
             bool first = true;
             do
             {
@@ -50,6 +52,7 @@ namespace ARFPS
                     {
                         var agent = go.GetComponent<Agent>(); // poolable.GetComponent<Agent>();
                         agent.Initialize();
+                        if (weekly) LevelManager.instance.WeeklySpawn(go.GetComponent<ZombieHandler>(),++index);
                         if (first) DeadWave.PlayMetrics.FirstSpawn(go);
                         first = false;
                     }

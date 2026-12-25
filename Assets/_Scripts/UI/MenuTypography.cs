@@ -59,7 +59,7 @@ namespace DeadWave
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             label.verticalOverflow = VerticalWrapMode.Overflow;
             label.raycastTarget = false;
-            label.text = text;
+            GameText.Set(label, text);
             return label;
         }
 

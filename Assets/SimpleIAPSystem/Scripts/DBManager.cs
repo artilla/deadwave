@@ -29,6 +29,8 @@ namespace SIS
         /// <summary>
 #if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
         public const string prefsKey = "dwtest.data";
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD || DEADWAVE_WEEKLY_TEST
+        public const string prefsKey = "dwweekly.data";
 #else
         public const string prefsKey = "data";
 #endif

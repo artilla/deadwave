@@ -25,6 +25,7 @@ public class MainMenuManager : Singleton<MainMenuManager>
 
     protected override void Awake()
     {
+        WeeklySurvival.Leave();
         uiCamera.SetActive(false);
         if (campaign && survival)
         {

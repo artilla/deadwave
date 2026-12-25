@@ -15,7 +15,7 @@ namespace DeadWave
             "scar" => "MARKSMAN", "minigun" => "JUGGERNAUT", _ => "VETERAN"
         };
         internal static string Unlocked(int n, string id) => Tier(n) switch {
-            3 => "GOLD  /  " + Title(id), 2 => "COBALT FINISH", 1 => "PRECISION SIGHT", _ => ""
+            3 => GameText.Pair("GOLD", Title(id)), 2 => "COBALT FINISH", 1 => "PRECISION SIGHT", _ => ""
         };
     }
 }

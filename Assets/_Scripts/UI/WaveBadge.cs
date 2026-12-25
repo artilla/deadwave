@@ -17,7 +17,9 @@ public sealed class WaveBadge : MaskableGraphic
         ["Crown"] = (5000, new Color32(255, 207, 80, 255), 12),
         ["Nova"] = (1200, new Color32(255, 116, 186, 255), 6),
         ["Viper"] = (1800, new Color32(165, 248, 112, 255), 3),
-        ["Tide"] = (3200, new Color32(61, 221, 243, 255), 9)
+        ["Tide"] = (3200, new Color32(61, 221, 243, 255), 9),
+        ["Laurel"] = (-1, new Color32(255, 192, 32, 255), 16),
+        ["Comet"] = (-1, new Color32(146, 181, 255, 255), 7)
     };
 
     int rays;

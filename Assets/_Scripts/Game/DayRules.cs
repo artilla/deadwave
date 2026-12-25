@@ -1,4 +1,5 @@
 using System;
+using DeadWave;
 
 namespace ARFPS
 {
@@ -40,16 +41,16 @@ namespace ARFPS
         internal static string Brief(int day)
         {
             string objective = Objective(day) switch {
-                Mission.Hold => $"Survive {HoldSeconds(day)}s",
-                Mission.Rush => $"Rush {Target(day)}",
-                _ => $"Clear {Target(day)}"
+                Mission.Hold => GameText.Format("Survive {0}s", HoldSeconds(day)),
+                Mission.Rush => GameText.Format("Rush {0}", Target(day)),
+                _ => GameText.Format("Clear {0}", Target(day))
             };
-            return objective + (SideMission(day) switch {
-                Threat.Rescue => "  /  Radio rescue",
-                Threat.Intercept => "  /  Intercept",
-                Threat.Brute => "  /  Brute",
-                _ => ""
-            });
+            return SideMission(day) switch {
+                Threat.Rescue => GameText.Pair(objective, "Radio rescue"),
+                Threat.Intercept => GameText.Pair(objective, "Intercept"),
+                Threat.Brute => GameText.Pair(objective, "Brute"),
+                _ => objective
+            };
         }
 
         public static int Target(int day) => Math.Min(65, 5 + ((day - 1) * 2 + 2) / 3);

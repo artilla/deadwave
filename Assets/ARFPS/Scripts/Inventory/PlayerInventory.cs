@@ -42,6 +42,24 @@ namespace ARFPS
         void Awake()
         {
             _weaponManager = GetComponent<WeaponManager>();
+            // A fresh, unsaved inventory on every ranked scene load. The existing
+            // inventoryLoaded guard keeps shop deliveries and all save paths out.
+            if (DeadWave.WeeklySurvival.Playing)
+            {
+                compartments = new List<ItemInfo>();
+                Weapons.Clear();
+                Ammos.Clear();
+                // The prefab's fallback is a bat. Select the real pistol handler
+                // and count its first magazine inside the 240 starting rounds.
+                var pistol = _weaponManager.Weapons.Find(w => w && w.m_WeaponID && w.m_WeaponID.Id == (DeadWave.WeeklySurvival.Mode == 2 ? "pistol3" : "pistol"));
+                defaultWeapon = pistol.m_WeaponID;
+                pistol.m_CurrentAmmo.m_Value = 0;
+                SetAmmo(GameManager.GameConfig.grenadeAmmoId, 0);
+                SetAmmo(defaultWeapon.RefId, DeadWave.WeeklySurvival.Mode == 4 ? 24 : 240);
+                SetDefaultWeapon();
+                Funds.m_Value = DBManager.GetFunds("coins");
+                return;
+            }
             MessageDispatcher.AddListener("OnUpdateInventory", OnUpdateInventory, true);
             // load
             LoadInventory();
@@ -255,7 +273,7 @@ namespace ARFPS
                 }
             }
             //Debug.Log("[Inventory] GetAvaiableWeaponIndex : " + index + ", " + maxAmmoCount);
-            if( maxAmmoCount == 0 ) {
+            if( maxAmmoCount == 0 && !DeadWave.WeeklySurvival.Playing ) {
                 SetAmmo(GameManager.GameConfig.defaultAmmoId, GameManager.GameConfig.defaultAmmoUsage, true);
             }
 

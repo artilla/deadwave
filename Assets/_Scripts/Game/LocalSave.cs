@@ -10,6 +10,9 @@ internal static class LocalSave
 #if DEADWAVE_WALLET_TEST && (UNITY_EDITOR || DEVELOPMENT_BUILD)
     const string Wallet = "wallet.dwtest.v1";
     const string Progress = "progress.dwtest.v1";
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD || DEADWAVE_WEEKLY_TEST
+    const string Wallet = "wallet.dwweekly.v1";
+    const string Progress = "progress.dwweekly.v1";
 #else
     const string Wallet = "wallet.v1";
     const string Progress = "progress.v1";

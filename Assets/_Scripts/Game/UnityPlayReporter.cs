@@ -28,7 +28,7 @@ namespace DeadWave
 
         static bool CanSend()
         {
-#if (UNITY_IOS || UNITY_ANDROID) && !UNITY_EDITOR && !UNITY_INCLUDE_TESTS && !DEVELOPMENT_BUILD
+#if (UNITY_IOS || UNITY_ANDROID) && !UNITY_EDITOR && !UNITY_INCLUDE_TESTS && !DEVELOPMENT_BUILD && !DEADWAVE_WEEKLY_TEST
             return !Application.isBatchMode && Guid.TryParse(Application.cloudProjectId, out _);
 #else
             return false;
@@ -63,6 +63,9 @@ namespace DeadWave
         {
             switch (action)
             {
+                case "weekly_open": case "weekly_start": case "weekly_finish": case "weekly_retry":
+                case "weekly_new_best": case "weekly_reward_claim": case "weekly_score_accepted":
+                case "weekly_achievement": case "weekly_shop_blocked":
                 case "session_start": case "menu_ready": case "mode_selected":
                 case "attempt_start": case "combat_start": case "ar_tracking": case "ar_interrupted": case "ar_waiting":
                 case "first_spawn": case "first_in_view": case "first_hit": case "first_kill":
@@ -90,7 +93,7 @@ namespace DeadWave
 
         internal static void Send(string action, string mode, int day, int value, int elapsedMs)
         {
-            if (!consented || !Allowed(action) || (mode != "menu" && mode != "campaign" && mode != "survival"))
+            if (!consented || !Allowed(action) || (mode != "menu" && mode != "campaign" && mode != "survival" && mode != "weekly"))
                 return;
             // Do not reuse an identifier that is awaiting erasure, even on a quick re-enable.
             if (PlayerPrefs.HasKey(DeleteKey)) return;

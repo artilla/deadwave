@@ -469,8 +469,12 @@ namespace ARZombieShooter
         {
             try
             {
+                #if UNITY_EDITOR || DEVELOPMENT_BUILD || DEADWAVE_WEEKLY_TEST
+                var data = LocalSave.LoadProgress(() => new GameDataStore());
+#else
                 var data = LocalSave.LoadProgress(() => ES3.KeyExists("GameData")
                     ? ES3.Load<GameDataStore>("GameData") : new GameDataStore());
+#endif
                 if (data == null || data.completedLevels == null || data.playerData == null)
                     throw new InvalidOperationException("Incomplete GameData");
                 ApplyData(data);

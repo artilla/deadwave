@@ -42,6 +42,10 @@ namespace DeadWave
         readonly List<Transform> drops = new List<Transform>();
         bool mentionedLoot, ended;
         bool aligning;
+        Camera openingView;
+        Transform openingTarget;
+        float chestHeight, nextAimCheck;
+        string aimPrompt;
         internal bool SkipRequested { get; private set; }
         internal CampFacilities ResultShop { get; private set; }
 
@@ -85,11 +89,13 @@ namespace DeadWave
             layout.Place(root.Find("Dead Wave"),Vector2.up,175,-74);
             layout.Place(root.Find("Wallet"),Vector2.one,-239,-74,1.12f);
             layout.Place(root.Find("Settings"),Vector2.one,-68,-74,1.12f);
+            if (root.Find("Weekly")) layout.Place(root.Find("Weekly"),Vector2.up,150,-192,1.04f,240,78);
             var bottom = new Vector2(.5f,0);
             layout.Place(root.Find("Mission"),bottom,0,228,1.34f);
-            layout.Place(root.Find("Armory"),bottom,-186,82,1.18f,283,92);
-            layout.Place(root.Find("Shop"),bottom,186,82,1.18f,283,92);
-            layout.Place(recenter.transform,new Vector2(.5f,1),0,-197,1.1f);
+            layout.Place(root.Find("Selfie"),bottom,-258,82,1.12f,205,92);
+            layout.Place(root.Find("Armory"),bottom,0,82,1.12f,222,92);
+            layout.Place(root.Find("Shop"),bottom,251,82,1.12f,191,92);
+            layout.Place(recenter.transform,new Vector2(.5f,1),WeeklySurvival.Enabled ? 160 : 0,-197,1.1f);
         }
 
         static RectTransform Box(Transform parent, string name, Vector2 anchor, float x, float y,
@@ -126,7 +132,7 @@ namespace DeadWave
             label.fontSizeMin = size * 0.78f;
             label.fontSizeMax = size;
             label.color = color;
-            label.text = text;
+            GameText.Set(label, text);
             return label;
         }
 
@@ -157,6 +163,12 @@ namespace DeadWave
             var middle = MenuTypography.Middle;
             var paper = MenuTypography.Paper;
             font.Logo(Box(root, "Dead Wave", Vector2.up, 191, -67, 292, 104), 73);
+            if (WeeklySurvival.Enabled)
+            {
+                var weekly = Box(root, "Weekly", Vector2.up, 160, -175, 230, 74);
+                MenuTypography.Control(weekly, () => WeeklyPanel.Open(font));
+                MenuTypography.Write(MenuTypography.Fill(weekly,"Label"),font.caption,"WEEKLY",29,Gold);
+            }
 
             var wallet = Box(root, "Wallet", Vector2.one, -235, -69, 184, 79);
             MenuTypography.Control(wallet, () => menu.OpenStore(false));
@@ -173,12 +185,15 @@ namespace DeadWave
 
             var brief = Box(root, "Mission", Vector2.zero, 312, 84, 534, 96, MenuTypography.Ink);
             Box(brief, "Accent", new Vector2(0,.5f), 3, 0, 6, 96, Gold);
-            MenuTypography.Write(Box(brief, "Day", middle, -181, 0, 147, 80), font.headline, $"DAY {day:00}", 52, paper);
+            MenuTypography.Write(Box(brief, "Day", middle, -181, 0, 147, 80), font.headline, GameText.Format("DAY {0}", day.ToString("00")), 52, paper);
             Box(brief, "Divider", middle, -100, 0, 2, 53, new Color(1,1,1,.36f));
             MenuTypography.Write(Box(brief, "Type", middle, 91, 19, 340, 34), font.caption,
-                "CAMPAIGN   /   " + DayRules.Objective(day).ToString().ToUpperInvariant(), 21, Gold, TextAnchor.MiddleLeft);
+                GameText.Pair("CAMPAIGN", DayRules.Objective(day).ToString().ToUpperInvariant()), 21, Gold, TextAnchor.MiddleLeft);
             MenuTypography.Write(Box(brief, "Goal", middle, 91, -16, 340, 40), font.body, objective, 23, paper, TextAnchor.MiddleLeft);
 
+            var selfie = Box(root, "Selfie", Vector2.right, -519, 84, 183, 84);
+            MenuTypography.Control(selfie, () => ZombieSelfie.Open(font));
+            MenuTypography.Write(Box(selfie,"Title",middle,0,0,173,60),font.caption,"SELFIE",30,Gold);
             var armory = Box(root, "Armory", Vector2.right, -311, 84, 200, 84);
             MenuTypography.Control(armory, () => menu.OpenStore(true));
             font.Icon(armory, MenuTypography.Glyph.Gun, -65, 0, 40, paper);
@@ -200,9 +215,9 @@ namespace DeadWave
             ui.menu = menu;
             var objective = DayRules.Objective(day) switch
             {
-                Mission.Hold => $"Survive {DayRules.HoldSeconds(day)} seconds",
-                Mission.Rush => $"Rush  /  {DayRules.Target(day)} zombies",
-                _ => $"Eliminate {DayRules.Target(day)} zombies"
+                Mission.Hold => GameText.Format("Survive {0} seconds", DayRules.HoldSeconds(day)),
+                Mission.Rush => GameText.Format("Rush  /  {0} zombies", DayRules.Target(day)),
+                _ => GameText.Format("Eliminate {0} zombies", DayRules.Target(day))
             };
             if (day == 2 && DualPistolTrial.Eligible) objective = "Dual Pistols trial";
             if (DayRules.SideMission(day) != Threat.None) objective = DayRules.Brief(day);
@@ -213,7 +228,7 @@ namespace DeadWave
                 var panel = Box(ui.safe, "Campaign shortcut", new Vector2(.5f, 0), 0, 83, 406, 124, Ink);
                 ui.start = panel.gameObject;
                 Label(Box(panel, "Objective", Vector2.one * .5f, 0, 38, 398, 44),
-                    $"DAY {day}   /   {objective}", 23, Color.white);
+                    GameText.Pair(GameText.Format("DAY {0}", day), objective), 23, Color.white);
                 var launch = Box(panel, "Start campaign", Vector2.one * .5f, 0, -21, 390, 67, Gold);
                 Action(launch, resume ? "RESUME HUNT   >" : "START HUNT   >", 30, Ink, () =>
                 {
@@ -267,19 +282,19 @@ namespace DeadWave
             privacyDialog.SetActive(false);
         }
 
-        void UpdateSharingText() => privacyLabel.text = PlayMetrics.Sharing ? "Share play stats  /  ON" : "Share play stats  /  OFF";
+        void UpdateSharingText() => GameText.Set(privacyLabel, PlayMetrics.Sharing ? "Share play stats  /  ON" : "Share play stats  /  OFF");
 
         void ShowPrivacy() => ShowPrivacy(false);
 
         void ShowPrivacy(bool first)
         {
             firstChoice = first;
-            privacyCancel.text = first ? "KEEP OFF" : "CANCEL";
+            GameText.Set(privacyCancel, first ? "KEEP OFF" : "CANCEL");
             bool on = PlayMetrics.Sharing;
-            privacyInfo.text = on
+            GameText.Set(privacyInfo, on
                 ? "Stop sharing gameplay stats with Unity Analytics? This clears the local event log and requests deletion of previously shared data."
-                : "Share play, shop, purchase and ad activity, timing, language, platform and app version with Unity Analytics using a random install ID. No images or room coordinates. Optional. Change in Settings.";
-            privacyAction.text = on ? "STOP & REQUEST DELETION" : "SHARE STATS";
+                : "Share play, shop, purchase and ad activity, timing, language, platform and app version with Unity Analytics using a random install ID. No images or room coordinates. Optional. Change in Settings.");
+            GameText.Set(privacyAction, on ? "STOP & REQUEST DELETION" : "SHARE STATS");
             privacyDialog.SetActive(true);
         }
 
@@ -331,14 +346,15 @@ namespace DeadWave
         internal void ConfirmKill(int points, int chain, int mastery, string weapon = null)
         {
             if (ended || skip.activeSelf) return;
-            string caption = chain == 0 ? "KILL" : chain == 1 ? "HEADSHOT" : $"HEADSHOT   /   STREAK {chain}";
+            StopGuidance();
+            string caption = chain == 0 ? "KILL" : chain == 1 ? "HEADSHOT" : GameText.Pair("HEADSHOT", GameText.Format("STREAK {0}", chain));
             killText.color = chain == 0 ? Color.white : Gold;
-            killText.text = $"{caption}    +{points}";
+            GameText.Set(killText, GameText.Arabic ? $"+{points}    {GameText.Get(caption)}" : $"{GameText.Get(caption)}    +{points}");
             killUntil = Time.time + KillSeconds;
             killFade.alpha = 1;
             killCard.gameObject.SetActive(true);
             if (WeaponMastery.IsUnlock(mastery))
-                FieldMessage(WeaponMastery.Rank(mastery) + "   /   " + WeaponMastery.Unlocked(mastery, weapon));
+                FieldMessage(GameText.Pair(WeaponMastery.Rank(mastery), WeaponMastery.Unlocked(mastery, weapon)));
         }
 
         internal void FieldMessage(string message) => Tip(message, 2.4f);
@@ -369,7 +385,7 @@ namespace DeadWave
             if (value != lastThreatValue)
             {
                 lastThreatValue = value;
-                threatText.text = rescue ? (target.Plates > 0 ? $"ARMOR  {value}s" : $"TARGET   {value}s") : value > 0 ? $"ARMOR   {value}/3" : "EXPOSED";
+                GameText.Set(threatText, rescue ? (target.Plates > 0 ? GameText.Format("ARMOR  {0}s", value) : GameText.Format("TARGET   {0}s", value)) : value > 0 ? GameText.Format("ARMOR   {0}/3", value) : "EXPOSED");
                 threatText.color = rescue && value <= 3 ? new Color32(255,132,96,255) : Gold;
             }
             var p = weaponView.WorldToScreenPoint(target.transform.position + Vector3.up * 2.1f);
@@ -388,6 +404,7 @@ namespace DeadWave
 
         internal void ResetAttempt()
         {
+            StopGuidance();
             ClearFeedback();
             help.SetActive(false);
             rewardButton.gameObject.SetActive(false);
@@ -403,17 +420,18 @@ namespace DeadWave
 
         internal void ShowMission()
         {
+            if (WeeklySurvival.Playing) { Tip(WeeklySurvival.Brief, 4); return; }
             if (GameManager.PlayMode != GamePlayMode.Story) return;
             int day = level.CurrentLevel;
-            if (DayRules.SideMission(day) == Threat.Intercept) Tip($"Intercept  /  Armored target in {DayRules.Deadline(day)}s", 4f);
+            if (DayRules.SideMission(day) == Threat.Intercept) Tip(GameText.Format("Intercept  /  Armored target in {0}s", DayRules.Deadline(day)), 4f);
             else if (DayRules.SideMission(day) == Threat.Rescue) Tip("Radio SOS  /  Watch for a marked zombie", 4f);
             else if (DayRules.SideMission(day) == Threat.Brute) Tip("Brute  /  Aim for the head to bypass armor", 4f);
+            else if (day == 1) Tip("Center the zombie, then tap fire", 3.4f);
             else if (level.FastRetry)
-                Tip($"DAY {level.CurrentLevel}   /   " + (level.Holding
-                    ? $"Survive {DayRules.HoldSeconds(level.CurrentLevel)} seconds"
-                    : $"Clear {DayRules.Target(level.CurrentLevel)} zombies"), 1.4f);
-            else if (level.CurrentLevel == 1) Tip("Aim at the zombie and fire", 3.4f);
-            else if (DualPistolTrial.Active) Tip($"Dual Pistols   /   {DualPistolTrial.Rounds} free rounds this stage", 3.5f);
+                Tip(GameText.Pair(GameText.Format("DAY {0}", day), level.Holding
+                    ? GameText.Format("Survive {0} seconds", DayRules.HoldSeconds(day))
+                    : GameText.Format("Clear {0} zombies", DayRules.Target(day))), 1.4f);
+            else if (DualPistolTrial.Active) Tip(GameText.Format("Dual Pistols   /   {0} free rounds this stage", DualPistolTrial.Rounds), 3.5f);
             else if (level.CurrentLevel == 3 && GameManager.PlayerHandler.Inventory.grenade > 0)
             {
                 Tip("Tap the grenade when the pair closes in", 5f);
@@ -422,9 +440,56 @@ namespace DeadWave
 
         void Tip(string message, float seconds)
         {
+            aimPrompt = null;
             hintUntil = Time.time + seconds;
-            hintText.text = message;
+            GameText.Set(hintText, message);
             hint.SetActive(true);
+        }
+
+        // Only the first duel uses this hint. No analytics consent or tracking data required.
+        internal void GuideFirstTarget(Camera view, Transform target, float height)
+        {
+            openingView = view;
+            openingTarget = target;
+            chestHeight = height;
+            nextAimCheck = 0;
+            // The adjustment hint might still be showing when the spawn finishes.
+            hint.SetActive(false);
+            aimPrompt = null;
+        }
+
+        internal static string AimPrompt(Vector3 chest)
+        {
+            if (chest.z <= 0 || chest.x < 0 || chest.x > 1)
+                return "Turn slowly to find the zombie";
+            if (chest.y < 0 || chest.y > 1)
+                return "Hold your phone level to see the zombie";
+            return Mathf.Abs(chest.x - .5f) < .09f && Mathf.Abs(chest.y - .5f) < .12f
+                ? "Tap fire to shoot" : "Center the zombie, then tap fire";
+        }
+
+        void StopGuidance()
+        {
+            openingView = null;
+            openingTarget = null;
+            if (aimPrompt != null) hint.SetActive(false);
+            aimPrompt = null;
+        }
+
+        void UpdateGuidance()
+        {
+            if (!openingTarget || !openingView || !openingTarget.gameObject.activeInHierarchy ||
+                level.LevelKilled > 0)
+            {
+                StopGuidance();
+                return;
+            }
+            if (Time.time < nextAimCheck || (hint.activeSelf && aimPrompt == null)) return;
+            nextAimCheck = Time.time + .25f;
+            string message = AimPrompt(openingView.WorldToViewportPoint(openingTarget.position + Vector3.up * chestHeight));
+            if (message == aimPrompt && hint.activeSelf) return;
+            Tip(message, float.PositiveInfinity);
+            aimPrompt = message;
         }
 
         internal void AimLevel()
@@ -463,19 +528,20 @@ namespace DeadWave
 
         void ShowRetryTip()
         {
-            helpLabel.text = level.CurrentLevel switch
+            GameText.Set(helpLabel, level.CurrentLevel switch
             {
                 2 when DualPistolTrial.Active => "Aim for the head. Fire in short bursts.",
                 3 when GameManager.PlayerHandler.Inventory.grenade > 0 => "Wait for the pair, then tap the grenade.",
                 _ => "Line up the crosshair, then tap fire."
-            };
+            });
         }
 
         internal void EndAttempt(bool won)
         {
+            StopGuidance();
             ClearFeedback();
             losses = won ? 0 : losses + 1;
-            helpLabel.text = "SHOW TIP";
+            GameText.Set(helpLabel, "SHOW TIP");
             ended = true;
             if (won && GameManager.PlayMode == GamePlayMode.Story)
                 reward = new RewardOffer(Placement.Victory);
@@ -514,7 +580,7 @@ namespace DeadWave
                 if (victory && rewardButton.interactable)
                 {
                     rewardButton.interactable = false;
-                    rewardLabel.text = $"+{SIS.DBManager.RewardCoins} BONUS COINS ADDED";
+                    GameText.Set(rewardLabel, GameText.Format("+{0} BONUS COINS ADDED", SIS.DBManager.RewardCoins));
                 }
                 if (button.activeSelf != victory) button.SetActive(victory);
                 return;
@@ -526,8 +592,8 @@ namespace DeadWave
             if (visible && !rewardSeen)
             {
                 rewardButton.interactable = true;
-                rewardLabel.text = victory ? $"WATCH AD   /   +{SIS.DBManager.RewardCoins} COINS"
-                    : "WATCH AD   /   CONTINUE FREE";
+                GameText.Set(rewardLabel, victory ? GameText.Format("WATCH AD   /   +{0} COINS", SIS.DBManager.RewardCoins)
+                    : "WATCH AD   /   CONTINUE FREE");
                 rewardSeen = true;
                 reward.Track("ad_offer");
             }
@@ -569,6 +635,7 @@ namespace DeadWave
             bool active = Time.timeScale > 0 && GameUIManager.instance && GameUIManager.instance.stateMain == Core.GameState.State.Normal;
             UpdateFeedback(active);
             if (hint.activeSelf && (!active || Time.time >= hintUntil)) hint.SetActive(false);
+            if (active && (openingTarget || aimPrompt != null)) UpdateGuidance();
             if (!active || hint.activeSelf || mentionedLoot || drops.Count == 0 || Time.time < nextDropCheck) return;
             nextDropCheck = Time.time + .2f;
             Camera view = SwarmSpawner.PlayerCamera();

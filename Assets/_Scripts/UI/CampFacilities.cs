@@ -395,9 +395,9 @@ namespace DeadWave
             Label(desc,1038,286,480,37,22,Paper,fonts.body);
             int goal = WeaponMastery.Goal(kills);
             string progress = tier == 3 ? kills.ToString() : $"{kills}/{goal}";
-            Label($"{WeaponMastery.Rank(kills)}   /   {progress} HEADSHOTS",1038,321,480,32,20,Gold);
-            string reward = tier == 3 ? "GOLD    /    "+WeaponMastery.Title(item.id)
-                : $"NEXT    /    {WeaponMastery.Unlocked(goal,item.id)}";
+            Label(GameText.Pair(WeaponMastery.Rank(kills), GameText.Format("{0} HEADSHOTS", progress)),1038,321,480,32,20,Gold);
+            string reward = tier == 3 ? GameText.Pair("GOLD", WeaponMastery.Title(item.id))
+                : GameText.Pair("NEXT", WeaponMastery.Unlocked(goal,item.id));
             Section("Mastery",105,482,853,36,28,348,.92f);
             if (tier > 0)
             {
@@ -428,7 +428,7 @@ namespace DeadWave
             Label(cost>Funds?"GET COINS":"UNLOCK",1110,360,218,78,32,Dark);
             Coin(1379,399,39);
             Center(cost.ToString("N0"),1403,360,109,78,32,Dark);
-            if (cost>Funds) Center((cost-Funds).ToString("N0")+" more coins needed",1038,443,482,45,24,Paper);
+            if (cost>Funds) Center(GameText.Format("{0} more coins needed", (cost-Funds).ToString("N0")),1038,443,482,45,24,Paper);
         }
 
         // Keep the choice stable as localized prices arrive. A missing price never
@@ -462,11 +462,11 @@ namespace DeadWave
             Paint(Box("Coin backdrop",76,169,220,191),null,new Color32(25,39,33,255));
             SpriteAt(15+Mathf.Clamp(list.IndexOf(first)-1,0,3),186,264,234);
             Tag(starter ? "FIRST COIN PACK" : "COIN PACK",starter ? 166 : 185,324);
-            Label(total.ToString("N0")+" COINS",320,starter ? 199 : 219,500,106,80,Paper);
+            Label(GameText.Format("{0} COINS", total.ToString("N0")),320,starter ? 199 : 219,500,106,80,Paper);
             if (starter)
             {
                 WaveBadge.Create(Box("Aurora",320,304,52,52),"Aurora",50);
-                Label($"{total-DBManager.FirstPackBonus:N0} + {DBManager.FirstPackBonus} bonus  /  Aurora badge",
+                Label(GameText.Format("{0} + {1} bonus  /  Aurora badge", (total-DBManager.FirstPackBonus).ToString("N0"), DBManager.FirstPackBonus),
                     382,301,438,58,24,Mint);
             }
             Price(first,76,true,0);
@@ -477,12 +477,12 @@ namespace DeadWave
                 Paint(Box("Unlock goal",899,163,647,222),null,Dark);
                 Label(goal.title.Trim().ToUpperInvariant(),931,177,580,68,56,Paper,fonts.headline);
                 int cost = goal.virtualPrice[0].amount;
-                Label($"Unlock cost   /   {cost:N0} coins",933,247,568,42,27,Gold);
+                Label(GameText.Format("Unlock cost   /   {0} coins", cost.ToString("N0")),933,247,568,42,27,Gold);
                 if (needed > 0)
                 {
-                    Label($"{needed:N0} more needed",933,287,575,39,26,Paper);
+                    Label(GameText.Format("{0} more needed", needed.ToString("N0")),933,287,575,39,26,Paper);
                     if (total >= needed)
-                        Label($"After this pack   /   {Funds+total:N0} coins",933,329,575,41,26,Mint);
+                        Label(GameText.Format("After this pack   /   {0} coins", (Funds+total).ToString("N0")),933,329,575,41,26,Mint);
                 }
                 else
                 {
@@ -549,7 +549,7 @@ namespace DeadWave
                 get.interactable = enabled;
                 var ink = enabled ? Dark : Muted;
                 GlyphAt(Glyph.Bag,x+52,417,39,ink);
-                Center("BUY "+DBManager.PackCoins(item).ToString("N0")+" COINS",x+82,377,342,80,34,ink);
+                Center(GameText.Format("BUY {0} COINS", DBManager.PackCoins(item).ToString("N0")),x+82,377,342,80,34,ink);
                 Paint(Box("Divider",x+443,396,2,42),null,enabled?Dark:Edge);
                 Center(value,x+455,377,277,80,34,ink);
             }
@@ -558,7 +558,7 @@ namespace DeadWave
                 var pack = ButtonAt(item.id,x,502,260,198,()=>Buy(item));
                 pack.interactable = enabled;
                 SpriteAt(15+index,x+130,556,103);
-                Center(DBManager.PackCoins(item).ToString("N0")+" COINS",x+5,591,250,44,32,Paper);
+                Center(GameText.Format("{0} COINS", DBManager.PackCoins(item).ToString("N0")),x+5,591,250,44,32,Paper);
                 Paint(Box("Divider",x+25,644,210,1),null,Edge);
                 Center(value,x+10,648,240,49,26,enabled?Gold:Muted);
             }
@@ -570,8 +570,8 @@ namespace DeadWave
             int left = DBManager.AdsRemaining;
             bool ready = RewardedAdManager.Available;
             watch.interactable = ready;
-            remaining.text = left+" LEFT TODAY";
-            adLabel.text = ready ? "WATCH AD" : left==0 ? "DAILY LIMIT" : "NOT READY";
+            GameText.Set(remaining, GameText.Format("{0} LEFT TODAY", left));
+            GameText.Set(adLabel, ready ? "WATCH AD" : left==0 ? "DAILY LIMIT" : "NOT READY");
             adLabel.color = ready ? Mint : Muted;
         }
 
@@ -614,6 +614,7 @@ namespace DeadWave
             foreach (var pair in WaveBadge.Styles)
             {
                 string id = pair.Key;
+                if (id == "Laurel" || id == "Comet") continue; // Equipped from weekly rewards.
                 if ((id is "Nova" or "Tide" or "Viper") != extraBadges) continue;
                 bool owned = DBManager.OwnsBadge(id);
                 bool active = id==DBManager.ActiveBadge || (id=="Classic" && string.IsNullOrEmpty(DBManager.ActiveBadge));
@@ -647,7 +648,7 @@ namespace DeadWave
             Label("Animate your badge for 7 days. No auto-renewal.",995,464,494,78,24,Muted,fonts.body);
             if (displayedPulseDays>0)
             {
-                Center($"ACTIVE  /  {displayedPulseDays}D LEFT",858,566,630,96,30,Mint);
+                Center(GameText.Format("ACTIVE  /  {0}D LEFT", displayedPulseDays),858,566,630,96,30,Mint);
                 return;
             }
             if (confirmPulse)
@@ -655,12 +656,12 @@ namespace DeadWave
                 ButtonAt("Keep coins",850,566,210,96,()=>{ confirmPulse=false; Build(); });
                 Center("CANCEL",850,566,210,96,26,Paper);
                 ButtonAt("Apply pulse",1072,566,425,96,BuyPulse,true);
-                Center($"SPEND {DBManager.PulsePrice} COINS",1072,566,425,96,29,Dark);
+                Center(GameText.Format("SPEND {0} COINS", DBManager.PulsePrice),1072,566,425,96,29,Dark);
             }
             else
             {
                 ButtonAt("Preview pulse",850,566,647,96,()=>{ confirmPulse=true; Build(); });
-                Center($"7 DAYS  /  {DBManager.PulsePrice} COINS",850,566,647,96,30,Gold);
+                Center(GameText.Format("7 DAYS  /  {0} COINS", DBManager.PulsePrice),850,566,647,96,30,Gold);
             }
         }
 
@@ -705,12 +706,12 @@ namespace DeadWave
                 if (target != null && DBManager.GetPurchase(selected) == 0)
                 {
                     int missing = target.virtualPrice[0].amount - Funds;
-                    Notice(missing > 0 ? $"Wallet updated. {missing:N0} more coins needed."
-                        : $"Wallet updated. Tap Unlock to spend {target.virtualPrice[0].amount:N0} coins.");
+                    Notice(missing > 0 ? GameText.Format("Wallet updated. {0} more coins needed.", missing.ToString("N0"))
+                        : GameText.Format("Wallet updated. Tap Unlock to spend {0} coins.", target.virtualPrice[0].amount.ToString("N0")));
                     return;
                 }
             }
-            Notice(product.editorType == IAPType.Currency ? "Wallet updated" : product.title.Trim()+" acquired");
+            Notice(product.editorType == IAPType.Currency ? "Wallet updated" : GameText.Format("{0} acquired", GameText.Get(product.title.Trim().ToUpperInvariant())));
         }
 
         internal void PurchaseFailed(string reason)
@@ -736,7 +737,7 @@ namespace DeadWave
                 status = Center("",412,105,776,48,24,Paper);
                 status.transform.SetParent(notice, true);
             }
-            status.text = message;
+            GameText.Set(status, message);
             statusUntil = Time.unscaledTime+3;
         }
 
