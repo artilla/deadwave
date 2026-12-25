@@ -151,7 +151,9 @@ namespace DeadWave
         {
             string name = story ? "Campaign" : "Survival";
             var root = Place("Billboard - Play " + name + " Menu", story ? -SignX : SignX, 0, 0, 1);
+#if !UNITY_ANDROID
             var oldButton = root.GetComponentInChildren<Button>(true);
+#endif
             foreach (Transform child in root) child.gameObject.SetActive(false);
             var collider = root.GetComponent<BoxCollider>();
             collider.center = new Vector3(0, .76f, 0);
@@ -168,12 +170,14 @@ namespace DeadWave
             var canvas = face.gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.worldCamera = view;
-            face.gameObject.AddComponent<GraphicRaycaster>();
             var plate = Paint(face, story ? menu.campaign : menu.survival, Color.white);
+#if !UNITY_ANDROID
+            face.gameObject.AddComponent<GraphicRaycaster>();
             plate.raycastTarget = true;
             var button = face.gameObject.AddComponent<Button>();
             button.targetGraphic = plate;
             button.onClick = oldButton.onClick;
+#endif
             var font = menu.typography;
             var heading = Write(RectAt(face, "Mode", Middle, 0, 39, 690, 174), font.headline,
                 name.ToUpperInvariant(), 146, story ? Gold : Paper);
@@ -184,6 +188,34 @@ namespace DeadWave
             root.GetComponent<ARSelectableMenu>().BindSign(face);
             return face;
         }
+
+#if UNITY_ANDROID
+        // Keep the sign in the AR scene, but route the tap through the same
+        // overlay as the rest of the menu. Later siblings take priority.
+        internal void BindSigns(RectTransform root)
+        {
+            Bind(campaign, ARZombieShooter.GamePlayMode.Story);
+            Bind(survival, ARZombieShooter.GamePlayMode.Survival);
+
+            void Bind(Transform sign, ARZombieShooter.GamePlayMode mode)
+            {
+                var area = Fill(root, sign.name + " input");
+                var hit = area.gameObject.AddComponent<SignHit>();
+                hit.face = (RectTransform)sign;
+                hit.view = view;
+                var surface = area.gameObject.AddComponent<Image>();
+                surface.color = Color.clear;
+                var button = area.gameObject.AddComponent<Button>();
+                button.targetGraphic = sign.GetComponent<RawImage>();
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
+                button.onClick.AddListener(() =>
+                {
+                    if (!this || !isActiveAndEnabled || ZombieSelfie.Showing) return;
+                    menu.OnPlayGameClicked((int)mode);
+                });
+            }
+        }
+#endif
 
         static void Support(Transform parent, Material material, Vector3 pos, Vector3 size)
         {
@@ -247,4 +279,21 @@ namespace DeadWave
             return p.z > 0 && p.x > .12f && p.x < .88f && p.y > .28f && p.y < .79f;
         }
     }
+
+#if UNITY_ANDROID
+    internal sealed class SignHit : MonoBehaviour, ICanvasRaycastFilter
+    {
+        internal RectTransform face;
+        internal Camera view;
+
+        public bool IsRaycastLocationValid(Vector2 point, Camera eventCamera)
+        {
+            if (!face || !face.gameObject.activeInHierarchy || !view ||
+                !view.isActiveAndEnabled || ZombieSelfie.Showing) return false;
+            // The camp can move, rotate or go behind the camera between taps.
+            if (view.WorldToScreenPoint(face.position).z <= view.nearClipPlane) return false;
+            return RectTransformUtility.RectangleContainsScreenPoint(face, point, view);
+        }
+    }
+#endif
 }

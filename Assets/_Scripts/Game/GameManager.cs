@@ -244,54 +244,6 @@ namespace ARZombieShooter
 
         #endregion
 
-#if UNITY_ANDROID && !UNITY_EDITOR
-        // AR Foundation handles onPause/onResume. The camera can be preempted earlier,
-        // while the activity is still visible but no longer has window focus.
-        UnityEngine.XR.ARFoundation.ARSession suspendedSession;
-        bool activityPaused;
-        bool windowFocused;
-        int resumeAfterFrame;
-
-        void OnApplicationFocus(bool focused)
-        {
-            if (instance != this) return;
-            windowFocused = focused;
-            if (!focused && !activityPaused) ReleaseCamera();
-            if (focused) resumeAfterFrame = Time.frameCount + 1;
-        }
-
-        void OnApplicationPause(bool paused)
-        {
-            if (instance != this) return;
-            activityPaused = paused;
-            if (!paused) resumeAfterFrame = Time.frameCount + 1;
-        }
-
-        void ReleaseCamera()
-        {
-            if (suspendedSession) return;
-            var session = UnityEngine.Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>();
-            // Do not take ownership of disabled sessions or cancel initial setup/permissions.
-            if (!session || !session.isActiveAndEnabled || session.subsystem == null || !session.subsystem.running) return;
-            suspendedSession = session;
-            session.enabled = false;
-            Debug.Log("[DW-AR] Session stopped on focus loss");
-        }
-
-        void Update()
-        {
-            // Pausing or switching scenes can invalidate the previous session. Only restart
-            // the instance we stopped, after the activity and its window are both back.
-            if (!suspendedSession || activityPaused || !windowFocused ||
-                !Application.isFocused || Time.frameCount <= resumeAfterFrame) return;
-            var session = suspendedSession;
-            suspendedSession = null;
-            if (session.enabled || !session.gameObject.activeInHierarchy) return;
-            session.enabled = true;
-            Debug.Log("[DW-AR] Session resumed after focus returned");
-        }
-#endif
-
         #region Binder Methods
 
         internal bool CanPlay => canSave && !SaveRecovery.Blocked && SIS.DBManager.Ready && !enteringLevel;
@@ -305,11 +257,22 @@ namespace ARZombieShooter
             _playMode = (GamePlayMode)playMode;
             _currentLevel = _playMode == GamePlayMode.Story ? NextCampaignDay : 1;
             DeadWave.PlayMetrics.SelectMode(_playMode, _currentLevel);
+            EnterARLevel();
+        }
+
+        static void EnterARLevel()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (!LoadingScreenPro.IsLoading()) DeadWave.AndroidARScene.KeepFor("LevelAR");
+#endif
             LoadingScreenPro.LoadScene("LevelAR");
         }
 
         public void LoadHome()
         {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            DeadWave.AndroidARScene.KeepFor("ARMainMenu");
+#endif
             SceneLoader.Load("ARMainMenu");
             _levelManager.OnMainMenu();
         }
@@ -383,7 +346,7 @@ namespace ARZombieShooter
         {
             Debug.Log("[LoadLevel] level: " + level);
             _currentLevel = level;
-            LoadingScreenPro.LoadScene("LevelAR");
+            EnterARLevel();
         }
 
         internal void PlayerControllPause(bool pause)

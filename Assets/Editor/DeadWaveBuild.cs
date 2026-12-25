@@ -28,19 +28,53 @@ public static class DeadWaveBuild
 }
 
 // Also runs for Build Settings and external build scripts, not just the export menu.
+[UnityEditor.Build.BuildCallbackVersion(2)]
 internal sealed class AndroidARBuildCheck : UnityEditor.Build.IPreprocessBuildWithReport,
 #if UNITY_ANDROID
     UnityEditor.Android.IPostGenerateGradleAndroidProject,
+    UnityEditor.Build.IProcessSceneWithReport,
 #endif
     UnityEditor.Build.IPostprocessBuildWithReport
 {
     public int callbackOrder => 0;
 
 #if UNITY_ANDROID
+    public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report)
+    {
+        if (report == null || report.summary.platform != BuildTarget.Android ||
+            (scene.name != "ARMainMenu" && scene.name != "LevelAR")) return;
+        // Keep the scene's original GameObject (including GameManager references).
+        // Only the AR session and input subsystem can travel between AR scenes.
+        foreach (var root in scene.GetRootGameObjects())
+            foreach (var session in root.GetComponentsInChildren<UnityEngine.XR.ARFoundation.ARSession>(true))
+            {
+                if (!session.enabled) continue;
+                var input = session.GetComponent<UnityEngine.XR.ARFoundation.ARInputManager>();
+                if (!input || !input.enabled) throw new UnityEditor.Build.BuildFailedException("Missing AR input in " + scene.name);
+                var slot = session.gameObject.AddComponent<DeadWave.AndroidARScene>();
+                var child = new GameObject("AR Camera Session");
+                child.SetActive(false);
+                child.transform.SetParent(slot.transform, false);
+                child.AddComponent<UnityEngine.XR.ARFoundation.ARInputManager>();
+                var copy = child.AddComponent<UnityEngine.XR.ARFoundation.ARSession>();
+                EditorUtility.CopySerialized(session, copy);
+                slot.local = DeadWave.AndroidCameraSession.Prepare(copy);
+                UnityEngine.Object.DestroyImmediate(session);
+                UnityEngine.Object.DestroyImmediate(input);
+            }
+    }
+
     // Pause Android on loss of activity priority rather than waiting until onStop.
     // Leave the editor and the other players' background settings alone.
     public void OnPostGenerateGradleAndroidProject(string path)
     {
+        var java = System.IO.Path.Combine(path, "src/main/java/com/lhsg/deadwave/CameraProbe.java");
+        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(java));
+        System.IO.File.Copy("Assets/Editor/CameraProbe.java.txt", java, true);
+        var rules = System.IO.Path.Combine(path, "proguard-unity.txt");
+        const string keep = "-keep class com.lhsg.deadwave.CameraProbe { *; }";
+        if (!System.IO.File.Exists(rules) || !System.IO.File.ReadAllText(rules).Contains(keep))
+            System.IO.File.AppendAllText(rules, "\n" + keep + "\n");
         var file = System.IO.Path.Combine(path, "src/main/AndroidManifest.xml");
         var manifest = System.Xml.Linq.XDocument.Load(file);
         System.Xml.Linq.XNamespace android = "http://schemas.android.com/apk/res/android";

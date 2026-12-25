@@ -105,6 +105,9 @@ public class AREnvironmentHandler : MonoBehaviour
             default:
                 return "Waiting for camera access.";
         }
+#elif UNITY_ANDROID && !UNITY_EDITOR
+        if (!UnityEngine.Android.Permission.HasUserAuthorizedPermission(UnityEngine.Android.Permission.Camera)) return settings;
+        if (DeadWave.AndroidCameraSession.CameraMissing) return "Camera unavailable.";
 #else
         if (!Application.HasUserAuthorization(UserAuthorization.WebCam)) return settings;
 #endif

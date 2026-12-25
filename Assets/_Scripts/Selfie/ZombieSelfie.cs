@@ -210,7 +210,21 @@ namespace DeadWave
             {
                 Unavailable("Allow camera access in Settings.");yield break;
             }
-            foreach(var device in WebCamTexture.devices)
+#if UNITY_ANDROID
+            using(var check=AndroidCameraSession.Probe(true))
+            {
+                float deadline=Time.realtimeSinceStartup+3f;
+                while(check.Call<int>("status")==0 && Time.realtimeSinceStartup<deadline)yield return null;
+                if(check.Call<int>("status")!=1 || !Application.isFocused)
+                {
+                    Unavailable("Camera unavailable.");yield break;
+                }
+            }
+#endif
+            WebCamDevice[] devices;
+            try { devices=WebCamTexture.devices; }
+            catch(System.Exception){Unavailable("Camera unavailable.");yield break;}
+            foreach(var device in devices)
             {
                 if(!device.isFrontFacing)continue;
                 try { cameraFeed=new SelfieCamera(device.name,tall); }
@@ -437,6 +451,33 @@ namespace DeadWave
             if(framed)Destroy(framed);
             plain=framed=null;
         }
+#if UNITY_ANDROID && !UNITY_EDITOR
+        bool activityPaused, resumePreview;
+        void OnApplicationFocus(bool focused) => CameraFocus(focused && !activityPaused);
+        void OnApplicationPause(bool paused)
+        {
+            activityPaused = paused;
+            CameraFocus(!paused && Application.isFocused);
+        }
+        void CameraFocus(bool usable)
+        {
+            if(active!=this || leaving || stage==Stage.Review)return;
+            if(!usable)
+            {
+                // Leave the permission coroutine alone. Only a live preview
+                // interrupted by focus loss should be resumed automatically.
+                if(cameraFeed==null)return;
+                ReleasePreview();
+                stage=Stage.Unavailable;
+                resumePreview=true;
+            }
+            else if(resumePreview)
+            {
+                resumePreview=false;
+                StartPreview();
+            }
+        }
+#else
         void OnApplicationPause(bool paused)
         {
             if(!active || active!=this||leaving||stage==Stage.Review)return;
@@ -447,6 +488,7 @@ namespace DeadWave
             }
             else if(stage==Stage.Unavailable)StartPreview();
         }
+#endif
         void Close()
         {
             if(leaving || busy)return;
@@ -459,8 +501,18 @@ namespace DeadWave
             ReleasePreview();ClearPhotos();
             if(active!=this)return;
             active=null;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (!gameObject.scene.isLoaded || !leaving) return;
+#endif
             if(rear)rear.enabled=true;
             if(backdrop)backdrop.enabled=true;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(session && session.TryGetComponent<AndroidCameraSession>(out var guard))
+            {
+                guard.WaitForCamera();
+                return;
+            }
+#endif
             if(session)session.enabled=true;
         }
     }

@@ -160,6 +160,9 @@ namespace DeadWave
             menu.Camp.SetDay(day, resume);
             var root = MenuTypography.Fill(safe, "Outpost");
             start = root.gameObject;
+#if UNITY_ANDROID
+            menu.Camp.BindSigns(root);
+#endif
             var middle = MenuTypography.Middle;
             var paper = MenuTypography.Paper;
             font.Logo(Box(root, "Dead Wave", Vector2.up, 191, -67, 292, 104), 73);

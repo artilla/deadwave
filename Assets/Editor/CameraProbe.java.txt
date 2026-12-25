@@ -1,0 +1,106 @@
+package com.lhsg.deadwave;
+
+import android.content.Context;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
+
+// A Camera2 binder call can block while the device provider is restarting.
+// Never open a second camera, keep an Activity, or block Unity's render loop.
+public final class CameraProbe {
+    private static final ExecutorService worker = Executors.newSingleThreadExecutor();
+    // One active query and one queued lens handoff, on the same worker.
+    private static final Semaphore slots = new Semaphore(2);
+    // Only accessed on worker. ARCore can open both RGB and a second
+    // rear depth camera. Remember built-in IDs across scene changes.
+    private static final Set<String> rearIds = new HashSet<>();
+    private static final Set<String> frontIds = new HashSet<>();
+    // A first scan can race a provider restart before either set is populated.
+    // Remember an advertised ID 0 even if it drops out of the next list.
+    private static boolean zeroUnclassified;
+    private static final int PENDING = 0, READY = 1, MISSING = -1;
+    private final long deadline = SystemClock.elapsedRealtime() + 3000;
+    private volatile int result = PENDING;
+
+    public CameraProbe(Context context, boolean front) {
+        Context app = context.getApplicationContext();
+        // A stuck binder call cannot be interrupted safely. Stale requests
+        // must not pile up behind it during focus changes and retries.
+        if (!slots.tryAcquire()) {
+            result = MISSING;
+            return;
+        }
+        worker.execute(() -> {
+            try {
+                if (SystemClock.elapsedRealtime() >= deadline) return;
+                CameraManager manager = app.getSystemService(CameraManager.class);
+                boolean ready = manager != null && checkLenses(manager, front);
+                if (!ready && manager != null && SystemClock.elapsedRealtime() + 200 < deadline) {
+                    // Confirm a partial provider restart before stopping live AR.
+                    SystemClock.sleep(200);
+                    ready = checkLenses(manager, front);
+                }
+                result = ready && SystemClock.elapsedRealtime() < deadline ? READY : MISSING;
+            } catch (RuntimeException failure) {
+                Log.w("DW-AR", "Camera metadata unavailable: " + failure);
+                result = MISSING;
+            } finally {
+                slots.release();
+            }
+        });
+    }
+
+    private boolean checkLenses(CameraManager manager, boolean front) {
+        String[] ids;
+        try {
+            ids = manager.getCameraIdList();
+        } catch (CameraAccessException | RuntimeException failure) {
+            Log.w("DW-AR", "Camera list unavailable: " + failure);
+            return false; // Same bounded worker retry as an incomplete list.
+        }
+        Set<String> rear = new HashSet<>();
+        Set<String> selfie = new HashSet<>();
+        boolean incomplete = false;
+        for (String id : ids) {
+            if (SystemClock.elapsedRealtime() >= deadline) return false;
+            Integer lens = null;
+            try {
+                lens = manager.getCameraCharacteristics(id)
+                        .get(CameraCharacteristics.LENS_FACING);
+            } catch (CameraAccessException | RuntimeException failure) {
+                Log.w("DW-AR", "Camera metadata unavailable for " + id + ": " + failure);
+            }
+            if (lens == null) {
+                // An unclassified built-in ID may be ARCore's selected camera.
+                // A healthy auxiliary lens cannot establish readiness for it.
+                if (!frontIds.contains(id) && !rearIds.contains(id) && id.matches("[0-9]+")) {
+                    incomplete = true;
+                    if ("0".equals(id)) zeroUnclassified = true;
+                }
+                continue;
+            }
+            if ("0".equals(id)) zeroUnclassified = false;
+            if (lens == CameraCharacteristics.LENS_FACING_BACK) rear.add(id);
+            if (lens == CameraCharacteristics.LENS_FACING_FRONT) selfie.add(id);
+        }
+        if (SystemClock.elapsedRealtime() >= deadline) return false;
+        if (rearIds.addAll(rear)) Log.i("DW-AR", "Rear camera IDs " + rearIds);
+        frontIds.addAll(selfie);
+        if (!front && (incomplete || zeroUnclassified)) return false;
+        Set<String> expected = front ? frontIds : rearIds;
+        Set<String> present = front ? selfie : rear;
+        return !present.isEmpty() && present.containsAll(expected);
+    }
+
+    public int status() {
+        int value = result;
+        return value == PENDING && SystemClock.elapsedRealtime() >= deadline ? MISSING : value;
+    }
+}
