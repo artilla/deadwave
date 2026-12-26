@@ -44,6 +44,9 @@ namespace DeadWave
         Coroutine opening;
         static readonly Color Dark=new Color32(7,17,16,255);
 
+#if UNITY_IOS && !UNITY_EDITOR
+        [DllImport("__Internal")] static extern int DWCaptureSessionsRunning();
+#endif
         internal static void Remember(int level,int count,int headshots,bool survived)
         {
             day=level; kills=count; heads=headshots; won=survived;
@@ -221,9 +224,19 @@ namespace DeadWave
                 }
             }
 #endif
+#if UNITY_IOS
+            // The first listing makes Unity try every preset on every lens. If ARKit is still capturing,
+            // each change to its rear camera blocks the main thread for up to nine seconds.
+            float asked=Time.realtimeSinceStartup;
+            while(DWCaptureSessionsRunning()>0 && Time.realtimeSinceStartup<asked+6)yield return null;
+            float released=Time.realtimeSinceStartup;
+#endif
             WebCamDevice[] devices;
             try { devices=WebCamTexture.devices; }
             catch(System.Exception){Unavailable("Camera unavailable.");yield break;}
+#if UNITY_IOS
+            Debug.Log($"[DW-Selfie] AR camera released in {released-asked:F2}s, cameras listed in {Time.realtimeSinceStartup-released:F2}s");
+#endif
             foreach(var device in devices)
             {
                 if(!device.isFrontFacing)continue;

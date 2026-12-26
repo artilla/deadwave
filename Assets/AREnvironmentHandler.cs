@@ -12,7 +12,9 @@ public class AREnvironmentHandler : MonoBehaviour
     ARAnchor anchor;
     bool pending;
     bool trackingPause;
-    float nextAttempt;
+    float nextAttempt, nextReason;
+    string reason;
+    DeadWave.TrackingNotice notice;
 
 #if UNITY_IOS && !UNITY_EDITOR
     // AVAuthorizationStatus. ARKit can use the camera even when Unity strips WebCam support.
@@ -30,6 +32,12 @@ public class AREnvironmentHandler : MonoBehaviour
     }
 
     void LateUpdate()
+    {
+        FollowTracking();
+        ShowNotice();
+    }
+
+    void FollowTracking()
     {
         if (DeadWave.ZombieSelfie.Showing) return;
         if (SaveRecovery.Blocked) return;
@@ -114,36 +122,42 @@ public class AREnvironmentHandler : MonoBehaviour
         return "Tracking paused. Move slowly in a well-lit area.";
     }
 
-    void OnGUI()
+    void ShowNotice()
     {
-        if (!trackingPause || SaveRecovery.Blocked || DeadWave.ZombieSelfie.Showing) return;
-        var safe = Screen.safeArea;
-        float unit = Mathf.Min(safe.width / 420f, safe.height / 260f);
-        var font = DeadWave.GameText.Arabic ? DeadWave.GameText.ArabicFont : GUI.skin.font;
-        var style = new GUIStyle(GUI.skin.box) {font = font, fontSize = (int)((DeadWave.GameText.Localized ? 15 : 17) * unit), alignment = TextAnchor.MiddleCenter, wordWrap = true};
-        float y = Screen.height - safe.center.y;
-        if (DeadWave.PortraitLayout.Active)
+        if (!trackingPause || SaveRecovery.Blocked || DeadWave.ZombieSelfie.Showing)
         {
-            // Keep the AR recovery prompt clear of the central mission title.
-            y += Mathf.Min(168 * unit,safe.height / 2 - 85 * unit);
-            var color = GUI.color;
-            GUI.color = new Color(.035f,.07f,.07f,.96f);
-            GUI.DrawTexture(new Rect(safe.center.x-194*unit,y-58*unit,388*unit,134*unit),Texture2D.whiteTexture);
-            GUI.color = color;
+            HideNotice();
+            return;
         }
-        GUI.Box(new Rect(safe.center.x - 190 * unit, y - 54 * unit, 380 * unit, 70 * unit),
-            DeadWave.GameText.Get(PauseMessage()), style);
-        if (GUI.Button(new Rect(safe.center.x - 72 * unit, y + 22 * unit, 144 * unit, 48 * unit),
-            DeadWave.GameText.Get("Main menu"), new GUIStyle(GUI.skin.button) {font = font, fontSize = style.fontSize}))
+        if (notice == null)
         {
-            enabled = false;
-            Time.timeScale = 1;
-            GameManager.instance.LoadHome();
+            var results = FindAnyObjectByType<CompleteViewModel>(FindObjectsInactive.Include);
+            notice = new DeadWave.TrackingNotice(transform, results ? results.Typography.body : null, ReturnHome);
         }
+        if (Time.unscaledTime >= nextReason)
+        {
+            nextReason = Time.unscaledTime + .25f;
+            reason = PauseMessage();
+        }
+        notice.Show(reason, new Vector2(Screen.width, Screen.height), DeadWave.PortraitLayout.Safe);
+    }
+
+    void HideNotice()
+    {
+        notice?.Hide();
+        nextReason = 0;
+    }
+
+    void ReturnHome()
+    {
+        enabled = false;
+        Time.timeScale = 1;
+        GameManager.instance.LoadHome();
     }
 
     void OnDisable()
     {
+        HideNotice();
         ReleasePause();
         if (manager && anchor) manager.TryRemoveAnchor(anchor);
         anchor = null;
